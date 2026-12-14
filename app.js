@@ -23,18 +23,145 @@ const atlas=D.atlas.map(([id,key,x,y,en,region,src,type,edition])=>{
 })
 const point=Object.fromEntries(atlas.map(i=>[i.mid,i])),byMid={}
 const guide=D.guides,story=D.story,all=[...guide,...story,...atlas],index=new Map(all.map(i=>[i.id,i]))
+// 게임 내 수치와 의뢰 연결은 항목 ID로 대조한다.
+const specOf=g=>D.vehicles?.models[D.vehicles.index[g.id]]
+D.icons.Gauge='<path d="M3 18a10 10 0 1 1 18 0M12 14l4-5M5.8 13H7m5-6V5.5M17 13h1.2"/><circle cx="12" cy="15" r="1.6"/>'
+function gauge(g,full=false){
+ if(g.cat!=='이동수단'&&!specOf(g))return ''
+ return btn('specs:'+g.id,I('Gauge',full?20:18)+(full?'차량 정보':''),'gauge',name(g)+' 기본 정보와 성능 튜닝','aria-haspopup="dialog"')
+}
+const metrics=[['speed','최고 속도'],['accel','가속력'],['road','도로 핸들링'],['offroad','비포장 핸들링'],['strength','강도'],['roadRating','도로 점수'],['offroadRating','비포장 점수']]
+const dollars=value=>Number.isFinite(value)?'$'+f(value):'가격 미확인'
+function compareValues(original,pick,one){
+ const stat=(v,points)=>Number.isFinite(v)?(points?f(v):v.toFixed(1)):'—'
+ const rows=metrics.map(([key,title])=>{
+  const points=key.endsWith('Rating'),base=original[key]
+  if(!Number.isFinite(base))return ''
+  const diff=one?pick?.delta[key]:Number.isFinite(pick?.[key])?pick[key]-base:null
+  const known=Number.isFinite(diff),value=known?Math.round((base+diff)*10)/10:null
+  const delta=known?(diff>0?'+':'')+stat(diff,points):'—'
+  const bar=v=>Math.max(0,Math.min(100,v*10))
+  return `<tr class="${points?'rating':''}"><th scope="row">${title}</th><td>${stat(base,points)}</td>${pick?`<td>${stat(value,points)}</td><td class="${known&&diff>0?'gain':known&&diff<0?'loss':''}">${delta}</td>`:''}</tr>`+
+    (points?'':`<tr class="metric-line" aria-hidden="true"><td colspan="${pick?4:2}"><div><i style="width:${bar(base)}%"></i>${known?`<b style="width:${bar(value)}%"></b>`:''}</div></td></tr>`)
+ }).join('')
+ return `<table class="values" aria-label="차량 성능 비교"><thead><tr><th>성능</th><th>기본</th>${pick?`<th>${pick.estimated?'예상':'적용 후'}</th><th>변화</th>`:''}</tr></thead><tbody>${rows}</tbody></table>`
+}
+function showSpecs(g){
+ const c=specOf(g)||{},drive=({RWD:'후륜',FWD:'전륜',AWD:'사륜'})[c.drive]
+ const properties=[['제조사',c.make],['분류',c.type||g.type],['연식',c.year&&c.year+'년'],['좌석',c.seats&&c.seats+'인승'],['구동',drive],['변속기',c.gears&&c.gears+'단'],['중량',c.weight&&f(c.weight)+'kg']].filter(a=>a[1])
+ const head=`<section class="garage" aria-label="이동수단 정보">
+  <div class="spec-label">${I('Gauge',18)}차량 정보</div>
+  <h2>${e(c.model||name(g))}</h2><div class="en">${e(c.en||g.en)}</div>
+  <dl>${properties.map(([k,v])=>`<div><dt>${k}</dt><dd>${e(v)}</dd></div>`).join('')}</dl>
+  ${c.installed?.length?`<p class="factory">기본 장착 · ${c.installed.map(e).join(' · ')}</p>`:''}
+  ${c.note?`<p>${e(c.note)}</p>`:''}`
+ if(!c.stock){
+  dialog(head+`<div class="callout">${e([g.region,g.place].filter(Boolean).join(' · '))}</div><p>이 모델의 기본 성능과 튜닝 수치는 아직 확인되지 않았어요.</p></section>`)
+  return
+ }
+ const combo=[c.road,c.offroad].find(x=>x?.performanceOnly)
+ const choices=[...(combo?[{...combo,name:'엔진 4단계 + 터보 + 변속기 3단계'}]:[]),...(c.single||[])]
+ const modes=[['single','성능 부품만'],['road','도로 세팅'],['offroad','비포장 세팅']].filter(([k])=>k==='single'||c[k]&&!c[k].performanceOnly)
+ dialog(head+`<div class="spec-tabs" role="group" aria-label="튜닝 범위">${modes.map(([k,label])=>`<button data-tune="${k}" aria-pressed="false">${label}</button>`).join('')}</div>
+  <div id="part-choice"></div><div id="spec-results" aria-live="polite"></div></section>`)
+ const box=$('modal'),control=$('part-choice')
+ let part=0
+ if(!combo)choices.forEach((s,i)=>{if(s.slot==='엔진')part=i})
+ function change(tab){
+  const pick=tab==='single'?choices[part]:c[tab],one=!!pick?.delta
+  const explanation=!pick?'성능 부품만 바꾼 자료는 아직 없어 기본 수치만 표시해요.':pick.performanceOnly?'성능 부품 세 가지를 함께 적용한 값이에요. 휠과 외장은 그대로예요.':one?'기본 상태에서 선택한 부품 한 가지만 변경해요. 휠과 외장은 그대로예요.':'휠이나 외장 등도 포함될 수 있는 종합 세팅이에요.'
+  $('spec-results').innerHTML=`${pick?`<div class="estimate"><span>${pick.estimated?'예상 수치':'매체 확인 수치'}</span><b>${dollars(pick.cost)}</b></div>`:''}
+   <p>${explanation}</p>${pick?.parts?.length?`<details class="partlist"><summary>장착 부품 ${pick.parts.length}개</summary>${pick.parts.map(e).join(' · ')}</details>`:''}
+   ${compareValues(c.stock,pick,one)}
+   <p class="spec-help">속도부터 강도까지는 게임 내 10점 척도예요. 도로·비포장 점수는 별도 종합 점수예요.${pick&&(one||!Number.isFinite(pick.strength))?' ‘—’는 변화량 미확인이에요.':''}${pick?.estimated?' 예상치는 게임에서 달라질 수 있어요.':''}</p>`
+ }
+ function tabSelect(k){
+  box.querySelectorAll('[data-tune]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tune===k)))
+  control.innerHTML=k==='single'&&choices.length?sel('select-part',choices.map((s,i)=>[i,s.name]),part,'비교할 성능 부품 선택'):''
+  if($('select-part'))$('select-part').onchange=ev=>{part=+ev.target.value;change(k)}
+  change(k)
+ }
+ box.querySelectorAll('[data-tune]').forEach(b=>b.onclick=()=>tabSelect(b.dataset.tune))
+ tabSelect('single')
+}
+
+const trail=[],reverseLinks=new Map()
+const gateTypes={need:'먼저 완료',part:'1부까지 완료',during:'이 임무에서',before:'시작 전 마감',suggest:'시작 전 권장',after:'치트 사용 조건'}
+function gatesFor(g){
+ const w=D.timing[g.id]||{}
+ return Object.keys(gateTypes).flatMap(k=>(w[k]||[]).map(id=>[k,index.get(id)]))
+}
+for(const g of [...guide,...story]){
+ for(const [type,mission] of gatesFor(g)){
+  if(!reverseLinks.has(mission.id))reverseLinks.set(mission.id,[])
+  reverseLinks.get(mission.id).push([type,g])
+ }
+}
+function timingSearch(g){
+ const c=specOf(g)
+ return [D.timing[g.id]?.hint,...gatesFor(g).map(([,m])=>m.title+' '+m.en),c?.make,c?.type,c?.en,c?.model].filter(Boolean).join(' ')
+}
+function questButton(g,done,addCategory=false){
+ const label=(isStory(g)?g.chapter+'장 · ':addCategory?g.cat+' · ':'')+name(g)
+ return btn('quest:'+g.id,(done?I('CircleCheck',15):'')+e(label)+I('ChevronRight',13),'q-link'+(done?' q-done':''),done?label+' 완료 기록 있음':'')
+}
+function timingBlock(g){
+ const t=D.timing[g.id]
+ if(!t)return g.cat==='이동수단'&&!g.atlas?'<div class="gate-neutral">'+I('Clock3',15)+'별도 선행 임무는 확인되지 않았어요.</div>':''
+ let recent
+ try{recent=JSON.parse(localStorage.getItem('leonida-progress-1'))?.id}catch{}
+ const completed=id=>state.done.has(id)||recent===id
+ const passed=t.before?.some(completed)
+ const sections=Object.keys(gateTypes).filter(k=>t[k]?.length).map(k=>{
+  const title=k==='need'&&t[k].length>1?'전부 마친 뒤':gateTypes[k]
+  return `<div class="gate-row gate-${k}"><strong>${title}</strong><div>${t[k].map(id=>questButton(index.get(id),completed(id))).join('')}</div></div>`
+ }).join('')
+ return `<section class="timing"><h3>${I('Clock3',16)}${isStory(g)?'시작 조건':'진행 시점'}</h3>${sections}
+  ${t.hint?`<p>${e(t.hint)}</p>`:''}${passed?'<p class="late">마감 임무의 완료 기록이 있어요. 이전 저장 슬롯에서 진행할 수 있는지 확인하세요.</p>':''}</section>`
+}
+function followUps(g){
+ if(!isStory(g))return ''
+ const set=reverseLinks.get(g.id)||[]
+ const topics=[['before','시작하면 기회를 놓쳐요'],['suggest','시작 전에 추천해요'],['during','이 임무에서 챙길 것'],['part','1부를 마친 뒤'],['need','완료 후 이어지는 임무'],['unlock','완료 후 확인할 공략'],['after','엔딩 후 사용할 치트']]
+ return topics.map(([key,header])=>{
+  const entries=set.filter(([type,to])=>(type==='need'&&!isStory(to)?'unlock':type)===key).map(([,g])=>g)
+  if(!entries.length)return ''
+  const display=items=>items.map(g=>questButton(g,state.done.has(g.id),true)).join('')
+  return `<section class="next-quests gate-${key}"><h3>${header}</h3>${display(entries.slice(0,4))}
+   ${entries.length>4?`<details><summary>${entries.length-4}개 더 보기</summary>${display(entries.slice(4))}</details>`:''}</section>`
+ }).join('')
+}
+function nextQuest(id){
+ if(current){
+  const prev=trail.findIndex(o=>o.id===id)
+  if(prev!==-1){trail.splice(prev+1);back();return}
+  trail.push({id:current.id,scroll:$('detail').scrollTop,pic:pagePhoto,route:routeIndex})
+ }
+ openItem(id,true)
+}
+function mediaLinks(g){
+ const video=D.videos[g.id],links=[]
+ if(video){
+  const [code,time]=video
+  const label=Math.floor(time/60)+':'+String(time%60).padStart(2,'0')
+  links.push(link('현장 영상 '+label,'https://www.youtube.com/watch?v='+code+'&t='+time+'s'))
+ }
+ if(g.hasMap&&(!g.pics?.length||!isStory(g)&&!g.atlas&&routePoints.length===1))links.push(btn('seek:0',I('MapPin',15)+'위치 확대'))
+ return links.length?'<div class="media-tools">'+links.join('')+'</div>':''
+}
+
 for(const g of guide){
  if(g.mapId)(byMid[g.mapId]??=[]).push(g)
  if(/권총|라이플|리볼버|단검|산탄총|기관단총|나이프|샷건|칼링가/.test(asString(g)))g.tags.push('무기')
  if(g.id.startsWith('car-wyman'))g.tags.push('얼티밋 에디션')
  g.tags.push(areaNames[g.region]||'')
 }
-for(const t of all){t.search=norm(asString(t));t.mainName=norm(t.title+' '+t.en);t.hasMap=Number.isFinite(t.x)&&Number.isFinite(t.y)}
+for(const t of all){t.search=norm(asString(t)+' '+timingSearch(t));t.mainName=norm(t.title+' '+t.en);t.hasMap=Number.isFinite(t.x)&&Number.isFinite(t.y)}
 const name=g=>g.atlas?g.en:g.title
 const isStory=g=>g.cat==='스토리'
 const color=g=>sty[g.cat]?.[1]||'#ffa1bb'
 const icon=g=>g.atlas?pinType(g.key):sty[g.cat]?.[0]||'MapPin'
-const isLimited=g=>g.kind==='놓칠 수 있음'||g.tags?.some(t=>/놓치기|기간한정|기간 한정/.test(t))||/시작하기 전에|한정 의뢰/.test(g.note||'')
+const isLimited=g=>D.timing[g.id]?.before?.length||g.kind==='놓칠 수 있음'||g.tags?.some(t=>/놓치기|기간한정|기간 한정/.test(t))||/시작하기 전에|한정 의뢰/.test(g.note||'')
 const key='leonida-guide-1',initial={book:[],done:[],day:false}
 let persistent=true,store
 try{store=JSON.parse(localStorage.getItem(key))||initial}catch{persistent=false;store=initial}
@@ -70,7 +197,7 @@ function navbar(){
 }
 function mobile(on=false){document.body.classList.toggle('mapview',!!on);$('mobile').innerHTML=I(on?'List':'Map',17)+(on?(current?'공략 보기':'목록 보기'):'지도 보기');if(on){map.invalidateSize(false);draw()}}
 function navigate(next='guide',opts={}){
- clearTimeout(searchTimer);current=null;page=next;S=Object.assign(blank(),opts);routeIndex=0;lastMap=null
+ clearTimeout(searchTimer);trail.length=0;current=null;page=next;S=Object.assign(blank(),opts);routeIndex=0;lastMap=null
  $('browse').hidden=false;$('detail').hidden=true;mobile(false);navbar()
  const m=meta[page];$('hero').innerHTML='<h1>'+m[2]+'</h1><p>'+m[3]+'</p>'
  $('banner').style.backgroundImage='url("'+D.art[m[4]]+'")'
@@ -142,7 +269,7 @@ function picFor(g){
  return g.pics[0][1]
 }
 function record(g){
- let img=picFor(g),label=isStory(g)?g.chapter+'장':g.atlas?g.title:g.cat, extra=isStory(g)?g.kind:g.atlas?'발견 위치':g.unknown?'보상 미확인':g.id.startsWith('car-wyman')?'얼티밋 전용':g.tags.includes('현장발견')?'현장 발견':g.chapter?g.chapter+'장':g.tags.includes('얼티밋 에디션')?'얼티밋':g.cat==='헤어·잡지'?g.who:g.tags[0]||''
+ let img=picFor(g),label=isStory(g)?g.chapter+'장':g.atlas?g.title:g.cat, extra=isStory(g)?g.kind:g.atlas?'발견 위치':g.unknown?'보상 미확인':g.id.startsWith('car-wyman')?'얼티밋 전용':g.tags.includes('현장발견')?'현장 발견':g.chapter?g.chapter+'장':g.tags.includes('얼티밋 에디션')?'얼티밋':g.cat==='헤어·잡지'&&g.who!=='공통'?'적용 '+g.who:g.cat==='헤어·잡지'?g.who:g.tags[0]||''
  if(extra===label||extra.length>18)extra=''
  const has=state.done.has(g.id)
  let line=isStory(g)?g.en:g.atlas?g.region:g.region+' · '+g.place
@@ -156,7 +283,7 @@ function record(g){
   if(D.tiles['night/2,'+ty+','+tx])mini='<div class="minimap" data-tile="'+ty+','+tx+'" style="--x:'+((g.x%64)*7.5)+'px;--y:'+((g.y%64)*7.5)+'px"></div><span class="flag">지도</span>'
  }
  let thumb=isStory(g)?'<div class="chno">'+(has?I('CircleCheck',22):g.num?String(g.num).padStart(2,'0'):I('BookOpen'))+'</div>':'<div class="thumb">'+(mini||I(icon(g),29))+(img?'<img alt="" loading="lazy" decoding="async" src="'+e(smallPhoto(img,true))+'" onerror="fallback.call(this)" referrerpolicy="no-referrer">':'')+(has?'<span class="tick">'+I('Check',15)+'</span>':'')+(img&&g.pics?.[0]?.[0]?.includes('지도')&&!g.atlas?'<span class="flag">지도</span>':'')+'</div>'
- return '<div class="record '+(isStory(g)?'story':'')+'" data-id="'+g.id+'" style="--c:'+color(g)+'">'+thumb+'<button data-act="open:'+g.id+'" class="rowtext"><div class="kicker">'+e(label)+(extra?'<span>· &nbsp;'+e(extra)+'</span>':'')+(isLimited(g)&&!isStory(g)?'<span class="alert">'+I('Clock3',12)+' 시한 주의</span>':'')+'</div><h3>'+e(name(g))+'</h3><div class="loc">'+(isStory(g)?'':I('MapPin',14))+'<span>'+e(line)+'</span></div></button>'+mark(g)+'</div>'
+ return '<div class="record '+(isStory(g)?'story':'')+'" data-id="'+g.id+'" style="--c:'+color(g)+'">'+thumb+'<div class="rowtext"><div class="kicker">'+e(label)+(extra?'<span>· &nbsp;'+e(extra)+'</span>':'')+(isLimited(g)&&!isStory(g)?'<span class="alert">'+I('Clock3',12)+' 시한 주의</span>':'')+'</div><div class="item-title"><h3>'+btn('open:'+g.id,e(name(g)),'entry-open')+'</h3>'+gauge(g)+'</div><div class="loc">'+(isStory(g)?'':I('MapPin',14))+'<span>'+e(line)+'</span></div></div>'+mark(g)+'</div>'
 }
 function renderList(resetScroll=true){
  let list=$('list'),html='',off=resetScroll?0:list.scrollTop
@@ -303,18 +430,20 @@ function showGroup(i){
 function historyKey(){
  try{history.replaceState(null,'',location.pathname+location.search+'#'+(current?current.id:page))}catch{}
 }
-function openItem(id){
+function openItem(id,viaQuest=false,restore=null){
+ if(!viaQuest)trail.length=0
  let g=index.get(id);if(!g)return
  $('modal').close()
  if(!current){returnScroll=$('list').scrollTop;lastMap=[map.getCenter(),map.getZoom()]}
- current=g;pagePhoto=0;routeIndex=0;routePoints=route(g)
+ current=g;pagePhoto=restore?.pic||0;routeIndex=restore?.route||0;routePoints=route(g)
  $('mapcard').hidden=true;$('browse').hidden=true;$('detail').hidden=false
- mobile(false);detail();$('detail').scrollTop=0;tools()
+ mobile(false);detail();$('detail').scrollTop=restore?.scroll||0;tools()
  if(routePoints.length)frame(routePoints,5)
  draw();historyKey()
 }
 function back(){
  if(!current)return
+ if(trail.length){const last=trail.pop();openItem(last.id,true,last);return}
  current=null;$('mapcard').hidden=true;$('detail').hidden=true;$('detail').innerHTML='';$('browse').hidden=false
  if(lastMap)map.setView(lastMap[0],lastMap[1],{animate:false})
  mobile(false);refresh(false,false);$('list').scrollTop=returnScroll;historyKey()
@@ -429,14 +558,14 @@ function endings(){
 }
 function storyText(g){
  let c=g.chapter
- return (g.mission?'<div class="reward"><strong>'+I('Flag',16)+'미션 포인트</strong>'+e(g.mission)+'</div>':'')+'<div class="detail-place">'+I('UserRound',16)+e([g.giver&&'의뢰인 '+g.giver,g.who&&'진행 '+g.who].filter(Boolean).join(' · ')||'챕터 '+c)+'</div><div class="chapter"><h3>'+c+'장 · '+chapters[c]+'</h3><p>'+overview[c-1]+'</p></div><h3>이 장에서 놓치기 쉬운 것</h3><p>'+milestones[c-1]+'</p>'+(g.kind==='놓칠 수 있음'?'<div class="callout"><strong>시한 주의</strong>　모래시계가 보이면 다른 메인 의뢰보다 먼저 진행하세요.</div>':'')+btn('chapterlinks:'+c,'시작 챕터가 같은 공략 '+I('ArrowRight',15),'chip on')+(c===5?endings():'')
+ return (g.mission?'<div class="reward"><strong>'+I('Flag',16)+'미션 포인트</strong>'+e(g.mission)+'</div>':'')+followUps(g)+'<div class="detail-place">'+I('UserRound',16)+e([g.giver&&'의뢰인 '+g.giver,g.who&&'진행 '+g.who].filter(Boolean).join(' · ')||'챕터 '+c)+'</div><div class="chapter"><h3>'+c+'장 · '+chapters[c]+'</h3><p>'+overview[c-1]+'</p></div><h3>이 장에서 놓치기 쉬운 것</h3><p>'+milestones[c-1]+'</p>'+(g.kind==='놓칠 수 있음'?'<div class="callout"><strong>시한 주의</strong>　모래시계가 보이면 다른 메인 의뢰보다 먼저 진행하세요.</div>':'')+btn('chapterlinks:'+c,'시작 챕터가 같은 공략 '+I('ArrowRight',15),'chip on')+(c===5?endings():'')
 }
 function detail(){
  let g=current,st=isStory(g),a=g.atlas,done=state.done.has(g.id),saved=state.book.has(g.id)
  let title=name(g)
  let locstr=st?g.place:a?g.region:(g.place.startsWith(g.region)?'':g.region+' · ')+g.place
  let group=g.atlas?byMid[g.mid]||[]:g.mapId?(byMid[g.mapId]||[]).filter(a=>a!==g):[]
- if(st)group=guide.filter(i=>i.en.toLowerCase().includes(g.en.toLowerCase())||g.en.toLowerCase().includes(i.en.toLowerCase())||(g.title.length>=3&&asString(i).includes(g.title))).slice(0,7)
+ if(st)group=[]
  if(st){
   let ref={'get-shirleys-rum':'g-rum','steal-the-scooter':'g-rum','meet-the-heders':'g-cut','safe-word':'g-gil','moses':'g-moses','welcome-to-vice-city':'car-girlypop-16','search-the-dive-sites':'box-kenton','island-dreams':'box-kenton','gellhorns-missing-tourists':'collect-missing','president-russos-bunkers':'g-bunker','ufo-abduction':'g-alien','the-final-flush':'g-flush','mushroom-trip':'g-maze','the-missing-link':'g-monty','collect-chemicals-for-kyle':'g-kyle','ring-the-bell':'g-ring','steal-the-zorrusso-for-randy':'g-clone','defeat-satan':'g-satan','project-rumba-brainwashing':'g-rumba','don-gone':'g-donn','yasmanis-jewelry-jobs':'g-snap'}[g.id.slice(6)]
   if(ref)group=[...new Set([index.get(ref),...group])]
@@ -453,10 +582,12 @@ function detail(){
  if(g.id==='g-rum')group.push(index.get('story-steal-the-scooter'))
  if(g.id==='car-ultra-luxe-1')for(let j=1;j<=5;j++)group.push(index.get('car-mural-'+j))
  if(g.id.startsWith('car-mural-'))group.push(index.get('car-ultra-luxe-1'))
- const related=group.filter(Boolean).length?'<h3>관련 공략</h3><div class="lineup">'+group.filter(Boolean).map(g=>btn('open:'+g.id,e(g.title)+I('ChevronRight',14),'chip')).join('')+'</div>':''
- $('detail').innerHTML='<div class="dtop">'+btn('back',I('ArrowLeft')+'목록으로')+'<span class="grow"></span>'+btn('complete:'+g.id,I('CircleCheck')+(done?'완료됨':'완료 표시'),done?'checked':'')+mark(g)+'</div><div class="dmain" style="--c:'+color(g)+'"><div class="kicker">'+I(icon(g),16)+e(a?g.title:g.cat)+(g.chapter?'<span>· '+g.chapter+'장</span>':'')+(st?'<span>· '+e(g.kind)+'</span>':!a?'<span>· '+e(g.who)+'</span>':'')+(isLimited(g)?'<span class="alert">시한 주의</span>':'')+'</div><h2>'+e(title)+'</h2><div class="en">'+e(a?g.type:g.en)+'</div><div id="gallery">'+gallery(g)+'</div>'+(locstr?'<div class="detail-place">'+I('MapPin',17)+'<div>'+e(locstr)+'</div></div>':'')+
+ const nearby=new Set([...gatesFor(g).map(([,x])=>x),...(reverseLinks.get(g.id)||[]).map(([,x])=>x)])
+ group=group.filter(item=>item&&!nearby.has(item))
+ const related=group.length?'<h3>관련 공략</h3><div class="lineup">'+group.map(g=>btn('quest:'+g.id,e(g.title)+I('ChevronRight',14),'chip')).join('')+'</div>':''
+ $('detail').innerHTML='<div class="dtop">'+btn('back',I('ArrowLeft')+(trail.length?'이전 공략':'목록으로'))+'<span class="grow"></span>'+btn('complete:'+g.id,I('CircleCheck')+(done?'완료됨':'완료 표시'),done?'checked':'')+mark(g)+'</div><div class="dmain" style="--c:'+color(g)+'"><div class="kicker">'+I(icon(g),16)+e(a?g.title:g.cat)+(g.chapter?'<span>· '+g.chapter+'장</span>':'')+(st?'<span>· '+e(g.kind)+'</span>':!a?'<span>· '+e(g.cat==='헤어·잡지'&&g.who!=='공통'?'적용 '+g.who+(g.id==='style-l15'?'':' · 스캔 공통'):g.who)+'</span>':'')+(isLimited(g)?'<span class="alert">시한 주의</span>':'')+'</div><div class="item-title"><h2>'+e(title)+'</h2>'+gauge(g,true)+'</div><div class="en">'+e(a?g.type:g.en)+'</div><div id="gallery">'+gallery(g)+'</div>'+mediaLinks(g)+(locstr?'<div class="detail-place">'+I('MapPin',17)+'<div>'+e(locstr)+'</div></div>':'')+
  (routePoints.length>1?'<div class="lineup" id="route">'+routePoints.map((p,i)=>btn('seek:'+i,(i+1)+'. '+e(p.rname),'chip '+(routeIndex===i?'on':''))).join('')+'</div>':'')+
- (st?storyText(g):a?'<div class="callout">'+(g.edition==='ultimate'?'<strong>얼티밋 에디션</strong><br>':'')+'같은 물품을 여러 곳에서 발견할 수 있어요.</div>':('<div class="reward '+(g.unknown?'caution':'')+'"><strong>'+I(g.unknown?'TriangleAlert':'Trophy',17)+(g.unknown?'위치 제보':'얻는 것')+'</strong>'+rewardBlock(g)+'</div><h3>'+(g.unknown?'위치 확인 방법':'진행 순서')+'</h3><ol class="steps">'+g.steps.map(s=>'<li>'+e(s)+'</li>').join('')+'</ol>'+(g.note?'<div class="callout">'+e(g.note)+'</div>':'')))+
+ timingBlock(g)+(st?storyText(g):a?'<div class="callout">'+(g.edition==='ultimate'?'<strong>얼티밋 에디션</strong><br>':'')+'같은 물품을 여러 곳에서 발견할 수 있어요.</div>':('<div class="reward '+(g.unknown?'caution':'')+'"><strong>'+I(g.unknown?'TriangleAlert':'Trophy',17)+(g.unknown?'위치 제보':'얻는 것')+'</strong>'+rewardBlock(g)+'</div><h3>'+(g.unknown?'위치 확인 방법':'진행 순서')+'</h3><ol class="steps">'+g.steps.map(s=>'<li>'+e(s)+'</li>').join('')+'</ol>'+(g.note?'<div class="callout">'+e(g.note)+'</div>':'')))+
  (g.id==='box-kenton'?'<div class="lineup">'+btn('treasures','보물 41점 찾기 '+I('ArrowRight',15),'chip on')+'</div>':g.id==='g-cut'?'<div class="lineup">'+btn('catlink:컨테이너','컨테이너 찾기 '+I('ArrowRight',15),'chip on')+'</div>':'')+related+
  '<button class="primary '+(done?'checked':'')+'" data-act="complete:'+g.id+'">'+I(done?'CheckCheck':'CircleCheck')+(done?'완료됨 · 취소하기':'완료로 표시')+'</button></div>'
 }
@@ -499,6 +630,8 @@ function action(raw){
  const [cmd,value]=raw.split(':')
  if(['nav','open','atlas','chapterlinks','catlink','gear'].includes(cmd))$('modal').close()
  switch(cmd){
+ case 'specs':showSpecs(index.get(value));break
+ case 'quest':nextQuest(value);break
  case 'progress':showProgress();break
  case 'reward':showLight(null,true);break
  case 'nav':navigate(value);break
@@ -560,7 +693,7 @@ document.addEventListener('keydown',ev=>{
  if($('light').open){if(zoomed&&ev.key==='Escape'){ev.preventDefault();setZoom(false);return}if(!zoomed&&$('light').querySelector('[data-act="next"]')&&['ArrowRight','ArrowLeft'].includes(ev.key))action(ev.key==='ArrowRight'?'next':'prev');return}
  if($('modal').open||ev.isComposing)return
  if(ev.key==='Escape'){if(inMap())mobile(false);else if(current)back();else if(S.q)action('clear');else if(S.filter){S.filter=false;filters()}}
- if(ev.key==='/'&&ev.target.tagName!=='INPUT'){ev.preventDefault();if(current)back();mobile(false);$('query').focus()}
+ if(ev.key==='/'&&ev.target.tagName!=='INPUT'){ev.preventDefault();if(current){trail.length=0;back()}mobile(false);$('query').focus()}
 })
 $('list').addEventListener('mouseover',ev=>{
  let id=ev.target.closest('.record')?.dataset.id

@@ -1,0 +1,3507 @@
+D.timing = {
+  "story-gone-fishing": {
+    "need": [
+      "story-prologue"
+    ]
+  },
+  "story-gear-up": {
+    "need": [
+      "story-gone-fishing"
+    ]
+  },
+  "story-unwanted-attention": {
+    "need": [
+      "story-gone-fishing"
+    ]
+  },
+  "story-lab-fees": {
+    "need": [
+      "story-gone-fishing"
+    ]
+  },
+  "story-pipework": {
+    "need": [
+      "story-gear-up",
+      "story-lab-fees",
+      "story-just-a-scratch",
+      "story-unwanted-attention"
+    ]
+  },
+  "story-just-a-scratch": {
+    "need": [
+      "story-gone-fishing"
+    ]
+  },
+  "story-steal-the-scooter": {
+    "need": [
+      "story-get-shirleys-rum"
+    ],
+    "before": [
+      "story-tourist-trap"
+    ],
+    "hint": "럼을 건넨 뒤 게임 시간으로 하루쯤 지나면 셜리의 집으로 돌아가세요."
+  },
+  "story-hey-arnold": {
+    "need": [
+      "story-pipework"
+    ]
+  },
+  "story-island-dreams": {
+    "need": [
+      "story-hey-arnold"
+    ]
+  },
+  "story-feng-shui": {
+    "need": [
+      "story-island-dreams"
+    ]
+  },
+  "story-pick-up-groceries": {
+    "need": [
+      "story-feng-shui"
+    ],
+    "before": [
+      "story-coming-home"
+    ],
+    "hint": "교도소에서 루시아를 데려오기 전에 마치세요. 여러 심부름을 함께 해도 돼요."
+  },
+  "story-buy-flowers": {
+    "need": [
+      "story-feng-shui"
+    ],
+    "before": [
+      "story-coming-home"
+    ],
+    "hint": "교도소에서 루시아를 데려오기 전에 마치세요. 여러 심부름을 함께 해도 돼요."
+  },
+  "story-buy-lucia-a-necklace": {
+    "need": [
+      "story-feng-shui"
+    ],
+    "before": [
+      "story-coming-home"
+    ],
+    "hint": "교도소에서 루시아를 데려오기 전에 마치세요. 여러 심부름을 함께 해도 돼요."
+  },
+  "story-get-lucias-clothes": {
+    "need": [
+      "story-feng-shui"
+    ],
+    "before": [
+      "story-coming-home"
+    ],
+    "hint": "교도소에서 루시아를 데려오기 전에 마치세요. 여러 심부름을 함께 해도 돼요."
+  },
+  "story-coming-home": {
+    "need": [
+      "story-feng-shui"
+    ]
+  },
+  "story-buck-me": {
+    "need": [
+      "story-coming-home"
+    ]
+  },
+  "story-meditate-with-lucia": {
+    "need": [
+      "story-down-to-earth"
+    ],
+    "hint": "다음 날 아침에 외출하거나 다른 일을 시작하기 전에 부엌에서 루시아와 대화하세요."
+  },
+  "story-deposit-cash-into-buckme": {
+    "need": [
+      "story-buck-me"
+    ]
+  },
+  "story-save-for-the-future": {
+    "need": [
+      "story-buck-me"
+    ]
+  },
+  "story-clock-out": {
+    "need": [
+      "story-day-release"
+    ],
+    "hint": "전화가 오면 바로 출발하세요. 게임 시간 오후 4시 전에 루시아의 직장에 도착해야 해요."
+  },
+  "story-building-a-life": {
+    "need": [
+      "story-clear-skies"
+    ]
+  },
+  "story-ring-the-bell": {
+    "need": [
+      "story-day-release"
+    ],
+    "before": [
+      "story-swamped"
+    ],
+    "hint": "캘의 초대 문자를 받으면 브라이언을 만나기 전에 주점부터 들르세요."
+  },
+  "story-home-sweet-home": {
+    "need": [
+      "story-tourist-trap"
+    ]
+  },
+  "story-discharge-time": {
+    "need": [
+      "story-home-sweet-home"
+    ]
+  },
+  "story-whats-in-the-bag": {
+    "need": [
+      "story-discharge-time"
+    ]
+  },
+  "story-take-care-of-jason": {
+    "need": [
+      "story-whats-in-the-bag"
+    ]
+  },
+  "story-overnight-charges": {
+    "need": [
+      "story-whats-in-the-bag"
+    ]
+  },
+  "story-moses": {
+    "need": [
+      "story-girls-trip"
+    ]
+  },
+  "story-new-look": {
+    "need": [
+      "story-girls-trip"
+    ]
+  },
+  "story-painkiller-supplier": {
+    "need": [
+      "story-girls-trip"
+    ]
+  },
+  "story-daily-driver": {
+    "need": [
+      "story-moses"
+    ]
+  },
+  "story-behind-on-payments": {
+    "need": [
+      "story-overnight-charges"
+    ]
+  },
+  "story-collect-chemicals-for-kyle": {
+    "need": [
+      "story-check-out-mckittrick-farm"
+    ],
+    "hint": "첫 비행을 끝내고 게임 시간으로 하루쯤 뒤에 도착하는 문자를 확인하세요."
+  },
+  "story-breakfast-run": {
+    "need": [
+      "story-slam-dunk"
+    ]
+  },
+  "story-coffee-break": {
+    "need": [
+      "story-breakfast-run"
+    ]
+  },
+  "story-thrillbillies": {
+    "need": [
+      "story-coffee-break"
+    ]
+  },
+  "story-twist-wrist-smash-grab": {
+    "need": [
+      "story-thrillbillies"
+    ]
+  },
+  "story-hit-avery-pawn": {
+    "need": [
+      "story-coffee-break"
+    ]
+  },
+  "story-hit-kingpin-bowling": {
+    "need": [
+      "story-coffee-break"
+    ]
+  },
+  "story-impounded-vehicle": {
+    "need": [
+      "story-coffee-break"
+    ]
+  },
+  "story-veteran-hunted": {
+    "need": [
+      "story-coffee-break"
+    ]
+  },
+  "story-checking-out": {
+    "need": [
+      "story-prepare-for-vice-city"
+    ],
+    "hint": "다른 2장 메인 임무도 모두 끝내고 15,000달러 이상을 모으세요. 캘의 기사에 관한 전화가 온 뒤 모텔에서 진행해요."
+  },
+  "story-welcome-to-vice-city": {
+    "need": [
+      "story-checking-out"
+    ]
+  },
+  "story-meet-the-heders": {
+    "need": [
+      "story-dealers-choice"
+    ]
+  },
+  "story-mami-knows-best": {
+    "need": [
+      "story-dealers-choice"
+    ]
+  },
+  "story-get-your-wheels": {
+    "need": [
+      "story-dealers-choice"
+    ]
+  },
+  "story-join-a-street-race": {
+    "need": [
+      "story-dealers-choice"
+    ]
+  },
+  "story-send-money-to-lorena": {
+    "need": [
+      "story-mami-knows-best"
+    ]
+  },
+  "story-send-more-money-to-lorena": {
+    "need": [
+      "story-send-money-to-lorena"
+    ]
+  },
+  "story-buddy": {
+    "need": [
+      "story-collect-chemicals-for-kyle"
+    ]
+  },
+  "story-bumper-to-bumper": {
+    "need": [
+      "story-join-a-street-race"
+    ]
+  },
+  "story-first-impressions": {
+    "need": [
+      "story-car-service"
+    ]
+  },
+  "story-caught-slipping": {
+    "need": [
+      "story-first-impressions",
+      "story-boobie-time"
+    ]
+  },
+  "story-crosstown-traffic": {
+    "need": [
+      "story-car-service"
+    ]
+  },
+  "story-credit-check": {
+    "need": [
+      "story-crosstown-traffic"
+    ]
+  },
+  "story-race-against-yago": {
+    "need": [
+      "story-bumper-to-bumper"
+    ],
+    "hint": "모래시계가 뜨는 즉시 산티아고를 찾아가세요. 차량 대여비를 남겨 두세요."
+  },
+  "story-sinfrontera-national-bank": {
+    "need": [
+      "story-credit-check"
+    ]
+  },
+  "story-security-expert": {
+    "need": [
+      "story-sinfrontera-national-bank"
+    ]
+  },
+  "story-heist-planning": {
+    "need": [
+      "story-security-expert"
+    ]
+  },
+  "story-cooties": {
+    "need": [
+      "story-ride-or-die"
+    ]
+  },
+  "story-south-leonida-real-estate": {
+    "need": [
+      "story-mami-knows-best"
+    ]
+  },
+  "story-hidden-charges": {
+    "need": [
+      "story-cooties"
+    ]
+  },
+  "story-bricked-up": {
+    "need": [
+      "story-hidden-charges"
+    ]
+  },
+  "story-ocean-beach": {
+    "need": [
+      "story-the-cartel-heist"
+    ]
+  },
+  "story-another-life": {
+    "need": [
+      "story-ocean-beach"
+    ]
+  },
+  "story-pool-day": {
+    "need": [
+      "story-another-life"
+    ]
+  },
+  "story-company-cars": {
+    "need": [
+      "story-pool-day"
+    ]
+  },
+  "story-lawyer-up": {
+    "need": [
+      "story-pool-day"
+    ]
+  },
+  "story-party-hard": {
+    "need": [
+      "story-lawyer-up"
+    ]
+  },
+  "story-heavy-lifting": {
+    "need": [
+      "story-lawyer-up"
+    ]
+  },
+  "story-its-a-date": {
+    "need": [
+      "story-heavy-lifting"
+    ]
+  },
+  "story-photo-shoot": {
+    "need": [
+      "story-party-hard"
+    ]
+  },
+  "story-bad-driver": {
+    "need": [
+      "story-party-hard"
+    ],
+    "before": [
+      "story-power-play"
+    ],
+    "hint": "밀포트 주점 뒤편에서 시작해요. 펠리페에 대한 선택이 후속 선물에 영향을 줘요."
+  },
+  "story-too-much-baggage": {
+    "need": [
+      "story-making-gainz"
+    ]
+  },
+  "story-watch-it": {
+    "need": [
+      "story-making-gainz"
+    ]
+  },
+  "story-cash-injections": {
+    "need": [
+      "story-amateur-hour"
+    ]
+  },
+  "story-dirty-work": {
+    "need": [
+      "story-too-much-baggage",
+      "story-cash-injections"
+    ]
+  },
+  "story-power-play": {
+    "need": [
+      "story-childs-play"
+    ]
+  },
+  "story-childs-play": {
+    "need": [
+      "story-fresh-evidence"
+    ]
+  },
+  "story-delivery-method": {
+    "need": [
+      "story-power-play"
+    ]
+  },
+  "story-fully-catered": {
+    "need": [
+      "story-power-play"
+    ]
+  },
+  "story-tie-up-loose-ends": {
+    "need": [
+      "story-vcia-takedown"
+    ]
+  },
+  "story-thats-where-the-money-is": {
+    "need": [
+      "story-vcia-takedown"
+    ]
+  },
+  "story-starting-from-zero": {
+    "need": [
+      "story-sunset"
+    ]
+  },
+  "story-bird-in-the-hand": {
+    "need": [
+      "story-starting-from-zero"
+    ]
+  },
+  "story-taking-liberties": {
+    "need": [
+      "story-bird-in-the-hand"
+    ]
+  },
+  "story-doggie-bag": {
+    "need": [
+      "story-taking-liberties"
+    ]
+  },
+  "story-vc-baby": {
+    "need": [
+      "story-taking-liberties"
+    ]
+  },
+  "story-operation-savage-glory": {
+    "need": [
+      "story-doggie-bag",
+      "story-vc-baby"
+    ]
+  },
+  "story-honest-abe": {
+    "need": [
+      "story-operation-savage-glory"
+    ]
+  },
+  "story-the-end-of-the-road": {
+    "need": [
+      "story-protective-custody"
+    ]
+  },
+  "story-get-shirleys-rum": {
+    "need": [
+      "story-gear-up",
+      "story-lab-fees",
+      "story-just-a-scratch",
+      "story-unwanted-attention"
+    ],
+    "before": [
+      "story-tourist-trap"
+    ],
+    "hint": "「배관 작업」이 지도에 뜨면 제이슨의 집으로 돌아가세요. 배관 작업을 끝낼 때까지 기다릴 필요는 없어요. 두 번째 부탁까지 마칠 시간을 남겨 두세요."
+  },
+  "g-rum": {
+    "need": [
+      "story-gear-up",
+      "story-lab-fees",
+      "story-just-a-scratch",
+      "story-unwanted-attention"
+    ],
+    "before": [
+      "story-tourist-trap"
+    ],
+    "hint": "「배관 작업」이 지도에 뜨면 제이슨의 집으로 돌아가세요. 배관 작업을 끝낼 때까지 기다릴 필요는 없어요. 두 번째 부탁까지 마칠 시간을 남겨 두세요."
+  },
+  "story-prologue": {
+    "hint": "새 게임을 시작하면 첫 장면에 이어 바로 진행해요."
+  },
+  "story-get-the-chop": {
+    "hint": "루시아의 첫 전화 후 다음 전화가 오기 전까지 미용실에 들르세요."
+  },
+  "story-clean-up-after-donnie": {
+    "need": [
+      "story-coming-home"
+    ],
+    "hint": "다음 날 아침 도니에게 전화가 오면 햄릿 지도를 확인하세요."
+  },
+  "story-down-to-earth": {
+    "need": [
+      "story-clean-up-after-donnie",
+      "story-buck-me"
+    ]
+  },
+  "story-day-release": {
+    "need": [
+      "story-down-to-earth"
+    ],
+    "hint": "전화가 온 뒤에 지도에서 의뢰를 찾으세요."
+  },
+  "story-clear-skies": {
+    "need": [
+      "story-down-to-earth"
+    ],
+    "hint": "도니의 전화를 기다리세요."
+  },
+  "story-swamped": {
+    "need": [
+      "story-day-release",
+      "story-clear-skies",
+      "story-building-a-life"
+    ],
+    "hint": "캘의 주점 초대를 받았다면 먼저 다녀오세요. 이 임무가 끝나면 다음 임무로 바로 넘어가요."
+  },
+  "story-don-gone": {
+    "need": [
+      "story-swamped"
+    ],
+    "hint": "앞 임무 직후 자동으로 시작해요. 별도 저장은 「수렁」에 들어가기 전에 해 두세요."
+  },
+  "story-recalibration": {
+    "hint": "도니 관련 의뢰를 진행하면서 루시아의 전화를 받으세요. 이 임무가 끝나면 「관광 사기」로 이어지므로 셜리의 두 부탁은 미리 마치세요."
+  },
+  "story-tourist-trap": {
+    "need": [
+      "story-recalibration"
+    ],
+    "hint": "앞 임무 직후 이어져요. 셜리의 부탁을 남겨 두었다면 「추스르기」를 마치기 전에 돌아가세요."
+  },
+  "story-ambulance-chaser": {
+    "need": [
+      "story-whats-in-the-bag"
+    ]
+  },
+  "story-just-moved-in": {
+    "need": [
+      "story-whats-in-the-bag"
+    ]
+  },
+  "story-girls-trip": {
+    "need": [
+      "story-overnight-charges",
+      "story-just-moved-in"
+    ]
+  },
+  "story-how-do-i-look": {
+    "need": [
+      "story-girls-trip"
+    ],
+    "hint": "의상 관련 목표가 안 뜨면 「모제스」까지 진행한 후 다시 확인하세요. 모제스가 필수인지는 확인되지 않았어요."
+  },
+  "story-slam-dunk": {
+    "need": [
+      "story-painkiller-supplier"
+    ],
+    "hint": "그 밖에 남은 2장 초반 메인 임무도 마친 뒤 덩크의 전화를 기다리세요."
+  },
+  "story-prepare-for-vice-city": {
+    "need": [
+      "story-coffee-break"
+    ]
+  },
+  "story-afternoon-delight": {
+    "need": [
+      "story-coffee-break"
+    ],
+    "hint": "남은 메인 임무를 마치고 비키의 전화를 받으세요."
+  },
+  "story-dealers-choice": {
+    "need": [
+      "story-welcome-to-vice-city"
+    ]
+  },
+  "story-dubious-provenance": {
+    "need": [
+      "story-dealers-choice"
+    ]
+  },
+  "story-car-service": {
+    "need": [
+      "story-meet-the-heders"
+    ]
+  },
+  "story-top-billing": {
+    "need": [
+      "story-car-service"
+    ]
+  },
+  "story-yasmanis-jewelry-jobs": {
+    "need": [
+      "story-boobie-time"
+    ]
+  },
+  "story-steal-the-zorrusso-for-randy": {
+    "need": [
+      "story-crosstown-traffic"
+    ],
+    "hint": "랜디의 첫 의뢰예요. 차를 인도한 뒤 키 클로너가 도구 목록에 남았는지 확인하세요."
+  },
+  "story-ride-or-die": {
+    "need": [
+      "story-credit-check"
+    ]
+  },
+  "story-company-property": {
+    "need": [
+      "story-security-expert"
+    ]
+  },
+  "story-the-missing-link": {
+    "need": [
+      "story-company-property"
+    ]
+  },
+  "story-safe-word": {
+    "need": [
+      "story-company-property"
+    ]
+  },
+  "story-the-cartel-heist": {
+    "need": [
+      "story-hidden-charges"
+    ],
+    "hint": "다른 3장 메인 임무도 모두 마쳐야 시작할 수 있어요."
+  },
+  "story-making-gainz": {
+    "need": [
+      "story-heavy-lifting"
+    ]
+  },
+  "story-adventures-in-babysitting": {
+    "need": [
+      "story-making-gainz"
+    ]
+  },
+  "story-fresh-evidence": {
+    "need": [
+      "story-watch-it",
+      "story-adventures-in-babysitting"
+    ]
+  },
+  "story-headliners": {
+    "hint": "VCIA 테이크다운에 들어가기 전에 다른 4장 메인 임무부터 정리하세요."
+  },
+  "story-close-surveillance": {
+    "need": [
+      "story-power-play"
+    ]
+  },
+  "story-team-building": {
+    "need": [
+      "story-power-play"
+    ]
+  },
+  "story-vcia-takedown": {
+    "need": [
+      "story-headliners",
+      "story-close-surveillance",
+      "story-delivery-method",
+      "story-team-building",
+      "story-fully-catered"
+    ],
+    "hint": "습격 준비 목록과 드레콴의 의뢰에 완료 표시가 모두 떠야 해요."
+  },
+  "story-sunset": {
+    "need": [
+      "story-vcia-takedown"
+    ]
+  },
+  "story-unfinished-business": {
+    "need": [
+      "story-honest-abe"
+    ]
+  },
+  "story-protective-custody": {
+    "hint": "에이브의 수수료를 먼저 지불하세요. 진행을 확정하기 전에 별도 저장해 두는 편이 좋아요."
+  },
+  "story-search-for-tree-effigies": {
+    "need": [
+      "story-search-for-the-skunk-ape"
+    ],
+    "hint": "커크의 문자에 새 위치가 표시될 때까지 기다리세요."
+  },
+  "story-search-the-dive-sites": {
+    "need": [
+      "story-island-dreams"
+    ],
+    "hint": "켄튼의 안내가 온 구역부터 조사하세요. 41곳이 처음부터 모두 열리지는 않아요."
+  },
+  "story-collect-moses-gift": {
+    "need": [
+      "story-steal-vehicles-for-moses"
+    ],
+    "hint": "요청받은 여섯 대를 넘기고 모제스가 선물을 준비했다는 연락을 기다리세요."
+  },
+  "story-steal-vehicles-for-moses": {
+    "need": [
+      "story-moses"
+    ]
+  },
+  "story-project-rumba-brainwashing": {
+    "need": [
+      "story-president-russos-bunkers"
+    ],
+    "hint": "두 번째 시설의 제어실에서 새로 불이 켜진 버튼을 찾으세요."
+  },
+  "story-collect-the-tempesta": {
+    "need": [
+      "story-delivery-day"
+    ],
+    "hint": "랜디가 보내는 연락을 확인한 다음 차고로 이동하세요."
+  },
+  "story-dale-mamba": {
+    "need": [
+      "story-randys-wish-list"
+    ],
+    "hint": "랜디의 목록을 받은 뒤 코케트 D10을 먼저 인도하세요. 그다음이 맘바 GT예요."
+  },
+  "story-mansion-thrax": {
+    "need": [
+      "story-dale-mamba"
+    ]
+  },
+  "story-delivery-day": {
+    "need": [
+      "story-mansion-thrax"
+    ]
+  },
+  "story-hometown-heroes": {
+    "need": [
+      "story-the-impaler"
+    ],
+    "hint": "게임 속 며칠이 지나고 빌리에게 문자가 오면 출발하세요."
+  },
+  "story-the-impaler": {
+    "need": [
+      "story-mall-rats"
+    ]
+  },
+  "story-pay-the-cellerica-fee": {
+    "need": [
+      "story-climbing-the-cellerichain"
+    ],
+    "hint": "먼저 1~3단계를 모두 마치고 루시아로 앤디의 전화를 받으세요."
+  },
+  "story-tail-the-security-van": {
+    "need": [
+      "story-thats-where-the-money-is"
+    ],
+    "hint": "리틀 쿠바에서 야스마니를 만나기 전에 정보 비용 10,000달러를 준비하세요."
+  },
+  "story-take-out-kitty-litter": {
+    "need": [
+      "story-here-kitty-kitty"
+    ]
+  },
+  "story-spin-on-this": {
+    "hint": "키티 리터 은신처 20곳 중 15곳을 처리하고 타이론의 연락을 기다리세요."
+  },
+  "story-the-audacity": {
+    "need": [
+      "story-catching-a-whale"
+    ]
+  },
+  "story-boobie-time": {
+    "part": [
+      "story-dubious-provenance"
+    ],
+    "hint": "골동품점에서 진행하는 첫 부분을 마치면 돼요."
+  },
+  "story-here-kitty-kitty": {
+    "part": [
+      "story-dubious-provenance"
+    ],
+    "hint": "1부를 끝내고 타이론의 연락을 확인하세요. 표식이 없다면 「타이론」의 진행 상황도 살펴보세요."
+  },
+  "story-this-is-a-free-call-from": {
+    "hint": "3장 목록에 있더라도 셰이나의 전화를 기준으로 움직이세요. 4장 「변호사 선임」 이후에도 만난 사례가 있어요."
+  },
+  "story-randys-wish-list": {
+    "need": [
+      "story-steal-the-zorrusso-for-randy"
+    ]
+  },
+  "g-alien": {
+    "hint": "2장부터 늦은 밤에 혼자 이동할 때 만나는 무작위 이벤트예요. 지도에 표시한 두 곳은 실제 발견 사례라서 항상 차가 있지는 않아요."
+  },
+  "g-curse": {
+    "hint": "자정부터 새벽 1시 30분 사이에 출현한 사례가 있어요. 이동 시간을 감안해 밤이 되면 등대에서 시작하세요."
+  },
+  "g-parrot": {
+    "hint": "1장부터 방문할 수 있어요. 셜리의 럼을 찾으러 갈 때 함께 들르면 편해요."
+  },
+  "g-maze": {
+    "hint": "1~2장에 진입한 사례가 있어요. 정확히 어느 임무 뒤에 열리는지는 미확인이에요."
+  },
+  "g-cut": {
+    "need": [
+      "story-dealers-choice"
+    ],
+    "during": [
+      "story-meet-the-heders"
+    ],
+    "hint": "루시아가 부두에 도착한 뒤 첫 컨테이너를 열 때 도구를 받아요. 임무를 마치고 나면 두 주인공 모두 사용할 수 있어요."
+  },
+  "g-bunker": {
+    "during": [
+      "story-president-russos-bunkers"
+    ],
+    "hint": "3장에 기념관에서 시작해요. 섬의 벙커에 바로 가면 앞선 암호 단서를 놓치게 돼요."
+  },
+  "g-rumba": {
+    "need": [
+      "story-president-russos-bunkers"
+    ],
+    "hint": "두 번째 시설의 제어실에서 시작해요. 완료한 인물만 집중력이 오르니 캐릭터를 고르고 별도 슬롯에 저장하세요."
+  },
+  "collect-peewees": {
+    "hint": "광고판을 찾기 전에 휴대폰에서 챌린지에 참여하세요. 보상은 광고판 네 곳을 모두 스캔한 뒤에 받아요."
+  },
+  "g-lake": {
+    "need": [
+      "story-checking-out"
+    ],
+    "hint": "3장에 들어간 뒤 두 컴퓨터의 메일을 따로 촬영하세요. 오두막의 비밀번호만 알아서는 문이 열리지 않을 수 있어요."
+  },
+  "g-gil": {
+    "need": [
+      "story-company-property"
+    ],
+    "during": [
+      "story-safe-word"
+    ],
+    "hint": "차고에서 금고 연습을 건너뛰지 마세요. 보상을 챙긴 다음에 다음 목표로 넘어가세요."
+  },
+  "g-satan": {
+    "hint": "2장부터 동행 없이 밤에 찾아가세요. 차고가 열리지 않으면 게임 속 자정 무렵 다시 확인하세요."
+  },
+  "g-mill": {
+    "hint": "1장부터 방문한 사례가 있어요. 체력을 늘리고 싶은 인물로 건물에 들어가세요."
+  },
+  "g-assassin": {
+    "hint": "1장 키 렌토에서 자유 이동이 가능한 시점에 바다로 나가세요."
+  },
+  "g-flush": {
+    "hint": "1장부터 시작할 수 있어요. 포스터를 먼저 스캔한 뒤 문자에 답해야 만남이 이어져요."
+  },
+  "g-kyle": {
+    "during": [
+      "story-collect-chemicals-for-kyle"
+    ],
+    "hint": "첫 비행부터 진행하는 순서예요. 이미 「맥키트릭 팜 확인하기」를 마쳤다면 카일의 문자를 받는 단계부터 보세요."
+  },
+  "g-iguana": {
+    "hint": "2장부터 만날 수 있는 무작위 이벤트예요. 일행이 없다면 나중에 다시 방문하세요."
+  },
+  "g-donn": {
+    "need": [
+      "story-swamped"
+    ],
+    "during": [
+      "story-don-gone"
+    ],
+    "hint": "「수렁」이 끝나자마자 이어지는 임무예요. 미리 저장하려면 「수렁」을 시작하기 전에 별도 슬롯을 쓰세요."
+  },
+  "g-clone": {
+    "need": [
+      "story-crosstown-traffic"
+    ],
+    "during": [
+      "story-steal-the-zorrusso-for-randy"
+    ],
+    "hint": "랜디의 첫 의뢰 도중에 도구를 받고, 차량을 인도하면 그 뒤에도 쓸 수 있어요."
+  },
+  "g-ring": {
+    "need": [
+      "story-day-release"
+    ],
+    "before": [
+      "story-swamped"
+    ],
+    "hint": "캘의 초대 문자를 받으면 주점부터 들르세요. 브라이언을 만나러 가면 기회를 놓칠 수 있어요."
+  },
+  "g-monty": {
+    "need": [
+      "story-company-property"
+    ],
+    "during": [
+      "story-the-missing-link"
+    ],
+    "hint": "첫 대치 장면 직후가 회수 시점이에요. 건물을 벗어나기 전에 사진실로 돌아가세요."
+  },
+  "g-moses": {
+    "need": [
+      "story-girls-trip"
+    ],
+    "during": [
+      "story-moses"
+    ],
+    "hint": "첫 무료 등록은 이 임무에서 진행해요. 개인 차고는 이후 「데일리 카」까지 마쳐야 받아요."
+  },
+  "g-snap": {
+    "need": [
+      "story-boobie-time"
+    ],
+    "during": [
+      "story-yasmanis-jewelry-jobs"
+    ],
+    "hint": "야스마니의 첫 보석 의뢰를 수락해야 도구를 받아요. 첫 작업이 끝나면 도구 목록에서 다시 확인할 수 있어요."
+  },
+  "g-starlet": {
+    "suggest": [
+      "story-checking-out"
+    ],
+    "hint": "2장에 모텔을 떠나기 전에 방 세 곳을 둘러보세요. 이후 영구적으로 막히는지는 확인되지 않았어요."
+  },
+  "collect-vault": {
+    "hint": "밤에 클럽 입장이 가능할 때 진행하세요. 최초 입장에 필요한 임무는 아직 확인되지 않았어요."
+  },
+  "collect-sniper": {
+    "hint": "상점 세 곳부터 들르세요. 마지막 한 장은 3장에 잭 오브 하츠 내부에 들어갈 수 있을 때 얻어요."
+  },
+  "collect-missing": {
+    "hint": "2장에 모텔 관리실에서 수사를 시작해요. 루시아로 회신이 오지 않으면 제이슨으로 전환할 수 있을 때 다시 확인하세요."
+  },
+  "collect-summit": {
+    "hint": "첫 명상은 1장 「대지를 향해」 다음 날 아침에 가능해요. 놓쳤다면 2장 「커피 브레이크」 이후 두 사람이 함께 있을 때 대체 지점을 이용하세요."
+  },
+  "collect-kitty": {
+    "need": [
+      "story-here-kitty-kitty"
+    ],
+    "hint": "타이론과 두크의 연락이 온 뒤부터 은신처를 찾으세요. 15곳을 완료하면 후속 의뢰가 열려요."
+  },
+  "collect-space": {
+    "after": [
+      "story-the-end-of-the-road"
+    ],
+    "hint": "수집과 도전은 엔딩 전에도 진행할 수 있어요. 아래 임무 완료는 치트를 사용할 때만 필요한 조건이에요."
+  },
+  "collect-flamingo": {
+    "after": [
+      "story-the-end-of-the-road"
+    ],
+    "hint": "수집과 도전은 엔딩 전에도 진행할 수 있어요. 아래 임무 완료는 치트를 사용할 때만 필요한 조건이에요."
+  },
+  "collect-cards": {
+    "after": [
+      "story-the-end-of-the-road"
+    ],
+    "hint": "수집과 도전은 엔딩 전에도 진행할 수 있어요. 아래 임무 완료는 치트를 사용할 때만 필요한 조건이에요."
+  },
+  "collect-hoops": {
+    "after": [
+      "story-the-end-of-the-road"
+    ],
+    "hint": "수집과 도전은 엔딩 전에도 진행할 수 있어요. 아래 임무 완료는 치트를 사용할 때만 필요한 조건이에요."
+  },
+  "g-scuba": {
+    "hint": "먼저 오두막이 있는 섬까지 이동할 수단을 준비하세요."
+  },
+  "g-cave": {
+    "hint": "물속에 들어가기 전에 오두막에서 잠수 장비와 손전등을 모두 챙기세요."
+  },
+  "g-shark": {
+    "hint": "물속에서 찾는 보상이므로 해안에서 출발하기 전에 잠수 장비를 챙기세요."
+  },
+  "g-soldier": {
+    "hint": "지도는 해변을 가리켜요. 해안선을 따라 물과 모래가 맞닿은 곳부터 보세요."
+  },
+  "g-polilla": {
+    "hint": "저택의 두 수집품은 서로 다른 층에 있어요. 먼저 2층 안쪽 방으로 가세요."
+  },
+  "g-eagle": {
+    "hint": "매장 안에 들어갈 필요가 없어요. 길 건너편 창고에서 시작하세요."
+  },
+  "g-trailer": {
+    "hint": "단지 정문보다 안쪽에 있는 파란 트레일러가 목적지예요."
+  },
+  "g-stoner": {
+    "hint": "모텔에 도착하면 건물 번호와 객실 번호를 구별하세요. 찾을 곳은 115호예요."
+  },
+  "g-aviator": {
+    "hint": "핀은 전파탑 아래를 가리켜요. 도착한 뒤 꼭대기까지 올라가야 해요."
+  },
+  "collect-books": {
+    "hint": "책장마다 직접 책을 읽어야 진행도에 반영돼요. 아래 순서는 방문 예시예요."
+  },
+  "collect-mudradio": {
+    "hint": "머드 클럽 주변에서만 들을 수 있어요. 방송을 듣기 위해 따로 스캔할 것은 없어요."
+  },
+  "car-girlypop-16": {
+    "need": [
+      "story-welcome-to-vice-city"
+    ],
+    "hint": "3장 「웰컴 투 바이스 시티」 후 베이사이드 아파트에 머무는 동안 진행하세요."
+  },
+  "car-ultra-luxe-1": {
+    "hint": "3장 초반에 협업 게시물을 먼저 열어 두세요. 나중에 사라질 수 있으며 정확한 마감 미션은 확인되지 않았어요."
+  },
+  "car-ultra-luxe-10": {
+    "need": [
+      "story-ocean-beach"
+    ],
+    "hint": "4장에 Y 호텔을 숙소로 쓰는 동안 확인하세요. 매번 등장하지는 않아요."
+  },
+  "car-ripped-shredded-2": {
+    "need": [
+      "story-feng-shui",
+      "story-catch-a-bigger-fish"
+    ],
+    "hint": "1장 「풍수지리」 이후 시작해요. 「더 큰 물고기 잡기」는 다섯 기록 중 첫 번째예요."
+  },
+  "car-ultra-luxe-16": {
+    "need": [
+      "story-delivery-day"
+    ],
+    "during": [
+      "story-collect-the-tempesta"
+    ],
+    "hint": "랜디의 차량 목록과 운송을 마친 후 보상 문자가 오면 차고가 표시돼요."
+  },
+  "car-street-racer-10": {
+    "need": [
+      "story-steal-vehicles-for-moses"
+    ],
+    "during": [
+      "story-collect-moses-gift"
+    ],
+    "hint": "2장부터 모제스가 요청한 차량을 모두 인도한 뒤 선물 문자를 기다리세요."
+  },
+  "car-leonida-man-6": {
+    "hint": "같은 집에서 대화를 총 세 차례 진행해야 해요. 방문 간격은 일정하지 않아요."
+  },
+  "car-all-terrain-11": {
+    "hint": "차고를 열기 전에 통신탑 컴퓨터의 메시지부터 확인하세요."
+  },
+  "car-race-bikes-10": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장에 절단기를 얻어야 노란 컨테이너가 열려요."
+  },
+  "car-street-racer-12": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장에 절단기를 얻어야 노란 컨테이너가 열려요."
+  },
+  "car-fine-art-1": {
+    "hint": "아홀의 거리 예술 작품 112개를 모두 스캔한 뒤에 보상 차고를 확인하세요."
+  },
+  "car-street-racer-16": {
+    "need": [
+      "story-dealers-choice",
+      "story-join-a-street-race",
+      "story-bumper-to-bumper"
+    ],
+    "during": [
+      "story-brother-to-brother"
+    ],
+    "hint": "3장 야고와의 경주에 모래시계 표시가 뜨면 먼저 진행하세요. 경주를 놓치면 차량까지 놓치는지는 확인되지 않았어요."
+  },
+  "car-race-bikes-4": {
+    "need": [
+      "story-thrillbillies"
+    ],
+    "during": [
+      "story-twist-wrist-smash-grab"
+    ],
+    "hint": "2장 빌리의 두 번째 의뢰에서 타는 바이크예요."
+  },
+  "car-race-bikes-5": {
+    "need": [
+      "story-photo-shoot"
+    ],
+    "hint": "4장 「사진/촬영」이 끝난 뒤 드레콴의 연락을 기다리세요."
+  },
+  "car-all-terrain-2": {
+    "need": [
+      "story-brets-hunting-decks"
+    ],
+    "hint": "브렛의 타겟 덱 15개를 모두 완료하면 받는 차량이에요."
+  },
+  "car-leonida-man-8": {
+    "need": [
+      "story-climbing-the-cellerichain",
+      "story-pay-the-cellerica-fee"
+    ],
+    "during": [
+      "story-peach"
+    ],
+    "hint": "3장부터 진행하는 앤디의 「피치!」 입회식 직후에 탑승해요."
+  },
+  "car-ultra-luxe-5": {
+    "need": [
+      "story-puff-puff-pass"
+    ],
+    "hint": "3장부터 앤디의 연속 의뢰를 마지막 창고 임무까지 마치세요."
+  },
+  "car-leonida-man-22": {
+    "need": [
+      "story-trial-by-tire"
+    ],
+    "during": [
+      "story-quit-your-job-sell-your-house"
+    ],
+    "hint": "파파 오다시티의 세 번째 의뢰에서 자동으로 타요."
+  },
+  "car-leonida-man-21": {
+    "need": [
+      "story-quit-your-job-sell-your-house"
+    ],
+    "during": [
+      "story-audacity-stunts"
+    ],
+    "hint": "파파 오다시티의 네 번째 의뢰에서 타는 바이크예요."
+  },
+  "car-leonida-man-2": {
+    "hint": "베이스 점프 25곳과 스턴트 점프 130곳을 모두 마치고 비행장에 가세요."
+  },
+  "car-leonida-man-4": {
+    "hint": "나이프 비행(Knife Flights) 40곳을 모두 마치고 비행장에 가세요."
+  },
+  "car-leonida-man-5": {
+    "hint": "다리 아래 비행(Under the Bridges) 202곳을 모두 마치고 비행장에 가세요."
+  },
+  "car-blinged-up-4": {
+    "during": [
+      "story-retest-freddies-defenses"
+    ],
+    "hint": "프레디가 벙커 안을 안내할 때 확인하세요. 이후 다시 들어갈 수 있는지는 불확실해요."
+  },
+  "car-retro-7": {
+    "during": [
+      "story-check-out-mckittrick-farm"
+    ],
+    "hint": "카일의 첫 번째 농장 의뢰에서 직접 조종하게 돼요."
+  },
+  "car-blinged-up-5": {
+    "need": [
+      "story-yasmanis-jewelry-jobs"
+    ],
+    "hint": "3장 주얼리 작업 이후에 해당 문을 열 수 있어요."
+  },
+  "car-hot-rods-9": {
+    "need": [
+      "story-yasmanis-jewelry-jobs"
+    ],
+    "hint": "3장 주얼리 작업 이후에 해당 문을 열 수 있어요."
+  },
+  "car-pedal-power-6": {
+    "need": [
+      "story-credit-check"
+    ],
+    "hint": "3장 「신용 조회」 이후에 매장 안쪽 문을 열 수 있어요."
+  },
+  "car-street-racer-2": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장에 절단기를 얻어야 노란 컨테이너가 열려요."
+  },
+  "car-throwback-2": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장에 절단기를 얻어야 노란 컨테이너가 열려요."
+  },
+  "car-hot-rods-5": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장에 절단기를 얻어야 노란 컨테이너가 열려요."
+  },
+  "car-ripped-shredded-4": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장에 절단기를 얻어야 노란 컨테이너가 열려요."
+  },
+  "car-race-bikes-6": {
+    "hint": "집에 바이크가 보이지 않을 때만 실종자 의뢰 진행 상황을 확인해 보세요."
+  },
+  "car-retro-2": {
+    "hint": "두 이메일을 각각 촬영해야 해요. 2장을 끝내기 전에는 문이 열리지 않았다는 제보가 있어요."
+  },
+  "car-retro-14": {
+    "hint": "샐의 두 번째 부탁을 마치고 집 앞에 도착해도 바로 떠나지 마세요."
+  },
+  "car-felipe": {
+    "need": [
+      "story-party-hard"
+    ],
+    "before": [
+      "story-power-play"
+    ],
+    "during": [
+      "story-bad-driver"
+    ],
+    "hint": "「파워 플레이」 전까지 마쳐야 하는 것은 「불량 기사!」예요. 차를 받는 연락은 그 뒤에 와요."
+  },
+  "car-mural-1": {
+    "hint": "3장 초반에 협업 게시물을 먼저 열어 두세요. 나중에 사라질 수 있으며 정확한 마감 미션은 확인되지 않았어요."
+  },
+  "car-mural-2": {
+    "hint": "3장 초반에 협업 게시물을 먼저 열어 두세요. 나중에 사라질 수 있으며 정확한 마감 미션은 확인되지 않았어요."
+  },
+  "car-mural-3": {
+    "hint": "3장 초반에 협업 게시물을 먼저 열어 두세요. 나중에 사라질 수 있으며 정확한 마감 미션은 확인되지 않았어요."
+  },
+  "car-mural-4": {
+    "hint": "3장 초반에 협업 게시물을 먼저 열어 두세요. 나중에 사라질 수 있으며 정확한 마감 미션은 확인되지 않았어요."
+  },
+  "car-mural-5": {
+    "hint": "3장 초반에 협업 게시물을 먼저 열어 두세요. 나중에 사라질 수 있으며 정확한 마감 미션은 확인되지 않았어요."
+  },
+  "car-wyman-start": {
+    "need": [
+      "story-thrillbillies"
+    ],
+    "hint": "얼티밋 에디션 전용으로 2장 「스릴빌리」 후 연락이 와요."
+  },
+  "car-wyman-01": {
+    "need": [
+      "story-thrillbillies"
+    ],
+    "hint": "얼티밋 에디션에서 도미네이터 버기 수령 후 와이먼의 다음 의뢰를 받으세요."
+  },
+  "car-wyman-02": {
+    "need": [
+      "story-thrillbillies"
+    ],
+    "hint": "얼티밋 에디션에서 도미네이터 버기 수령 후 와이먼의 다음 의뢰를 받으세요."
+  },
+  "car-wyman-03": {
+    "need": [
+      "story-thrillbillies"
+    ],
+    "hint": "얼티밋 에디션에서 도미네이터 버기 수령 후 와이먼의 다음 의뢰를 받으세요."
+  },
+  "car-wyman-04": {
+    "need": [
+      "story-thrillbillies"
+    ],
+    "hint": "얼티밋 에디션에서 트랜스그레서 수령 후 와이먼의 다음 의뢰를 받으세요."
+  },
+  "car-wyman-05": {
+    "need": [
+      "story-thrillbillies"
+    ],
+    "hint": "얼티밋 에디션에서 트랜스그레서 수령 후 와이먼의 다음 의뢰를 받으세요."
+  },
+  "car-wyman-06": {
+    "need": [
+      "story-thrillbillies"
+    ],
+    "hint": "얼티밋 에디션에서 트랜스그레서 수령 후 와이먼의 다음 의뢰를 받으세요."
+  },
+  "car-wyman-07": {
+    "need": [
+      "story-thrillbillies"
+    ],
+    "hint": "얼티밋 에디션에서 리아타 수령 후 와이먼의 다음 의뢰를 받으세요."
+  },
+  "car-wyman-08": {
+    "need": [
+      "story-thrillbillies"
+    ],
+    "hint": "얼티밋 에디션에서 리아타 수령 후 와이먼의 다음 의뢰를 받으세요."
+  },
+  "car-wyman-09": {
+    "need": [
+      "story-thrillbillies"
+    ],
+    "hint": "얼티밋 에디션에서 리아타 수령 후 와이먼의 다음 의뢰를 받으세요."
+  },
+  "car-wyman-10": {
+    "need": [
+      "story-thrillbillies"
+    ],
+    "hint": "얼티밋 에디션에서 리아타 수령 후 와이먼의 다음 의뢰를 받으세요."
+  },
+  "car-wyman-11": {
+    "need": [
+      "story-thrillbillies"
+    ],
+    "hint": "얼티밋 에디션에서 맘바 GT 수령 후 와이먼의 다음 의뢰를 받으세요."
+  },
+  "car-wyman-12": {
+    "need": [
+      "story-thrillbillies"
+    ],
+    "hint": "얼티밋 에디션에서 맘바 GT 수령 후 와이먼의 다음 의뢰를 받으세요."
+  },
+  "car-wyman-13": {
+    "need": [
+      "story-thrillbillies",
+      "story-meet-the-heders"
+    ],
+    "hint": "얼티밋 에디션의 레이놀즈 키트카 의뢰 중 이 지점은 3장 절단기가 필요해요."
+  },
+  "car-wyman-14": {
+    "need": [
+      "story-thrillbillies"
+    ],
+    "hint": "얼티밋 에디션에서 맘바 GT 수령 후 와이먼의 다음 의뢰를 받으세요."
+  },
+  "car-wyman-15": {
+    "need": [
+      "story-thrillbillies"
+    ],
+    "hint": "얼티밋 에디션에서 맘바 GT 수령 후 와이먼의 다음 의뢰를 받으세요."
+  },
+  "car-wyman-final": {
+    "need": [
+      "story-thrillbillies",
+      "story-meet-the-heders"
+    ],
+    "hint": "얼티밋 에디션 전용이에요. 네 번째 차까지 복원한 뒤 와이먼이 추가 제안을 해요."
+  },
+  "car-race-bikes-9": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장에 절단기를 얻어야 노란 컨테이너가 열려요."
+  },
+  "car-street-racer-8": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장에 절단기를 얻어야 노란 컨테이너가 열려요."
+  },
+  "car-stock-car-1": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장에 절단기를 얻어야 노란 컨테이너가 열려요."
+  },
+  "car-stock-car-3": {
+    "hint": "겔혼 경주장의 노란 컨테이너에만 절단기가 필요해요. 다른 발견 장소는 앰브로시아 경주장이에요."
+  },
+  "car-all-terrain-3": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장에 절단기를 얻어야 노란 컨테이너가 열려요."
+  },
+  "car-all-terrain-6": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장에 절단기를 얻어야 노란 컨테이너가 열려요."
+  },
+  "car-all-terrain-10": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장에 절단기를 얻어야 노란 컨테이너가 열려요."
+  },
+  "car-all-terrain-12": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장에 절단기를 얻어야 노란 컨테이너가 열려요."
+  },
+  "car-retro-10": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장에 절단기를 얻어야 노란 컨테이너가 열려요."
+  },
+  "car-retro-11": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장에 절단기를 얻어야 노란 컨테이너가 열려요."
+  },
+  "car-fine-art-12": {
+    "hint": "운전하려면 3장 「열쇠도 복사, 돈도 복사」에서 얻는 키 클로너가 필요해요. 도감 기록은 스캔만 해도 돼요."
+  },
+  "car-law-order-3": {
+    "hint": "운전하려면 3장 「열쇠도 복사, 돈도 복사」에서 얻는 키 클로너가 필요해요. 도감 기록은 스캔만 해도 돼요."
+  },
+  "car-leonida-man-11": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장에 절단기를 얻어야 노란 컨테이너가 열려요."
+  },
+  "car-leonida-man-19": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장에서 절단기를 받아야 잠긴 문을 열 수 있어요."
+  },
+  "car-leonida-man-24": {
+    "hint": "해가 떠 있을 때 먼저 찾아보세요. 낮에 발견된 사례가 있어요."
+  },
+  "car-patriot-10": {
+    "hint": "이미 거점 활동을 마쳤다면 지도에 노란 거점 표시가 다시 나타날 때까지 기다리세요."
+  },
+  "car-patriot-11": {
+    "hint": "이미 거점 활동을 마쳤다면 지도에 노란 거점 표시가 다시 나타날 때까지 기다리세요."
+  },
+  "car-topper-4": {
+    "hint": "해가 떠 있을 때 먼저 찾아보세요. 낮에 발견된 사례가 있어요."
+  },
+  "style-l07": {
+    "hint": "1장 초반에 휴대폰에서 WAiNK가 보이면 스캔할 수 있어요. 어느 주인공으로 찍어도 돼요."
+  },
+  "style-t14": {
+    "hint": "그레이슨에서 검은 고양이를 두 번 만난 뒤 밤에 사무실을 방문하세요."
+  },
+  "style-j01": {
+    "hint": "1장 초반에 휴대폰에서 WAiNK가 보이면 스캔할 수 있어요. 어느 주인공으로 찍어도 돼요."
+  },
+  "style-j02": {
+    "hint": "1장 초반에 휴대폰에서 WAiNK가 보이면 스캔할 수 있어요. 어느 주인공으로 찍어도 돼요."
+  },
+  "style-j03": {
+    "hint": "1장 초반에 휴대폰에서 WAiNK가 보이면 스캔할 수 있어요. 어느 주인공으로 찍어도 돼요."
+  },
+  "style-j04": {
+    "hint": "1장 초반에 휴대폰에서 WAiNK가 보이면 스캔할 수 있어요. 어느 주인공으로 찍어도 돼요."
+  },
+  "style-j05": {
+    "hint": "1장 초반에 휴대폰에서 WAiNK가 보이면 스캔할 수 있어요. 어느 주인공으로 찍어도 돼요."
+  },
+  "style-j06": {
+    "hint": "1장 초반에 휴대폰에서 WAiNK가 보이면 스캔할 수 있어요. 어느 주인공으로 찍어도 돼요."
+  },
+  "style-j07": {
+    "hint": "1장 초반에 휴대폰에서 WAiNK가 보이면 스캔할 수 있어요. 어느 주인공으로 찍어도 돼요."
+  },
+  "style-j08": {
+    "hint": "1장 초반에 휴대폰에서 WAiNK가 보이면 스캔할 수 있어요. 어느 주인공으로 찍어도 돼요."
+  },
+  "style-j09": {
+    "hint": "1장 초반에 휴대폰에서 WAiNK가 보이면 스캔할 수 있어요. 어느 주인공으로 찍어도 돼요."
+  },
+  "style-j10": {
+    "hint": "1장 초반에 휴대폰에서 WAiNK가 보이면 스캔할 수 있어요. 어느 주인공으로 찍어도 돼요."
+  },
+  "style-j11": {
+    "hint": "1장 초반에 휴대폰에서 WAiNK가 보이면 스캔할 수 있어요. 어느 주인공으로 찍어도 돼요."
+  },
+  "style-j12": {
+    "hint": "1장 초반에 휴대폰에서 WAiNK가 보이면 스캔할 수 있어요. 어느 주인공으로 찍어도 돼요."
+  },
+  "style-j13": {
+    "hint": "1장 초반에 휴대폰에서 WAiNK가 보이면 스캔할 수 있어요. 어느 주인공으로 찍어도 돼요."
+  },
+  "style-l01": {
+    "hint": "1장 초반에 휴대폰에서 WAiNK가 보이면 스캔할 수 있어요. 어느 주인공으로 찍어도 돼요."
+  },
+  "style-l02": {
+    "hint": "1장 초반에 휴대폰에서 WAiNK가 보이면 스캔할 수 있어요. 어느 주인공으로 찍어도 돼요."
+  },
+  "style-l03": {
+    "hint": "1장 초반에 휴대폰에서 WAiNK가 보이면 스캔할 수 있어요. 어느 주인공으로 찍어도 돼요."
+  },
+  "style-l04": {
+    "hint": "1장 초반에 휴대폰에서 WAiNK가 보이면 스캔할 수 있어요. 어느 주인공으로 찍어도 돼요."
+  },
+  "style-l05": {
+    "hint": "1장 초반에 휴대폰에서 WAiNK가 보이면 스캔할 수 있어요. 어느 주인공으로 찍어도 돼요."
+  },
+  "style-l06": {
+    "hint": "1장 초반에 휴대폰에서 WAiNK가 보이면 스캔할 수 있어요. 어느 주인공으로 찍어도 돼요."
+  },
+  "style-l08": {
+    "hint": "1장 초반에 휴대폰에서 WAiNK가 보이면 스캔할 수 있어요. 어느 주인공으로 찍어도 돼요."
+  },
+  "style-l09": {
+    "hint": "1장 초반에 휴대폰에서 WAiNK가 보이면 스캔할 수 있어요. 어느 주인공으로 찍어도 돼요."
+  },
+  "style-l10": {
+    "hint": "1장 초반에 휴대폰에서 WAiNK가 보이면 스캔할 수 있어요. 어느 주인공으로 찍어도 돼요."
+  },
+  "style-l11": {
+    "hint": "1장 초반에 휴대폰에서 WAiNK가 보이면 스캔할 수 있어요. 어느 주인공으로 찍어도 돼요."
+  },
+  "style-l12": {
+    "hint": "1장 초반에 휴대폰에서 WAiNK가 보이면 스캔할 수 있어요. 어느 주인공으로 찍어도 돼요."
+  },
+  "style-l13": {
+    "hint": "1장 초반에 휴대폰에서 WAiNK가 보이면 스캔할 수 있어요. 어느 주인공으로 찍어도 돼요."
+  },
+  "style-l14": {
+    "hint": "1장 초반에 휴대폰에서 WAiNK가 보이면 스캔할 수 있어요. 어느 주인공으로 찍어도 돼요."
+  },
+  "style-l15": {
+    "hint": "2장에 스타렛 모텔을 거점으로 쓸 때 들르기 좋아요. 이때만 가능하다는 근거는 확인되지 않았어요."
+  },
+  "style-t01": {
+    "hint": "1장 초반에 휴대폰에서 WAiNK가 보이면 스캔할 수 있어요. 어느 주인공으로 찍어도 돼요."
+  },
+  "style-t02": {
+    "hint": "1장 초반에 휴대폰에서 WAiNK가 보이면 스캔할 수 있어요. 어느 주인공으로 찍어도 돼요."
+  },
+  "style-t03": {
+    "hint": "1장 초반에 휴대폰에서 WAiNK가 보이면 스캔할 수 있어요. 어느 주인공으로 찍어도 돼요."
+  },
+  "style-t04": {
+    "hint": "1장 초반에 휴대폰에서 WAiNK가 보이면 스캔할 수 있어요. 어느 주인공으로 찍어도 돼요."
+  },
+  "style-t05": {
+    "hint": "1장 초반에 휴대폰에서 WAiNK가 보이면 스캔할 수 있어요. 어느 주인공으로 찍어도 돼요."
+  },
+  "style-t06": {
+    "hint": "1장 초반에 휴대폰에서 WAiNK가 보이면 스캔할 수 있어요. 어느 주인공으로 찍어도 돼요."
+  },
+  "style-t07": {
+    "hint": "1장 초반에 휴대폰에서 WAiNK가 보이면 스캔할 수 있어요. 어느 주인공으로 찍어도 돼요."
+  },
+  "style-t08": {
+    "hint": "1장 초반에 휴대폰에서 WAiNK가 보이면 스캔할 수 있어요. 어느 주인공으로 찍어도 돼요."
+  },
+  "style-t09": {
+    "hint": "1장 초반에 휴대폰에서 WAiNK가 보이면 스캔할 수 있어요. 어느 주인공으로 찍어도 돼요."
+  },
+  "style-t10": {
+    "hint": "1장 초반에 휴대폰에서 WAiNK가 보이면 스캔할 수 있어요. 어느 주인공으로 찍어도 돼요."
+  },
+  "style-t11": {
+    "hint": "1장 초반에 휴대폰에서 WAiNK가 보이면 스캔할 수 있어요. 어느 주인공으로 찍어도 돼요."
+  },
+  "style-t12": {
+    "hint": "열린 파란 컨테이너 안에서 WAiNK로 스캔하세요. 3장 절단기 없이도 찾을 수 있어요."
+  },
+  "style-t13": {
+    "hint": "1장 초반에 휴대폰에서 WAiNK가 보이면 스캔할 수 있어요. 어느 주인공으로 찍어도 돼요."
+  },
+  "style-t15": {
+    "hint": "1장 초반에 휴대폰에서 WAiNK가 보이면 스캔할 수 있어요. 어느 주인공으로 찍어도 돼요."
+  },
+  "style-t16": {
+    "hint": "1장 초반에 휴대폰에서 WAiNK가 보이면 스캔할 수 있어요. 어느 주인공으로 찍어도 돼요."
+  },
+  "style-t17": {
+    "hint": "1장 초반에 휴대폰에서 WAiNK가 보이면 스캔할 수 있어요. 어느 주인공으로 찍어도 돼요."
+  },
+  "box-kenton": {
+    "need": [
+      "story-island-dreams"
+    ],
+    "hint": "1장 「아일랜드 드림즈」 이후 제이슨으로 시작하세요. 본편을 끝내도 남은 보물을 수집할 수 있어요."
+  },
+  "box-ocio": {
+    "need": [
+      "story-island-dreams"
+    ],
+    "hint": "1장 「아일랜드 드림즈」 이후 제이슨으로 재방문하는 경로예요."
+  },
+  "box-treasure-039": {
+    "need": [
+      "story-island-dreams"
+    ],
+    "hint": "1장 「아일랜드 드림즈」를 끝내고 제이슨이 켄턴의 문자를 받으면 열리는 첫 두 구역 중 하나예요."
+  },
+  "box-treasure-040": {
+    "need": [
+      "story-island-dreams"
+    ],
+    "hint": "1장 「아일랜드 드림즈」를 끝내고 제이슨이 켄턴의 문자를 받으면 열리는 첫 두 구역 중 하나예요."
+  },
+  "box-treasure-041": {
+    "need": [
+      "story-island-dreams"
+    ],
+    "hint": "1장 「아일랜드 드림즈」를 끝내고 제이슨이 켄턴의 문자를 받으면 열리는 첫 두 구역 중 하나예요."
+  },
+  "box-treasure-042": {
+    "need": [
+      "story-island-dreams"
+    ],
+    "hint": "1장 「아일랜드 드림즈」를 끝내고 제이슨이 켄턴의 문자를 받으면 열리는 첫 두 구역 중 하나예요."
+  },
+  "box-treasure-043": {
+    "need": [
+      "story-island-dreams"
+    ],
+    "hint": "1장 「아일랜드 드림즈」를 끝내고 제이슨이 켄턴의 문자를 받으면 열리는 첫 두 구역 중 하나예요."
+  },
+  "box-treasure-044": {
+    "need": [
+      "story-island-dreams"
+    ],
+    "hint": "1장 「아일랜드 드림즈」를 끝내고 제이슨이 켄턴의 문자를 받으면 열리는 첫 두 구역 중 하나예요."
+  },
+  "box-treasure-045": {
+    "need": [
+      "story-island-dreams"
+    ],
+    "hint": "1장 「아일랜드 드림즈」를 끝내고 제이슨이 켄턴의 문자를 받으면 열리는 첫 두 구역 중 하나예요."
+  },
+  "box-treasure-046": {
+    "need": [
+      "story-island-dreams"
+    ],
+    "hint": "1장 「아일랜드 드림즈」를 끝내고 제이슨이 켄턴의 문자를 받으면 열리는 첫 두 구역 중 하나예요."
+  },
+  "box-treasure-047": {
+    "need": [
+      "story-island-dreams"
+    ],
+    "hint": "1장 「아일랜드 드림즈」를 끝내고 제이슨이 켄턴의 문자를 받으면 열리는 첫 두 구역 중 하나예요."
+  },
+  "box-treasure-048": {
+    "need": [
+      "story-island-dreams"
+    ],
+    "hint": "1장 「아일랜드 드림즈」를 끝내고 제이슨이 켄턴의 문자를 받으면 열리는 첫 두 구역 중 하나예요."
+  },
+  "box-treasure-049": {
+    "need": [
+      "story-island-dreams"
+    ],
+    "hint": "1장 「아일랜드 드림즈」를 끝내고 제이슨이 켄턴의 문자를 받으면 열리는 첫 두 구역 중 하나예요."
+  },
+  "box-treasure-050": {
+    "need": [
+      "story-island-dreams"
+    ],
+    "hint": "1장 「아일랜드 드림즈」를 끝내고 제이슨이 켄턴의 문자를 받으면 열리는 첫 두 구역 중 하나예요."
+  },
+  "box-treasure-021": {
+    "need": [
+      "story-island-dreams"
+    ],
+    "hint": "처음 열린 두 난파선을 수색하고 켄턴의 연락이 오면 키 렌토 가게에 들르세요. 면담 뒤 새 표식 세 개가 생겨요."
+  },
+  "box-treasure-022": {
+    "need": [
+      "story-island-dreams"
+    ],
+    "hint": "처음 열린 두 난파선을 수색하고 켄턴의 연락이 오면 키 렌토 가게에 들르세요. 면담 뒤 새 표식 세 개가 생겨요."
+  },
+  "box-treasure-023": {
+    "need": [
+      "story-island-dreams"
+    ],
+    "hint": "처음 열린 두 난파선을 수색하고 켄턴의 연락이 오면 키 렌토 가게에 들르세요. 면담 뒤 새 표식 세 개가 생겨요."
+  },
+  "box-treasure-024": {
+    "need": [
+      "story-island-dreams"
+    ],
+    "hint": "처음 열린 두 난파선을 수색하고 켄턴의 연락이 오면 키 렌토 가게에 들르세요. 면담 뒤 새 표식 세 개가 생겨요."
+  },
+  "box-treasure-025": {
+    "need": [
+      "story-island-dreams"
+    ],
+    "hint": "처음 열린 두 난파선을 수색하고 켄턴의 연락이 오면 키 렌토 가게에 들르세요. 면담 뒤 새 표식 세 개가 생겨요."
+  },
+  "box-treasure-026": {
+    "need": [
+      "story-island-dreams"
+    ],
+    "hint": "처음 열린 두 난파선을 수색하고 켄턴의 연락이 오면 키 렌토 가게에 들르세요. 면담 뒤 새 표식 세 개가 생겨요."
+  },
+  "box-treasure-027": {
+    "need": [
+      "story-island-dreams"
+    ],
+    "hint": "처음 열린 두 난파선을 수색하고 켄턴의 연락이 오면 키 렌토 가게에 들르세요. 면담 뒤 새 표식 세 개가 생겨요."
+  },
+  "box-treasure-028": {
+    "need": [
+      "story-island-dreams"
+    ],
+    "hint": "처음 열린 두 난파선을 수색하고 켄턴의 연락이 오면 키 렌토 가게에 들르세요. 면담 뒤 새 표식 세 개가 생겨요."
+  },
+  "box-treasure-029": {
+    "need": [
+      "story-island-dreams"
+    ],
+    "hint": "처음 열린 두 난파선을 수색하고 켄턴의 연락이 오면 키 렌토 가게에 들르세요. 면담 뒤 새 표식 세 개가 생겨요."
+  },
+  "box-treasure-030": {
+    "need": [
+      "story-island-dreams"
+    ],
+    "hint": "처음 열린 두 난파선을 수색하고 켄턴의 연락이 오면 키 렌토 가게에 들르세요. 면담 뒤 새 표식 세 개가 생겨요."
+  },
+  "box-treasure-031": {
+    "need": [
+      "story-island-dreams"
+    ],
+    "hint": "처음 열린 두 난파선을 수색하고 켄턴의 연락이 오면 키 렌토 가게에 들르세요. 면담 뒤 새 표식 세 개가 생겨요."
+  },
+  "box-treasure-032": {
+    "need": [
+      "story-island-dreams"
+    ],
+    "hint": "처음 열린 두 난파선을 수색하고 켄턴의 연락이 오면 키 렌토 가게에 들르세요. 면담 뒤 새 표식 세 개가 생겨요."
+  },
+  "box-treasure-033": {
+    "need": [
+      "story-island-dreams"
+    ],
+    "hint": "처음 열린 두 난파선을 수색하고 켄턴의 연락이 오면 키 렌토 가게에 들르세요. 면담 뒤 새 표식 세 개가 생겨요."
+  },
+  "box-treasure-034": {
+    "need": [
+      "story-island-dreams"
+    ],
+    "hint": "처음 열린 두 난파선을 수색하고 켄턴의 연락이 오면 키 렌토 가게에 들르세요. 면담 뒤 새 표식 세 개가 생겨요."
+  },
+  "box-treasure-035": {
+    "need": [
+      "story-island-dreams"
+    ],
+    "hint": "처음 열린 두 난파선을 수색하고 켄턴의 연락이 오면 키 렌토 가게에 들르세요. 면담 뒤 새 표식 세 개가 생겨요."
+  },
+  "box-treasure-036": {
+    "need": [
+      "story-island-dreams"
+    ],
+    "hint": "처음 열린 두 난파선을 수색하고 켄턴의 연락이 오면 키 렌토 가게에 들르세요. 면담 뒤 새 표식 세 개가 생겨요."
+  },
+  "box-treasure-037": {
+    "need": [
+      "story-island-dreams"
+    ],
+    "hint": "처음 열린 두 난파선을 수색하고 켄턴의 연락이 오면 키 렌토 가게에 들르세요. 면담 뒤 새 표식 세 개가 생겨요."
+  },
+  "box-treasure-038": {
+    "need": [
+      "story-island-dreams"
+    ],
+    "hint": "처음 열린 두 난파선을 수색하고 켄턴의 연락이 오면 키 렌토 가게에 들르세요. 면담 뒤 새 표식 세 개가 생겨요."
+  },
+  "box-treasure-010": {
+    "need": [
+      "story-island-dreams",
+      "story-maritime-disputes"
+    ],
+    "hint": "세 구역 이상을 모두 수색한 뒤 켄턴의 「해양 분쟁」을 완료해야 열려요."
+  },
+  "box-treasure-011": {
+    "need": [
+      "story-island-dreams",
+      "story-maritime-disputes"
+    ],
+    "hint": "세 구역 이상을 모두 수색한 뒤 켄턴의 「해양 분쟁」을 완료해야 열려요."
+  },
+  "box-treasure-012": {
+    "need": [
+      "story-island-dreams",
+      "story-maritime-disputes"
+    ],
+    "hint": "세 구역 이상을 모두 수색한 뒤 켄턴의 「해양 분쟁」을 완료해야 열려요."
+  },
+  "box-treasure-013": {
+    "need": [
+      "story-island-dreams",
+      "story-maritime-disputes"
+    ],
+    "hint": "세 구역 이상을 모두 수색한 뒤 켄턴의 「해양 분쟁」을 완료해야 열려요."
+  },
+  "box-treasure-014": {
+    "need": [
+      "story-island-dreams",
+      "story-maritime-disputes"
+    ],
+    "hint": "세 구역 이상을 모두 수색한 뒤 켄턴의 「해양 분쟁」을 완료해야 열려요."
+  },
+  "box-treasure-015": {
+    "need": [
+      "story-island-dreams",
+      "story-maritime-disputes"
+    ],
+    "hint": "세 구역 이상을 모두 수색한 뒤 켄턴의 「해양 분쟁」을 완료해야 열려요."
+  },
+  "box-treasure-016": {
+    "need": [
+      "story-island-dreams",
+      "story-maritime-disputes"
+    ],
+    "hint": "세 구역 이상을 모두 수색한 뒤 켄턴의 「해양 분쟁」을 완료해야 열려요."
+  },
+  "box-treasure-017": {
+    "need": [
+      "story-island-dreams",
+      "story-maritime-disputes"
+    ],
+    "hint": "세 구역 이상을 모두 수색한 뒤 켄턴의 「해양 분쟁」을 완료해야 열려요."
+  },
+  "box-treasure-018": {
+    "need": [
+      "story-island-dreams",
+      "story-maritime-disputes"
+    ],
+    "hint": "세 구역 이상을 모두 수색한 뒤 켄턴의 「해양 분쟁」을 완료해야 열려요."
+  },
+  "box-treasure-019": {
+    "need": [
+      "story-island-dreams",
+      "story-maritime-disputes"
+    ],
+    "hint": "세 구역 이상을 모두 수색한 뒤 켄턴의 「해양 분쟁」을 완료해야 열려요."
+  },
+  "box-treasure-020": {
+    "need": [
+      "story-island-dreams",
+      "story-maritime-disputes"
+    ],
+    "hint": "세 구역 이상을 모두 수색한 뒤 켄턴의 「해양 분쟁」을 완료해야 열려요."
+  },
+  "box-bottle-1": {
+    "hint": "보트나 제트스키로 섬 사이를 오가면 편해요. 병은 해변에 있어 잠수 장비가 필요 없어요."
+  },
+  "box-bottle-2": {
+    "hint": "보트나 제트스키로 섬 사이를 오가면 편해요. 병은 해변에 있어 잠수 장비가 필요 없어요."
+  },
+  "box-bottle-3": {
+    "hint": "보트나 제트스키로 섬 사이를 오가면 편해요. 병은 해변에 있어 잠수 장비가 필요 없어요."
+  },
+  "box-bottle-4": {
+    "hint": "보트나 제트스키로 섬 사이를 오가면 편해요. 병은 해변에 있어 잠수 장비가 필요 없어요."
+  },
+  "box-bottle-5": {
+    "hint": "보트나 제트스키로 섬 사이를 오가면 편해요. 병은 해변에 있어 잠수 장비가 필요 없어요."
+  },
+  "box-bottle-6": {
+    "hint": "보트나 제트스키로 섬 사이를 오가면 편해요. 병은 해변에 있어 잠수 장비가 필요 없어요."
+  },
+  "box-emerus": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-082": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-012": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-020": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-110": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-366": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-173": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-005": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "얼티밋 에디션 의뢰예요. 와이먼의 레이놀즈 의뢰와 3장 절단기가 모두 필요해요."
+  },
+  "box-188": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-103": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-151": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-114": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-033": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-324": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-042": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-336": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-185": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-057": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-343": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-130": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-059": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-063": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-358": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-363": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-069": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-022": {
+    "hint": "제보상 소형 상자예요. 현장에서 자물쇠가 달린 큰 문이 보일 때만 3장 절단기가 필요해요."
+  },
+  "box-144": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-172": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-002": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-041": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-074": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-106": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-109": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-136": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-143": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-156": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-195": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-201": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-203": {
+    "hint": "3장 「부비 타임」 도중이라면 임무를 끝내고 자유 탐색으로 다시 들르는 편을 권해요."
+  },
+  "box-315": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-332": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-004": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-007": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-008": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-009": {
+    "hint": "제보상 소형 상자예요. 현장에서 자물쇠가 달린 큰 문이 보일 때만 3장 절단기가 필요해요."
+  },
+  "box-030": {
+    "hint": "제보상 소형 상자예요. 현장에서 자물쇠가 달린 큰 문이 보일 때만 3장 절단기가 필요해요."
+  },
+  "box-023": {
+    "hint": "제보상 소형 상자예요. 현장에서 자물쇠가 달린 큰 문이 보일 때만 3장 절단기가 필요해요."
+  },
+  "box-032": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-034": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-036": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-039": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-040": {
+    "hint": "제보상 소형 상자예요. 현장에서 자물쇠가 달린 큰 문이 보일 때만 3장 절단기가 필요해요."
+  },
+  "box-045": {
+    "hint": "제보상 소형 상자예요. 현장에서 자물쇠가 달린 큰 문이 보일 때만 3장 절단기가 필요해요."
+  },
+  "box-050": {
+    "hint": "제보상 소형 상자예요. 현장에서 자물쇠가 달린 큰 문이 보일 때만 3장 절단기가 필요해요."
+  },
+  "box-054": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-055": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-064": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-067": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-068": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-070": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-078": {
+    "hint": "제보상 소형 상자예요. 현장에서 자물쇠가 달린 큰 문이 보일 때만 3장 절단기가 필요해요."
+  },
+  "box-081": {
+    "hint": "제보상 소형 상자예요. 현장에서 자물쇠가 달린 큰 문이 보일 때만 3장 절단기가 필요해요."
+  },
+  "box-083": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-088": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-095": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-099": {
+    "hint": "제보상 소형 상자예요. 현장에서 자물쇠가 달린 큰 문이 보일 때만 3장 절단기가 필요해요."
+  },
+  "box-101": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-090": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-105": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-111": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-118": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-119": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-120": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-121": {
+    "hint": "제보상 소형 상자예요. 현장에서 자물쇠가 달린 큰 문이 보일 때만 3장 절단기가 필요해요."
+  },
+  "box-123": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-124": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-125": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-126": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-129": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-133": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-135": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-139": {
+    "hint": "제보상 소형 상자예요. 현장에서 자물쇠가 달린 큰 문이 보일 때만 3장 절단기가 필요해요."
+  },
+  "box-142": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-145": {
+    "hint": "제보상 소형 상자예요. 현장에서 자물쇠가 달린 큰 문이 보일 때만 3장 절단기가 필요해요."
+  },
+  "box-153": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-155": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-168": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-169": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-170": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-171": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-180": {
+    "hint": "제보상 소형 상자예요. 현장에서 자물쇠가 달린 큰 문이 보일 때만 3장 절단기가 필요해요."
+  },
+  "box-192": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-193": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-194": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-202": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-204": {
+    "hint": "제보상 소형 상자예요. 현장에서 자물쇠가 달린 큰 문이 보일 때만 3장 절단기가 필요해요."
+  },
+  "box-206": {
+    "hint": "제보상 소형 상자예요. 현장에서 자물쇠가 달린 큰 문이 보일 때만 3장 절단기가 필요해요."
+  },
+  "box-212": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-211": {
+    "hint": "제보상 소형 상자예요. 현장에서 자물쇠가 달린 큰 문이 보일 때만 3장 절단기가 필요해요."
+  },
+  "box-208": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-308": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-309": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-310": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-313": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-314": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-318": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-319": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-323": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-325": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-326": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-327": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-330": {
+    "hint": "제보상 소형 상자예요. 현장에서 자물쇠가 달린 큰 문이 보일 때만 3장 절단기가 필요해요."
+  },
+  "box-331": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-333": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-334": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-335": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-339": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-344": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-347": {
+    "hint": "제보상 소형 상자예요. 현장에서 자물쇠가 달린 큰 문이 보일 때만 3장 절단기가 필요해요."
+  },
+  "box-352": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-353": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-359": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-360": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-361": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-368": {
+    "hint": "제보상 소형 상자예요. 현장에서 자물쇠가 달린 큰 문이 보일 때만 3장 절단기가 필요해요."
+  },
+  "box-371": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-372": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-373": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-375": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-376": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-378": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-379": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-056": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-066": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-071": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-102": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-140": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-187": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-198": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-013": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-018": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-028": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-031": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-047": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-061": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-072": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-085": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-098": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-094": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-107": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-117": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-122": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-134": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-183": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-199": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-209": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-210": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-322": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-093": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-312": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-003": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-006": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-H090": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-011": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-014": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-015": {
+    "hint": "제보상 소형 상자예요. 현장에서 자물쇠가 달린 큰 문이 보일 때만 3장 절단기가 필요해요."
+  },
+  "box-017": {
+    "hint": "제보상 소형 상자예요. 현장에서 자물쇠가 달린 큰 문이 보일 때만 3장 절단기가 필요해요."
+  },
+  "box-019": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-021": {
+    "hint": "제보상 소형 상자예요. 현장에서 자물쇠가 달린 큰 문이 보일 때만 3장 절단기가 필요해요."
+  },
+  "box-024": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-025": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-027": {
+    "hint": "제보상 소형 상자예요. 현장에서 자물쇠가 달린 큰 문이 보일 때만 3장 절단기가 필요해요."
+  },
+  "box-029": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-035": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-037": {
+    "hint": "제보상 소형 상자예요. 현장에서 자물쇠가 달린 큰 문이 보일 때만 3장 절단기가 필요해요."
+  },
+  "box-038": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-043": {
+    "hint": "제보상 소형 상자예요. 현장에서 자물쇠가 달린 큰 문이 보일 때만 3장 절단기가 필요해요."
+  },
+  "box-044": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-046": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-049": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-051": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-052": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-053": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-058": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-060": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-062": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-073": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-079": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-080": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-084": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-086": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-087": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-089": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-100": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-097": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-096": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-092": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-091": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-104": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-116": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-115": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-108": {
+    "hint": "제보상 소형 상자예요. 현장에서 자물쇠가 달린 큰 문이 보일 때만 3장 절단기가 필요해요."
+  },
+  "box-113": {
+    "hint": "제보상 소형 상자예요. 현장에서 자물쇠가 달린 큰 문이 보일 때만 3장 절단기가 필요해요."
+  },
+  "box-112": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-127": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-128": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-131": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-132": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-137": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-138": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-141": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-146": {
+    "hint": "제보상 소형 상자예요. 현장에서 자물쇠가 달린 큰 문이 보일 때만 3장 절단기가 필요해요."
+  },
+  "box-147": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-148": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-149": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-150": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-152": {
+    "hint": "제보상 소형 상자예요. 현장에서 자물쇠가 달린 큰 문이 보일 때만 3장 절단기가 필요해요."
+  },
+  "box-154": {
+    "hint": "제보상 소형 상자예요. 현장에서 자물쇠가 달린 큰 문이 보일 때만 3장 절단기가 필요해요."
+  },
+  "box-157": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-158": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-159": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-160": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-161": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-162": {
+    "hint": "제보상 소형 상자예요. 현장에서 자물쇠가 달린 큰 문이 보일 때만 3장 절단기가 필요해요."
+  },
+  "box-163": {
+    "hint": "제보상 소형 상자예요. 현장에서 자물쇠가 달린 큰 문이 보일 때만 3장 절단기가 필요해요."
+  },
+  "box-164": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-165": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-166": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-167": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-174": {
+    "hint": "제보상 소형 상자예요. 현장에서 자물쇠가 달린 큰 문이 보일 때만 3장 절단기가 필요해요."
+  },
+  "box-175": {
+    "hint": "제보상 소형 상자예요. 현장에서 자물쇠가 달린 큰 문이 보일 때만 3장 절단기가 필요해요."
+  },
+  "box-176": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-178": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-179": {
+    "hint": "제보상 소형 상자예요. 현장에서 자물쇠가 달린 큰 문이 보일 때만 3장 절단기가 필요해요."
+  },
+  "box-181": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-182": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-184": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-186": {
+    "hint": "제보상 소형 상자예요. 현장에서 자물쇠가 달린 큰 문이 보일 때만 3장 절단기가 필요해요."
+  },
+  "box-189": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-190": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-191": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-196": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-200": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-205": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-207": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-213": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-214": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-215": {
+    "hint": "제보상 소형 상자예요. 현장에서 자물쇠가 달린 큰 문이 보일 때만 3장 절단기가 필요해요."
+  },
+  "box-216": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-217": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-311": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-316": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-317": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-320": {
+    "hint": "제보상 소형 상자예요. 현장에서 자물쇠가 달린 큰 문이 보일 때만 3장 절단기가 필요해요."
+  },
+  "box-321": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-328": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-329": {
+    "hint": "제보상 소형 상자예요. 현장에서 자물쇠가 달린 큰 문이 보일 때만 3장 절단기가 필요해요."
+  },
+  "box-337": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-338": {
+    "hint": "제보상 소형 상자예요. 현장에서 자물쇠가 달린 큰 문이 보일 때만 3장 절단기가 필요해요."
+  },
+  "box-340": {
+    "hint": "제보상 소형 상자예요. 현장에서 자물쇠가 달린 큰 문이 보일 때만 3장 절단기가 필요해요."
+  },
+  "box-341": {
+    "hint": "제보상 소형 상자예요. 현장에서 자물쇠가 달린 큰 문이 보일 때만 3장 절단기가 필요해요."
+  },
+  "box-342": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-345": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-221": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-225": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-227": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-235": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-245": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-246": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-252": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-253": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-259": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-262": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-268": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-274": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-278": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-282": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-290": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-292": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-293": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-294": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-297": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-299": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-306": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-346": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-348": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-349": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-350": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-351": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-354": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-355": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-356": {
+    "hint": "제보상 소형 상자예요. 현장에서 자물쇠가 달린 큰 문이 보일 때만 3장 절단기가 필요해요."
+  },
+  "box-357": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-362": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-364": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-365": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-367": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-369": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-370": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-374": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-377": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-010": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-016": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-026": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-048": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-065": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-075": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-076": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-077": {
+    "hint": "대형 문에 자물쇠가 있으면 3장 「헤더 부부의 안부」에서 얻는 절단기가 필요해요. 소형 나무 상자는 바로 확인할 수 있어요."
+  },
+  "box-218": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-220": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-222": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-223": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-224": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-226": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-228": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-229": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-230": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-231": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-232": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-233": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-234": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-236": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-237": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-238": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-239": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-240": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-241": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-242": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-243": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-244": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-247": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-248": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-249": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-250": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-251": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-254": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-255": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-256": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-257": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-258": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-260": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-261": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-263": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-264": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-265": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-266": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-267": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-269": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-272": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-273": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-275": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-276": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-277": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-279": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-280": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-281": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-283": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-284": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-285": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-286": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-288": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-289": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-291": {
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "3장 「헤더 부부의 안부」를 마치면 제이슨과 루시아 모두 잠긴 SCOOP 문에 절단기를 쓸 수 있어요."
+  },
+  "box-295": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-296": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-298": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-300": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-303": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-305": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "box-304": {
+    "hint": "소형 상자로 제보된 곳은 3장 절단기를 기다릴 필요가 없어요."
+  },
+  "story-catch-a-bigger-fish": {
+    "need": [
+      "story-feng-shui"
+    ],
+    "hint": "캘이 보낸 문자에서 첫 낚시 목표를 확인하세요."
+  },
+  "story-find-the-lost-drugs": {
+    "hint": "캘의 연락을 받으면 지도를 열어 늪지에 표시된 수색 구역 네 곳을 확인하세요. 도니에게 전달해 추가 보수를 받으려면 「맑은 하늘」 전에 다녀오세요.",
+    "need": [
+      "story-down-to-earth"
+    ],
+    "suggest": [
+      "story-clear-skies"
+    ]
+  },
+  "story-donnies-lost-drugs": {
+    "hint": "「수렁」 이후 브라이언이 맡기는 별도 의뢰예요. 바다로 나갈 배를 준비하세요.",
+    "need": [
+      "story-swamped"
+    ]
+  },
+  "story-pick-up-a-gun": {
+    "hint": "모제스를 만난 뒤 루시아의 할 일 목록을 확인하세요. 미용실과 옷 가게 방문은 각각 따로 기록돼요."
+  },
+  "story-tyrone": {
+    "hint": "제이슨으로 전환해 라 펄 지도에 분홍색 TR 표시가 뜨는지 확인하세요.",
+    "need": [
+      "story-dealers-choice"
+    ]
+  },
+  "story-attend-eddie-acostas-party": {
+    "hint": "수영장 바에서 초대를 거절했어도 파티 표시가 남아요. 엘리베이터 앞에서 에디를 다시 찾으세요.",
+    "need": [
+      "story-pool-day"
+    ]
+  },
+  "story-amateur-hour": {
+    "hint": "「득근」 후 루시아로 에이잭스 체육관에서 코델 일행과 운동하는 구간(Blood Sweat and Gear)까지 마치세요.",
+    "need": [
+      "story-making-gainz"
+    ]
+  },
+  "story-the-final-flush": {
+    "hint": "화장실 주변에서 ‘No Flushers’ 포스터를 찾아 WAiNK로 스캔한 뒤 문자에 TRUTH라고 답하세요."
+  },
+  "story-help-kirk-find-mr-mangrove": {
+    "hint": "나무 모형 세 개를 조사한 뒤 커크가 다음 장소를 문자로 알려 줄 때까지 기다리세요.",
+    "need": [
+      "story-search-for-tree-effigies"
+    ]
+  },
+  "story-search-for-the-skunk-ape": {
+    "hint": "햄릿의 스키터 바에서 커크의 전단을 읽으세요. 첫 수색은 밤에 진행해요."
+  },
+  "story-retest-freddies-defenses": {
+    "hint": "노스 레너드 카운티의 프레디 기지에 먼저 들어가야 재시험 의뢰를 받을 수 있어요."
+  },
+  "story-gellhorns-missing-tourists": {
+    "hint": "2장 스타렛 모텔 관리실에서 린다 왼편의 실종 전단을 확대해 읽으세요."
+  },
+  "story-missing-person": {
+    "hint": "앞선 관광객 조사를 마친 뒤 동행 없이 전시실로 돌아가세요. 루시아로 연락이 오지 않으면 제이슨으로 다시 확인해 보세요.",
+    "need": [
+      "story-gellhorns-missing-tourists"
+    ]
+  },
+  "story-brets-hunting-decks": {
+    "hint": "브렛의 첫 의뢰를 마친 뒤 제이슨 혼자 사냥터에 가세요. 동행 상태라면 목표가 뜨지 않을 수 있어요.",
+    "need": [
+      "story-veteran-hunted"
+    ]
+  },
+  "story-scarlet-sun": {
+    "hint": "그레이슨에서 스칼렛에게 첫 오라 판독을 받으세요. 다음 방문은 며칠 뒤 결과 문자가 온 후예요."
+  },
+  "story-check-out-mckittrick-farm": {
+    "hint": "스타렛 모텔 접수처 바깥의 조종사 구인 전단을 읽고 카일에게 연락하세요."
+  },
+  "story-president-russos-bunkers": {
+    "hint": "3장에 다운타운 기념관에서 호세 베르무데스를 만나세요. 섬으로 가기 전에 리틀 쿠바의 쿠바 국기가 걸린 방에 들르세요."
+  },
+  "story-bring-out-the-chimp": {
+    "hint": "공항 남쪽 시위대에게 연락처를 알려 주세요. 노아가 연락하면 강가에서 만날 수 있어요."
+  },
+  "story-dunks-robbery-tips": {
+    "hint": "3장 후반에 덩크가 문자를 보내면 지도에 대상 위치가 표시돼요. 정확히 어느 임무 직후인지는 확인되지 않았어요."
+  },
+  "story-mall-rats": {
+    "hint": "3장에 빌리가 다시 연락하면 제이슨과 루시아 중 한 명만 데리고 가세요.",
+    "need": [
+      "story-twist-wrist-smash-grab"
+    ]
+  },
+  "story-climbing-the-cellerichain": {
+    "hint": "3장에 루시아로 앤디의 전화를 받고 새집 주소가 적힌 문자를 확인하세요."
+  },
+  "story-peach": {
+    "hint": "가입비를 송금했다고 바로 입회식이 열리지는 않아요. 앤디의 초대 문자를 받은 뒤 루시아로 이동하세요.",
+    "need": [
+      "story-pay-the-cellerica-fee"
+    ]
+  },
+  "story-read-the-label": {
+    "hint": "루시아로 입회식을 마친 뒤 다음 의뢰에서 셀레리카 밴의 위치를 확인하세요.",
+    "need": [
+      "story-peach"
+    ]
+  },
+  "story-brother-to-brother": {
+    "hint": "야고의 경주 이후 마누엘을 찾으라는 문자가 올 때까지 기다리세요. 모래시계 경주가 필수인지는 확인되지 않았어요.",
+    "need": [
+      "story-bumper-to-bumper"
+    ]
+  },
+  "story-steal-the-gold-blammer": {
+    "hint": "야스마니의 대출점 의뢰를 한 번 이상 완료해야 열려요.",
+    "need": [
+      "story-yasmanis-payday-loans-jobs"
+    ]
+  },
+  "story-yasmanis-atm-jobs": {
+    "hint": "보석 의뢰와 「신용 조회」를 모두 마치면 야스마니가 첫 정보를 무료로 보내요.",
+    "need": [
+      "story-yasmanis-jewelry-jobs",
+      "story-credit-check"
+    ]
+  },
+  "story-yasmanis-payday-loans-jobs": {
+    "hint": "앞선 ATM 의뢰를 마치거나 유효 기간이 끝나면 다음 정보를 살 수 있어요. ATM 의뢰를 놓쳐도 진행할 수 있어요.",
+    "need": [
+      "story-yasmanis-jewelry-jobs",
+      "story-credit-check"
+    ]
+  },
+  "story-maritime-disputes": {
+    "hint": "잠수 지점 세 곳 이상을 끝낸 뒤 켄튼의 가게에서 중간 보고 장면을 보세요. 41곳을 전부 돌 필요는 없어요.",
+    "need": [
+      "story-island-dreams"
+    ]
+  },
+  "story-sisters-of-the-sea": {
+    "hint": "카탈란 키 수족관 앞 시위대에서 바닥에 앉은 로즈버드에게 연락처를 남기세요. 침팬지 의뢰와 따로 시작할 수 있어요."
+  },
+  "story-puff-puff-pass": {
+    "hint": "셀레리카 밴을 인도한 뒤 루시아로 세실리아의 연락을 기다리세요.",
+    "need": [
+      "story-read-the-label"
+    ]
+  },
+  "story-dodo-rise": {
+    "hint": "「영혼의 단짝」까지 마쳤다면 에메랄드 스프링스의 다음 의뢰 표시를 확인하세요.",
+    "need": [
+      "story-twin-flames"
+    ]
+  },
+  "story-twin-flames": {
+    "hint": "노아와 로즈버드의 구조 의뢰를 각각 마친 뒤 타일러의 문자를 기다리세요.",
+    "need": [
+      "story-bring-out-the-chimp",
+      "story-sisters-of-the-sea"
+    ]
+  },
+  "story-audacity-stunts": {
+    "hint": "오다시티 팀의 문자에 첫 점프 다섯 곳이 표시되면 시작하세요.",
+    "need": [
+      "story-quit-your-job-sell-your-house"
+    ]
+  },
+  "story-catching-a-whale": {
+    "hint": "스턴트를 일곱 곳 모두 끝내고 웨이닝 샌즈의 선다운 비행장으로 가세요.",
+    "need": [
+      "story-audacity-stunts"
+    ]
+  },
+  "story-quit-your-job-sell-your-house": {
+    "hint": "두 주인공이 함께 있어야 시작할 수 있어요. 혼자라면 다른 주인공과 합류한 다음 표시로 이동하세요.",
+    "need": [
+      "story-trial-by-tire"
+    ]
+  },
+  "story-the-unknown-stuntman": {
+    "hint": "3장 베이사이드 아파트 로비의 포스터는 행사 장소를 알려 주는 단서예요. 공원에 바로 가도 시작할 수 있어요."
+  },
+  "story-trial-by-tire": {
+    "hint": "첫 공연을 도운 인물로 며칠 뒤 연락을 받으면 라 펄 주차 빌딩의 오다시티 기술자를 찾아가세요.",
+    "need": [
+      "story-the-unknown-stuntman"
+    ]
+  },
+  "story-deliver-packages-pilot-pete": {
+    "hint": "두 배달 경로를 모두 끝내고 게임에서 며칠이 지나면 피트가 레너드 카운티의 마지막 출발지를 문자로 보내요.",
+    "need": [
+      "story-petes-deliveries-avery-allen-co",
+      "story-petes-deliveries-southpoint-airfield"
+    ]
+  },
+  "story-petes-deliveries-avery-allen-co": {
+    "hint": "피트가 두 배달 경로를 동시에 보내요. 에이버리 앨런부터 하려면 켈리 카운티의 활주로로 가세요.",
+    "need": [
+      "story-the-last-mile-backseat-pilot"
+    ]
+  },
+  "story-petes-deliveries-southpoint-airfield": {
+    "hint": "피트의 연락을 받고 마리아나 카운티 비행장으로 가세요. 에이버리 앨런을 먼저 끝낼 필요는 없어요.",
+    "need": [
+      "story-the-last-mile-backseat-pilot"
+    ]
+  },
+  "story-the-last-mile-backseat-pilot": {
+    "hint": "기체를 돌려놓고 피트의 다음 연락을 기다리세요. 꾸러미를 받으면 배달지 일곱 곳이 한꺼번에 표시돼요.",
+    "need": [
+      "story-the-last-mile-passing-the-torch"
+    ]
+  },
+  "story-the-last-mile-passing-the-torch": {
+    "hint": "4장 「호캉스」 후 피트가 전화하면 제이슨으로 레너드 카운티의 선다운 비행장에 가세요.",
+    "need": [
+      "story-pool-day"
+    ]
+  },
+  "story-defeat-satan": {
+    "hint": "2장부터 혼자 밤에 포트 겔혼 북쪽으로 가세요. 차고가 닫혀 있으면 게임 속 자정 무렵 다시 찾아보세요."
+  },
+  "story-manhunt-hyde-island": {
+    "hint": "2장에 루먹스 카운티 북쪽의 하이드섬까지 갈 배를 준비하세요. 섬에서 시작하는 별도 이벤트예요."
+  },
+  "story-mushroom-trip": {
+    "hint": "1~2장에 시작한 사례가 있어요. 정확한 첫 개방 시점은 확인되지 않았어요."
+  },
+  "story-ufo-abduction": {
+    "hint": "2장부터 켈리 카운티를 늦은 밤 혼자 이동할 때 만날 수 있는 무작위 이벤트예요. 비상등이 켜진 빈 차를 찾으세요."
+  },
+  "story-by-invitation-only": {
+    "hint": "3장 카프리의 비컨 서클 정자에서 경찰과 마주치는 이벤트를 확인하세요. 체포 뒤 낯선 우리에서 깨어나면 의뢰가 시작된 거예요."
+  },
+  "story-no-paws-clause": {
+    "hint": "3장 이후 밤에 크로스타운의 미라마 드라이브로 가세요. 여우 탈을 쓴 인물에게 차를 태워 주겠다고 제안하면 시작해요."
+  }
+};

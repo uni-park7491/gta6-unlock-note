@@ -22,7 +22,7 @@ D.story = [
     "kind": "메인",
     "chapter": 1,
     "place": "슈리스 키스, 마리아나 카운티",
-    "giver": "칼",
+    "giver": "캘",
     "who": "제이슨",
     "x": 457.656,
     "y": 645.0,
@@ -52,7 +52,7 @@ D.story = [
     "kind": "메인",
     "chapter": 1,
     "place": "커세어 키, 마리아나 카운티",
-    "giver": "칼",
+    "giver": "캘",
     "who": "제이슨",
     "x": 465.531,
     "y": 660.625,
@@ -130,7 +130,21 @@ D.story = [
     "giver": "셜리",
     "who": "제이슨",
     "cat": "스토리",
-    "mission": "‘관광 사기’ 전에 셜리에게 럼을 건네면 집중력이 오르고 다음 심부름이 열린다."
+    "mission": "‘관광 사기’ 전에 셜리에게 럼을 건네면 집중력이 오르고 다음 심부름이 열린다.",
+    "pics": [
+      [
+        "럼을 받을 주류점",
+        "https://cdn.mos.cms.futurecdn.net/Q6RyYoNdLVM29bxqL6MThD.jpg"
+      ],
+      [
+        "가게 위치",
+        "https://cdn.mos.cms.futurecdn.net/4SfbvtBSdoecbQy6W7DWn3.jpg"
+      ],
+      [
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-random-event-075.webp"
+      ]
+    ]
   },
   {
     "id": "story-steal-the-scooter",
@@ -168,7 +182,7 @@ D.story = [
     "kind": "메인",
     "chapter": 1,
     "place": "키 렌토, 마리아나 카운티",
-    "giver": "칼",
+    "giver": "캘",
     "who": "제이슨",
     "x": 438.5,
     "y": 684.719,
@@ -198,17 +212,17 @@ D.story = [
     "kind": "선택",
     "chapter": 1,
     "place": "",
-    "giver": "칼",
+    "giver": "캘",
     "who": "제이슨",
     "cat": "스토리",
-    "mission": "갬빗 베이에서 2파운드를 넘는 스톱라이트 패럿피시를 낚아 칼에게 보내면 집중력이 오른다."
+    "mission": "갬빗 베이 표시 구역에서 스톱라이트 패럿피시를 낚아 캘에게 보낸다. 한 마리의 무게가 2파운드를 넘어야 집중력이 오른다."
   },
   {
     "id": "story-buy-flowers",
     "title": "꽃 구매하기",
     "en": "Buy Flowers",
     "num": 0,
-    "kind": "선택",
+    "kind": "놓칠 수 있음",
     "chapter": 1,
     "place": "",
     "giver": "루시아",
@@ -221,7 +235,7 @@ D.story = [
     "title": "루시아에게 목걸이 사주기",
     "en": "Buy Lucia a Necklace",
     "num": 0,
-    "kind": "선택",
+    "kind": "놓칠 수 있음",
     "chapter": 1,
     "place": "",
     "giver": "루시아",
@@ -234,7 +248,7 @@ D.story = [
     "title": "루시아의 옷 챙기기",
     "en": "Get Lucia's Clothes",
     "num": 0,
-    "kind": "선택",
+    "kind": "놓칠 수 있음",
     "chapter": 1,
     "place": "",
     "giver": "루시아",
@@ -260,7 +274,7 @@ D.story = [
     "title": "식료품 챙기기",
     "en": "Pick Up Groceries",
     "num": 0,
-    "kind": "선택",
+    "kind": "놓칠 수 있음",
     "chapter": 1,
     "place": "",
     "giver": "루시아",
@@ -348,7 +362,7 @@ D.story = [
     "giver": "브라이언 헤더, 도니",
     "who": "제이슨",
     "cat": "스토리",
-    "mission": "칼이 보낸 네 곳을 수색한 뒤 ‘맑은 하늘’ 전에 도니를 택하면 브라이언보다 680달러 더 받는다."
+    "mission": "네 구역의 꾸러미를 모두 모은다. 「맑은 하늘」 전에 도니에게 건네면 브라이언을 고를 때보다 680달러 더 받는다."
   },
   {
     "id": "story-save-for-the-future",
@@ -444,10 +458,10 @@ D.story = [
     "kind": "놓칠 수 있음",
     "chapter": 1,
     "place": "",
-    "giver": "칼",
+    "giver": "캘",
     "who": "제이슨",
     "cat": "스토리",
-    "mission": "‘수렁’에서 브라이언을 만나기 전 러스티 앵커에 들러 칼을 집에 데려다주면 주점 복장을 받는다."
+    "mission": "캘의 문자를 받으면 러스티 앵커에서 일을 마친 뒤 캘을 집에 데려다준다. 이후 문자를 확인하면 주점 복장을 받는다."
   },
   {
     "id": "story-don-gone",
@@ -477,7 +491,7 @@ D.story = [
     "x": 438.5,
     "y": 684.781,
     "cat": "스토리",
-    "mission": "캘과 낚시를 마치면 자유롭게 돌아다닐 수 있는 동안 남은 심부름을 끝내고 별도 슬롯에 저장한다."
+    "mission": "루시아의 전화를 받으면 키 렌토 집으로 돌아간다. 루시아와 함께 캘을 찾아가 낚시를 마치고 다음 임무로 넘어가기 전에 저축액을 확인한다."
   },
   {
     "id": "story-donnies-lost-drugs",
@@ -490,7 +504,7 @@ D.story = [
     "giver": "브라이언 헤더",
     "who": "제이슨",
     "cat": "스토리",
-    "mission": "앞선 늪지 수색과 달리 커세어 키 앞바다에 가라앉은 도니의 배가 목표다."
+    "mission": "커세어 키 앞바다의 분홍색 구역까지 배를 타고 가서 물속에 가라앉은 도니의 배를 찾는다."
   },
   {
     "id": "story-tourist-trap",
@@ -649,7 +663,7 @@ D.story = [
     "giver": "루시아",
     "who": "루시아",
     "cat": "스토리",
-    "mission": "루시아로 이전 장비를 보관함에서 찾아오면 새 물건을 살 필요가 없다."
+    "mission": "루시아로 보관함에 맡긴 기존 장비를 찾아오면 새로 사지 않아도 목표를 달성할 수 있다."
   },
   {
     "id": "story-new-look",
@@ -841,7 +855,7 @@ D.story = [
     "giver": "루시아",
     "who": "제이슨과 루시아",
     "cat": "스토리",
-    "mission": "포트 겔혼 압류장으로 가서 루시아의 차를 찾아 나온다."
+    "mission": "제이슨과 루시아를 전환할 수 있게 되면 포트 겔혼 압류장에 표시된 루시아의 차를 찾는다."
   },
   {
     "id": "story-afternoon-delight",
@@ -916,7 +930,33 @@ D.story = [
     "x": 497.156,
     "y": 473.375,
     "cat": "스토리",
-    "mission": "항구의 첫 컨테이너를 살피면 600달러가 나오고 임무를 마치면 두 주인공 모두 SCOOP 컨테이너용 절단 도구를 갖는다."
+    "mission": "항구의 첫 컨테이너를 살피면 600달러가 나오고 임무를 마치면 두 주인공 모두 SCOOP 컨테이너용 절단 도구를 갖는다.",
+    "pics": [
+      [
+        "임무 시작 지도",
+        "https://static.allthings.how/wp-content/uploads/2026/11/01-t95_map_meet_the_heders_card.webp"
+      ],
+      [
+        "호텔 로비",
+        "https://static.allthings.how/wp-content/uploads/2026/11/04-t95_effluvia_lobby_elevators_sign.webp"
+      ],
+      [
+        "옥상 테이블",
+        "https://static.allthings.how/wp-content/uploads/2026/11/06-t95_sit_prompt_brian_lori.webp"
+      ],
+      [
+        "부두",
+        "https://static.allthings.how/wp-content/uploads/2026/11/20-t96_focus_scoop_and_lift.webp"
+      ],
+      [
+        "리프트",
+        "https://static.allthings.how/wp-content/uploads/2026/11/32-t98_lift_raised_view.webp"
+      ],
+      [
+        "컨테이너 속 차량",
+        "https://static.allthings.how/wp-content/uploads/2026/11/42-t98_tempesta_break_out_container.webp"
+      ]
+    ]
   },
   {
     "id": "story-dubious-provenance",
@@ -961,7 +1001,7 @@ D.story = [
     "x": 486.594,
     "y": 467.625,
     "cat": "스토리",
-    "mission": "제이슨으로 라 펄의 분홍색 TR 표시에 가면 ‘딜러의 선택’에서 고른 답에 따라 타이론의 첫 인사가 달라진다."
+    "mission": "타이론의 아파트에서 문을 두드린 뒤 대화가 끝날 때까지 기다린다. 「딜러의 선택」에서 고른 답에 따라 첫인사가 달라진다."
   },
   {
     "id": "story-get-your-wheels",
@@ -1073,7 +1113,17 @@ D.story = [
     "giver": "야스마니",
     "who": "제이슨과 루시아",
     "cat": "스토리",
-    "mission": "보석 의뢰 세 건 중 한 건만 먼저 마치고 야스마니에게 보석을 건네면 잠긴 문을 여는 도구를 일찍 받는다."
+    "mission": "보석 의뢰 세 건 중 한 건만 먼저 마치고 야스마니에게 보석을 건네면 잠긴 문을 여는 도구를 일찍 받는다.",
+    "pics": [
+      [
+        "의뢰 중 잠긴 문",
+        "https://cdn.mos.cms.futurecdn.net/7uv273REHiZSFTgBmsev5S-1200-80.jpg"
+      ],
+      [
+        "임무 진행 장면",
+        "https://cdn.mos.cms.futurecdn.net/oQiEJEidwoH3scUjkcPF9S-1200-80.jpg"
+      ]
+    ]
   },
   {
     "id": "story-first-impressions",
@@ -1148,7 +1198,17 @@ D.story = [
     "x": 572.656,
     "y": 507.625,
     "cat": "스토리",
-    "mission": "조루쏘를 양호한 상태로 넘기면 1만 달러를 더 받고, 이후 키 클로너와 랜디의 차량 목록이 열린다."
+    "mission": "조루쏘를 양호한 상태로 넘기면 1만 달러를 더 받고, 이후 키 클로너와 랜디의 차량 목록이 열린다.",
+    "pics": [
+      [
+        "클로너 사용 장면",
+        "https://cdn.mos.cms.futurecdn.net/7JnFQhcXfKXxucJNKQt3hS.jpg"
+      ],
+      [
+        "의뢰 차량 옆",
+        "https://cdn.mos.cms.futurecdn.net/2xyMxoqYUvcuupSthFHDaZ.png"
+      ]
+    ]
   },
   {
     "id": "story-sinfrontera-national-bank",
@@ -1423,7 +1483,7 @@ D.story = [
     "giver": "에디",
     "who": "제이슨과 루시아",
     "cat": "스토리",
-    "mission": "파티에서 에디에게 게임 머니 5만 달러를 건네도 되팔 수 없는 NFT 그림만 남는다."
+    "mission": "파티에서 에디에게 5만 달러를 주면 되팔 수 없는 NFT 그림을 얻는다. 선택 결과를 비교하려면 돈을 건네기 전에 따로 저장한다."
   },
   {
     "id": "story-lawyer-up",
@@ -1518,7 +1578,7 @@ D.story = [
     "title": "불량 기사!",
     "en": "Bad Driver!",
     "num": 0,
-    "kind": "선택",
+    "kind": "놓칠 수 있음",
     "chapter": 4,
     "place": "",
     "giver": "안드레아",
@@ -1584,7 +1644,7 @@ D.story = [
     "x": 557.5,
     "y": 457.406,
     "cat": "스토리",
-    "mission": "캠핑카 추격이 끝나면 시스코를 체육관 뒤에 내려주고 차를 원래 자리에 주차해야 1,000달러를 받는다."
+    "mission": "개인 사물함에서 옷을 갈아입고 시스코의 차로 이동한다. 목적지에서 벤치에 앉아야 다음 장면이 시작된다. 마지막에는 체육관 뒤에 시스코를 내려 주고 차를 원래 자리에 돌려놓는다."
   },
   {
     "id": "story-dirty-work",
@@ -1949,7 +2009,7 @@ D.story = [
     "giver": "닥터 멀",
     "who": "제이슨과 루시아",
     "cat": "스토리",
-    "mission": "포스터를 스캔해 멀 박사를 만난 뒤 마지막 장치에 직접 들어가면 그 인물의 최대 기력이 오른다."
+    "mission": "프랭크 와플에서 멀 박사를 만나 하수처리장으로 간다. 마지막 장치에 직접 들어간 인물의 최대 기력이 오른다."
   },
   {
     "id": "story-help-kirk-find-mr-mangrove",
@@ -2014,7 +2074,7 @@ D.story = [
     "giver": "켄튼",
     "who": "제이슨",
     "cat": "스토리",
-    "mission": "잠수 지점 세 곳 이상을 끝내고 켄튼을 만난 뒤 이 의뢰까지 마치면 마지막 두 잠수 구역이 열린다."
+    "mission": "3장에 켄튼의 전화가 오면 제이슨으로 키 렌토 가게를 다시 찾는다. 의뢰를 마치면 마지막 두 잠수 구역이 열린다."
   },
   {
     "id": "story-retest-freddies-defenses",
@@ -2027,7 +2087,7 @@ D.story = [
     "giver": "프레디",
     "who": "제이슨과 루시아",
     "cat": "스토리",
-    "mission": "프레디의 연락을 받고 기지를 다시 방문해 시험을 끝내면 게임 날씨에 허리케인이 추가된다."
+    "mission": "프레디가 다시 오라고 연락하면 기지로 돌아가 두 번째 시험을 마친다. 1만 달러를 받고 이후 게임에서 허리케인이 발생할 수 있다."
   },
   {
     "id": "story-gellhorns-missing-tourists",
@@ -2040,7 +2100,7 @@ D.story = [
     "giver": "Alvan West",
     "who": "제이슨과 루시아",
     "cat": "스토리",
-    "mission": "스타렛 모텔 사무실 등에서 실종자 포스터를 찾아 조사하면 관광객들의 행방을 추적할 수 있다."
+    "mission": "휴대폰에 추가된 켈리 카운티 제보 전화로 연락한다. 모제스 정비소 맞은편 덩굴로 덮인 창고에 들어가 사물함 세 곳의 액자 사진을 각각 조사한다."
   },
   {
     "id": "story-missing-person",
@@ -2053,7 +2113,7 @@ D.story = [
     "giver": "Alvan West",
     "who": "제이슨과 루시아",
     "cat": "스토리",
-    "mission": "관광객 조사를 마친 뒤 모제스 가게 맞은편 폐창고의 전시실로 혼자 돌아가야 후속 장면이 이어진다."
+    "mission": "모제스 정비소 맞은편 창고 오른쪽 끝으로 돌아가 빨간 통 사이의 틈으로 들어간다. 처음 액자를 조사했던 전시실까지 이동한다."
   },
   {
     "id": "story-collect-moses-gift",
@@ -2105,7 +2165,7 @@ D.story = [
     "giver": "브렛 보겔",
     "who": "제이슨",
     "cat": "스토리",
-    "mission": "제이슨 혼자 브렛을 만나 첫 의뢰를 끝내면 500달러와 고유 장비를 받는다."
+    "mission": "제이슨 혼자 브렛을 만난다. 동물 도감에 사슴이 기록됐는지 확인한 뒤 첫 의뢰를 마치면 500달러와 고유 장비를 받는다."
   },
   {
     "id": "story-scarlet-sun",
@@ -2118,7 +2178,7 @@ D.story = [
     "giver": "스칼렛 선",
     "who": "제이슨과 루시아",
     "cat": "스토리",
-    "mission": "그레이슨에서 첫 오라 판독을 받은 뒤 며칠 후 결과 문자가 오면 스칼렛을 다시 찾아간다."
+    "mission": "결과 문자가 오면 제이슨이나 루시아 혼자 그레이슨 큰길에 있는 스칼렛에게 돌아간다. 두 번째 판독을 수락하고 의자에 앉는다."
   },
   {
     "id": "story-buddy",
@@ -2144,7 +2204,7 @@ D.story = [
     "giver": "카일",
     "who": "제이슨과 루시아",
     "cat": "스토리",
-    "mission": "스타렛 모텔 접수처 바깥 전단을 읽고 농장에 가서 카일의 첫 비행 의뢰를 마친다."
+    "mission": "맥키트릭 농장에서 카일의 비행 의뢰를 수락한다. 밭을 지난 뒤 활주로로 돌아와 착륙해야 첫 의뢰가 끝난다."
   },
   {
     "id": "story-collect-chemicals-for-kyle",
@@ -2170,7 +2230,29 @@ D.story = [
     "giver": "Jose Bermudez",
     "who": "제이슨과 루시아",
     "cat": "스토리",
-    "mission": "호세의 숙소에서 단서를 찾고 샤크투스섬 벙커 금고 속 사진을 뒤집으면 두 번째 시설 암호의 힌트가 보인다."
+    "mission": "호세의 숙소에서 단서를 찾고 샤크투스섬 벙커 금고 속 사진을 뒤집으면 두 번째 시설 암호의 힌트가 보인다.",
+    "pics": [
+      [
+        "기념관의 호세",
+        "https://cdn.mos.cms.futurecdn.net/QacAciqsbeRqZonEvyEXth-1280-80.png"
+      ],
+      [
+        "기념관 위치",
+        "https://cdn.mos.cms.futurecdn.net/vs6dvdyYCJc7rnZaQVMnrh-1280-80.png"
+      ],
+      [
+        "리틀 쿠바 숙소",
+        "https://cdn.mos.cms.futurecdn.net/Z7rVeqZSVB8mRKdz9oUcQf-1200-80.png"
+      ],
+      [
+        "조사할 책상",
+        "https://cdn.mos.cms.futurecdn.net/FgSVYKSRaj2epvCvuNs2Ff-1200-80.png"
+      ],
+      [
+        "벙커 입구",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-easter-egg-151.webp"
+      ]
+    ]
   },
   {
     "id": "story-project-rumba-brainwashing",
@@ -2196,7 +2278,7 @@ D.story = [
     "giver": "노아",
     "who": "제이슨과 루시아",
     "cat": "스토리",
-    "mission": "공항 남쪽 시위에서 노아를 만나 보호소 동물들을 촬영하고 침팬지 우리를 배까지 옮긴다."
+    "mission": "노아와 함께 보호소로 가서 동물 사진을 찍고 침팬지 우리를 배까지 옮긴다."
   },
   {
     "id": "story-dunks-robbery-tips",
@@ -2287,7 +2369,7 @@ D.story = [
     "giver": "로즈버드",
     "who": "제이슨과 루시아",
     "cat": "스토리",
-    "mission": "해양 수족관 시위에서 로즈버드를 만나 범고래 구조를 돕고 선물로 받은 크리스털을 확인한다."
+    "mission": "로즈버드가 연락하면 두 주인공 중 한 명만 수족관 남쪽 표시로 데려간다. 범고래 구조를 마치고 선물로 받은 크리스털을 확인한다."
   },
   {
     "id": "story-hometown-heroes",
@@ -2313,7 +2395,7 @@ D.story = [
     "giver": "빌리",
     "who": "제이슨과 루시아",
     "cat": "스토리",
-    "mission": "빌리의 쇼핑몰 의뢰는 두 주인공이 따로 있을 때 시작하며 완료 보수는 12,000달러다."
+    "mission": "빌리의 오토바이를 따라 쇼핑몰로 이동한다. 쇼핑몰에서 할 일을 마치고 빌리와 함께 나오면 1만 2천 달러를 받는다."
   },
   {
     "id": "story-the-impaler",
@@ -2339,7 +2421,7 @@ D.story = [
     "giver": "앤디",
     "who": "루시아",
     "cat": "스토리",
-    "mission": "루시아로 앤디를 만나 세 번의 배달을 마치면 셀레리카 가입 절차로 넘어간다."
+    "mission": "앤디의 새집에서 첫 배달을 맡는다. 1~3단계 배달을 모두 마치고 다시 전화가 오면 가입비를 보낼 수 있다."
   },
   {
     "id": "story-peach",
@@ -2404,7 +2486,7 @@ D.story = [
     "giver": "야고",
     "who": "제이슨",
     "cat": "스토리",
-    "mission": "제이슨으로 야고의 마지막 부탁을 들어준 뒤 현장을 떠나기 전에 야고의 엘레지를 확인한다."
+    "mission": "제이슨으로 마누엘을 찾고 가방을 넘기는 목표까지 완료한다. 현장을 떠나기 전에 야고의 엘레지를 확인한다."
   },
   {
     "id": "story-bumper-to-bumper",
@@ -2451,12 +2533,12 @@ D.story = [
     "en": "Tail the Security Van",
     "num": 0,
     "kind": "낯선 사람",
-    "chapter": 3,
-    "place": "",
+    "chapter": 4,
+    "place": "리틀 쿠바",
     "giver": "야스마니",
     "who": "제이슨과 루시아",
     "cat": "스토리",
-    "mission": "야스마니에게서 후속 정보를 사면 보안 밴을 따라가는 추가 임무를 시작할 수 있다."
+    "mission": "야스마니에게 10,000달러를 내고 추가 정보를 받는다. 보안 밴에 관한 새 의뢰가 뜨면 지도의 표시를 확인한다."
   },
   {
     "id": "story-yasmanis-atm-jobs",
@@ -2469,7 +2551,7 @@ D.story = [
     "giver": "야스마니",
     "who": "제이슨과 루시아",
     "cat": "스토리",
-    "mission": "야스마니에게 ATM 정보를 받았다면 게임 속 하루가 지나기 전에 표시된 곳을 확인한다."
+    "mission": "야스마니의 연락을 받은 뒤 지도에 표시된 세 곳을 확인한다. 이 정보는 게임 시간으로 하루만 유효하다."
   },
   {
     "id": "story-yasmanis-payday-loans-jobs",
@@ -2482,7 +2564,7 @@ D.story = [
     "giver": "야스마니",
     "who": "제이슨과 루시아",
     "cat": "스토리",
-    "mission": "야스마니의 대출점 의뢰는 정보를 받는 데 게임 머니 1,000달러가 든다."
+    "mission": "야스마니에게 1,000달러를 내면 그날의 대상 지점 두 곳이 지도에 표시된다."
   },
   {
     "id": "story-dodo-rise",
@@ -2532,9 +2614,9 @@ D.story = [
     "chapter": 3,
     "place": "",
     "giver": "타일러",
-    "who": "제이슨과 루시아",
+    "who": "루시아",
     "cat": "스토리",
-    "mission": "침팬지와 범고래 구조를 모두 끝낸 뒤 타일러의 문자를 기다린다."
+    "mission": "루시아로 왓슨 베이에 가서 타일러를 만난다. 시추장에 도착한 뒤 타일러와 함께 표시된 목표를 마치고 밖으로 나온다."
   },
   {
     "id": "story-audacity-stunts",
@@ -2547,7 +2629,7 @@ D.story = [
     "giver": "파파 오다시티",
     "who": "제이슨과 루시아",
     "cat": "스토리",
-    "mission": "처음 표시된 점프 다섯 곳을 성공하면 남은 두 곳이 지도에 추가된다."
+    "mission": "제공된 오토바이로 다섯 곳의 점프를 성공시킨다. 나중에 추가되는 두 곳까지 총 일곱 곳을 끝내야 다음 비행 의뢰가 열린다."
   },
   {
     "id": "story-catching-a-whale",
@@ -2560,7 +2642,7 @@ D.story = [
     "giver": "파파 오다시티",
     "who": "제이슨과 루시아",
     "cat": "스토리",
-    "mission": "현금 보상은 없지만 의뢰를 마치고 게임에서 하루쯤 지나면 출시 파티 초대가 온다."
+    "mission": "파파 오다시티를 태우고 골프장부터 해변까지 표시된 곳을 차례로 지난다. 비행 끝에 낙하산으로 요트에 착지하고 며칠 뒤 파티 초대 문자를 확인한다."
   },
   {
     "id": "story-quit-your-job-sell-your-house",
@@ -2599,7 +2681,7 @@ D.story = [
     "giver": "파파 오다시티",
     "who": "제이슨과 루시아",
     "cat": "스토리",
-    "mission": "베이사이드 아파트 로비의 공연 포스터를 읽으면 파파 오다시티의 스턴트 의뢰가 열린다."
+    "mission": "오션 비치 남쪽 공원에서 흰옷을 입은 스턴트맨에게 말을 건다. 공연을 도운 뒤 오다시티 기술자와 대화한다."
   },
   {
     "id": "story-trial-by-tire",
@@ -2612,7 +2694,7 @@ D.story = [
     "giver": "파파 오다시티",
     "who": "제이슨과 루시아",
     "cat": "스토리",
-    "mission": "라 펄 주차 빌딩에서 점수 배수를 50배까지 올리는 것이 코스 목표다."
+    "mission": "코스에서 점수 배수를 50배까지 올린 뒤 이어지는 시험과 마지막 점프까지 마친다."
   },
   {
     "id": "story-deliver-packages-pilot-pete",
@@ -2625,7 +2707,7 @@ D.story = [
     "giver": "파일럿 피트",
     "who": "제이슨",
     "cat": "스토리",
-    "mission": "네 번째 배달 뒤 수배가 생기는 구간까지 감안해 제한 시간 내 모든 배달을 마치면 2만 달러를 받는다."
+    "mission": "제이슨으로 게임 시간 오전 8시 전에 꾸러미 일곱 개를 모두 배달하면 2만 달러를 받는다."
   },
   {
     "id": "story-petes-deliveries-avery-allen-co",
@@ -2638,7 +2720,7 @@ D.story = [
     "giver": "파일럿 피트",
     "who": "제이슨",
     "cat": "스토리",
-    "mission": "제이슨으로 에이버리 앨런 경로 일곱 곳을 제시간에 돌면 2만 달러를 받을 수 있다."
+    "mission": "제이슨으로 물 위에서 꾸러미를 넘겨받은 뒤 게임 시간 오후 2시 전에 일곱 곳에 배달하면 2만 달러를 받는다."
   },
   {
     "id": "story-petes-deliveries-southpoint-airfield",
@@ -2651,7 +2733,7 @@ D.story = [
     "giver": "파일럿 피트",
     "who": "제이슨",
     "cat": "스토리",
-    "mission": "사우스포인트 비행장 경로는 에이버리 앨런보다 먼저 시작해도 되며 배달지는 일곱 곳이다."
+    "mission": "제이슨으로 비행장 근처에서 꾸러미를 받은 뒤 게임 시간 오후 8시 전에 일곱 곳에 배달하면 2만 달러를 받는다."
   },
   {
     "id": "story-the-last-mile-backseat-pilot",
@@ -2664,7 +2746,7 @@ D.story = [
     "giver": "파일럿 피트",
     "who": "제이슨",
     "cat": "스토리",
-    "mission": "게임 속 두 시간 안에 일곱 곳을 돌고 수상 비행기를 원래 격납고에 반납해야 감액을 피할 수 있다."
+    "mission": "게임 속 자정까지 일곱 곳을 원하는 순서대로 돈다. 마지막 배달 뒤 수상비행기를 격납고에 반납하지 않으면 보수에서 3,000달러가 빠진다."
   },
   {
     "id": "story-the-last-mile-passing-the-torch",
@@ -2677,7 +2759,7 @@ D.story = [
     "giver": "파일럿 피트",
     "who": "제이슨",
     "cat": "스토리",
-    "mission": "제이슨으로 피트의 전화를 받은 뒤 비행장으로 찾아가 기체를 되찾으면 후속 배달 의뢰가 열린다."
+    "mission": "격납고 뒷방을 확인한 뒤 피트의 비행기로 세 곳에 배달한다. 기체를 원래 격납고에 반납하면 후속 의뢰가 열린다."
   },
   {
     "id": "story-defeat-satan",
@@ -2690,7 +2772,7 @@ D.story = [
     "giver": "",
     "who": "제이슨과 루시아",
     "cat": "스토리",
-    "mission": "밤에 포트 겔혼 북쪽 차고의 붉은 불빛을 찾아 캠프 의식을 끝내면 최대 체력이 오른다."
+    "mission": "붉은 조명이 켜진 차고에서 두 사람과 대화한 뒤 캠프로 따라간다. 의식을 마치고 돌아오면 캠프 주변의 의상과 고유 아이템도 챙긴다."
   },
   {
     "id": "story-manhunt-hyde-island",
@@ -2716,7 +2798,7 @@ D.story = [
     "giver": "",
     "who": "제이슨과 루시아",
     "cat": "스토리",
-    "mission": "호숫가 주황색 컨테이너에서 시작한 미로를 포기하지 않고 탈출하면 최대 기력과 다리 타투가 열린다. 1장에서도 시작했다는 제보가 있다."
+    "mission": "호숫가의 열린 주황색 컨테이너에 들어가 탁자 위의 ‘???’를 조사한다. 미로 첫 구간 끝에서 오른쪽 분홍색 통로로 들어가 끝까지 탈출하면 최대 기력이 오르고 다리 타투가 열린다."
   },
   {
     "id": "story-ufo-abduction",
@@ -2729,7 +2811,37 @@ D.story = [
     "giver": "",
     "who": "제이슨과 루시아",
     "cat": "스토리",
-    "mission": "밤에 빈 차 주변의 옷을 따라갔다면 같은 인물로 잠들어 꿈속 암호를 기억해 두어야 연구소에 들어갈 수 있다."
+    "mission": "도로에 떨어진 옷을 따라가 첫 장면을 본 뒤 같은 인물로 며칠 동안 집에서 잠을 잔다. 꿈속에서 알아낸 네 자리 암호는 연구소에 들어갈 때 쓰도록 적어 둔다.",
+    "pics": [
+      [
+        "빈 차",
+        "https://cdn.mos.cms.futurecdn.net/9z6FDrPYa963N6LT59VgKa.jpg"
+      ],
+      [
+        "발견 예시 지도",
+        "https://cdn.mos.cms.futurecdn.net/65hKAqeNyvidbzQFQ6d4Ta.jpg"
+      ],
+      [
+        "숲길",
+        "https://cdn.mos.cms.futurecdn.net/kogNpHFBPg5KYceFpj2SPa.jpg"
+      ],
+      [
+        "꿈속 입구",
+        "https://cdn.mos.cms.futurecdn.net/BLULKWikmNhpFQPjBc3r5a.jpg"
+      ],
+      [
+        "알 사이",
+        "https://cdn.mos.cms.futurecdn.net/butUDZ4W8jj6YuGD9maoga.jpg"
+      ],
+      [
+        "지구본",
+        "https://cdn.mos.cms.futurecdn.net/sXThwCVs6z86Vz8iaxfmba.jpg"
+      ],
+      [
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-random-event-815.webp"
+      ]
+    ]
   },
   {
     "id": "story-by-invitation-only",

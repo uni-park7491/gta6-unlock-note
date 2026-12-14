@@ -17,7 +17,9 @@ D.rules = [
     "id": "g-ring",
     "min": 1,
     "max": 1,
-    "need": [],
+    "need": [
+      "story-day-release"
+    ],
     "before": "story-swamped",
     "condition": "1장에 캘의 문자가 오면 「수렁」에서 브라이언을 만나기 전에 러스티 앵커에 들르세요.",
     "tip": "「종을 울려라!」를 끝내고 캘을 집에 데려다준 뒤 문자를 확인하면 주점 티셔츠와 모자를 받아요."
@@ -58,7 +60,8 @@ D.rules = [
     "min": 1,
     "max": 5,
     "need": [
-      "story-feng-shui"
+      "story-feng-shui",
+      "story-catch-a-bigger-fish"
     ],
     "before": "",
     "condition": "1장 「풍수지리」를 마치면 제이슨에게 캘의 첫 낚시 도전 문자가 와요.",
@@ -79,7 +82,7 @@ D.rules = [
     "max": 5,
     "need": [],
     "before": "",
-    "condition": "1장부터 탈랄로코 호수 남동쪽에 있는 주황색 컨테이너에서 미로에 들어갈 수 있어요.",
+    "condition": "1~2장에 진입한 사례가 있어요. 탈랄로코 호수 남동쪽 주황색 컨테이너를 확인하세요.",
     "tip": "탁자 위의 물음표를 확인하세요. 두 사람의 기력을 모두 올리려면 각 인물로 한 번씩 미로를 통과하세요."
   },
   {
@@ -170,7 +173,9 @@ D.rules = [
     "id": "g-cut",
     "min": 3,
     "max": 5,
-    "need": [],
+    "need": [
+      "story-dealers-choice"
+    ],
     "before": "",
     "condition": "3장 「헤더 부부의 안부」에서 루시아가 부두 컨테이너를 수색할 때 절단기를 받아요.",
     "tip": "임무를 마치면 자유 탐색 중 두 인물 모두 노란 SCOOP 컨테이너를 열 수 있어요."
@@ -286,7 +291,9 @@ D.rules = [
     "id": "car-ultra-luxe-10",
     "min": 4,
     "max": 4,
-    "need": [],
+    "need": [
+      "story-ocean-beach"
+    ],
     "before": "",
     "condition": "4장에 Y 호텔에 머무는 동안 로비를 지나 정문으로 나올 때 무작위로 주차 부탁을 받을 수 있어요.",
     "tip": "용 문양 퓨리아가 보이지 않으면 다른 시간에 로비를 거쳐 다시 나와 보세요."
@@ -295,9 +302,11 @@ D.rules = [
     "id": "car-race-bikes-5",
     "min": 4,
     "max": 5,
-    "need": [],
+    "need": [
+      "story-photo-shoot"
+    ],
     "before": "",
-    "condition": "4장에서 드레콴의 스토리 의뢰를 모두 마치면 바이크를 받을 수 있는 추가 의뢰가 와요.",
+    "condition": "4장 「사진/촬영」이 끝난 뒤 드레콴의 연락을 기다리세요.",
     "tip": "Dre’Quan’s Gift가 뜨면 표시된 장소에서 SFB 1000을 받으세요."
   },
   {
