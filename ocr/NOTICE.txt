@@ -1,0 +1,25 @@
+브라우저 문자 인식 구성 파일
+
+Tesseract.js v7.0.0
+https://github.com/naptha/tesseract.js
+https://registry.npmjs.org/tesseract.js/-/tesseract.js-7.0.0.tgz
+배포본의 dist/worker.min.js 및 worker.min.js.LICENSE.txt를 그대로 사용합니다.
+Apache License 2.0 전문은 LICENSE-tesseractjs.txt에 있습니다.
+번들에 포함된 각 라이브러리의 별도 고지는 worker.min.js.LICENSE.txt에 있습니다.
+
+Tesseract.js Core v7.0.0
+https://github.com/naptha/tesseract.js-core
+https://registry.npmjs.org/tesseract.js-core/-/tesseract.js-core-7.0.0.tgz
+배포 파일 중 LSTM 전용 코어 세 종류를 사용합니다. 기기에 따라 한 종류만 불러옵니다.
+Apache License 2.0 전문은 LICENSE-core.txt에 있습니다.
+
+Tesseract OCR · tessdata_fast
+https://github.com/tesseract-ocr/tessdata_fast
+https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/main/kor.traineddata
+https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/main/eng.traineddata
+한국어와 영어 모델을 원본 그대로 사용합니다.
+Apache License 2.0 전문은 LICENSE-language.txt에 있습니다.
+
+위 주소는 출처입니다. 이미지 인식 시에는 이 폴더의 파일을 사용합니다.
+
+워커 배포본에 포함된 의존성 9종의 원본과 대조한 라이선스는 LICENSE-worker-dependencies.txt에 있습니다.
