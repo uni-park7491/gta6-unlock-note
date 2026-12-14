@@ -41,15 +41,15 @@ D.guides = [
     "pics": [
       [
         "차량",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-112.webp"
+        "https://cdn.mos.cms.futurecdn.net/x2KDmfbo3AjPLh3qD9eUmF-1920-80.jpg"
       ],
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-girlypop-16-5.jpg"
+        "차고",
+        "https://vicelegend.com/_next/image?url=%2Ffunde%2Fvanessas-growler-garage%2Fweiter-1.webp&w=3840&q=85"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-girlypop-16-2.jpg"
+        "외관",
+        "https://data.mappulse.gg/games/gta-6/vehicles/pfister-vanessas-growler.webp"
       ]
     ],
     "action": true
@@ -183,20 +183,24 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-lucias-magazine-styles-24.jpg"
+        "해금 모습",
+        "https://static.actugaming.net/media/2026/12/coiffure-lucia-gta-6-6.jpg"
+      ],
+      [
+        "잡지 위치",
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-lucia-gta-6-42.jpg"
+      ],
+      [
+        "진입 경로",
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-lucia-gta-6-41.jpg"
       ],
       [
         "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-lucias-magazine-styles-26.jpg"
-      ],
-      [
-        "해금 모습",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-lucias-magazine-styles-63.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-lucia-gta-6-45.jpg"
       ],
       [
         "지역 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-lucias-magazine-styles-27.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-lucia-gta-6-46.jpg"
       ]
     ],
     "action": true
@@ -232,6 +236,14 @@ D.guides = [
     "chapter": 3,
     "unknown": false,
     "pics": [
+      [
+        "차량",
+        "https://static.beebom.com/wp-content/uploads/2026/11/Progen-Black-Widow-Emerus-in-GTA-6.jpg?w=1000"
+      ],
+      [
+        "확대 지도",
+        "https://static.beebom.com/wp-content/uploads/2026/11/Progen-Black-Widow-Emerus-map-location-in-GTA-6.jpg?w=1000"
+      ],
       [
         "현장",
         "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-296.webp"
@@ -377,12 +389,20 @@ D.guides = [
     "chapter": 3,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta6-1010-mural-location-23.jpg"
+        "차량",
+        "https://cdn.mos.cms.futurecdn.net/wz4b3L3YnfCDT8mNfSEKEC-1920-80.jpg"
+      ],
+      [
+        "차고 입구",
+        "https://cdn.mos.cms.futurecdn.net/ffbJ2vcGqnXLjhKSyNdtUB.jpg"
       ],
       [
         "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta6-1010-mural-location-20.jpg"
+        "https://cdn.mos.cms.futurecdn.net/YiPmihjXKtTmtUUW4jWVaB.jpg"
+      ],
+      [
+        "게시물",
+        "https://cdn.mos.cms.futurecdn.net/vfqnVCZkTCbwc4KzZkebTC.jpg"
       ]
     ],
     "action": true
@@ -420,12 +440,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-msurhoom-easter-egg-3.jpg"
+        "입구와 지도",
+        "https://static.beebom.com/wp-content/uploads/2026/11/mushroom-trip-gta6-location.jpg?w=1024&quality=75"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-msurhoom-easter-egg-2.jpg"
+        "단서",
+        "https://static.beebom.com/wp-content/uploads/2026/11/trippy-mushroom-box-gta6.jpg?w=1024&quality=75"
       ]
     ],
     "action": true
@@ -470,20 +490,28 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-magazine-tattoos-42.jpg"
+        "제이슨",
+        "https://static.actugaming.net/media/2026/12/tatouage-magazine-jason-gta-6-1.jpg"
+      ],
+      [
+        "루시아",
+        "https://static.actugaming.net/media/2026/12/tatouage-magazine-lucia-gta-6-2.jpg"
+      ],
+      [
+        "잡지 위치",
+        "https://static.actugaming.net/media/2026/12/emplacement-style-tatouage-magazine-gta-6-74.jpg"
+      ],
+      [
+        "입구",
+        "https://static.actugaming.net/media/2026/12/emplacement-style-tatouage-magazine-gta-6-81.jpg"
       ],
       [
         "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-magazine-tattoos-44.jpg"
-      ],
-      [
-        "해금 모습",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-magazine-tattoos-56.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-tatouage-magazine-gta-6-82.jpg"
       ],
       [
         "지역 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-magazine-tattoos-45.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-tatouage-magazine-gta-6-79.jpg"
       ]
     ],
     "action": true
@@ -795,12 +823,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-fine-art-location-8-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/nagasaki-hung-carbon-rs.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-fine-art-location-8-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-031.webp"
       ]
     ],
     "action": true
@@ -1635,20 +1663,20 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-jasons-magazine-styles-02.jpg"
+        "해금 모습",
+        "https://static.actugaming.net/media/2026/12/barbe-jason-gta-6-4.jpg"
+      ],
+      [
+        "잡지 위치",
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-jason-gta-6-1.jpg"
       ],
       [
         "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-jasons-magazine-styles-04.jpg"
-      ],
-      [
-        "해금 모습",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-jasons-magazine-styles-56.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-jason-gta-6-3.jpg"
       ],
       [
         "지역 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-jasons-magazine-styles-03.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-jason-gta-6-4.jpg"
       ]
     ],
     "action": true
@@ -1684,20 +1712,20 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-jasons-magazine-styles-06.jpg"
+        "해금 모습",
+        "https://static.actugaming.net/media/2026/12/cheveux-jason-gta-6-4.jpg"
+      ],
+      [
+        "잡지 위치",
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-jason-gta-6-14.jpg"
       ],
       [
         "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-jasons-magazine-styles-08.jpg"
-      ],
-      [
-        "해금 모습",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-jasons-magazine-styles-49.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-jason-gta-6-16.jpg"
       ],
       [
         "지역 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-jasons-magazine-styles-07.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-jason-gta-6-17.jpg"
       ]
     ],
     "action": true
@@ -1733,20 +1761,20 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-jasons-magazine-styles-09.jpg"
+        "해금 모습",
+        "https://static.actugaming.net/media/2026/12/barbe-jason-gta-6-3.jpg"
+      ],
+      [
+        "잡지 위치",
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-jason-gta-6-5.jpg"
       ],
       [
         "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-jasons-magazine-styles-11.jpg"
-      ],
-      [
-        "해금 모습",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-jasons-magazine-styles-55.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-jason-gta-6-6.jpg"
       ],
       [
         "지역 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-jasons-magazine-styles-10.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-jason-gta-6-7.jpg"
       ]
     ],
     "action": true
@@ -1783,20 +1811,24 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-jasons-magazine-styles-13.jpg"
+        "해금 모습",
+        "https://static.actugaming.net/media/2026/12/barbe-jason-gta-6-5.jpg"
+      ],
+      [
+        "잡지 위치",
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-jason-gta-6-20.jpg"
+      ],
+      [
+        "진입 경로",
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-jason-gta-6-19.jpg"
       ],
       [
         "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-jasons-magazine-styles-15.jpg"
-      ],
-      [
-        "해금 모습",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-jasons-magazine-styles-57.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-jason-gta-6-23.jpg"
       ],
       [
         "지역 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-jasons-magazine-styles-14.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-jason-gta-6-24.jpg"
       ]
     ],
     "action": true
@@ -1833,20 +1865,24 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-jasons-magazine-styles-18.jpg"
+        "해금 모습",
+        "https://static.actugaming.net/media/2026/12/cheveux-jason-gta-6-3.jpg"
+      ],
+      [
+        "잡지 위치",
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-jason-gta-6-27.jpg"
+      ],
+      [
+        "진입 경로",
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-jason-gta-6-26.jpg"
       ],
       [
         "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-jasons-magazine-styles-16.jpg"
-      ],
-      [
-        "해금 모습",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-jasons-magazine-styles-48.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-jason-gta-6-29.jpg"
       ],
       [
         "지역 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-jasons-magazine-styles-17.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-jason-gta-6-30.jpg"
       ]
     ],
     "action": true
@@ -1883,20 +1919,20 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-jasons-magazine-styles-19.jpg"
+        "해금 모습",
+        "https://static.actugaming.net/media/2026/12/cheveux-jason-gta-6-2.jpg"
+      ],
+      [
+        "잡지 위치",
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-jason-gta-6-48.jpg"
       ],
       [
         "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-jasons-magazine-styles-20.jpg"
-      ],
-      [
-        "해금 모습",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-jasons-magazine-styles-47.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-jason-gta-6-50.jpg"
       ],
       [
         "지역 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-jasons-magazine-styles-21.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-jason-gta-6-51.jpg"
       ]
     ],
     "action": true
@@ -1932,20 +1968,24 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-jasons-magazine-styles-22.jpg"
+        "해금 모습",
+        "https://static.actugaming.net/media/2026/12/barbe-jason-gta-6-1.jpg"
+      ],
+      [
+        "잡지 위치",
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-jason-gta-6-37.jpg"
+      ],
+      [
+        "진입 경로",
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-jason-gta-6-36.jpg"
       ],
       [
         "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-jasons-magazine-styles-24.jpg"
-      ],
-      [
-        "해금 모습",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-jasons-magazine-styles-53.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-jason-gta-6-39.jpg"
       ],
       [
         "지역 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-jasons-magazine-styles-23.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-jason-gta-6-40.jpg"
       ]
     ],
     "action": true
@@ -1981,20 +2021,20 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-jasons-magazine-styles-25.jpg"
+        "해금 모습",
+        "https://static.actugaming.net/media/2026/12/cheveux-jason-gta-6-6.jpg"
+      ],
+      [
+        "잡지 위치",
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-jason-gta-6-31.jpg"
       ],
       [
         "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-jasons-magazine-styles-27.jpg"
-      ],
-      [
-        "해금 모습",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-jasons-magazine-styles-51.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-jason-gta-6-33.jpg"
       ],
       [
         "지역 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-jasons-magazine-styles-26.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-jason-gta-6-34.jpg"
       ]
     ],
     "action": true
@@ -2030,20 +2070,24 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-jasons-magazine-styles-28.jpg"
+        "해금 모습",
+        "https://static.actugaming.net/media/2026/12/barbe-jason-gta-6-6.jpg"
+      ],
+      [
+        "잡지 위치",
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-jason-gta-6-42.jpg"
+      ],
+      [
+        "진입 경로",
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-jason-gta-6-41.jpg"
       ],
       [
         "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-jasons-magazine-styles-30.jpg"
-      ],
-      [
-        "해금 모습",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-jasons-magazine-styles-58.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-jason-gta-6-45.jpg"
       ],
       [
         "지역 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-jasons-magazine-styles-31.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-jason-gta-6-46.jpg"
       ]
     ],
     "action": true
@@ -2080,20 +2124,20 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-jasons-magazine-styles-32.jpg"
+        "해금 모습",
+        "https://static.actugaming.net/media/2026/12/cheveux-jason-gta-6-1.jpg"
+      ],
+      [
+        "잡지 위치",
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-jason-gta-6-9.jpg"
       ],
       [
         "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-jasons-magazine-styles-34.jpg"
-      ],
-      [
-        "해금 모습",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-jasons-magazine-styles-46.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-jason-gta-6-12.jpg"
       ],
       [
         "지역 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-jasons-magazine-styles-35.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-jason-gta-6-13.jpg"
       ]
     ],
     "action": true
@@ -2130,20 +2174,24 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-jasons-magazine-styles-36.jpg"
+        "해금 모습",
+        "https://static.actugaming.net/media/2026/12/barbe-jason-gta-6-2.jpg"
+      ],
+      [
+        "잡지 위치",
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-jason-gta-6-54.jpg"
+      ],
+      [
+        "진입 경로",
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-jason-gta-6-53.jpg"
       ],
       [
         "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-jasons-magazine-styles-37.jpg"
-      ],
-      [
-        "해금 모습",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-jasons-magazine-styles-54.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-jason-gta-6-56.jpg"
       ],
       [
         "지역 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-jasons-magazine-styles-38.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-jason-gta-6-57.jpg"
       ]
     ],
     "action": true
@@ -2181,20 +2229,24 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-jasons-magazine-styles-39.jpg"
+        "해금 모습",
+        "https://static.actugaming.net/media/2026/12/cheveux-jason-gta-6-7.jpg"
+      ],
+      [
+        "잡지 위치",
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-jason-gta-6-60.jpg"
+      ],
+      [
+        "진입 경로",
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-jason-gta-6-58.jpg"
       ],
       [
         "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-jasons-magazine-styles-41.jpg"
-      ],
-      [
-        "해금 모습",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-jasons-magazine-styles-52.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-jason-gta-6-63.jpg"
       ],
       [
         "지역 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-jasons-magazine-styles-42.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-jason-gta-6-64.jpg"
       ]
     ],
     "action": true
@@ -2230,20 +2282,20 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-jasons-magazine-styles-43.jpg"
+        "해금 모습",
+        "https://static.actugaming.net/media/2026/12/cheveux-jason-gta-6-5.jpg"
+      ],
+      [
+        "잡지 위치",
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-jason-gta-6-65.jpg"
       ],
       [
         "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-jasons-magazine-styles-44.jpg"
-      ],
-      [
-        "해금 모습",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-jasons-magazine-styles-50.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-jason-gta-6-67.jpg"
       ],
       [
         "지역 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-jasons-magazine-styles-45.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-jason-gta-6-68.jpg"
       ]
     ],
     "action": true
@@ -2279,20 +2331,20 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-lucias-magazine-styles-02.jpg"
+        "해금 모습",
+        "https://static.actugaming.net/media/2026/12/maquillage-lucia-gta-6-8.jpg"
+      ],
+      [
+        "잡지 위치",
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-lucia-gta-6-11.jpg"
       ],
       [
         "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-lucias-magazine-styles-01.jpg"
-      ],
-      [
-        "해금 모습",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-lucias-magazine-styles-72.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-lucia-gta-6-14.jpg"
       ],
       [
         "지역 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-lucias-magazine-styles-04.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-lucia-gta-6-15.jpg"
       ]
     ],
     "action": true
@@ -2329,20 +2381,24 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-lucias-magazine-styles-05.jpg"
+        "해금 모습",
+        "https://static.actugaming.net/media/2026/12/maquillage-lucia-gta-6-5.jpg"
+      ],
+      [
+        "잡지 위치",
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-lucia-gta-6-17.jpg"
+      ],
+      [
+        "진입 경로",
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-lucia-gta-6-16.jpg"
       ],
       [
         "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-lucias-magazine-styles-06.jpg"
-      ],
-      [
-        "해금 모습",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-lucias-magazine-styles-69.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-lucia-gta-6-20.jpg"
       ],
       [
         "지역 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-lucias-magazine-styles-07.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-lucia-gta-6-21.jpg"
       ]
     ],
     "action": true
@@ -2378,20 +2434,20 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-lucias-magazine-styles-08.jpg"
+        "해금 모습",
+        "https://static.actugaming.net/media/2026/12/coiffure-lucia-gta-6-5.jpg"
+      ],
+      [
+        "잡지 위치",
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-lucia-gta-6-1.jpg"
       ],
       [
         "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-lucias-magazine-styles-10.jpg"
-      ],
-      [
-        "해금 모습",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-lucias-magazine-styles-62.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-lucia-gta-6-3.jpg"
       ],
       [
         "지역 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-lucias-magazine-styles-11.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-lucia-gta-6-4.jpg"
       ]
     ],
     "action": true
@@ -2427,20 +2483,24 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-lucias-magazine-styles-12.jpg"
+        "해금 모습",
+        "https://static.actugaming.net/media/2026/12/maquillage-lucia-gta-6-6.jpg"
+      ],
+      [
+        "잡지 위치",
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-lucia-gta-6-24.jpg"
+      ],
+      [
+        "진입 경로",
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-lucia-gta-6-23.jpg"
       ],
       [
         "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-lucias-magazine-styles-14.jpg"
-      ],
-      [
-        "해금 모습",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-lucias-magazine-styles-70.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-lucia-gta-6-27.jpg"
       ],
       [
         "지역 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-lucias-magazine-styles-15.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-lucia-gta-6-28.jpg"
       ]
     ],
     "action": true
@@ -2476,20 +2536,24 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-lucias-magazine-styles-19.jpg"
+        "해금 모습",
+        "https://static.actugaming.net/media/2026/12/coiffure-lucia-gta-6-1.jpg"
+      ],
+      [
+        "잡지 위치",
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-lucia-gta-6-30.jpg"
+      ],
+      [
+        "진입 경로",
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-lucia-gta-6-29.jpg"
       ],
       [
         "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-lucias-magazine-styles-17.jpg"
-      ],
-      [
-        "해금 모습",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-lucias-magazine-styles-58.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-lucia-gta-6-33.jpg"
       ],
       [
         "지역 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-lucias-magazine-styles-18.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-lucia-gta-6-34.jpg"
       ]
     ],
     "action": true
@@ -2526,20 +2590,24 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-lucias-magazine-styles-20.jpg"
+        "해금 모습",
+        "https://static.actugaming.net/media/2026/12/maquillage-lucia-gta-6-1.jpg"
+      ],
+      [
+        "잡지 위치",
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-lucia-gta-6-36.jpg"
+      ],
+      [
+        "진입 경로",
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-lucia-gta-6-35.jpg"
       ],
       [
         "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-lucias-magazine-styles-22.jpg"
-      ],
-      [
-        "해금 모습",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-lucias-magazine-styles-65.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-lucia-gta-6-39.jpg"
       ],
       [
         "지역 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-lucias-magazine-styles-23.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-lucia-gta-6-40.jpg"
       ]
     ],
     "action": true
@@ -2575,20 +2643,24 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-lucias-magazine-styles-28.jpg"
+        "해금 모습",
+        "https://static.actugaming.net/media/2026/12/coiffure-lucia-gta-6-3.jpg"
+      ],
+      [
+        "잡지 위치",
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-lucia-gta-6-56.jpg"
+      ],
+      [
+        "진입 경로",
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-lucia-gta-6-55.jpg"
       ],
       [
         "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-lucias-magazine-styles-30.jpg"
-      ],
-      [
-        "해금 모습",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-lucias-magazine-styles-60.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-lucia-gta-6-59.jpg"
       ],
       [
         "지역 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-lucias-magazine-styles-31.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-lucia-gta-6-60.jpg"
       ]
     ],
     "action": true
@@ -2625,20 +2697,24 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-lucias-magazine-styles-32.jpg"
+        "해금 모습",
+        "https://static.actugaming.net/media/2026/12/maquillage-lucia-gta-6-7.jpg"
+      ],
+      [
+        "잡지 위치",
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-lucia-gta-6-50.jpg"
+      ],
+      [
+        "진입 경로",
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-lucia-gta-6-49.jpg"
       ],
       [
         "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-lucias-magazine-styles-34.jpg"
-      ],
-      [
-        "해금 모습",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-lucias-magazine-styles-71.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-lucia-gta-6-53.jpg"
       ],
       [
         "지역 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-lucias-magazine-styles-35.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-lucia-gta-6-54.jpg"
       ]
     ],
     "action": true
@@ -2676,20 +2752,24 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-lucias-magazine-styles-36.jpg"
+        "해금 모습",
+        "https://static.actugaming.net/media/2026/12/coiffure-lucia-gta-6-2.jpg"
+      ],
+      [
+        "잡지 위치",
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-lucia-gta-6-79.jpg"
+      ],
+      [
+        "진입 경로",
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-lucia-gta-6-78.jpg"
       ],
       [
         "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-lucias-magazine-styles-37.jpg"
-      ],
-      [
-        "해금 모습",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-lucias-magazine-styles-59.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-lucia-gta-6-81.jpg"
       ],
       [
         "지역 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-lucias-magazine-styles-38.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-lucia-gta-6-82.jpg"
       ]
     ],
     "action": true
@@ -2726,20 +2806,24 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-lucias-magazine-styles-39.jpg"
+        "해금 모습",
+        "https://static.actugaming.net/media/2026/12/maquillage-lucia-gta-6-3.jpg"
+      ],
+      [
+        "잡지 위치",
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-lucia-gta-6-71.jpg"
+      ],
+      [
+        "진입 경로",
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-lucia-gta-6-70.jpg"
       ],
       [
         "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-lucias-magazine-styles-40.jpg"
-      ],
-      [
-        "해금 모습",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-lucias-magazine-styles-67.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-lucia-gta-6-73.jpg"
       ],
       [
         "지역 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-lucias-magazine-styles-41.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-lucia-gta-6-74.jpg"
       ]
     ],
     "action": true
@@ -2776,20 +2860,24 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-lucias-magazine-styles-45.jpg"
+        "해금 모습",
+        "https://static.actugaming.net/media/2026/12/coiffure-lucia-gta-6-4.jpg"
+      ],
+      [
+        "잡지 위치",
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-lucia-gta-6-64.jpg"
+      ],
+      [
+        "진입 경로",
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-lucia-gta-6-63.jpg"
       ],
       [
         "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-lucias-magazine-styles-43.jpg"
-      ],
-      [
-        "해금 모습",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-lucias-magazine-styles-61.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-lucia-gta-6-66.jpg"
       ],
       [
         "지역 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-lucias-magazine-styles-44.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-lucia-gta-6-67.jpg"
       ]
     ],
     "action": true
@@ -2825,20 +2913,20 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-lucias-magazine-styles-49.jpg"
+        "해금 모습",
+        "https://static.actugaming.net/media/2026/12/maquillage-lucia-gta-6-4.jpg"
+      ],
+      [
+        "잡지 위치",
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-lucia-gta-6-6.jpg"
       ],
       [
         "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-lucias-magazine-styles-48.jpg"
-      ],
-      [
-        "해금 모습",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-lucias-magazine-styles-68.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-lucia-gta-6-9.jpg"
       ],
       [
         "지역 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-lucias-magazine-styles-51.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-lucia-gta-6-10.jpg"
       ]
     ],
     "action": true
@@ -2875,20 +2963,20 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-lucias-magazine-styles-54.jpg"
+        "해금 모습",
+        "https://static.actugaming.net/media/2026/12/maquillage-lucia-gta-6-2.jpg"
+      ],
+      [
+        "잡지 위치",
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-lucia-gta-6-83.jpg"
       ],
       [
         "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-lucias-magazine-styles-52.jpg"
-      ],
-      [
-        "해금 모습",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-lucias-magazine-styles-66.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-lucia-gta-6-85.jpg"
       ],
       [
         "지역 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-lucias-magazine-styles-53.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-lucia-gta-6-86.jpg"
       ]
     ],
     "action": true
@@ -2924,20 +3012,20 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-lucias-magazine-styles-56.jpg"
+        "해금 모습",
+        "https://static.actugaming.net/media/2026/12/coiffure-lucia-gta-6-7.jpg"
+      ],
+      [
+        "잡지 위치",
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-lucia-gta-6-87.jpg"
       ],
       [
         "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-lucias-magazine-styles-57.jpg"
-      ],
-      [
-        "해금 모습",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-lucias-magazine-styles-64.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-lucia-gta-6-89.jpg"
       ],
       [
         "지역 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-lucias-magazine-styles-55.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-lucia-gta-6-90.jpg"
       ]
     ],
     "action": true
@@ -2973,20 +3061,24 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-magazine-tattoos-03.jpg"
+        "제이슨",
+        "https://static.actugaming.net/media/2026/12/tatouage-magazine-jason-gta-6-10.jpg"
+      ],
+      [
+        "루시아",
+        "https://static.actugaming.net/media/2026/12/tatouage-magazine-lucia-gta-6-10.jpg"
+      ],
+      [
+        "잡지 위치",
+        "https://static.actugaming.net/media/2026/12/emplacement-style-tatouage-magazine-gta-6-14.jpg"
       ],
       [
         "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-magazine-tattoos-02.jpg"
-      ],
-      [
-        "해금 모습",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-magazine-tattoos-81.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-tatouage-magazine-gta-6-15.jpg"
       ],
       [
         "지역 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-magazine-tattoos-01.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-tatouage-magazine-gta-6-16.jpg"
       ]
     ],
     "action": true
@@ -3022,20 +3114,24 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-magazine-tattoos-4.jpg"
+        "제이슨",
+        "https://static.actugaming.net/media/2026/12/tatouage-magazine-jason-gta-6-6.jpg"
+      ],
+      [
+        "루시아",
+        "https://static.actugaming.net/media/2026/12/tatouage-magazine-lucia-gta-6-18.jpg"
+      ],
+      [
+        "잡지 위치",
+        "https://static.actugaming.net/media/2026/12/emplacement-style-tatouage-magazine-gta-6-1.jpg"
       ],
       [
         "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-magazine-tattoos-6.jpg"
-      ],
-      [
-        "해금 모습",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-magazine-tattoos-59.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-tatouage-magazine-gta-6-2.jpg"
       ],
       [
         "지역 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-magazine-tattoos-5.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-tatouage-magazine-gta-6-3.jpg"
       ]
     ],
     "action": true
@@ -3071,20 +3167,28 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-magazine-tattoos-7.jpg"
+        "제이슨",
+        "https://static.actugaming.net/media/2026/12/tatouage-magazine-jason-gta-6-14.jpg"
+      ],
+      [
+        "루시아",
+        "https://static.actugaming.net/media/2026/12/tatouage-magazine-lucia-gta-6-17.jpg"
+      ],
+      [
+        "잡지 위치",
+        "https://static.actugaming.net/media/2026/12/emplacement-style-tatouage-magazine-gta-6-19.jpg"
+      ],
+      [
+        "진입 경로",
+        "https://static.actugaming.net/media/2026/12/emplacement-style-tatouage-magazine-gta-6-18.jpg"
       ],
       [
         "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-magazine-tattoos-9.jpg"
-      ],
-      [
-        "해금 모습",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-magazine-tattoos-87.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-tatouage-magazine-gta-6-22.jpg"
       ],
       [
         "지역 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-magazine-tattoos-10.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-tatouage-magazine-gta-6-23.jpg"
       ]
     ],
     "action": true
@@ -3120,20 +3224,24 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-magazine-tattoos-11.jpg"
+        "제이슨",
+        "https://static.actugaming.net/media/2026/12/tatouage-magazine-jason-gta-6-7.jpg"
+      ],
+      [
+        "루시아",
+        "https://static.actugaming.net/media/2026/12/tatouage-magazine-lucia-gta-6-8.jpg"
+      ],
+      [
+        "잡지 위치",
+        "https://static.actugaming.net/media/2026/12/emplacement-style-tatouage-magazine-gta-6-24.jpg"
       ],
       [
         "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-magazine-tattoos-12.jpg"
-      ],
-      [
-        "해금 모습",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-magazine-tattoos-79.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-tatouage-magazine-gta-6-26.jpg"
       ],
       [
         "지역 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-magazine-tattoos-13.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-tatouage-magazine-gta-6-27.jpg"
       ]
     ],
     "action": true
@@ -3169,20 +3277,24 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-magazine-tattoos-14.jpg"
+        "제이슨",
+        "https://static.actugaming.net/media/2026/12/tatouage-magazine-jason-gta-6-15.jpg"
+      ],
+      [
+        "루시아",
+        "https://static.actugaming.net/media/2026/12/tatouage-magazine-lucia-gta-6-15.jpg"
+      ],
+      [
+        "잡지 위치",
+        "https://static.actugaming.net/media/2026/12/emplacement-style-tatouage-magazine-gta-6-9.jpg"
       ],
       [
         "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-magazine-tattoos-16.jpg"
-      ],
-      [
-        "해금 모습",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-magazine-tattoos-69.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-tatouage-magazine-gta-6-12.jpg"
       ],
       [
         "지역 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-magazine-tattoos-17.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-tatouage-magazine-gta-6-13.jpg"
       ]
     ],
     "action": true
@@ -3218,20 +3330,24 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-magazine-tattoos-18.jpg"
+        "제이슨",
+        "https://static.actugaming.net/media/2026/12/tatouage-magazine-jason-gta-6-11.jpg"
+      ],
+      [
+        "루시아",
+        "https://static.actugaming.net/media/2026/12/tatouage-magazine-lucia-gta-6-7.jpg"
+      ],
+      [
+        "잡지 위치",
+        "https://static.actugaming.net/media/2026/12/emplacement-style-tatouage-magazine-gta-6-49.jpg"
       ],
       [
         "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-magazine-tattoos-19.jpg"
-      ],
-      [
-        "해금 모습",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-magazine-tattoos-66.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-tatouage-magazine-gta-6-51.jpg"
       ],
       [
         "지역 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-magazine-tattoos-20.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-tatouage-magazine-gta-6-52.jpg"
       ]
     ],
     "action": true
@@ -3267,20 +3383,24 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-magazine-tattoos-21.jpg"
+        "제이슨",
+        "https://static.actugaming.net/media/2026/12/tatouage-magazine-jason-gta-6-2.jpg"
+      ],
+      [
+        "루시아",
+        "https://static.actugaming.net/media/2026/12/tatouage-magazine-lucia-gta-6-3.jpg"
+      ],
+      [
+        "잡지 위치",
+        "https://static.actugaming.net/media/2026/12/emplacement-style-tatouage-magazine-gta-6-44.jpg"
       ],
       [
         "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-magazine-tattoos-23.jpg"
-      ],
-      [
-        "해금 모습",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-magazine-tattoos-57.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-tatouage-magazine-gta-6-47.jpg"
       ],
       [
         "지역 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-magazine-tattoos-24.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-tatouage-magazine-gta-6-48.jpg"
       ]
     ],
     "action": true
@@ -3316,20 +3436,24 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-magazine-tattoos-25.jpg"
+        "제이슨",
+        "https://static.actugaming.net/media/2026/12/tatouage-magazine-jason-gta-6-5.jpg"
+      ],
+      [
+        "루시아",
+        "https://static.actugaming.net/media/2026/12/tatouage-magazine-lucia-gta-6-6.jpg"
+      ],
+      [
+        "잡지 위치",
+        "https://static.actugaming.net/media/2026/12/emplacement-style-tatouage-magazine-gta-6-40.jpg"
       ],
       [
         "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-magazine-tattoos-26.jpg"
-      ],
-      [
-        "해금 모습",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-magazine-tattoos-76.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-tatouage-magazine-gta-6-42.jpg"
       ],
       [
         "지역 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-magazine-tattoos-27.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-tatouage-magazine-gta-6-43.jpg"
       ]
     ],
     "action": true
@@ -3365,20 +3489,24 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-magazine-tattoos-28.jpg"
+        "제이슨",
+        "https://static.actugaming.net/media/2026/12/tatouage-magazine-jason-gta-6-4.jpg"
+      ],
+      [
+        "루시아",
+        "https://static.actugaming.net/media/2026/12/tatouage-magazine-lucia-gta-6-1.jpg"
+      ],
+      [
+        "잡지 위치",
+        "https://static.actugaming.net/media/2026/12/emplacement-style-tatouage-magazine-gta-6-32.jpg"
       ],
       [
         "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-magazine-tattoos-29.jpg"
-      ],
-      [
-        "해금 모습",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-magazine-tattoos-60.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-tatouage-magazine-gta-6-34.jpg"
       ],
       [
         "지역 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-magazine-tattoos-30.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-tatouage-magazine-gta-6-35.jpg"
       ]
     ],
     "action": true
@@ -3414,20 +3542,24 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-magazine-tattoos-31.jpg"
+        "제이슨",
+        "https://static.actugaming.net/media/2026/12/tatouage-magazine-jason-gta-6-9.jpg"
+      ],
+      [
+        "루시아",
+        "https://static.actugaming.net/media/2026/12/tatouage-magazine-lucia-gta-6-9.jpg"
+      ],
+      [
+        "잡지 위치",
+        "https://static.actugaming.net/media/2026/12/emplacement-style-tatouage-magazine-gta-6-36.jpg"
       ],
       [
         "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-magazine-tattoos-32.jpg"
-      ],
-      [
-        "해금 모습",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-magazine-tattoos-80.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-tatouage-magazine-gta-6-38.jpg"
       ],
       [
         "지역 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-magazine-tattoos-33.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-tatouage-magazine-gta-6-39.jpg"
       ]
     ],
     "action": true
@@ -3463,20 +3595,24 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-magazine-tattoos-34.jpg"
+        "제이슨",
+        "https://static.actugaming.net/media/2026/12/tatouage-magazine-jason-gta-6-3.jpg"
+      ],
+      [
+        "루시아",
+        "https://static.actugaming.net/media/2026/12/tatouage-magazine-lucia-gta-6-4.jpg"
+      ],
+      [
+        "잡지 위치",
+        "https://static.actugaming.net/media/2026/12/emplacement-style-tatouage-magazine-gta-6-28.jpg"
       ],
       [
         "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-magazine-tattoos-35.jpg"
-      ],
-      [
-        "해금 모습",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-magazine-tattoos-58.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-tatouage-magazine-gta-6-30.jpg"
       ],
       [
         "지역 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-magazine-tattoos-36.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-tatouage-magazine-gta-6-31.jpg"
       ]
     ],
     "action": true
@@ -3512,20 +3648,24 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-magazine-tattoos-36-1.jpg"
+        "제이슨",
+        "https://static.actugaming.net/media/2026/12/tatouage-magazine-jason-gta-6-13.jpg"
+      ],
+      [
+        "루시아",
+        "https://static.actugaming.net/media/2026/12/tatouage-magazine-lucia-gta-6-13.jpg"
+      ],
+      [
+        "잡지 위치",
+        "https://static.actugaming.net/media/2026/12/emplacement-style-tatouage-magazine-gta-6-70.jpg"
       ],
       [
         "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-magazine-tattoos-37.jpg"
-      ],
-      [
-        "해금 모습",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-magazine-tattoos-83.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-tatouage-magazine-gta-6-72.jpg"
       ],
       [
         "지역 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-magazine-tattoos-38.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-tatouage-magazine-gta-6-73.jpg"
       ]
     ],
     "action": true
@@ -3561,20 +3701,28 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-magazine-tattoos-39.jpg"
+        "제이슨",
+        "https://static.actugaming.net/media/2026/12/tatouage-magazine-jason-gta-6-12.jpg"
+      ],
+      [
+        "루시아",
+        "https://static.actugaming.net/media/2026/12/tatouage-magazine-lucia-gta-6-11.jpg"
+      ],
+      [
+        "잡지 위치",
+        "https://static.actugaming.net/media/2026/12/emplacement-style-tatouage-magazine-gta-6-65.jpg"
+      ],
+      [
+        "진입 경로",
+        "https://static.actugaming.net/media/2026/12/emplacement-style-tatouage-magazine-gta-6-64.jpg"
       ],
       [
         "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-magazine-tattoos-40.jpg"
-      ],
-      [
-        "해금 모습",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-magazine-tattoos-89.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-tatouage-magazine-gta-6-67.jpg"
       ],
       [
         "지역 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-magazine-tattoos-41.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-tatouage-magazine-gta-6-68.jpg"
       ]
     ],
     "action": true
@@ -3611,20 +3759,24 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-magazine-tattoos-46.jpg"
+        "제이슨",
+        "https://static.actugaming.net/media/2026/12/tatouage-magazine-jason-gta-6-16.jpg"
+      ],
+      [
+        "루시아",
+        "https://static.actugaming.net/media/2026/12/tatouage-magazine-lucia-gta-6-14.jpg"
+      ],
+      [
+        "잡지 위치",
+        "https://static.actugaming.net/media/2026/12/emplacement-style-tatouage-magazine-gta-6-59.jpg"
       ],
       [
         "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-magazine-tattoos-47.jpg"
-      ],
-      [
-        "해금 모습",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-magazine-tattoos-84.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-tatouage-magazine-gta-6-61.jpg"
       ],
       [
         "지역 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-magazine-tattoos-48.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-tatouage-magazine-gta-6-62.jpg"
       ]
     ],
     "action": true
@@ -3660,20 +3812,28 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-magazine-tattoos-49.jpg"
+        "제이슨",
+        "https://static.actugaming.net/media/2026/12/tatouage-magazine-jason-gta-6-8.jpg"
+      ],
+      [
+        "루시아",
+        "https://static.actugaming.net/media/2026/12/tatouage-magazine-lucia-gta-6-12.jpg"
+      ],
+      [
+        "잡지 위치",
+        "https://static.actugaming.net/media/2026/12/emplacement-style-tatouage-magazine-gta-6-54.jpg"
+      ],
+      [
+        "진입 경로",
+        "https://static.actugaming.net/media/2026/12/emplacement-style-tatouage-magazine-gta-6-53.jpg"
       ],
       [
         "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-magazine-tattoos-51.jpg"
-      ],
-      [
-        "해금 모습",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-magazine-tattoos-63.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-tatouage-magazine-gta-6-57.jpg"
       ],
       [
         "지역 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-magazine-tattoos-52.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-tatouage-magazine-gta-6-58.jpg"
       ]
     ],
     "action": true
@@ -3710,20 +3870,24 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-magazine-tattoos-53.jpg"
+        "제이슨",
+        "https://static.actugaming.net/media/2026/12/tatouage-magazine-jason-gta-6-17.jpg"
+      ],
+      [
+        "루시아",
+        "https://static.actugaming.net/media/2026/12/tatouage-magazine-lucia-gta-6-16.jpg"
+      ],
+      [
+        "잡지 위치",
+        "https://static.actugaming.net/media/2026/12/emplacement-style-tatouage-magazine-gta-6-5.jpg"
       ],
       [
         "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-magazine-tattoos-54.jpg"
-      ],
-      [
-        "해금 모습",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-magazine-tattoos-86.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-tatouage-magazine-gta-6-7.jpg"
       ],
       [
         "지역 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-magazine-tattoos-55.jpg"
+        "https://static.actugaming.net/media/2026/12/emplacement-style-tatouage-magazine-gta-6-8.jpg"
       ]
     ],
     "action": true
@@ -4263,12 +4427,12 @@ D.guides = [
     "chapter": 4,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-ultra-luxe-10-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/piccia-dragon-gate-furia.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-ultra-luxe-10-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-215.webp"
       ]
     ],
     "action": true
@@ -4304,12 +4468,12 @@ D.guides = [
     "chapter": 1,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-287.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/imponte-blazin-phoenix.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-ripped-shredded-2-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-287.webp"
       ]
     ],
     "action": true
@@ -4345,12 +4509,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-collect-the-tempesta-4.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/pegassi-rauls-tempesta.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-collect-the-tempesta-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-245.webp"
       ]
     ],
     "action": true
@@ -4388,6 +4552,10 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/emperor-moses-sultan.webp"
+      ],
+      [
         "현장",
         "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-200.webp"
       ]
@@ -4424,12 +4592,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/standout-vehicle-034.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/karin-busted-cheater-rebel.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-leonida-man-6-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/standout-vehicle-034.webp"
       ]
     ],
     "action": true
@@ -4462,6 +4630,10 @@ D.guides = [
     "y": 276.7,
     "unknown": false,
     "pics": [
+      [
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/canis-nancys-crawler.webp"
+      ],
       [
         "현장",
         "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-006.webp"
@@ -4498,12 +4670,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-retro-16-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/invetero-spiderweb-coquette.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-retro-16-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-107.webp"
       ]
     ],
     "action": true
@@ -4537,12 +4709,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-294.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/declasse-applesauce-bobcat.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-retro-1-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-294.webp"
       ]
     ],
     "action": true
@@ -4575,12 +4747,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-028.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/classique-emancipator-stallion.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-ripped-shredded-8-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-028.webp"
       ]
     ],
     "action": true
@@ -4615,12 +4787,12 @@ D.guides = [
     "chapter": 3,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-scoop-container-110.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/nagasaki-smokescreen-carbon-rs.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-race-bikes-10-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-scoop-container-110.webp"
       ]
     ],
     "action": true
@@ -4654,12 +4826,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-292.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/annis-pixel-elegy.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-street-racer-12-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-292.webp"
       ]
     ],
     "action": true
@@ -4692,12 +4864,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-307.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/dinka-ahol-blista.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-fine-art-location-1-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-307.webp"
       ]
     ],
     "action": true
@@ -4730,12 +4902,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-027.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/bravado-devils-rope-gauntlet.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-ripped-shredded-7-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-027.webp"
       ]
     ],
     "action": true
@@ -4765,8 +4937,8 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-street-racer-16-2.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/annis-yagos-elegy.webp"
       ]
     ],
     "action": true
@@ -4795,7 +4967,12 @@ D.guides = [
       "Race Bikes"
     ],
     "unknown": false,
-    "pics": [],
+    "pics": [
+      [
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/maibatsu-highwayman-sanchez.webp"
+      ]
+    ],
     "action": true
   },
   {
@@ -4825,8 +5002,8 @@ D.guides = [
     "chapter": 4,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-drequans-gift-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/nagasaki-kds-sfb-1000.webp"
       ]
     ],
     "action": true
@@ -4853,7 +5030,12 @@ D.guides = [
       "All Terrain"
     ],
     "unknown": false,
-    "pics": [],
+    "pics": [
+      [
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/karin-brets-rebel.webp"
+      ]
+    ],
     "action": true
   },
   {
@@ -4879,7 +5061,12 @@ D.guides = [
     ],
     "unknown": false,
     "chapter": 3,
-    "pics": [],
+    "pics": [
+      [
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/maibatsu-cellerica-caddy.webp"
+      ]
+    ],
     "action": true
   },
   {
@@ -4910,12 +5097,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-197.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/buckingham-cellerica-shamal.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-ultra-luxe-5-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-197.webp"
       ]
     ],
     "action": true
@@ -4943,7 +5130,12 @@ D.guides = [
       "Leonida Man"
     ],
     "unknown": false,
-    "pics": [],
+    "pics": [
+      [
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/vapid-audacity-sandking.webp"
+      ]
+    ],
     "action": true
   },
   {
@@ -4969,7 +5161,12 @@ D.guides = [
       "Leonida Man"
     ],
     "unknown": false,
-    "pics": [],
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_audacitysanchez/hero-66b8ecae-render.webp"
+      ]
+    ],
     "action": true
   },
   {
@@ -5000,12 +5197,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-175.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/maibatsu-berserker-sanchez.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-leonida-man-2-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-175.webp"
       ]
     ],
     "action": true
@@ -5034,8 +5231,8 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-leonida-man-4-2.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/lapwing-black-dragon-mallard.webp"
       ]
     ],
     "action": true
@@ -5068,12 +5265,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-176.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/buckingham-black-dragon-maverick.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-leonida-man-5-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-176.webp"
       ]
     ],
     "action": true
@@ -5106,8 +5303,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/benefactor-freddies-dubsta.webp"
+      ],
+      [
         "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-retest-freddies-defenses-15.jpg"
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-165.webp"
       ]
     ],
     "action": true
@@ -5136,12 +5337,8 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-walkthrough-check-out-mckittrick-farm-3.jpg"
-      ],
-      [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-walkthrough-check-out-mckittrick-farm-2.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/lapwing-kyles-mallard.webp"
       ]
     ],
     "action": true
@@ -5175,12 +5372,12 @@ D.guides = [
     "chapter": 3,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-blinged-up-5-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/pfister-buttermilk-comet-retro.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-blinged-up-5-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-249.webp"
       ]
     ],
     "action": true
@@ -5213,12 +5410,12 @@ D.guides = [
     "chapter": 3,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-hot-rods-9-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/vapid-rocket-slamvan.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-hot-rods-9-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-282.webp"
       ]
     ],
     "action": true
@@ -5251,12 +5448,12 @@ D.guides = [
     "chapter": 3,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-pedal-power-6-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/tuff-millionaire-bmx.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-pedal-power-6-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-244.webp"
       ]
     ],
     "action": true
@@ -5287,12 +5484,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-164.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/maibatsu-celebration-caddy.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-leonida-man-7-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-164.webp"
       ]
     ],
     "action": true
@@ -5324,12 +5521,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-278.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/imponte-soaring-phoenix.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-ripped-shredded-12-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-278.webp"
       ]
     ],
     "action": true
@@ -5362,12 +5559,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-130.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/progen-seaspray-emerus.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-stock-car-6-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-130.webp"
       ]
     ],
     "action": true
@@ -5399,12 +5596,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-243.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/albany-narcos-cavalcade.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-clout-chaser-7-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-243.webp"
       ]
     ],
     "action": true
@@ -5437,12 +5634,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-blinged-up-3-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/ubermacht-booty-fcr-1000.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-blinged-up-3-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-269.webp"
       ]
     ],
     "action": true
@@ -5474,12 +5671,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-296.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/progen-black-widow-emerus.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-street-racer-2-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-296.webp"
       ]
     ],
     "action": true
@@ -5511,12 +5708,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-298.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/albany-cuban-hermes.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-throwback-2-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-298.webp"
       ]
     ],
     "action": true
@@ -5548,12 +5745,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-065.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/declasse-caliente-picador.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-hot-rods-5-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-065.webp"
       ]
     ],
     "action": true
@@ -5585,12 +5782,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-308.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/bravado-bullion-gauntlet.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-ripped-shredded-4-2-1.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-308.webp"
       ]
     ],
     "action": true
@@ -5622,12 +5819,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-195.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/maibatsu-memorial-sanchez.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-race-bikes-6-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-195.webp"
       ]
     ],
     "action": true
@@ -5658,12 +5855,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-pedal-power-5-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/del-perro-midsummer-erode.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-pedal-power-5-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-002.webp"
       ]
     ],
     "action": true
@@ -5701,6 +5898,10 @@ D.guides = [
     "chapter": 3,
     "pics": [
       [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_beastchino/hero-81a99e7f-render.webp"
+      ],
+      [
         "현장",
         "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-306.webp"
       ]
@@ -5737,6 +5938,10 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/dundreary-sals-chino.webp"
+      ],
+      [
         "현장",
         "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-203.webp"
       ]
@@ -5768,7 +5973,12 @@ D.guides = [
     ],
     "unknown": false,
     "chapter": 4,
-    "pics": [],
+    "pics": [
+      [
+        "차량",
+        "https://wastedguide.com/img/g/car-felipe-impaler.jpg"
+      ]
+    ],
     "action": true
   },
   {
@@ -5802,12 +6012,16 @@ D.guides = [
     "chapter": 3,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta6-1010-mural-location-12.jpg"
+        "벽화",
+        "https://cdn.mos.cms.futurecdn.net/9ZCtoJyZ6rRKJb8gKXjUZe.jpg"
+      ],
+      [
+        "진입 경로",
+        "https://cdn.mos.cms.futurecdn.net/CYGdWHkcEU3VuUUCRVzcXe.jpg"
       ],
       [
         "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta6-1010-mural-location-10.jpg"
+        "https://cdn.mos.cms.futurecdn.net/rwgZBEcbiUnNqnKBd4L4ee.jpg"
       ]
     ],
     "action": true
@@ -5843,12 +6057,16 @@ D.guides = [
     "chapter": 3,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta6-1010-mural-location-4.jpg"
+        "벽화",
+        "https://cdn.mos.cms.futurecdn.net/r5eVwkbgEvNMWLuzRmGfYC.jpg"
+      ],
+      [
+        "진입 경로",
+        "https://cdn.mos.cms.futurecdn.net/Sh6ivh7feRAkPcvNVQdXKC.jpg"
       ],
       [
         "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta6-1010-mural-location-2.jpg"
+        "https://cdn.mos.cms.futurecdn.net/m94zG9QNH8KpxTzFzCGiQC.jpg"
       ]
     ],
     "action": true
@@ -5884,12 +6102,16 @@ D.guides = [
     "chapter": 3,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta6-1010-mural-location-8.jpg"
+        "벽화",
+        "https://cdn.mos.cms.futurecdn.net/R2B36zfEmttfV7TpbMFaif.jpg"
+      ],
+      [
+        "진입 경로",
+        "https://cdn.mos.cms.futurecdn.net/p2cSnoFAvuQ7tdKp4uLZUf.jpg"
       ],
       [
         "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta6-1010-mural-location-6.jpg"
+        "https://cdn.mos.cms.futurecdn.net/uaRHFMfyngUDEg2v4oSHbf.jpg"
       ]
     ],
     "action": true
@@ -5925,12 +6147,16 @@ D.guides = [
     "chapter": 3,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta6-1010-mural-location-18.jpg"
+        "벽화",
+        "https://cdn.mos.cms.futurecdn.net/fujw8Uetv9Edu3hZ8WSFqX.jpg"
+      ],
+      [
+        "촬영 위치",
+        "https://cdn.mos.cms.futurecdn.net/VFP92WgzwPvcGCGt2fQtxX.jpg"
       ],
       [
         "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta6-1010-mural-location-17.jpg"
+        "https://cdn.mos.cms.futurecdn.net/idZVfDfrkibGNWAzNuBRuX.jpg"
       ]
     ],
     "action": true
@@ -5966,12 +6192,16 @@ D.guides = [
     "chapter": 3,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta6-1010-mural-location-15.jpg"
+        "벽화",
+        "https://cdn.mos.cms.futurecdn.net/EdRV2fvQ3kaKEJYpr97PzD.jpg"
+      ],
+      [
+        "촬영 위치",
+        "https://cdn.mos.cms.futurecdn.net/nz3E5EvBBJSs3xyvxVt3hJ.jpg"
       ],
       [
         "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta6-1010-mural-location-14.jpg"
+        "https://cdn.mos.cms.futurecdn.net/7ypdAvty8r6dcFBJCVGqkD.jpg"
       ]
     ],
     "action": true
@@ -6012,6 +6242,10 @@ D.guides = [
     "unknown": false,
     "chapter": 2,
     "pics": [
+      [
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/vapid-wymans-67-dominator-buggy.webp"
+      ],
       [
         "현장",
         "https://fbritoferreira.github.io/gta6/screenshots/garage-001.jpg"
@@ -6054,7 +6288,15 @@ D.guides = [
     "pics": [
       [
         "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-wyman-car-001.webp"
+        "https://static.actugaming.net/media/2026/11/gta-guide-wyman-suite-03.jpg"
+      ],
+      [
+        "확대 지도",
+        "https://static.actugaming.net/media/2026/11/gta-guide-wyman-suite-04.jpg"
+      ],
+      [
+        "복원 모습",
+        "https://data.mappulse.gg/games/gta-6/vehicles/sirius-axanthic-transgressor.webp"
       ]
     ],
     "action": true
@@ -6094,7 +6336,15 @@ D.guides = [
     "pics": [
       [
         "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-wyman-car-002.webp"
+        "https://static.actugaming.net/media/2026/11/gta-6-guide-wyman-4.jpg"
+      ],
+      [
+        "확대 지도",
+        "https://static.actugaming.net/media/2026/11/gta-6-guide-wyman-5.jpg"
+      ],
+      [
+        "복원 모습",
+        "https://data.mappulse.gg/games/gta-6/vehicles/sirius-axanthic-transgressor.webp"
       ]
     ],
     "action": true
@@ -6134,7 +6384,15 @@ D.guides = [
     "pics": [
       [
         "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-wyman-car-003.webp"
+        "https://static.actugaming.net/media/2026/11/gta-6-guide-wyman-6.jpg"
+      ],
+      [
+        "확대 지도",
+        "https://static.actugaming.net/media/2026/11/gta-6-guide-wyman-7.jpg"
+      ],
+      [
+        "복원 모습",
+        "https://data.mappulse.gg/games/gta-6/vehicles/sirius-axanthic-transgressor.webp"
       ]
     ],
     "action": true
@@ -6174,7 +6432,15 @@ D.guides = [
     "pics": [
       [
         "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-wyman-car-004.webp"
+        "https://static.actugaming.net/media/2026/11/gta-guide-wyman-suite-01.jpg"
+      ],
+      [
+        "확대 지도",
+        "https://static.actugaming.net/media/2026/11/gta-guide-wyman-suite-02.jpg"
+      ],
+      [
+        "복원 모습",
+        "https://data.mappulse.gg/games/gta-6/vehicles/vapid-survivor-riata.webp"
       ]
     ],
     "action": true
@@ -6214,7 +6480,15 @@ D.guides = [
     "pics": [
       [
         "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-wyman-car-005.webp"
+        "https://static.actugaming.net/media/2026/11/gta-6-guide-wyman-17.jpg"
+      ],
+      [
+        "확대 지도",
+        "https://static.actugaming.net/media/2026/11/gta-6-guide-wyman-18.jpg"
+      ],
+      [
+        "복원 모습",
+        "https://data.mappulse.gg/games/gta-6/vehicles/vapid-survivor-riata.webp"
       ]
     ],
     "action": true
@@ -6254,7 +6528,15 @@ D.guides = [
     "pics": [
       [
         "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-wyman-car-006.webp"
+        "https://static.actugaming.net/media/2026/11/gta-6-guide-wyman-19.jpg"
+      ],
+      [
+        "확대 지도",
+        "https://static.actugaming.net/media/2026/11/gta-6-guide-wyman-20.jpg"
+      ],
+      [
+        "복원 모습",
+        "https://data.mappulse.gg/games/gta-6/vehicles/vapid-survivor-riata.webp"
       ]
     ],
     "action": true
@@ -6294,7 +6576,15 @@ D.guides = [
     "pics": [
       [
         "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-wyman-car-007.webp"
+        "https://static.actugaming.net/media/2026/11/gta-6-guide-wyman-9.jpg"
+      ],
+      [
+        "확대 지도",
+        "https://static.actugaming.net/media/2026/11/gta-6-guide-wyman-10.jpg"
+      ],
+      [
+        "복원 모습",
+        "https://data.mappulse.gg/games/gta-6/vehicles/declasse-endurance-mamba-gt.webp"
       ]
     ],
     "action": true
@@ -6334,7 +6624,15 @@ D.guides = [
     "pics": [
       [
         "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-wyman-car-008.webp"
+        "https://static.actugaming.net/media/2026/11/gta-6-guide-wyman-11.jpg"
+      ],
+      [
+        "확대 지도",
+        "https://static.actugaming.net/media/2026/11/gta-6-guide-wyman-12.jpg"
+      ],
+      [
+        "복원 모습",
+        "https://data.mappulse.gg/games/gta-6/vehicles/declasse-endurance-mamba-gt.webp"
       ]
     ],
     "action": true
@@ -6374,7 +6672,15 @@ D.guides = [
     "pics": [
       [
         "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-wyman-car-009.webp"
+        "https://static.actugaming.net/media/2026/11/gta-6-guide-wyman-15.jpg"
+      ],
+      [
+        "확대 지도",
+        "https://static.actugaming.net/media/2026/11/gta-6-guide-wyman-16.jpg"
+      ],
+      [
+        "복원 모습",
+        "https://data.mappulse.gg/games/gta-6/vehicles/declasse-endurance-mamba-gt.webp"
       ]
     ],
     "action": true
@@ -6414,7 +6720,15 @@ D.guides = [
     "pics": [
       [
         "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-wyman-car-010.webp"
+        "https://static.actugaming.net/media/2026/11/gta-6-guide-wyman-13.jpg"
+      ],
+      [
+        "확대 지도",
+        "https://static.actugaming.net/media/2026/11/gta-6-guide-wyman-14.jpg"
+      ],
+      [
+        "복원 모습",
+        "https://data.mappulse.gg/games/gta-6/vehicles/declasse-endurance-mamba-gt.webp"
       ]
     ],
     "action": true
@@ -6453,8 +6767,20 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
+        "입구",
+        "https://static.actugaming.net/media/2026/11/gta-6-guide-wyman-22.jpg"
+      ],
+      [
         "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-wyman-car-011.webp"
+        "https://static.actugaming.net/media/2026/11/gta-6-guide-wyman-21.jpg"
+      ],
+      [
+        "확대 지도",
+        "https://static.actugaming.net/media/2026/11/gta-6-guide-wyman-23.jpg"
+      ],
+      [
+        "복원 모습",
+        "https://data.mappulse.gg/games/gta-6/vehicles/reynolds-revival-kit-car.webp"
       ]
     ],
     "action": true
@@ -6494,7 +6820,15 @@ D.guides = [
     "pics": [
       [
         "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-wyman-car-012.webp"
+        "https://static.actugaming.net/media/2026/11/gta-6-guide-wyman-24.jpg"
+      ],
+      [
+        "확대 지도",
+        "https://static.actugaming.net/media/2026/11/gta-6-guide-wyman-25.jpg"
+      ],
+      [
+        "복원 모습",
+        "https://data.mappulse.gg/games/gta-6/vehicles/reynolds-revival-kit-car.webp"
       ]
     ],
     "action": true
@@ -6537,8 +6871,20 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
+        "입구",
+        "https://static.actugaming.net/media/2026/11/gta-6-guide-wyman-26.jpg"
+      ],
+      [
         "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-wyman-car-013.webp"
+        "https://static.actugaming.net/media/2026/11/gta-6-guide-wyman-27.jpg"
+      ],
+      [
+        "확대 지도",
+        "https://static.actugaming.net/media/2026/11/gta-6-guide-wyman-28.jpg"
+      ],
+      [
+        "복원 모습",
+        "https://data.mappulse.gg/games/gta-6/vehicles/reynolds-revival-kit-car.webp"
       ]
     ],
     "action": true
@@ -6578,7 +6924,15 @@ D.guides = [
     "pics": [
       [
         "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-wyman-car-014.webp"
+        "https://static.actugaming.net/media/2026/11/gta-6-guide-wyman-29.jpg"
+      ],
+      [
+        "확대 지도",
+        "https://static.actugaming.net/media/2026/11/gta-6-guide-wyman-30.jpg"
+      ],
+      [
+        "복원 모습",
+        "https://data.mappulse.gg/games/gta-6/vehicles/reynolds-revival-kit-car.webp"
       ]
     ],
     "action": true
@@ -6618,7 +6972,15 @@ D.guides = [
     "pics": [
       [
         "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-wyman-car-015.webp"
+        "https://static.actugaming.net/media/2026/11/gta-6-guide-wyman-31.jpg"
+      ],
+      [
+        "확대 지도",
+        "https://static.actugaming.net/media/2026/11/gta-6-guide-wyman-32.jpg"
+      ],
+      [
+        "복원 모습",
+        "https://data.mappulse.gg/games/gta-6/vehicles/reynolds-revival-kit-car.webp"
       ]
     ],
     "action": true
@@ -6655,7 +7017,12 @@ D.guides = [
     "x": 324.878125,
     "y": 517.71875,
     "unknown": false,
-    "pics": [],
+    "pics": [
+      [
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/schyster-born-free-deviant.webp"
+      ]
+    ],
     "action": true
   },
   {
@@ -8552,6 +8919,10 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
+        "보상 차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/annis-pixel-elegy.webp"
+      ],
+      [
         "현장",
         "https://fbritoferreira.github.io/gta6/screenshots/gta6-scoop-container-082.webp"
       ]
@@ -8593,6 +8964,10 @@ D.guides = [
     "chapter": 3,
     "unknown": false,
     "pics": [
+      [
+        "보상 차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/declasse-caliente-picador.webp"
+      ],
       [
         "현장",
         "https://fbritoferreira.github.io/gta6/screenshots/gta6-scoop-container-012.webp"
@@ -8638,6 +9013,10 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
+        "보상 차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/western-obsidian-sovereign.webp"
+      ],
+      [
         "현장",
         "https://fbritoferreira.github.io/gta6/screenshots/gta6-scoop-container-020.webp"
       ]
@@ -8679,6 +9058,10 @@ D.guides = [
     "chapter": 3,
     "unknown": false,
     "pics": [
+      [
+        "보상 차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/nagasaki-smokescreen-carbon-rs.webp"
+      ],
       [
         "현장",
         "https://fbritoferreira.github.io/gta6/screenshots/gta6-scoop-container-110.webp"
@@ -8723,6 +9106,10 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
+        "보상 차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/albany-cuban-hermes.webp"
+      ],
+      [
         "현장",
         "https://fbritoferreira.github.io/gta6/screenshots/gta6-scoop-container-366.webp"
       ]
@@ -8764,6 +9151,10 @@ D.guides = [
     "chapter": 3,
     "unknown": false,
     "pics": [
+      [
+        "보상 차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/maibatsu-blue-drake-penumbra.webp"
+      ],
       [
         "현장",
         "https://fbritoferreira.github.io/gta6/screenshots/gta6-scoop-container-173.webp"
@@ -8813,8 +9204,20 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
+        "입구",
+        "https://static.actugaming.net/media/2026/11/gta-6-guide-wyman-26.jpg"
+      ],
+      [
         "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-scoop-container-005.webp"
+        "https://static.actugaming.net/media/2026/11/gta-6-guide-wyman-27.jpg"
+      ],
+      [
+        "확대 지도",
+        "https://static.actugaming.net/media/2026/11/gta-6-guide-wyman-28.jpg"
+      ],
+      [
+        "복원 모습",
+        "https://data.mappulse.gg/games/gta-6/vehicles/reynolds-revival-kit-car.webp"
       ]
     ],
     "action": true
@@ -8894,6 +9297,10 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
+        "보상 차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/invetero-oubliette-coquette.webp"
+      ],
+      [
         "현장",
         "https://fbritoferreira.github.io/gta6/screenshots/gta6-scoop-container-103.webp"
       ]
@@ -8933,6 +9340,10 @@ D.guides = [
     "chapter": 3,
     "unknown": false,
     "pics": [
+      [
+        "보상 차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/bf-muckspreader-bandito.webp"
+      ],
       [
         "현장",
         "https://fbritoferreira.github.io/gta6/screenshots/gta6-scoop-container-151.webp"
@@ -8974,6 +9385,10 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
+        "보상 차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/ubermacht-burning-cypher.webp"
+      ],
+      [
         "현장",
         "https://fbritoferreira.github.io/gta6/screenshots/gta6-scoop-container-114.webp"
       ]
@@ -9013,6 +9428,10 @@ D.guides = [
     "chapter": 3,
     "unknown": false,
     "pics": [
+      [
+        "보상 차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/bravado-bullion-gauntlet.webp"
+      ],
       [
         "현장",
         "https://fbritoferreira.github.io/gta6/screenshots/gta6-scoop-container-033.webp"
@@ -9055,6 +9474,10 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
+        "보상 차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/benefactor-lagoon-schafter.webp"
+      ],
+      [
         "현장",
         "https://fbritoferreira.github.io/gta6/screenshots/gta6-scoop-container-324.webp"
       ]
@@ -9094,6 +9517,10 @@ D.guides = [
     "chapter": 3,
     "unknown": false,
     "pics": [
+      [
+        "보상 차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/karin-monster-futo.webp"
+      ],
       [
         "현장",
         "https://fbritoferreira.github.io/gta6/screenshots/gta6-scoop-container-042.webp"
@@ -9136,6 +9563,10 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
+        "보상 차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/dinka-donk-verus.webp"
+      ],
+      [
         "현장",
         "https://fbritoferreira.github.io/gta6/screenshots/gta6-scoop-container-336.webp"
       ]
@@ -9176,6 +9607,10 @@ D.guides = [
     "chapter": 3,
     "unknown": false,
     "pics": [
+      [
+        "보상 차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/dinka-flipside-enduro.webp"
+      ],
       [
         "현장",
         "https://fbritoferreira.github.io/gta6/screenshots/gta6-scoop-container-185.webp"
@@ -9218,6 +9653,10 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
+        "보상 차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/nagasaki-chrome-street-blazer.webp"
+      ],
+      [
         "현장",
         "https://fbritoferreira.github.io/gta6/screenshots/gta6-scoop-container-057.webp"
       ]
@@ -9257,6 +9696,10 @@ D.guides = [
     "chapter": 3,
     "unknown": false,
     "pics": [
+      [
+        "보상 차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/maibatsu-royal-sanchez.webp"
+      ],
       [
         "현장",
         "https://fbritoferreira.github.io/gta6/screenshots/gta6-scoop-container-343.webp"
@@ -9300,6 +9743,10 @@ D.guides = [
     "chapter": 3,
     "unknown": false,
     "pics": [
+      [
+        "보상 차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/western-sandblasted-cliffhanger.webp"
+      ],
       [
         "현장",
         "https://fbritoferreira.github.io/gta6/screenshots/gta6-scoop-container-130.webp"
@@ -9798,6 +10245,10 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
+        "보상 차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_72cliffhanger/hero-ed2df888-render.webp"
+      ],
+      [
         "현장",
         "https://fbritoferreira.github.io/gta6/screenshots/gta6-scoop-container-136.webp"
       ]
@@ -10061,6 +10512,10 @@ D.guides = [
     "chapter": 3,
     "unknown": false,
     "pics": [
+      [
+        "보상 차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/vapid-murica-dominator.webp"
+      ],
       [
         "현장",
         "https://fbritoferreira.github.io/gta6/screenshots/gta6-scoop-container-332.webp"
@@ -13203,6 +13658,10 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/dinka-crushed-velvet-double-t.webp"
+      ],
+      [
         "현장",
         "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-208.webp"
       ]
@@ -13236,12 +13695,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-chopper-2-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/western-cultist-nightblade.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-chopper-2-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-251.webp"
       ]
     ],
     "action": false
@@ -13275,12 +13734,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-049.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/truffade-andrew-nodes-thrax.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-ultra-luxe-2-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-049.webp"
       ]
     ],
     "action": false
@@ -13314,12 +13773,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-ultra-luxe-3-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/buckingham-atlantic-volatus.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-ultra-luxe-3-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-266.webp"
       ]
     ],
     "action": false
@@ -13353,12 +13812,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-ultra-luxe-6-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/pegassi-dantes-vitello.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-ultra-luxe-6-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-248.webp"
       ]
     ],
     "action": false
@@ -13388,12 +13847,8 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-ultra-luxe-7-3.jpg"
-      ],
-      [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-ultra-luxe-7-2.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/buckingham-diamond-jubilee.webp"
       ]
     ],
     "action": false
@@ -13424,12 +13879,8 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-ultra-luxe-8-3.jpg"
-      ],
-      [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-ultra-luxe-8-2.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/grotti-dolce-vita-rsx.webp"
       ]
     ],
     "action": false
@@ -13463,12 +13914,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-265.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/buckingham-dragonfly-volatus.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-ultra-luxe-9-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-265.webp"
       ]
     ],
     "action": false
@@ -13501,12 +13952,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-ultra-luxe-11-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/benefactor-fatstaks-dubsta.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-ultra-luxe-11-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-250.webp"
       ]
     ],
     "action": false
@@ -13539,12 +13990,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-ultra-luxe-13-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/progen-honeycomb-emerus.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-ultra-luxe-13-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-235.webp"
       ]
     ],
     "action": false
@@ -13578,12 +14029,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-273.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/calder-mosaic-dibnah.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-ultra-luxe-14-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-273.webp"
       ]
     ],
     "action": false
@@ -13618,12 +14069,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-ultra-luxe-15-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/progen-purple-drank-emerus.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-ultra-luxe-15-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/standout-vehicle-051.webp"
       ]
     ],
     "action": false
@@ -13657,12 +14108,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-ultra-luxe-17-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/progen-royal-ruby-emerus.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-ultra-luxe-17-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/standout-vehicle-044.webp"
       ]
     ],
     "action": false
@@ -13696,12 +14147,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-race-bikes-1-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/principe-burnished-alvino.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-race-bikes-1-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-242.webp"
       ]
     ],
     "action": false
@@ -13735,12 +14186,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-race-bikes-3-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/principe-emilios-lectro.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-race-bikes-3-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-106.webp"
       ]
     ],
     "action": false
@@ -13771,8 +14222,8 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-race-bikes-7-2.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/maibatsu-pacific-manchez.webp"
       ]
     ],
     "action": false
@@ -13805,12 +14256,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/standout-vehicle-094.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/maibatsu-pharaoh-sanchez.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-race-bikes-8-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/standout-vehicle-094.webp"
       ]
     ],
     "action": false
@@ -13845,12 +14296,12 @@ D.guides = [
     "chapter": 3,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-race-bikes-9-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/maibatsu-royal-sanchez.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-race-bikes-9-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-vehicle-spawn-127.webp"
       ]
     ],
     "action": false
@@ -13884,12 +14335,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-030.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/lcc-monarch-avarus.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-chopper-1-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-030.webp"
       ]
     ],
     "action": false
@@ -13922,12 +14373,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-157.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/western-emerald-zombie-bobber.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-chopper-3-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-157.webp"
       ]
     ],
     "action": false
@@ -13960,12 +14411,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-180.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/lcc-final-chapter-avarus.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-chopper-4-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-180.webp"
       ]
     ],
     "action": false
@@ -13998,12 +14449,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-159.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/lcc-hellraiser-avarus.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-chopper-5-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-159.webp"
       ]
     ],
     "action": false
@@ -14037,12 +14488,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-chopper-6-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/lcc-midnight-sun-avarus.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-chopper-6-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-075.webp"
       ]
     ],
     "action": false
@@ -14076,12 +14527,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-033.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/western-searing-zombie-bobber.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-chopper-7-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-033.webp"
       ]
     ],
     "action": false
@@ -14115,12 +14566,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-street-racer-1-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/ubermacht-bareback-cypher.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-street-racer-1-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-232.webp"
       ]
     ],
     "action": false
@@ -14153,12 +14604,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-street-racer-3-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/ocelot-bloodless-jugular.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-street-racer-3-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-038.webp"
       ]
     ],
     "action": false
@@ -14191,12 +14642,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-street-racer-4-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/annis-chameleon-elegy.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-street-racer-4-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-231.webp"
       ]
     ],
     "action": false
@@ -14227,8 +14678,8 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-street-racer-5-2.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/annis-drifter-elegy.webp"
       ]
     ],
     "action": false
@@ -14261,12 +14712,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-street-racer-6-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/pfister-hornet-growler.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-street-racer-6-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-141.webp"
       ]
     ],
     "action": false
@@ -14298,12 +14749,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-street-racer-7-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/vapid-kinetic-dominator.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-street-racer-7-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-233.webp"
       ]
     ],
     "action": false
@@ -14338,12 +14789,12 @@ D.guides = [
     "chapter": 3,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-vehicle-spawn-143.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/benefactor-lagoon-schafter.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-street-racer-8-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-vehicle-spawn-143.webp"
       ]
     ],
     "action": false
@@ -14376,12 +14827,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-street-racer-9-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/pegassi-mojito-tempesta.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-street-racer-9-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-271.webp"
       ]
     ],
     "action": false
@@ -14411,12 +14862,8 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-street-racer-11-3.jpg"
-      ],
-      [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-street-racer-11-2.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/benefactor-nightlight-schafter.webp"
       ]
     ],
     "action": false
@@ -14448,12 +14895,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-088.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/declasse-twinstripe-vigero.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-street-racer-13-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-088.webp"
       ]
     ],
     "action": false
@@ -14487,12 +14934,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-street-racer-14-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/granforma-tsunami-zorrusso.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-street-racer-14-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-068.webp"
       ]
     ],
     "action": false
@@ -14526,12 +14973,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-street-racer-15-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/invetero-vice-vinyl-coquette.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-street-racer-15-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-144.webp"
       ]
     ],
     "action": false
@@ -14563,8 +15010,8 @@ D.guides = [
     "chapter": 3,
     "pics": [
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-stock-car-1-2.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/vapid-murica-dominator.webp"
       ]
     ],
     "action": false
@@ -14596,12 +15043,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-170.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/declasse-battler-picador.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-stock-car-2-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-170.webp"
       ]
     ],
     "action": false
@@ -14632,8 +15079,8 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-stock-car-3-2.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/maibatsu-blue-drake-penumbra.webp"
       ]
     ],
     "action": false
@@ -14667,12 +15114,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-204.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/vapid-darkling-dominator.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-stock-car-5-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-204.webp"
       ]
     ],
     "action": false
@@ -14704,12 +15151,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-290.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/grotti-status-rsx.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-stock-car-7-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-290.webp"
       ]
     ],
     "action": false
@@ -14742,12 +15189,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-all-terrain-1-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/bf-blood-moon-bandito.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-all-terrain-1-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-077.webp"
       ]
     ],
     "action": false
@@ -14783,12 +15230,12 @@ D.guides = [
     "chapter": 3,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-297.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/nagasaki-chrome-street-blazer.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-all-terrain-3-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-297.webp"
       ]
     ],
     "action": false
@@ -14821,12 +15268,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-all-terrain-4-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/vapid-cultivator-sandking.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-all-terrain-4-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-060.webp"
       ]
     ],
     "action": false
@@ -14859,12 +15306,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-155.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/western-dirt-rocket-zombie-bobber.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-all-terrain-5-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-155.webp"
       ]
     ],
     "action": false
@@ -14900,12 +15347,12 @@ D.guides = [
     "chapter": 3,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-303.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/dinka-flipside-enduro.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-all-terrain-6-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-303.webp"
       ]
     ],
     "action": false
@@ -14940,12 +15387,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-all-terrain-7-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/canis-black-moth-kamacho.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-all-terrain-7-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-071.webp"
       ]
     ],
     "action": false
@@ -14979,12 +15426,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-all-terrain-8-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/canis-gunrunner-kamacho.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-all-terrain-8-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/standout-vehicle-048.webp"
       ]
     ],
     "action": false
@@ -15017,12 +15464,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-all-terrain-9-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/declasse-mountain-yosemite.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-all-terrain-9-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-073.webp"
       ]
     ],
     "action": false
@@ -15058,12 +15505,12 @@ D.guides = [
     "chapter": 3,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-all-terrain-10-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/bf-muckspreader-bandito.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-all-terrain-10-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-309.webp"
       ]
     ],
     "action": false
@@ -15096,8 +15543,8 @@ D.guides = [
     "chapter": 3,
     "pics": [
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-all-terrain-12-2.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/western-sandblasted-cliffhanger.webp"
       ]
     ],
     "action": false
@@ -15130,12 +15577,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-019.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/bf-sludge-wraith-injection.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-all-terrain-13-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-019.webp"
       ]
     ],
     "action": false
@@ -15169,12 +15616,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-025.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/vapid-smuggler-caracara.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-all-terrain-14-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-025.webp"
       ]
     ],
     "action": false
@@ -15206,12 +15653,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-154.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/maibatsu-tactical-caddy.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-all-terrain-15-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-154.webp"
       ]
     ],
     "action": false
@@ -15245,12 +15692,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-all-terrain-16-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/principe-thicc-esskey.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-all-terrain-16-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-274.webp"
       ]
     ],
     "action": false
@@ -15284,12 +15731,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-304.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/calder-ambergris-torlan.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-blinged-up-1-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-304.webp"
       ]
     ],
     "action": false
@@ -15322,12 +15769,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-blinged-up-2-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/gallivanter-big-shot-baller-std.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-blinged-up-2-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-206.webp"
       ]
     ],
     "action": false
@@ -15361,12 +15808,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-blinged-up-6-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/benefactor-gilded-dubsta.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-blinged-up-6-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-128.webp"
       ]
     ],
     "action": false
@@ -15398,12 +15845,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-169.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/maibatsu-glamor-caddy.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-blinged-up-7-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-169.webp"
       ]
     ],
     "action": false
@@ -15436,12 +15883,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-022.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/pegassi-gold-rope-infernus.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-blinged-up-8-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-022.webp"
       ]
     ],
     "action": false
@@ -15471,12 +15918,8 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-blinged-up-9-4.jpg"
-      ],
-      [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-blinged-up-9-2.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/pegassi-gold-rush-tempesta.webp"
       ]
     ],
     "action": false
@@ -15509,12 +15952,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-129.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/buckingham-gold-scarab-windsor.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-blinged-up-10-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-129.webp"
       ]
     ],
     "action": false
@@ -15548,12 +15991,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-blinged-up-11-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/pegassi-lustrous-toros.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-blinged-up-11-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-140.webp"
       ]
     ],
     "action": false
@@ -15585,12 +16028,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-blinged-up-12-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/maibatsu-nugget-boomazoom.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-blinged-up-12-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-226.webp"
       ]
     ],
     "action": false
@@ -15621,8 +16064,8 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-blinged-up-13-2.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/gallivanter-pink-sunset-baller.webp"
       ]
     ],
     "action": false
@@ -15655,12 +16098,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-196.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/ascot-queen-bee-paragon.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-blinged-up-14-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-196.webp"
       ]
     ],
     "action": false
@@ -15694,12 +16137,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-blinged-up-15-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/benefactor-red-queen-dubsta.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-blinged-up-15-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-205.webp"
       ]
     ],
     "action": false
@@ -15732,12 +16175,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-hot-rods-1-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/lapwing-blazing-mallard.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-hot-rods-1-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-111.webp"
       ]
     ],
     "action": false
@@ -15771,12 +16214,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-hot-rods-2-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/western-blood-fever-sovereign.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-hot-rods-2-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-211.webp"
       ]
     ],
     "action": false
@@ -15809,12 +16252,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-hot-rods-3-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/vapid-brimstone-golfer.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-hot-rods-3-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/standout-vehicle-039.webp"
       ]
     ],
     "action": false
@@ -15847,12 +16290,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-161.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/declasse-broken-oak-bobcat.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-hot-rods-4-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-161.webp"
       ]
     ],
     "action": false
@@ -15885,12 +16328,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-hot-rods-6-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/western-oxygen-zombie-bobber.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-hot-rods-6-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-209.webp"
       ]
     ],
     "action": false
@@ -15922,12 +16365,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-hot-rods-8-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/vapid-red-hot-hustler.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-hot-rods-8-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-056.webp"
       ]
     ],
     "action": false
@@ -15956,12 +16399,8 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-hot-rods-10-3.jpg"
-      ],
-      [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-hot-rods-10-2.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/imponte-turbo-ruiner.webp"
       ]
     ],
     "action": false
@@ -15993,12 +16432,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-ripped-shredded-1-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/vapid-anarchist-dominator.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-ripped-shredded-1-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-216.webp"
       ]
     ],
     "action": false
@@ -16031,12 +16470,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-ripped-shredded-3-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/imponte-bloodbath-phoenix.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-ripped-shredded-3-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/standout-vehicle-062.webp"
       ]
     ],
     "action": false
@@ -16069,12 +16508,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-ripped-shredded-4-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/dundreary-cherry-bomb-chino.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-ripped-shredded-4-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-054.webp"
       ]
     ],
     "action": false
@@ -16105,12 +16544,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-ripped-shredded-6-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/vapid-citrus-ganado.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-ripped-shredded-6-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-257.webp"
       ]
     ],
     "action": false
@@ -16143,12 +16582,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-029.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/vapid-firebug-dominator.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-ripped-shredded-9-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-029.webp"
       ]
     ],
     "action": false
@@ -16181,12 +16620,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-001.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/declasse-marthas-vamos.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-ripped-shredded-10-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-001.webp"
       ]
     ],
     "action": false
@@ -16218,12 +16657,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/standout-vehicle-096.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/bravado-revenant-gauntlet.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-ripped-shredded-11-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/standout-vehicle-096.webp"
       ]
     ],
     "action": false
@@ -16256,12 +16695,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-retro-3-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/pfister-class-act-comet.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-retro-3-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/standout-vehicle-052.webp"
       ]
     ],
     "action": false
@@ -16293,12 +16732,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-003.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/vapid-gradys-slamvan.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-retro-5-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-003.webp"
       ]
     ],
     "action": false
@@ -16331,12 +16770,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/standout-vehicle-032.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/sirius-holdout-sungrazer.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-retro-6-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/standout-vehicle-032.webp"
       ]
     ],
     "action": false
@@ -16369,12 +16808,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-retro-8-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/western-magma-cliffhanger.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-retro-8-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-070.webp"
       ]
     ],
     "action": false
@@ -16407,12 +16846,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-162.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/bottcher-meteor-duster.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-retro-9-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-162.webp"
       ]
     ],
     "action": false
@@ -16448,12 +16887,12 @@ D.guides = [
     "chapter": 3,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-293.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/western-obsidian-sovereign.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-retro-10-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-293.webp"
       ]
     ],
     "action": false
@@ -16489,12 +16928,12 @@ D.guides = [
     "chapter": 3,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-288.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/invetero-oubliette-coquette.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-retro-11-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-288.webp"
       ]
     ],
     "action": false
@@ -16524,8 +16963,8 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-retro-12-2.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/western-peacock-sovereign.webp"
       ]
     ],
     "action": false
@@ -16558,12 +16997,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-199.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/lapwing-silver-bullet-mallard.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-retro-15-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-199.webp"
       ]
     ],
     "action": false
@@ -16595,12 +17034,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-retro-17-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/sirius-springtime-sungrazer.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-retro-17-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-253.webp"
       ]
     ],
     "action": false
@@ -16633,12 +17072,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-retro-18-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/lapwing-stolen-valor-300-h.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-retro-18-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-066.webp"
       ]
     ],
     "action": false
@@ -16671,12 +17110,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-clout-chaser-1-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/albany-booty-bang-cavalcade.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-clout-chaser-1-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-275.webp"
       ]
     ],
     "action": false
@@ -16709,12 +17148,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-clout-chaser-2-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/lapwing-booty-bang-nimbus.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-clout-chaser-2-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-255.webp"
       ]
     ],
     "action": false
@@ -16747,12 +17186,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-clout-chaser-3-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/bravado-copperheads-gauntlet.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-clout-chaser-3-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-026.webp"
       ]
     ],
     "action": false
@@ -16784,12 +17223,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-clout-chaser-4-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/benefactor-dwnplys-schutzen.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-clout-chaser-4-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-210.webp"
       ]
     ],
     "action": false
@@ -16822,12 +17261,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-clout-chaser-5-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/vapid-jackals-caracara.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-clout-chaser-5-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-264.webp"
       ]
     ],
     "action": false
@@ -16860,12 +17299,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-clout-chaser-6-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/maibatsu-jackals-sanchez.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-clout-chaser-6-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-168.webp"
       ]
     ],
     "action": false
@@ -16898,12 +17337,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-clout-chaser-8-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/lure-predator-rainbow-ripple-l20s.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-clout-chaser-8-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-081.webp"
       ]
     ],
     "action": false
@@ -16936,12 +17375,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-152.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/classique-apocalypse-stallion.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-demolition-derby-1-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-152.webp"
       ]
     ],
     "action": false
@@ -16971,8 +17410,8 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-demolition-derby-2-2.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/karin-cheshire-rebel.webp"
       ]
     ],
     "action": false
@@ -17005,12 +17444,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-178.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/willard-getaway-grouse.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-demolition-derby-3-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-178.webp"
       ]
     ],
     "action": false
@@ -17043,12 +17482,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-158.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/declasse-gravekeeper-walton.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-demolition-derby-4-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-158.webp"
       ]
     ],
     "action": false
@@ -17080,12 +17519,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-151.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/willard-thirsty-grouse.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-demolition-derby-5-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-151.webp"
       ]
     ],
     "action": false
@@ -17118,12 +17557,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-185.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/karin-trash-rebel.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-demolition-derby-6-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-185.webp"
       ]
     ],
     "action": false
@@ -17156,12 +17595,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-donks-1-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/declasse-blue-silk-walton.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-donks-1-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-227.webp"
       ]
     ],
     "action": false
@@ -17195,12 +17634,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-donks-2-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/buckingham-bourbon-windsor.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-donks-2-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/standout-vehicle-040.webp"
       ]
     ],
     "action": false
@@ -17234,12 +17673,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-donks-3-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/pegassi-charred-toros.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-donks-3-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/standout-vehicle-041.webp"
       ]
     ],
     "action": false
@@ -17271,12 +17710,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-donks-4-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/vapid-peppermint-stanier.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-donks-4-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-225.webp"
       ]
     ],
     "action": false
@@ -17310,12 +17749,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-donks-5-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/declasse-pink-gin-tulip.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-donks-5-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/standout-vehicle-045.webp"
       ]
     ],
     "action": false
@@ -17347,12 +17786,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-driveshaft-famous-1-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/osprey-driveshaft-journey.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-driveshaft-famous-1-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-280.webp"
       ]
     ],
     "action": false
@@ -17382,8 +17821,8 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-driveshaft-famous-2-2.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/vapid-driveshaft-marshall.webp"
       ]
     ],
     "action": false
@@ -17415,12 +17854,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-017.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/albany-driveshaft-devanity.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-driveshaft-famous-3-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-017.webp"
       ]
     ],
     "action": false
@@ -17450,12 +17889,8 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-driveshaft-famous-4-3.jpg"
-      ],
-      [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-driveshaft-famous-4-2.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/bravado-driveshaft-banshee.webp"
       ]
     ],
     "action": false
@@ -17488,12 +17923,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-237.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/western-driveshaft-sovereign.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-driveshaft-famous-5-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-237.webp"
       ]
     ],
     "action": false
@@ -17525,12 +17960,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-160.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/bravado-driveshaft-youga.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-driveshaft-famous-6-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-160.webp"
       ]
     ],
     "action": false
@@ -17562,12 +17997,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-156.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/bravado-driveshaft-gauntlet.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-driveshaft-famous-7-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-156.webp"
       ]
     ],
     "action": false
@@ -17599,12 +18034,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-driveshaft-famous-8-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/vapid-driveshaft-hustler.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-driveshaft-famous-8-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-121.webp"
       ]
     ],
     "action": false
@@ -17638,12 +18073,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-fine-art-3-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/calder-dot-matrix-dibnah.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-fine-art-3-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-219.webp"
       ]
     ],
     "action": false
@@ -17675,12 +18110,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-047.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/bravado-elven-queen-youga.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-fine-art-location-4-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-047.webp"
       ]
     ],
     "action": false
@@ -17712,12 +18147,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-239.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/bravado-acid-youga.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-fine-art-location-5-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-239.webp"
       ]
     ],
     "action": false
@@ -17749,12 +18184,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-fine-art-location-6-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/schyster-flower-child-woodland.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-fine-art-location-6-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/standout-vehicle-095.webp"
       ]
     ],
     "action": false
@@ -17787,12 +18222,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-014.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/declasse-flower-powered-rancher.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-fine-art-location-7-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-014.webp"
       ]
     ],
     "action": false
@@ -17824,12 +18259,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-310.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/bravado-interdimensional-youga.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-fine-art-location-9-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-310.webp"
       ]
     ],
     "action": false
@@ -17861,12 +18296,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-fine-art-10-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/bravado-king-of-swing-youga.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-fine-art-10-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-281.webp"
       ]
     ],
     "action": false
@@ -17899,12 +18334,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-fine-art-11-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/ubermacht-pop-art-cypher.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-fine-art-11-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-241.webp"
       ]
     ],
     "action": false
@@ -17937,12 +18372,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-fine-art-12-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/pegassi-splattered-vitello.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-fine-art-12-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-115.webp"
       ]
     ],
     "action": false
@@ -17973,12 +18408,8 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-fine-art-13-3.jpg"
-      ],
-      [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-fine-art-13-2.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/shitzu-street-art-squalo.webp"
       ]
     ],
     "action": false
@@ -18011,12 +18442,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-fine-art-14-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/declasse-tap-tap-walton.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-fine-art-14-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-214.webp"
       ]
     ],
     "action": false
@@ -18045,8 +18476,8 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-fine-art-location-15-2.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/bravado-third-eye-youga.webp"
       ]
     ],
     "action": false
@@ -18079,12 +18510,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-182.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/declasse-trippin-picador.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-fine-art-location-16-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-182.webp"
       ]
     ],
     "action": false
@@ -18117,12 +18548,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-fine-art-17-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/bravado-tropic-dawn-youga.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-fine-art-17-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/standout-vehicle-082.webp"
       ]
     ],
     "action": false
@@ -18156,12 +18587,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-girlypop-1-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/nagasaki-azalea-street-blazer.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-girlypop-1-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-279.webp"
       ]
     ],
     "action": false
@@ -18194,12 +18625,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-girlypop-2-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/declasse-beach-candy-bobcat.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-girlypop-2-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-061.webp"
       ]
     ],
     "action": false
@@ -18233,12 +18664,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-girlypop-3-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/pfister-bubblegum-growler.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-girlypop-3-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-230.webp"
       ]
     ],
     "action": false
@@ -18270,12 +18701,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-girlypop-5-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/buckingham-gilf-windsor.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-girlypop-5-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-289.webp"
       ]
     ],
     "action": false
@@ -18308,12 +18739,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-girlypop-7-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/pegassi-lipgloss-vitello.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-girlypop-7-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-236.webp"
       ]
     ],
     "action": false
@@ -18347,12 +18778,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-girlypop-8-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/calder-ocean-pearl-cb69.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-girlypop-8-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-270.webp"
       ]
     ],
     "action": false
@@ -18385,12 +18816,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-girlypop-9-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/maibatsu-party-girl-penumbra.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-girlypop-9-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-252.webp"
       ]
     ],
     "action": false
@@ -18421,12 +18852,8 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-girlypop-11-3.jpg"
-      ],
-      [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-girlypop-11-2.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/pfister-pink-licorice-astron.webp"
       ]
     ],
     "action": false
@@ -18459,12 +18886,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-girlypop-12-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/buckingham-princess-jubilee.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-girlypop-12-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-145.webp"
       ]
     ],
     "action": false
@@ -18496,12 +18923,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-girlypop-13-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/lapwing-pussycat-mammatus.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-girlypop-13-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-286.webp"
       ]
     ],
     "action": false
@@ -18533,12 +18960,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-girlypop-14-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/maibatsu-seashell-boomazoom.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-girlypop-14-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-247.webp"
       ]
     ],
     "action": false
@@ -18569,12 +18996,8 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-law-order-1-3.jpg"
-      ],
-      [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-law-order-1-2.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/bravado-alpha-bison.webp"
       ]
     ],
     "action": false
@@ -18607,12 +19030,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-law-order-2-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/lure-predator-cold-case-l35p.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-law-order-2-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-285.webp"
       ]
     ],
     "action": false
@@ -18645,12 +19068,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-law-order-3-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/invetero-enforcer-coquette.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-law-order-3-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/standout-vehicle-053.webp"
       ]
     ],
     "action": false
@@ -18683,12 +19106,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-law-order-5-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/pegassi-valiant-tempesta.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-law-order-5-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-042.webp"
       ]
     ],
     "action": false
@@ -18721,12 +19144,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-146.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/declasse-beer-nuts-yosemite.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-leonida-man-1-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-146.webp"
       ]
     ],
     "action": false
@@ -18756,12 +19179,8 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-leonida-man-3-3.jpg"
-      ],
-      [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-leonida-man-3-2.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/piccia-big-cat-furia.webp"
       ]
     ],
     "action": false
@@ -18793,12 +19212,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-191.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/maibatsu-donk-boomazoom.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-leonida-man-9-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-191.webp"
       ]
     ],
     "action": false
@@ -18830,12 +19249,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-189.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/maibatsu-donk-caddy.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-leonida-man-10-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-189.webp"
       ]
     ],
     "action": false
@@ -18869,8 +19288,8 @@ D.guides = [
     "chapter": 3,
     "pics": [
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-leonida-man-11-2.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/dinka-donk-verus.webp"
       ]
     ],
     "action": false
@@ -18902,12 +19321,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-leonida-man-12-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/dinka-diy-chavos.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-leonida-man-12-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-221.webp"
       ]
     ],
     "action": false
@@ -18936,12 +19355,8 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-leonida-man-13-3.jpg"
-      ],
-      [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-leonida-man-13-2.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/osprey-erotic-journey.webp"
       ]
     ],
     "action": false
@@ -18974,12 +19389,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-leonida-man-14-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/declasse-flamingo-bobcat.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-leonida-man-14-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-267.webp"
       ]
     ],
     "action": false
@@ -19012,12 +19427,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-011.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/vapid-finns-reclaimer.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-leonida-man-15-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-011.webp"
       ]
     ],
     "action": false
@@ -19049,12 +19464,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-leonida-man-16-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/declasse-ghosts-exposed-parkland.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-leonida-man-16-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/standout-vehicle-055.webp"
       ]
     ],
     "action": false
@@ -19086,12 +19501,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-187.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/maibatsu-lowrider-boomazoom.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-leonida-man-17-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-187.webp"
       ]
     ],
     "action": false
@@ -19123,12 +19538,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-192.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/maibatsu-lowrider-caddy.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-leonida-man-18-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-192.webp"
       ]
     ],
     "action": false
@@ -19163,12 +19578,12 @@ D.guides = [
     "chapter": 3,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-305.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/karin-monster-futo.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-leonida-man-19-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-305.webp"
       ]
     ],
     "action": false
@@ -19201,12 +19616,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-leonida-man-20-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/maibatsu-myways-manchez.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-leonida-man-20-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-007.webp"
       ]
     ],
     "action": false
@@ -19238,12 +19653,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-104.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/maibatsu-partytime-caddy.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-leonida-man-23-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-104.webp"
       ]
     ],
     "action": false
@@ -19275,12 +19690,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-150.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/willard-preachers-moocher.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-leonida-man-24-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-150.webp"
       ]
     ],
     "action": false
@@ -19312,12 +19727,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-166.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/maibatsu-punk-putter-caddy.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-leonida-man-25-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-166.webp"
       ]
     ],
     "action": false
@@ -19351,12 +19766,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-leonida-man-26-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/nagasaki-rudolph-tao.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-leonida-man-26-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/standout-vehicle-083.webp"
       ]
     ],
     "action": false
@@ -19386,12 +19801,8 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-leonida-man-27-3.jpg"
-      ],
-      [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-leonida-man-27-2.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/maibatsu-speedy-boomazoom.webp"
       ]
     ],
     "action": false
@@ -19423,12 +19834,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-015.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/declasse-truther-burrito.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-leonida-man-28-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-015.webp"
       ]
     ],
     "action": false
@@ -19460,12 +19871,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-leonida-man-29-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/seashark-westbound-azure.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-leonida-man-29-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-078.webp"
       ]
     ],
     "action": false
@@ -19497,12 +19908,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-122.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/maibatsu-yesteryear-boomazoom.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-leonida-man-30-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-122.webp"
       ]
     ],
     "action": false
@@ -19534,12 +19945,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-lowriders-2-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/declasse-seafoam-picador.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-lowriders-2-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-228.webp"
       ]
     ],
     "action": false
@@ -19568,12 +19979,8 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-lowriders-3-3.jpg"
-      ],
-      [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-lowriders-3-2.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/albany-sunrise-emperor.webp"
       ]
     ],
     "action": false
@@ -19607,12 +20014,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-lowriders-4-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/albany-teniente-manana.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-lowriders-4-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-076.webp"
       ]
     ],
     "action": false
@@ -19645,12 +20052,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-010.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/albany-verdant-buccaneer.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-lowriders-5-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-010.webp"
       ]
     ],
     "action": false
@@ -19681,8 +20088,8 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-mudder-1-2.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/mer-can-love-buggy-outlaw.webp"
       ]
     ],
     "action": false
@@ -19713,8 +20120,8 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-mudder-2-2.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/declasse-mud-crasher-rancher.webp"
       ]
     ],
     "action": false
@@ -19747,12 +20154,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-vehicle-spawn-168.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/maibatsu-sunset-sanchez.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-mudder-3-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-vehicle-spawn-168.webp"
       ]
     ],
     "action": false
@@ -19783,8 +20190,8 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-mudder-4-2.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/nagasaki-tormentor-street-blazer.webp"
       ]
     ],
     "action": false
@@ -19814,12 +20221,8 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-mudder-5-3.jpg"
-      ],
-      [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-mudder-5-2.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/vapid-venomous-marshall.webp"
       ]
     ],
     "action": false
@@ -19852,12 +20255,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-188.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/jobuilt-1776-phantom.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-patriot-1-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-188.webp"
       ]
     ],
     "action": false
@@ -19890,12 +20293,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-183.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/bravado-allegiance-dorado.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-patriot-2-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-183.webp"
       ]
     ],
     "action": false
@@ -19926,8 +20329,8 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-patriot-3-2.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/bf-beer-buggy-bandito.webp"
       ]
     ],
     "action": false
@@ -19960,12 +20363,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-020.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/vapid-beer-monster-marshall.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-patriot-4-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-020.webp"
       ]
     ],
     "action": false
@@ -19999,12 +20402,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-174.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/rugger-henshaw-rhode.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-patriot-5-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-174.webp"
       ]
     ],
     "action": false
@@ -20036,12 +20439,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-302.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/maibatsu-independence-boomazoom.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-patriot-6-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-302.webp"
       ]
     ],
     "action": false
@@ -20074,12 +20477,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-186.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/vapid-old-glory-caracara.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-patriot-7-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-186.webp"
       ]
     ],
     "action": false
@@ -20109,12 +20512,8 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-patriot-8-3.jpg"
-      ],
-      [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-patriot-8-2.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/seashark-revolutionary-azure.webp"
       ]
     ],
     "action": false
@@ -20146,12 +20545,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-193.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/maibatsu-sweet-land-caddy.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-patriot-9-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-193.webp"
       ]
     ],
     "action": false
@@ -20186,12 +20585,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-179.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/shitzu-shining-sea-squalo.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-patriot-10-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-179.webp"
       ]
     ],
     "action": false
@@ -20225,12 +20624,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-036.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/vapid-truth-justice-caracara.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-patriot-11-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-036.webp"
       ]
     ],
     "action": false
@@ -20262,12 +20661,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-139.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/del-perro-candyman-scorcher.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-pedal-power-1-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-139.webp"
       ]
     ],
     "action": false
@@ -20299,12 +20698,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/standout-vehicle-037.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/walter-ghost-cruiser.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-pedal-power-2-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/standout-vehicle-037.webp"
       ]
     ],
     "action": false
@@ -20337,12 +20736,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-190.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/del-perro-glacier-erode.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-pedal-power-3-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-190.webp"
       ]
     ],
     "action": false
@@ -20374,12 +20773,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-pedal-power-4-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/tuff-immortal-bmx.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-pedal-power-4-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-074.webp"
       ]
     ],
     "action": false
@@ -20413,12 +20812,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-218.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/airgator-big-game-airboat.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-swamp-style-1-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-218.webp"
       ]
     ],
     "action": false
@@ -20452,12 +20851,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-234.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/nagasaki-bogskimmer-sea-sparrow.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-swamp-style-2-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-234.webp"
       ]
     ],
     "action": false
@@ -20489,12 +20888,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-220.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/maibatsu-camo-caddy.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-swamp-style-3-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-220.webp"
       ]
     ],
     "action": false
@@ -20528,12 +20927,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-swamp-style-4-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/airgator-dr-sheehans-airboat.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-swamp-style-4-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-079.webp"
       ]
     ],
     "action": false
@@ -20566,12 +20965,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-swamp-style-5-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/bravado-gator-shack-bison.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-swamp-style-5-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-108.webp"
       ]
     ],
     "action": false
@@ -20605,12 +21004,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-213.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/airgator-kowaachobee-airboat.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-swamp-style-6-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-213.webp"
       ]
     ],
     "action": false
@@ -20644,12 +21043,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-043.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/airgator-naughty-boy-airboat.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-swamp-style-7-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-043.webp"
       ]
     ],
     "action": false
@@ -20681,12 +21080,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-163.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/maibatsu-spec-ops-boomazoom.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-swamp-style-8-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-163.webp"
       ]
     ],
     "action": false
@@ -20719,12 +21118,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-222.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/maibatsu-swampy-sals-caddy.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-swamp-style-9-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-222.webp"
       ]
     ],
     "action": false
@@ -20758,12 +21157,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-207.webp"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/airgator-will-o-the-wisp-airboat.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-swamp-style-10-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-207.webp"
       ]
     ],
     "action": false
@@ -20792,12 +21191,8 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-throwback-1-3.jpg"
-      ],
-      [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-throwback-1-2.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/declasse-bugstars-burrito.webp"
       ]
     ],
     "action": false
@@ -20830,12 +21225,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-throwback-3-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/buckingham-love-fist-shamal.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-throwback-3-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-256.webp"
       ]
     ],
     "action": false
@@ -20867,12 +21262,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-throwback-4-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/bravado-love-fist-youga.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-throwback-4-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-258.webp"
       ]
     ],
     "action": false
@@ -20902,12 +21297,8 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-topper-1-3.jpg"
-      ],
-      [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-topper-1-2.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/brute-cherry-popper-boxville.webp"
       ]
     ],
     "action": false
@@ -20939,12 +21330,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-topper-2-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/declasse-cousin-carlos-akane.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-topper-2-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-085.webp"
       ]
     ],
     "action": false
@@ -20977,12 +21368,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-topper-3-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/declasse-fruit-outlet-walton.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-topper-3-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-035.webp"
       ]
     ],
     "action": false
@@ -21015,12 +21406,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-topper-4-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/declasse-red-apple-orchard-rancher.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-topper-4-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-018.webp"
       ]
     ],
     "action": false
@@ -21052,12 +21443,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-topper-5-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/vapid-shrimp-and-save-shifter.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-topper-5-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-084.webp"
       ]
     ],
     "action": false
@@ -21089,12 +21480,12 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
-        "현장",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-topper-6-3.jpg"
+        "차량",
+        "https://data.mappulse.gg/games/gta-6/vehicles/vapid-smush-ganado.webp"
       ],
       [
-        "확대 지도",
-        "https://www.powerpyx.com/wp-content/uploads/gta-6-standout-topper-6-2.jpg"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-046.webp"
       ]
     ],
     "action": false

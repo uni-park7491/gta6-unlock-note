@@ -15,7 +15,21 @@ const ids = rows => {
 }
 const pins=ids(atlas.map(p=>p[0])), items=ids(guides.map(g=>g.id)), missions=ids(story.map(g=>g.id))
 ids([...items,...missions,...[...pins].map(id=>'map-'+id)])
-const photo=u=>{const url=new URL(u);assert(url.protocol==='https:'&&!url.username&&!url.password&&(!url.search||/^\?(?:MW|w)=\d{1,5}$/.test(url.search)),'사진 링크 확인 '+url.hostname)}
+const photo=u=>{
+ const url=new URL(u)
+ assert(url.protocol==='https:'&&!url.username&&!url.password&&!url.hash,'사진 주소 확인 '+url.hostname)
+ for(const [key,value] of url.searchParams){
+  const size=['w','q','MW','quality'].includes(key)&&/^[0-9]{1,5}$/.test(value)
+  const file=url.hostname==='vicelegend.com' && key==='url' && /^\/funde\/[a-z0-9-]+\/[a-z0-9-]+\.webp$/.test(value)
+  assert(size||file,'사진 옵션 확인 '+url.hostname)
+ }
+}
+for(const [id,u] of Object.entries(data('closeups'))){assert(pins.has(id),id);photo(u)}
+for(const [original,variants] of Object.entries(data('sizes'))){
+ photo(original)
+ assert(variants.length===2)
+ variants.forEach(photo)
+}
 for(const [id,,x,y,,,pic] of atlas){
  assert(Number.isFinite(x)&&Number.isFinite(y),id)
  assert(!pic||/^screenshots\/[a-z0-9_.-]+$/i.test(pic),id)

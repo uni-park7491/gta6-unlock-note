@@ -19,7 +19,7 @@ const areaNames=Object.fromEntries(D.districts.map(i=>[i.ko,i.name]))
 const trans=[[/pistol|nipper|revolver|1922|k17|kalinga|es18/i,'권총 리볼버'],[/rifle|laird|vf-g1|kz-59|w-22|sm-69|m306|carbine/i,'라이플 소총'],[/knife|machete|blade/i,'나이프 단검 칼 검 근접'],[/shotgun|comshot/i,'샷건 산탄총'],[/baseball bat/i,'야구 방망이'],[/parachute/i,'낙하산'],[/scuba/i,'잠수 스쿠버 장비'],[/tattoo/i,'타투 잡지'],[/key lento/i,'키 렌토'],[/bunker/i,'벙커'],[/motel/i,'모텔'],[/station/i,'역'],[/helicopter|helipad/i,'헬기'],[/lighthouse/i,'등대'],[/boat/i,'보트'],[/dirt bike|bike|motorcycle|sanchez|bati |carbon rs|hakuchou|nightblade/i,'오토바이'],[/tiger/i,'호랑이'],[/shark/i,'상어'],[/garage/i,'차고'],[/gas station/i,'주유소'],[/watch/i,'시계'],[/barber|salon|haircut/i,'헤어 미용실'],[/cash/i,'현금'],[/gold/i,'금'],[/ghost/i,'유령'],[/alien|ufo/i,'외계인'],[/wreck/i,'잔해 난파선'],[/police/i,'경찰'],[/mushroom/i,'버섯'],[/alligator/i,'악어'],[/satan/i,'사탄'],[/pirate/i,'해적'],[/hotel/i,'호텔'],[/chopper|airfield|plane/i,'항공기 비행기'],[/water/i,'물 수중'],[/dock|pier/i,'부두'],[/snake/i,'뱀'],[/beach/i,'해변'],[/shelter/i,'은신처'],[/rooftop|roof/i,'옥상'],[/bridge/i,'다리'],[/island/i,'섬']]
 const atlas=D.atlas.map(([id,key,x,y,en,region,src,type,edition])=>{
  const title=D.groups[key],tags=[moreNames[key]||'',areaNames[region]||'',...trans.filter(a=>a[0].test(en+' '+type)).map(a=>a[1])]
- return {id:'map-'+id,mid:id,atlas:true,key,type,x,y,region,en,title,cat:mapCat(key),tags,edition,pics:src?[['지점 사진',webBase+src]]:[]}
+ return {id:'map-'+id,mid:id,atlas:true,key,type,x,y,region,en,title,cat:mapCat(key),tags,edition,pics:[...(D.closeups?.[id]?[['상세 사진',D.closeups[id]]]:[]),...(src?[['지점 사진',webBase+src]]:[])]}
 })
 const point=Object.fromEntries(atlas.map(i=>[i.mid,i])),byMid={}
 const guide=D.guides,story=D.story,all=[...guide,...story,...atlas],index=new Map(all.map(i=>[i.id,i]))
@@ -136,8 +136,9 @@ function filters(){
 function mark(g){const yes=state.book.has(g.id);return btn('book:'+g.id,I('Bookmark',19),'mark '+(yes?'is':''),yes?'저장 해제':'보관함에 저장','aria-pressed="'+yes+'"')}
 function fallback(){this.hidden=true;this.parentNode.classList.add('broken')}
 function picFor(g){
+ if(['car-girlypop-16','car-ultra-luxe-1'].includes(g.id))return rewardPhotos(g).find(p=>p.url.includes('data.mappulse.gg'))?.url||g.pics[0][1]
  if(!g.pics?.length)return rewardPhotos(g).find(p=>!p.external)?.url||''
- if(g.cat==='헤어·잡지')return g.pics.find(p=>p[0]==='해금 모습')?.[1]||g.pics[0][1]
+ if(g.cat==='헤어·잡지')return g.pics[0][1]
  return g.pics[0][1]
 }
 function record(g){
@@ -154,7 +155,7 @@ function record(g){
   let tx=Math.floor(g.x/64),ty=Math.floor(g.y/64)
   if(D.tiles['night/2,'+ty+','+tx])mini='<div class="minimap" data-tile="'+ty+','+tx+'" style="--x:'+((g.x%64)*7.5)+'px;--y:'+((g.y%64)*7.5)+'px"></div><span class="flag">지도</span>'
  }
- let thumb=isStory(g)?'<div class="chno">'+(has?I('CircleCheck',22):g.num?String(g.num).padStart(2,'0'):I('BookOpen'))+'</div>':'<div class="thumb">'+(mini||I(icon(g),29))+(img?'<img alt="" loading="lazy" decoding="async" src="'+e(photo(img))+'" onerror="fallback.call(this)" referrerpolicy="no-referrer">':'')+(has?'<span class="tick">'+I('Check',15)+'</span>':'')+(img&&g.pics?.[0]?.[0]?.includes('지도')&&!g.atlas?'<span class="flag">지도</span>':'')+'</div>'
+ let thumb=isStory(g)?'<div class="chno">'+(has?I('CircleCheck',22):g.num?String(g.num).padStart(2,'0'):I('BookOpen'))+'</div>':'<div class="thumb">'+(mini||I(icon(g),29))+(img?'<img alt="" loading="lazy" decoding="async" src="'+e(smallPhoto(img,true))+'" onerror="fallback.call(this)" referrerpolicy="no-referrer">':'')+(has?'<span class="tick">'+I('Check',15)+'</span>':'')+(img&&g.pics?.[0]?.[0]?.includes('지도')&&!g.atlas?'<span class="flag">지도</span>':'')+'</div>'
  return '<div class="record '+(isStory(g)?'story':'')+'" data-id="'+g.id+'" style="--c:'+color(g)+'">'+thumb+'<button data-act="open:'+g.id+'" class="rowtext"><div class="kicker">'+e(label)+(extra?'<span>· &nbsp;'+e(extra)+'</span>':'')+(isLimited(g)&&!isStory(g)?'<span class="alert">'+I('Clock3',12)+' 시한 주의</span>':'')+'</div><h3>'+e(name(g))+'</h3><div class="loc">'+(isStory(g)?'':I('MapPin',14))+'<span>'+e(line)+'</span></div></button>'+mark(g)+'</div>'
 }
 function renderList(resetScroll=true){
@@ -284,7 +285,7 @@ function seek(n,fromMap=false){
  map.setView([-g.y,g.x],Math.max(4.75,map.getZoom()),{animate:false});draw()
  $$('#route button').forEach((b,i)=>b.classList.toggle('on',i===n))
  const url=g.pics?.[0]?.[1]
- $('mapcard').hidden=false;$('mapcard').innerHTML='<div style="display:flex;align-items:center;gap:12px">'+(url?btn('zoompic','<img alt="지점 사진" style="width:82px;height:58px;border-radius:7px;display:block;object-fit:cover" src="'+e(photo(url))+'" onerror="this.parentNode.hidden=true">'):'')+'<div><strong>'+(n+1)+' · '+e(g.rname)+'</strong><p>'+e(name(g))+'</p></div>'+btn('closemap',I('X',15),'icon','닫기')+'</div>'
+ $('mapcard').hidden=false;$('mapcard').innerHTML='<div style="display:flex;align-items:center;gap:12px">'+(url?btn('zoompic','<img alt="지점 사진" style="width:82px;height:58px;border-radius:7px;display:block;object-fit:cover" src="'+e(smallPhoto(url,true))+'" onerror="this.parentNode.hidden=true">'):'')+'<div><strong>'+(n+1)+' · '+e(g.rname)+'</strong><p>'+e(name(g))+'</p></div>'+btn('closemap',I('X',15),'icon','닫기')+'</div>'
  currentImageURL=url
  if(!fromMap&&isMobile())mobile(true)
 }
@@ -328,12 +329,23 @@ function rewardBlock(g){
  const content='<span>'+e(label)+'</span><small>'+I(separate?'ArrowUpRight':'Image',16)+(separate?'사진 열기':'사진 보기')+'</small>'
  return (separate?'<a target="_blank" rel="noopener noreferrer" class="show-reward" href="'+e(images[0].url)+'" aria-label="'+e(label)+' 사진 새 창에서 열기">'+content+'</a>':btn('reward',content,'show-reward',label+' 사진 보기','aria-haspopup="dialog"'))+(g.id==='car-girlypop-16'?'<span class="bonus">차고 이용권도 함께 얻습니다.</span>':'')
 }
+const smallPhoto=(url,isList=false)=>D.sizes?.[url]?.[isList?0:1]||photo(url)
 function gallery(g){
  if(!g.pics?.length)return ''
  const [name,u]=g.pics[pagePhoto]
- return '<button class="picture" data-act="light"><img alt="'+e(name)+'" src="'+e(photo(u))+'" onerror="this.hidden=true;this.insertAdjacentText(\'afterend\',\'사진을 불러오지 못했습니다.\')"><span class="big">'+I('Expand',17)+'</span><span class="cap">'+e(name)+'</span></button>'+(g.pics.length>1?'<div class="strip">'+g.pics.map((p,i)=>btn('pic:'+i,e(p[0]),i===pagePhoto?'on':'')).join('')+'</div>':'')
+ return '<button class="picture" data-act="light" aria-label="'+e(name)+' 사진 확대"><img alt="'+e(name)+'" src="'+e(smallPhoto(u))+'" onload="this.style.maxWidth=this.naturalWidth+\'px\'" onerror="recoverPhoto(this)"><span class="big">'+I('Expand',17)+'</span><span class="cap">'+e(name)+'</span></button>'+(g.pics.length>1?'<div class="strip">'+g.pics.map((p,i)=>btn('pic:'+i,e(p[0]),i===pagePhoto?'on':'','','aria-pressed="'+(i===pagePhoto)+'"')).join('')+'</div>':'')
 }
-let shots=[],shotNo=0,mode='',touch=null
+function recoverPhoto(image){
+ const url=current?.pics?.[pagePhoto]?.[1]
+ if(url&&!image.dataset.retried&&D.sizes?.[url]){
+  image.dataset.retried='1'
+  image.src=url
+  return
+ }
+ image.hidden=true
+ image.insertAdjacentText('afterend','사진을 불러오지 못했습니다.')
+}
+let shots=[],shotNo=0,mode='',touch=null,zoomed=false
 function showLight(url,reward=false){
  const g=current
  if(!g)return
@@ -343,21 +355,59 @@ function showLight(url,reward=false){
  shotNo=mode==='gallery'?pagePhoto:0
  const l=$('light')
  l.setAttribute('aria-label',reward?'보상 사진':'사진 확대')
- l.innerHTML='<div class="lightbar"><strong id="shot-title"></strong><span id="shot-no"></span>'+btn('closeLight',I('X',21),'icon','사진 닫기')+'</div><div id="photo-stage"></div>'+(shots.length>1?'<div class="shot-controls">'+btn('prev',I('ChevronLeft',20)+'이전','','이전 사진')+'<div id="shot-dots"></div>'+btn('next','다음'+I('ChevronRight',20),'','다음 사진')+'</div>':'')
+ l.innerHTML='<div class="lightbar"><strong id="shot-title"></strong><span id="shot-no"></span>'+btn('closeLight',I('X',21),'icon','사진 닫기')+'</div><div id="photo-stage"></div><div class="photo-foot"><span id="pixels" aria-live="polite"></span><button type="button" id="actual" data-act="actual" hidden></button></div>'+(shots.length>1?'<div class="shot-controls">'+btn('prev',I('ChevronLeft',20)+'이전','','이전 사진')+'<div id="shot-dots"></div>'+btn('next','다음'+I('ChevronRight',20),'','다음 사진')+'</div>':'')
  if(!l.open)l.showModal()
  paintLight()
+}
+function setZoom(on,point){
+ const stage=$('photo-stage'),img=stage?.querySelector('img')
+ if(!img?.naturalWidth)return
+ const box=img.getBoundingClientRect()
+ const x=point&&box.width?(point.clientX-box.x)/box.width:.5
+ const y=point&&box.height?(point.clientY-box.y)/box.height:.5
+ zoomed=on
+ stage.classList.toggle('zoom',on)
+ $('actual').setAttribute('aria-pressed',String(on))
+ $('actual').innerHTML=on?I('Scan',16)+'화면에 맞추기':I('Maximize',16)+'원본 크기'
+ if(on){
+  stage.scrollLeft=img.clientWidth*x-stage.clientWidth/2
+  stage.scrollTop=img.clientHeight*y-stage.clientHeight/2
+ }else{stage.scrollLeft=0;stage.scrollTop=0}
 }
 function paintLight(){
  const {label,url}=shots[shotNo]
  $('shot-title').textContent=label
  $('shot-no').textContent=shots.length>1?(shotNo+1)+' / '+shots.length:''
  const stage=$('photo-stage')
+ const full=$('actual')
+ full.hidden=true
+ $('pixels').textContent=''
+ zoomed=false
+ stage.classList.remove('zoom','canzoom')
  stage.innerHTML='<span role="status">사진 불러오는 중…</span>'
  const img=new Image()
  img.alt=label
  img.referrerPolicy='no-referrer'
- img.onload=()=>{if(stage.contains(img)){stage.firstElementChild.remove();img.hidden=false}}
- img.onerror=()=>{if(stage.contains(img))stage.innerHTML='<p>사진을 불러오지 못했습니다.<br>'+link('사진 새 창에서 열기',url)+'</p>'}
+ img.onload=()=>{
+  if(!stage.contains(img))return
+  stage.firstElementChild.remove()
+  img.hidden=false
+  const w=img.naturalWidth,h=img.naturalHeight
+  $('pixels').textContent=w+' × '+h
+  if(w>img.clientWidth+1||h>img.clientHeight+1){
+   full.hidden=false
+   stage.classList.add('canzoom')
+   setZoom(false)
+   img.onclick=ev=>setZoom(!zoomed,ev)
+  }
+ }
+ img.onerror=()=>{
+  if(!stage.contains(img))return
+  if(!img.dataset.retried&&D.sizes?.[url]){
+   img.dataset.retried='1';img.src=smallPhoto(url);return
+  }
+  stage.innerHTML='<p>사진을 불러오지 못했습니다.<br>'+link('사진 새 창에서 열기',url)+'</p>'
+ }
  img.hidden=true
  stage.append(img)
  img.src=photo(url)
@@ -365,15 +415,15 @@ function paintLight(){
  if(mode==='gallery'&&shotNo!==pagePhoto){pagePhoto=shotNo;$('gallery').innerHTML=gallery(current)}
 }
 $('light').addEventListener('touchstart',ev=>{
- touch=ev.touches.length===1?[ev.touches[0].clientX,ev.touches[0].clientY]:null
+ touch=!zoomed&&ev.touches.length===1?[ev.touches[0].clientX,ev.touches[0].clientY]:null
 },{passive:true})
 $('light').addEventListener('touchend',ev=>{
- if(!touch||shots.length<2)return
+ if(!touch||zoomed||shots.length<2)return
  const t=ev.changedTouches[0],dx=t.clientX-touch[0],dy=t.clientY-touch[1]
  touch=null
  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.6)action(dx<0?'next':'prev')
 },{passive:true})
-$('light').addEventListener('close',()=>{$('light').replaceChildren();shots=[];touch=null})
+$('light').addEventListener('close',()=>{if(!$('light').open){$('light').replaceChildren();shots=[];touch=null;zoomed=false}})
 function endings(){
  return '<details><summary>결말 스포일러 열기 · 다리에서의 선택</summary><p>다리까지 온 경로에서 ‘항복은 없다’를 선택하거나 ‘헤엄쳐 도망치기’를 선택하고 루시아가 내리지 않으면 두 사람이 모두 목숨을 잃는다.</p><p>‘헤엄쳐 도망치기’ 이후 하차까지 선택하면 루시아가 뛰어들고 제이슨은 체포된다. 한 사례에서는 ‘보호 구금’ 전에 가족 저축에 200만 달러를 넣어 둔 경우 석방과 재회의 장면이 이어졌다.</p><p>이 돈은 모든 엔딩의 필수 조건이 아니다. 관계와 범죄 성향에 따라 다리에 가지 않는 경로도 보고됐다. 일부 분기는 아직 확인되지 않았다.</p></details>'
 }
@@ -415,7 +465,7 @@ function showStory(){
 }
 function info(){
  dialog('<h2>이용 안내</h2><p>GTA 6 해금노트는 스토리 모드용 비공식 팬 가이드입니다. Rockstar Games와 제휴 관계가 없습니다.</p><div class="popup-nav">'+btn('progress',I('Gamepad2')+'내 진행')+btn('storyGuide',I('BookOpen')+'스토리 안내')+btn('catalog',I('Backpack')+'게임 장비 도감')+btn('backup',I('Download')+'저장·백업')+'</div>'+
- '<h3>특별한 보상 찾기</h3><p>해금 탐색에서 ‘해금 위주’를 켜면 특정 행동이 필요한 공략을 먼저 볼 수 있습니다. 필터에서 ‘보상 사진’을 고르고 ‘얻는 것’ 아래 이름을 누르면 사진이 열립니다. 여러 장이면 좌우로 넘겨 보세요.</p>'+
+ '<h3>특별한 보상 찾기</h3><p>해금 탐색에서 ‘해금 위주’를 켜면 특정 행동이 필요한 공략을 먼저 볼 수 있습니다. 필터에서 ‘보상 사진’을 고르고 ‘얻는 것’ 아래 이름을 누르면 사진이 열립니다. 여러 장이면 좌우로 넘겨 보세요. 사진 아래 숫자는 실제 가로와 세로 픽셀 수입니다. ‘원본 크기’를 누른 뒤 사진 안에서 이동할 수 있습니다.</p>'+
  '<h3>지도와 진행 기록</h3><p>지도 숫자는 한 구역에 모여 있는 지점 수입니다. 위치와 등장 조건은 게임 버전과 진행 상황에 따라 달라질 수 있습니다. 내 진행, 책갈피, 완료 표시는 사용 중인 브라우저에만 저장됩니다. 외부 사진을 볼 때 사진 제공 서버로 접속합니다.</p>'+
  '<details><summary>이용 허락 및 저작권</summary><p>지도 데이터 © 2026 '+link('Open GTA 6 Map · fbritoferreira 및 기여자','https://github.com/fbritoferreira/gta6')+' · '+link('CC BY 4.0','https://creativecommons.org/licenses/by/4.0/')+'. 지명 번역, 분류 편집, 좌표 단순화 및 약도 재구성. 구역 경계는 근사치입니다.</p><p>Grand Theft Auto VI와 게임 이미지는 Rockstar Games 및 Take-Two Interactive 등 각 권리자에게 권리가 있습니다. 지도 데이터의 이용 허락은 게임 이미지에 적용되지 않습니다.</p><p>Leaflet · Lucide'+(D.public?' · '+link('글자 인식 라이선스','./ocr/NOTICE.txt'):'')+'</p></details>')
 }
@@ -486,6 +536,7 @@ function action(raw){
  case 'pic':pagePhoto=+value;$('gallery').innerHTML=gallery(current);break
  case 'light':showLight();break
  case 'zoompic':showLight(currentImageURL);break
+ case 'actual':setZoom(!zoomed);break
  case 'closeLight':$('light').close();break
  case 'prev':case 'next':if(shots.length>1){shotNo=(shotNo+(cmd==='prev'?-1:1)+shots.length)%shots.length;paintLight()}break
  case 'day':state.day=!state.day;save();baseLayer();tools();break
@@ -506,7 +557,7 @@ document.addEventListener('click',ev=>{
  }
 })
 document.addEventListener('keydown',ev=>{
- if($('light').open){if($('light').querySelector('[data-act="next"]')&&['ArrowRight','ArrowLeft'].includes(ev.key))action(ev.key==='ArrowRight'?'next':'prev');return}
+ if($('light').open){if(zoomed&&ev.key==='Escape'){ev.preventDefault();setZoom(false);return}if(!zoomed&&$('light').querySelector('[data-act="next"]')&&['ArrowRight','ArrowLeft'].includes(ev.key))action(ev.key==='ArrowRight'?'next':'prev');return}
  if($('modal').open||ev.isComposing)return
  if(ev.key==='Escape'){if(inMap())mobile(false);else if(current)back();else if(S.q)action('clear');else if(S.filter){S.filter=false;filters()}}
  if(ev.key==='/'&&ev.target.tagName!=='INPUT'){ev.preventDefault();if(current)back();mobile(false);$('query').focus()}
