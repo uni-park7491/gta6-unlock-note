@@ -44,7 +44,7 @@ function compareValues(original,pick,one){
   return `<tr class="${points?'rating':''}"><th scope="row">${title}</th><td>${stat(base,points)}</td>${pick?`<td>${stat(value,points)}</td><td class="${known&&diff>0?'gain':known&&diff<0?'loss':''}">${delta}</td>`:''}</tr>`+
     (points?'':`<tr class="metric-line" aria-hidden="true"><td colspan="${pick?4:2}"><div><i style="width:${bar(base)}%"></i>${known?`<b style="width:${bar(value)}%"></b>`:''}</div></td></tr>`)
  }).join('')
- return `<table class="values" aria-label="차량 성능 비교"><thead><tr><th>성능</th><th>기본</th>${pick?`<th>${pick.estimated?'예상':'적용 후'}</th><th>변화</th>`:''}</tr></thead><tbody>${rows}</tbody></table>`
+ return `<table class="values" aria-label="${pick?'차량 성능 비교':'차량 기본 성능'}"><thead><tr><th>성능</th><th>기본</th>${pick?`<th>${pick.estimated?'예상':'적용 후'}</th><th>변화</th>`:''}</tr></thead><tbody>${rows}</tbody></table>`
 }
 function showSpecs(g){
  const c=specOf(g)||{},drive=({RWD:'후륜',FWD:'전륜',AWD:'사륜'})[c.drive]
@@ -61,28 +61,36 @@ function showSpecs(g){
  }
  const combo=[c.road,c.offroad].find(x=>x?.performanceOnly)
  const choices=[...(combo?[{...combo,name:'엔진 4단계 + 터보 + 변속기 3단계'}]:[]),...(c.single||[])]
- const modes=[['single','성능 부품만'],['road','도로 세팅'],['offroad','비포장 세팅']].filter(([k])=>k==='single'||c[k]&&!c[k].performanceOnly)
- dialog(head+`<div class="spec-tabs" role="group" aria-label="튜닝 범위">${modes.map(([k,label])=>`<button data-tune="${k}" aria-pressed="false">${label}</button>`).join('')}</div>
-  <div id="part-choice"></div><div id="spec-results" aria-live="polite"></div></section>`)
+ const modes=[['stock','기본']]
+ if(choices.length)modes.push(['single','성능 부품만'])
+ if(c.road&&!c.road.performanceOnly)modes.push(['road','도로 세팅'])
+ if(c.offroad&&!c.offroad.performanceOnly)modes.push(['offroad','비포장 세팅'])
+ const tabs=modes.length>1?`<div class="spec-tabs" role="group" aria-label="기본 성능과 튜닝">${modes.map(([k,label])=>`<button data-tune="${k}" aria-pressed="false">${label}</button>`).join('')}</div>`:''
+ dialog(head+tabs+'<div id="part-choice"></div><div id="spec-results" aria-live="polite"></div></section>')
  const box=$('modal'),control=$('part-choice')
- let part=0
- if(!combo)choices.forEach((s,i)=>{if(s.slot==='엔진')part=i})
- function change(tab){
-  const pick=tab==='single'?choices[part]:c[tab],one=!!pick?.delta
-  const explanation=!pick?'성능 부품만 바꾼 자료는 아직 없어 기본 수치만 표시해요.':pick.performanceOnly?'성능 부품 세 가지를 함께 적용한 값이에요. 휠과 외장은 그대로예요.':one?'기본 상태에서 선택한 부품 한 가지만 변경해요. 휠과 외장은 그대로예요.':'휠이나 외장 등도 포함될 수 있는 종합 세팅이에요.'
-  $('spec-results').innerHTML=`${pick?`<div class="estimate"><span>${pick.estimated?'예상 수치':'매체 확인 수치'}</span><b>${dollars(pick.cost)}</b></div>`:''}
-   <p>${explanation}</p>${pick?.parts?.length?`<details class="partlist"><summary>장착 부품 ${pick.parts.length}개</summary>${pick.parts.map(e).join(' · ')}</details>`:''}
+ let part=''
+ function change(pick){
+  const one=!!pick?.delta
+  const explanation=!pick?'':pick.performanceOnly?'성능 부품 세 가지를 함께 적용한 값이에요. 휠과 외장은 그대로예요.':one?'기본 상태에서 선택한 부품 한 가지만 변경해요. 휠과 외장은 그대로예요.':'휠이나 외장 등도 포함될 수 있는 종합 세팅이에요.'
+  $('spec-results').innerHTML=`${pick?`<div class="estimate"><span>${pick.estimated?'예상 수치':'매체 확인 수치'}</span><b>${dollars(pick.cost)}</b></div><p>${explanation}</p>`:''}
+   ${pick?.parts?.length?`<details class="partlist"><summary>장착 부품 ${pick.parts.length}개</summary>${pick.parts.map(e).join(' · ')}</details>`:''}
    ${compareValues(c.stock,pick,one)}
    <p class="spec-help">속도부터 강도까지는 게임 내 10점 척도예요. 도로·비포장 점수는 별도 종합 점수예요.${pick&&(one||!Number.isFinite(pick.strength))?' ‘—’는 변화량 미확인이에요.':''}${pick?.estimated?' 예상치는 게임에서 달라질 수 있어요.':''}</p>`
  }
  function tabSelect(k){
   box.querySelectorAll('[data-tune]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tune===k)))
-  control.innerHTML=k==='single'&&choices.length?sel('select-part',choices.map((s,i)=>[i,s.name]),part,'비교할 성능 부품 선택'):''
-  if($('select-part'))$('select-part').onchange=ev=>{part=+ev.target.value;change(k)}
-  change(k)
+  control.replaceChildren()
+  if(k==='stock'){
+   part=''
+   change(null)
+  }else if(k==='single'){
+   control.innerHTML=sel('select-part',[['','비교할 부품 선택'],...choices.map((s,i)=>[i,s.name])],part,'비교할 성능 부품 선택')
+   $('select-part').onchange=ev=>{part=ev.target.value;change(choices[part])}
+   change(choices[part])
+  }else change(c[k])
  }
  box.querySelectorAll('[data-tune]').forEach(b=>b.onclick=()=>tabSelect(b.dataset.tune))
- tabSelect('single')
+ tabSelect('stock')
 }
 
 const trail=[],reverseLinks=new Map()
