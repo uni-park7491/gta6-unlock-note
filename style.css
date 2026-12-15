@@ -851,3 +851,31 @@ button.entry-open:focus-visible:after{outline:2px solid var(--pink);border-radiu
 @media(max-width:365px){.spec-tabs button{font-size:11px}.gate-row{display:block}.gate-row strong{display:block;margin-bottom:5px}.garage dl{gap:4px 10px}}
 
 .gate-neutral{display:flex;gap:6px;align-items:center;line-height:1.5;font-size:13px;color:#bac2cf;margin:10px 0}
+
+.hair-segments{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;padding:4px;margin:5px 0 7px;background:#0e101b;border:1px solid #c598ff38;border-radius:13px}
+.hair-segments button{min-width:0;min-height:44px;gap:5px;border-radius:9px;font-size:14px;line-height:1.2;font-weight:650;white-space:nowrap;color:#d3cde4}
+.hair-segments b{font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;color:#bab0d0}
+.hair-segments button:hover{background:#c598ff1c}
+.hair-segments button[aria-pressed="true"]{background:#ceadff;color:#211539}
+.hair-segments button[aria-pressed="true"] b{color:#402863}
+.hair-segments button:focus-visible{outline:2px solid #fff;outline-offset:1px}
+.hair-options{display:flex;gap:7px;align-items:center;justify-content:space-between;min-height:34px;margin:0 2px 7px}
+#hair-hint{font-size:12px;color:#c1bad0;line-height:1.5;word-break:keep-all}
+.hair-only{color:#d8baff;background:#c598ff0b;border:1px solid #c598ff44;gap:4px;flex:none;padding:6px 9px;font-size:12px;min-height:34px;border-radius:9px}
+.hair-only[aria-pressed=true]{background:#c598ff30;color:#e1c8ff;border-color:#c598ff88}
+@media(max-width:410px){.hair-segments button{font-size:13px;gap:3px}.hair-segments b{font-size:11px}}
+@media(max-width:345px){.hair-segments{gap:1px;padding:3px}.hair-segments button{font-size:12px}}
+
+/* 여덟 분류의 긴 이름이 작은 화면에서도 한 줄에 들어가게 한다. */
+#cats button[data-act="cat:헤어·잡지"]{flex-grow:1.22}
+#cats button:is([data-act="cat:이동수단"],[data-act="cat:컨테이너"]){flex-grow:1.13}
+#cats .row[data-act="kind:scoop"]{flex-grow:1.36}
+@media(max-width:440px){
+ #cats{padding-inline:5px}
+ #cats button{letter-spacing:-.06em;font-size:clamp(10px,2.85vw,12px)}
+ #cats .row{font-size:12px}
+ #cats button:is([data-act="cat:전체"],[data-act="cat:의상"]){flex-grow:.92}
+ #cats .row[data-act="kind:scoop"]{flex-grow:1.5}
+}
+@media(max-width:1100px){#legend{column-gap:11px;padding:10px 12px}#legend button{font-size:11px;gap:4px}}
+@media(max-width:460px){#legend{column-gap:9px;padding:9px 10px}#legend i{width:7px;height:7px}}

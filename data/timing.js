@@ -877,7 +877,10 @@ D.timing = {
     "hint": "차고에서 금고 연습을 건너뛰지 마세요. 보상을 챙긴 다음에 다음 목표로 넘어가세요."
   },
   "g-satan": {
-    "hint": "2장부터 동행 없이 밤에 찾아가세요. 차고가 열리지 않으면 게임 속 자정 무렵 다시 확인하세요."
+    "hint": "「커피 브레이크」 이후에 밤 10시부터 새벽 4시 사이를 노리세요. 체력을 올리려는 인물로 혼자 가세요.",
+    "during": [
+      "story-defeat-satan"
+    ]
   },
   "g-mill": {
     "hint": "1장부터 방문한 사례가 있어요. 체력을 늘리고 싶은 인물로 건물에 들어가세요."
@@ -922,7 +925,10 @@ D.timing = {
     "before": [
       "story-swamped"
     ],
-    "hint": "캘의 초대 문자를 받으면 주점부터 들르세요. 브라이언을 만나러 가면 기회를 놓칠 수 있어요."
+    "hint": "캘의 초대 문자를 받으면 주점부터 들르세요. 브라이언을 만나러 가면 기회를 놓칠 수 있어요.",
+    "during": [
+      "story-ring-the-bell"
+    ]
   },
   "g-monty": {
     "need": [
@@ -3503,5 +3509,182 @@ D.timing = {
   },
   "story-no-paws-clause": {
     "hint": "3장 이후 밤에 크로스타운의 미라마 드라이브로 가세요. 여우 탈을 쓴 인물에게 차를 태워 주겠다고 제안하면 시작해요."
+  },
+  "outfit-bunny": {
+    "during": [
+      "story-retest-freddies-defenses"
+    ],
+    "hint": "두 번째 방문 전에 루시아로 전환하세요. 벙커에 남는 선택까지 해야 상의와 하의가 함께 열려요."
+  },
+  "outfit-portal": {
+    "hint": "여러 지역을 오가기 쉬운 3장 이후를 추천해요. 시작 전에 저장하고 끝날 때까지 제이슨으로 진행하세요."
+  },
+  "outfit-paper": {
+    "hint": "자유 이동 중 폐제지소에서 시작해요. 먼저 끝내야 하는 특정 임무는 확인되지 않았어요."
+  },
+  "outfit-scarface": {
+    "hint": "모텔 장면이 먼저예요. 정오에 성공한 경로를 안내하며 정확한 시간 제한은 미확인이에요."
+  },
+  "outfit-wrestler": {
+    "hint": "제이슨이 착용한 모습이 확인된 가면이에요. 특정 선행 임무는 확인되지 않았어요."
+  },
+  "outfit-yacht-dress": {
+    "during": [
+      "story-day-release"
+    ],
+    "hint": "캣이 옷장을 열어 주는 장면에서 직접 골라요. 다른 색을 비교하려면 임무 시작 전에 별도로 저장하세요. 지도 핀은 임무 시작점이에요.",
+    "need": [
+      "story-down-to-earth"
+    ]
+  },
+  "outfit-yacht-shades": {
+    "during": [
+      "story-day-release"
+    ],
+    "hint": "마티아를 찾으러 내려가기 전에 챙기세요. 요트에서 떠나면 이 대화 기회를 놓쳐요. 지도 핀은 임무 시작점이에요.",
+    "need": [
+      "story-down-to-earth"
+    ]
+  },
+  "outfit-andy-jacket": {
+    "during": [
+      "story-home-sweet-home"
+    ],
+    "hint": "「행복한 우리집」 안에서만 가능한 선택 보상이에요. 앤디와 합류하는 조건까지 채워야 해요. 지도 핀은 임무 시작점이에요.",
+    "need": [
+      "story-tourist-trap"
+    ]
+  },
+  "outfit-hospital": {
+    "during": [
+      "story-discharge-time"
+    ],
+    "hint": "1장 마지막 임무의 시작 복장에 포함돼요. 별도 대화나 수색이 필요하지 않아요. 지도 핀은 임무 시작점이에요.",
+    "need": [
+      "story-home-sweet-home"
+    ]
+  },
+  "outfit-breakfast-tank": {
+    "during": [
+      "story-breakfast-run"
+    ],
+    "hint": "2장 「바쁜 아침」의 옷장 보상이에요. 별도로 매장에서 살 필요가 없어요. 지도 핀은 임무 시작점이에요.",
+    "need": [
+      "story-slam-dunk"
+    ]
+  },
+  "outfit-orca-watch": {
+    "need": [
+      "story-coffee-break"
+    ],
+    "hint": "2장 「커피 브레이크」 뒤 킹핀 볼링장 거점이 열려요. 시계를 착용하는 인물은 제이슨이에요."
+  },
+  "outfit-halifax-watch": {
+    "during": [
+      "story-dubious-provenance"
+    ],
+    "hint": "첫 감정 제안을 받을 때 수령이 확인됐어요. 시계는 받은 뒤 직접 착용해야 해요. 지도 핀은 임무 시작점이에요.",
+    "need": [
+      "story-dealers-choice"
+    ]
+  },
+  "outfit-credit-masks": {
+    "during": [
+      "story-credit-check"
+    ],
+    "hint": "임무 초반에 가면 한 쌍을 골라요. 다른 쪽도 나중에 받을 수 있는지는 미확인이니 선택을 비교하려면 미리 저장하세요. 지도 핀은 임무 시작점이에요.",
+    "need": [
+      "story-crosstown-traffic"
+    ]
+  },
+  "outfit-cellerica-cap": {
+    "during": [
+      "story-climbing-the-cellerichain"
+    ],
+    "hint": "3장에 루시아로 연락을 받아야 해요. 첫 방문 때 직접 상자를 열면 돼요. 지도 핀은 앤디의 집을 가리켜요. 모자는 카운터 위의 상자에서 받으세요."
+  },
+  "outfit-clive-hat": {
+    "during": [
+      "story-bring-out-the-chimp"
+    ],
+    "hint": "제이슨과 루시아 중 한 명으로 진행하세요. 임무 종료 직후 빈 우리 옆에서 직접 챙겨야 해요. 나중에 돌아와도 남아 있는지는 미확인이에요."
+  },
+  "outfit-ocean-jason": {
+    "during": [
+      "story-ocean-beach"
+    ],
+    "hint": "4장 첫 임무 「오션 비치」의 자동 지급 보상이에요. 호텔 침실의 옷장에서 확인하세요. 지도 핀은 임무 시작점이에요.",
+    "need": [
+      "story-the-cartel-heist"
+    ]
+  },
+  "outfit-ocean-lucia": {
+    "during": [
+      "story-ocean-beach"
+    ],
+    "hint": "4장 첫 임무 「오션 비치」의 자동 지급 보상이에요. 호텔 침실의 옷장에서 확인하세요. 지도 핀은 임무 시작점이에요.",
+    "need": [
+      "story-the-cartel-heist"
+    ]
+  },
+  "outfit-nola": {
+    "during": [
+      "story-watch-it"
+    ],
+    "hint": "4장 「잘 좀 보시계」의 선택 장면에서 정해져요. 두 벌을 비교하고 싶다면 임무 전에 저장하세요. 지도 핀은 임무 시작점이에요.",
+    "need": [
+      "story-making-gainz"
+    ]
+  },
+  "outfit-eris-headband": {
+    "hint": "사하라 아레나 에리스 앞에서 제한 시간 안에 5골을 넣고 에리스 매장에서 무료로 받으세요."
+  },
+  "outfit-eris-cap": {
+    "hint": "서로 다른 골대 10곳에 골을 넣고 에리스 매장에서 야구 모자를 받으세요."
+  },
+  "outfit-eris-narcos": {
+    "hint": "서로 다른 골대 100곳에 골을 넣은 뒤 에리스 매장의 마네킹을 확인하세요."
+  },
+  "outfit-bret-camo": {
+    "need": [
+      "story-veteran-hunted"
+    ],
+    "hint": "베테랑 사냥을 마친 뒤 브렛의 네 번째 타겟 덱까지 완료한다."
+  },
+  "outfit-respirator": {
+    "hint": "자유 이동 중 현장에서 직접 챙기는 물건이에요. 특정 선행 임무는 확인되지 않았어요."
+  },
+  "outfit-surgical": {
+    "hint": "자유 이동 중 현장에서 직접 챙기는 물건이에요. 특정 선행 임무는 확인되지 않았어요."
+  },
+  "outfit-raul": {
+    "need": [
+      "story-sunset"
+    ],
+    "hint": "4장 「일몰」이 끝나고 5장에 자유 이동이 가능해지면 돌아가세요. 일행이 아직 작전실을 쓰고 있다면 나중에 다시 들르세요."
+  },
+  "outfit-snakeskin": {
+    "hint": "자유 이동 중 현장에서 직접 챙기는 물건이에요. 특정 선행 임무는 확인되지 않았어요."
+  },
+  "outfit-donnie-cap": {
+    "need": [
+      "story-swamped"
+    ],
+    "hint": "「수렁」 이후에 다시 찾는 모자예요. 정확한 첫 출현 시점은 공략마다 다르지만 4장에도 주운 사례가 있어요."
+  },
+  "outfit-cowboy": {
+    "hint": "2장에 포트 겔혼에서 자유롭게 이동할 때 들르세요. 장터가 항상 열리는지, 2장 이후에도 남는지는 확인되지 않았어요."
+  },
+  "outfit-yard": {
+    "hint": "1장에만 열리는 장터예요. 「관광 사기」 이후에는 자유 이동이 제한되므로 시작 전에 방문하는 걸 추천해요.",
+    "suggest": [
+      "story-tourist-trap"
+    ]
+  },
+  "outfit-dog": {
+    "hint": "지도 핀은 쿨 도그를 만난 바다의 한 지점이에요. 두 주인공 모두 만날 수 있지만, 출현 지점과 대기 시간은 일정하지 않아요."
+  },
+  "outfit-gator-cap": {
+    "hint": "지도에 미니골프 아이콘이 안 보여도 먼저 코스를 찾아가세요. 한 명만 참가하거나 두 주인공이 함께 라운드를 돌아도 돼요."
   }
 };

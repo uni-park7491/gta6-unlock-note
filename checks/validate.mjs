@@ -21,7 +21,7 @@ const photo=u=>{
  for(const [key,value] of url.searchParams){
   const size=['w','q','MW','quality'].includes(key)&&/^[0-9]{1,5}$/.test(value)
   const file=url.hostname==='vicelegend.com' && key==='url' && /^\/funde\/[a-z0-9-]+\/[a-z0-9-]+\.webp$/.test(value)
-  const version=url.hostname==='map.informant.gg'&&url.pathname==='/atlas-directory/photo/scoop-container-102.webp'&&key==='v'&&/^[a-f0-9]{12}$/.test(value)
+  const version=url.hostname==='map.informant.gg'&&['scoop-container-102','clothing-pickups-003','clothing-pickups-006'].some(id=>url.pathname==='/atlas-directory/photo/'+id+'.webp')&&key==='v'&&/^[a-f0-9]{12}$/.test(value)
   assert(size||file||version,'사진 옵션 확인 '+url.hostname)
  }
 }
@@ -37,7 +37,7 @@ for(const [id,,x,y,,,pic] of atlas){
 }
 for(const g of guides){
  assert(g.title && g.cat && g.reward && g.steps.length && Array.isArray(g.tags),g.id)
- for(const id of [...(g.route||[]),g.mapId].filter(Boolean))assert(pins.has(id),g.id+' → '+id)
+ for(const id of [...(g.route||[]),...(g.atlasLinks||[]),g.mapId].filter(Boolean))assert(pins.has(id),g.id+' → '+id)
  for(const [,u] of g.pics||[])photo(u)
  assert(!g.unknown||!rewards[g.id],g.id)
 }
@@ -52,6 +52,14 @@ for(const r of rules){
 const links=Object.values(rewards).flat()
 console.log('공략',guides.length,'미션',story.length,'지도',atlas.length,'추천',rules.length,'사진 공략',Object.keys(rewards).length,'사진 연결',links.length)
 const timing=data('timing'), videos=data('videos'), vehicles=data('vehicles')
+for(const g of guides){
+ if(g.wear||g.cat==='의상'){
+  assert(g.wear && timing[g.id]?.hint && g.tags.includes('의상'),g.id)
+  assert(g.tags.some(t=>['상의','세트','모자','안경','가면','액세서리'].includes(t)),g.id)
+  if(g.routeLabels)assert.equal(g.routeLabels.length,1+(g.route?.length||0),g.id)
+  for(const other of g.related||[])assert(items.has(other)&&other!==g.id,g.id)
+ }
+}
 const allIds=new Set([...items,...missions])
 const chapters=new Map(story.map(g=>[g.id,g.chapter]))
 for(const m of story){

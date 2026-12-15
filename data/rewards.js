@@ -2283,8 +2283,8 @@ D.rewards = {
   ],
   "collect-peewees": [
     {
-      "label": "미스터 에니그마 모자와 티셔츠",
-      "url": "https://www.vice.com/wp-content/uploads/sites/2/2026/12/peewees-billboards-gta-6-reward.jpg?w=1024"
+      "label": "에니그마 빨간 모자와 흰 티셔츠",
+      "url": "https://www.vice.com/wp-content/uploads/sites/2/2026/12/peewees-billboards-gta-6-reward.jpg"
     }
   ],
   "collect-vault": [
@@ -2321,6 +2321,92 @@ D.rewards = {
     {
       "label": "세 가지 능력치 상승 알림 예시",
       "url": "https://gta6playertools.com/images/stat-boost-notice-960.webp"
+    }
+  ],
+  "g-ring": [
+    {
+      "label": "흰색 티셔츠",
+      "url": "https://cdn.nexzyapp.com/hub/grand-theft-auto-vi/photo/mwp3wf6m-871b2d4e.avif"
+    },
+    {
+      "label": "러스티 앵커 모자",
+      "url": "https://cdn.nexzyapp.com/hub/grand-theft-auto-vi/photo/mwp3wjj5-85da9a31.avif"
+    }
+  ],
+  "g-satan": [
+    {
+      "label": "지옥의 원 티셔츠",
+      "url": "https://gta6.house/media/gta6/1200/lib-12c774d7d3.webp"
+    }
+  ],
+  "outfit-bunny": [
+    {
+      "label": "크림색 토끼 무늬 잠옷 상하의",
+      "url": "https://gta6.house/media/gta6/lib-f037262e1a.jpg"
+    },
+    {
+      "label": "벙커에서 입은 모습",
+      "url": "https://api.leonidahub.org/media/gallery/lucia-con-la-camiseta-del-pijama-de-conejo-en-gta-6-7a73042065fa-1456x819.jpg"
+    }
+  ],
+  "outfit-portal": [
+    {
+      "label": "토미의 하와이안 셔츠",
+      "url": "https://www.vice.com/wp-content/uploads/sites/2/2026/11/How-to-Unlock-Tommy-Vercettis-Shirt-in-GTA-6-Vice-City-Easter-Egg-Explained.jpg?w=1024"
+    }
+  ],
+  "outfit-paper": [
+    {
+      "label": "루시아가 쓴 초록색 모자 · 위에서 본 모습",
+      "url": "https://media.gtaboom.com/variants/1920/media/images/33/7e/hat-pickup-2917db136b4dff90.jpg"
+    }
+  ],
+  "outfit-scarface": [
+    {
+      "label": "빨간 호랑이 무늬 셔츠",
+      "url": "https://rarethief.com/wp-content/uploads/2026/12/grand-theft-auto-vi-scarface-hawaiian-shirt-1024x576.png"
+    }
+  ],
+  "outfit-wrestler": [
+    {
+      "label": "루차도르 마스크",
+      "url": "https://gta6-japan.com/images/articles/random-encounter-clothing-rewards-body-0.webp"
+    }
+  ],
+  "outfit-yacht-dress": [
+    {
+      "label": "세 가지 드레스 비교",
+      "url": "https://cdn.nexzyapp.com/hub/grand-theft-auto-vi/photo/mwnzawc4-ee1fa662.avif"
+    }
+  ],
+  "outfit-andy-jacket": [
+    {
+      "label": "검은 가죽 재킷 뒷면",
+      "url": "https://gta6-japan.com/images/articles/dont-trip-jacket-chapter-two-wardrobe-body-0.webp"
+    }
+  ],
+  "outfit-orca-watch": [
+    {
+      "label": "오르카 시계 착용 모습",
+      "url": "https://cdn.nexzyapp.com/hub/grand-theft-auto-vi/photo/mwph6alr-42057327.avif"
+    }
+  ],
+  "outfit-credit-masks": [
+    {
+      "label": "캐리커처 선택 시 제이슨의 가면",
+      "url": "https://gta6-japan.com/images/articles/random-encounter-clothing-rewards-body-1.webp"
+    }
+  ],
+  "outfit-cellerica-cap": [
+    {
+      "label": "루시아의 흰색 모자",
+      "url": "https://gameta.gg/_ipx/w_1600%26q_80/media/missions/climbing-the-cellerichain/07.webp"
+    }
+  ],
+  "outfit-yard": [
+    {
+      "label": "악어 무늬 티셔츠",
+      "url": "https://fbritoferreira.github.io/gta6/screenshots/gta6-clothing-pickups-002.webp"
     }
   ]
 };

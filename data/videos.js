@@ -502,5 +502,37 @@ D.videos = {
   "box-332": [
     "nQHwbGcymFg",
     328
+  ],
+  "outfit-bunny": [
+    "AlYGKjObIkM",
+    681
+  ],
+  "outfit-portal": [
+    "AlYGKjObIkM",
+    617
+  ],
+  "outfit-scarface": [
+    "AlYGKjObIkM",
+    566
+  ],
+  "outfit-wrestler": [
+    "AlYGKjObIkM",
+    260
+  ],
+  "outfit-andy-jacket": [
+    "AlYGKjObIkM",
+    464
+  ],
+  "g-satan": [
+    "AlYGKjObIkM",
+    515
+  ],
+  "outfit-respirator": [
+    "AlYGKjObIkM",
+    75
+  ],
+  "outfit-yard": [
+    "AlYGKjObIkM",
+    158
   ]
 };
