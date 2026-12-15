@@ -684,6 +684,10 @@ function action(raw){
 document.addEventListener('click',ev=>{
  let el=ev.target.closest('[data-act]')
  if(el)action(el.dataset.act)
+ else{
+  const row=ev.target.closest('#list .record[data-id]')
+  if(row)openItem(row.dataset.id)
+ }
  if(['modal','light'].includes(ev.target.id)){
   let r=ev.target.getBoundingClientRect()
   if(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom)ev.target.close()
