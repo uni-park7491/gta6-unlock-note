@@ -366,12 +366,58 @@ function showWorld(){
  map.fitBounds([[-781,175],[-208,634]],{padding:small?[12,55]:[38,76],animate:false})
 }
 showWorld()
-let layer
+let layer,useDetail=true,hideMapLabels=false
+function setMapMode(detail){
+ if(useDetail===detail)return
+ useDetail=detail
+ baseLayer()
+}
+function toggleMapLabels(hide){
+ if(!D.public||hide===hideMapLabels)return
+ hideMapLabels=hide
+ $('mapArea').classList.toggle('clearView',hide)
+ $('hideMarkers').setAttribute('aria-pressed',String(hide))
+ $('hideMarkers').textContent=hide?'표시 복원':'표시 숨기기'
+ if(!useDetail)baseLayer()
+}
+function detailedMap(){
+ const theme=state.day?'day':'night'
+ const tiles=L.tileLayer('https://gta6.fbritoferreira.com/tiles/'+theme+'/{z}/{z},{y},{x}.webp',{
+  tileSize:256,minZoom:map.getMinZoom(),maxZoom:map.getMaxZoom(),
+  minNativeZoom:0,maxNativeZoom:5,noWrap:true,bounds:[[-832,128],[-192,704]],
+  keepBuffer:1,referrerPolicy:'no-referrer',updateWhenIdle:true
+ })
+ // A retired layer must never reset the current view after a quick theme switch.
+ let timeout,failed=false
+ const stop=()=>clearTimeout(timeout)
+ const fallback=()=>{
+  if(layer!==tiles||!map.hasLayer(tiles))return
+  setMapMode(false)
+  toast('상세 지도를 불러오지 못해 기존 약도로 전환했어요.')
+ }
+ tiles.on('loading',()=>{stop();failed=false;timeout=setTimeout(fallback,12000)})
+ tiles.on('tileerror',()=>{failed=true})
+ // Leaflet still uses the map after dispatching load. Remove the layer on the next turn.
+ tiles.on('load',()=>{stop();if(failed)timeout=setTimeout(fallback,0)})
+ tiles.on('remove',stop)
+ return tiles
+}
+if(D.public){
+ $('layer-options').hidden=false
+ $('credit-note').hidden=false
+ $('showHD').onclick=()=>setMapMode(true)
+ $('showSketch').onclick=()=>setMapMode(false)
+ $('hideMarkers').onclick=()=>toggleMapLabels(!hideMapLabels)
+}
 function baseLayer(){
  if(layer)layer.remove()
  if(D.public){
-  layer=window.createSketchLayer(D,{districtLabels:false}).addTo(map)
+  $('showHD').setAttribute('aria-pressed',String(useDetail))
+  $('showSketch').setAttribute('aria-pressed',String(!useDetail))
+  $('mapArea').classList.toggle('hd',useDetail)
   $('mapArea').classList.toggle('daymap',state.day)
+  layer=useDetail?detailedMap():window.createSketchLayer(D,{districtLabels:false,hideLabels:hideMapLabels})
+  layer.addTo(map)
   return
  }
 }
@@ -455,6 +501,7 @@ function draw(){
  }
 }
 function seek(n,fromMap=false){
+ toggleMapLabels(false)
  routeIndex=n;let g=routePoints[n];if(!g)return
  map.setView([-g.y,g.x],Math.max(4.75,map.getZoom()),{animate:false});draw()
  $$('#route button').forEach((b,i)=>b.classList.toggle('on',i===n))
@@ -483,6 +530,7 @@ function openItem(id,viaQuest=false,restore=null){
  if(!viaQuest)trail.length=0
  let g=index.get(id);if(!g)return
  $('modal').close()
+ toggleMapLabels(false)
  if(!current){returnScroll=$('list').scrollTop;lastMap=[map.getCenter(),map.getZoom()]}
  current=g;pagePhoto=restore?.pic||0;routeIndex=restore?.route||0;routePoints=route(g)
  $('mapcard').hidden=true;$('browse').hidden=true;$('detail').hidden=false
@@ -648,6 +696,7 @@ function showStory(){
 function info(){
  dialog('<h2>이용 안내</h2><p>GTA 6 해금노트는 스토리 모드용 비공식 팬 가이드입니다. Rockstar Games와 제휴 관계가 없습니다.</p><div class="popup-nav">'+btn('progress',I('Gamepad2')+'내 진행')+btn('storyGuide',I('BookOpen')+'스토리 안내')+btn('catalog',I('Backpack')+'게임 장비 도감')+btn('backup',I('Download')+'저장·백업')+'</div>'+
  '<h3>특별한 보상 찾기</h3><p>해금 탐색에서 ‘해금 위주’를 켜면 특정 행동이 필요한 공략을 먼저 볼 수 있습니다. 필터에서 ‘보상 사진’을 고르고 ‘얻는 것’ 아래 이름을 누르면 사진이 열립니다. 여러 장이면 좌우로 넘겨 보세요. 사진 아래 숫자는 실제 가로와 세로 픽셀 수입니다. ‘원본 크기’를 누른 뒤 사진 안에서 이동할 수 있습니다.</p>'+
+ (D.public?'<h3>지도 보기</h3><p>상세 지도는 Open GTA 6 Map에서 불러오는 비공식 지도예요. 연결이 어려우면 기존 약도로 전환합니다. 표시 숨기기를 누르면 핀과 지명이 사라져요. 표시 복원을 누르거나 공략을 열면 다시 보입니다.</p>':'')+
  '<h3>지도와 진행 기록</h3><p>지도 숫자는 한 구역에 모여 있는 지점 수입니다. 위치와 등장 조건은 게임 버전과 진행 상황에 따라 달라질 수 있습니다. 내 진행, 책갈피, 완료 표시는 사용 중인 브라우저에만 저장됩니다. 외부 사진을 볼 때 사진 제공 서버로 접속합니다.</p>'+
  '<details><summary>이용 허락 및 저작권</summary><p>지도 데이터 © 2026 '+link('Open GTA 6 Map · fbritoferreira 및 기여자','https://github.com/fbritoferreira/gta6')+' · '+link('CC BY 4.0','https://creativecommons.org/licenses/by/4.0/')+'. 지명 번역, 분류 편집, 좌표 단순화 및 약도 재구성. 구역 경계는 근사치입니다.</p><p>Grand Theft Auto VI와 게임 이미지는 Rockstar Games 및 Take-Two Interactive 등 각 권리자에게 권리가 있습니다. 지도 데이터의 이용 허락은 게임 이미지에 적용되지 않습니다.</p><p>Leaflet · Lucide'+(D.public?' · '+link('글자 인식 라이선스','./ocr/NOTICE.txt'):'')+'</p></details>')
 }

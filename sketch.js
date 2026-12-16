@@ -319,6 +319,7 @@
       grid(ctx,X,Y,s,z)
       ctx.globalAlpha=1
       if(geo) features(ctx,geo,X,Y,s,z,false)
+      if(options.hideLabels)return canvas
       const r=z<2?.78:z<4?1.08:1.55
       ctx.fillStyle=z<2?'rgba(132,199,232,.41)':'rgba(130,193,229,.58)'
       for (const [x,y,landmark] of points) {
