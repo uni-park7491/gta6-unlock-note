@@ -24,7 +24,7 @@ function costLine(g){
  return `<div class="cost-line"><span>등록비 <b>${fee}</b></span><span>판매가 <b>${sale}</b></span></div>`
 }
 function vehicle(g,specs=false){
- const p=window.VEHICLE_PRICES?.[g.id]
+ const p=window.VEHICLE_PRICES?.[g.id]||g.pricing
  const spin=Spin.vehicleKey(g)&&(specs||!g.pics?.length)
  if(!p&&!spin)return ''
  const [fee,sale]=costs(p||{})

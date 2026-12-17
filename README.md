@@ -8,6 +8,8 @@
 - 홈의 **매장 미리보기**에서 [미용실](https://uni-park7491.github.io/gta6-unlock-note/#preview-hair), [타투숍](https://uni-park7491.github.io/gta6-unlock-note/#preview-tattoo), [의류점](https://uni-park7491.github.io/gta6-unlock-note/#preview-outfit)을 엽니다. 인물·매장·종류를 골라 가격과 사진을 보고 지점 위치로 이동할 수 있습니다. 의상은 브랜드별 취급 상품이며 지점별 재고는 다를 수 있습니다. 일부 이름은 설명용 번역입니다.
 - [3D 피팅룸](https://uni-park7491.github.io/gta6-unlock-note/#preview-fitting)에서 인물을 정하고 **3D 피팅 시작**을 누르세요. 인물별 의상 24벌과 헤어 8종을 조합하고 전신이나 헤어 확대 화면에서 좌우로 밀어 돌려 볼 수 있습니다. 제이슨은 수염도 바꿀 수 있습니다. 매장 상품과 피팅용 코디는 따로 관리합니다. 상품에서 들어가면 비교용 사진을 표시합니다. 코디 이름은 외형을 설명하는 한글 표기이며 게임의 정식 명칭, 헤어, 색상과 다를 수 있습니다.
 - 매장의 **360°** 필터로 회전 자료가 있는 상품을 찾습니다. 사진 오른쪽 위의 **360° 보기**를 누르고 손가락이나 마우스로 좌우로 밀면 같은 자리에서 헤어·수염·의상 단품을 8방향으로 볼 수 있습니다. 화살표와 키보드 방향키도 지원합니다. ‘사진’으로 돌아가면 고른 색상과 원래 사진이 유지됩니다. 대표 디자인은 색상이나 장식이 다를 수 있습니다. 캐릭터가 입은 모습은 ‘착용 모습 보기’에서 확인합니다.
+- [꿀팁 모음](https://uni-park7491.github.io/gta6-unlock-note/#tips)에서 주제별 요령과 관련 공략을 확인하세요. [이스터에그](https://uni-park7491.github.io/gta6-unlock-note/#easter-eggs)는 추천 공략과 [지역별 지도 지점](https://uni-park7491.github.io/gta6-unlock-note/#easter-eggs-map)으로 나눴습니다. 같은 공략이나 지점은 기존 목록과 보관·완료 기록을 공유합니다.
+- [차량 순위](https://uni-park7491.github.io/gta6-unlock-note/#rankings)에서 자동차와 [오토바이](https://uni-park7491.github.io/gta6-unlock-note/#rankings-bike-speed)를 나눠 최고 속도, 강도, 선호도를 비교하세요. 검색해도 전체 순위가 유지됩니다. 차량을 누르면 기본 성능과 확인된 가격을 볼 수 있습니다.
 - [이동수단](https://uni-park7491.github.io/gta6-unlock-note/#vehicles)은 차종으로, [컨테이너](https://uni-park7491.github.io/gta6-unlock-note/#containers)는 지역으로 좁힐 수 있습니다. 위치가 넓은 권역으로만 알려진 항목은 ‘리오나이다 (기타)’로 분류했습니다.
 - [의상](https://uni-park7491.github.io/gta6-unlock-note/#outfits)에서 자동 지급, 선택 보상, 직접 획득, 장터 구매를 구분하고 임무 중 놓치기 쉬운 시점을 확인할 수 있습니다. 다른 분류에 함께 나오는 보상은 책갈피와 완료 기록을 공유합니다.
 - [헤어·잡지](https://uni-park7491.github.io/gta6-unlock-note/#hair)에서 루시아와 제이슨의 전용 스타일을 나눠 봅니다. ‘헤어만 보기’를 켜면 수염과 메이크업을 제외합니다. 두 사람의 타투는 ‘공통’에 모았습니다.
@@ -21,6 +23,13 @@
 - ‘내 진행’에서 챕터와 최근 완료 미션을 입력하거나 저장 화면 한 줄을 사진으로 읽습니다. 인식한 값은 저장 전에 확인합니다. 추천은 기록한 정보로 추정하며 콘솔과 자동으로 동기화되지 않습니다.
 - 기록은 사용 중인 기기에 보관합니다. Safari와 홈 화면 앱의 기록은 별도로 저장될 수 있습니다. 기록이 보이는 쪽에서 ‘보관함 → 백업 → 백업 파일 저장’을 선택한 뒤 다른 쪽에서 ‘불러오기’를 누르세요. 책갈피와 완료 기록을 기존 목록에 합칩니다. 앱 삭제 또는 사이트 데이터 삭제 전에 파일로 백업하세요. 문자 인식은 기기 안에서 이루어집니다. 선택한 사진은 서버로 보내지 않습니다.
 
+## 차량 순위 기준
+
+2026년 12월 17일에 확인한 자료로 집계했습니다. 같은 모델의 여러 등장 위치는 한 번만 셉니다. 두 차종은 각각 따로 순위를 매기며 점수가 같으면 공동 순위입니다.
+
+- [GTABoss](https://www.gtaboss.gg/gta-6/vehicles)의 자동차 탭 334종과 오토바이 분류 65종을 대상으로 튜닝 전 Speed와 Strength 점수(10점 만점)를 비교합니다. 실측 최고 속도나 피격 횟수, 방탄 여부는 이 점수로 판단할 수 없습니다. 오토바이는 모두 강도가 4.0점이라 공동 1위 안에서 속도순으로 표시합니다.
+- 선호도는 [GTABase](https://www.gtabase.com/gta-6/vehicles/) 방문자의 5점 만점 평점입니다. 적은 평가가 순위에 미치는 영향을 줄이기 위해 해금노트에서 10표를 최소 기준으로 정했습니다. 자동차 226종, 오토바이 30종이 해당하며 동점 안에서는 평가 수가 많은 순으로 표시합니다. 전체 플레이어의 이용률과는 차이가 있을 수 있습니다. 평점과 평가 수는 자료를 갱신할 때 반영합니다.
+
 ## 업데이트
 
 별도 빌드 없이 main 브랜치의 루트를 GitHub Pages로 공개합니다. 각 데이터 파일의 첫 줄에 있는 대입문과 마지막 세미콜론을 유지합니다. 기존 책갈피와 링크가 유지되도록 항목 ID는 바꾸지 않습니다.
@@ -31,6 +40,8 @@
 | [rewards.js](data/rewards.js) | 공략 ID별 보상 사진과 설명. 외부에서만 열리는 사진에는 `external`을 true로 설정 |
 | [story.js](data/story.js) | 미션과 챕터 |
 | [timing.js](data/timing.js) | 먼저 완료할 임무, 1부 완료, 진행 중, 시작 전 마감·권장 시점, 엔딩 후 사용 조건 |
+| [notes.js](data/notes.js), [eggs.js](data/eggs.js) | 꿀팁·추천 이스터에그와 기존 공략·지도 ID, 지도 지점의 한국어 이름 |
+| [rankings.js](data/rankings.js), [collections.js](collections.js) | 차종별 기본 제원·평점·평가 수와 순위 계산 및 탐색 화면 |
 | [vehicles.js](data/vehicles.js) | 차량별 사양과 부품 변화량. 공개된 조합만 연결하고 예상 수치는 `estimated`로 구분 |
 | [prices.js](data/prices.js) | 공략과 지도 ID별 등록비, 미등록 판매가, 범위와 거래 제한 |
 | [viewers.js](data/viewers.js) | 차량 영문 이름과 기본 3D 모델 키 연결 |

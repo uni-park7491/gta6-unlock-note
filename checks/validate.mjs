@@ -215,3 +215,43 @@ for(const [who,start] of [['lucia',48],['jason',74]]){
  assert(outfits.some(([id])=>id===start))
  console.log('3D 피팅',who,'의상',outfits.length,'헤어',styles.length)
 }
+
+// Collections reuse the original guide or map ID, including its saved status.
+const eggNames=catalogFile('eggs','EGG_NAMES'),guideNotes=catalogFile('notes','GUIDE_NOTES')
+assert.deepEqual(Object.keys(eggNames).sort(),atlas.filter(r=>r[1]==='easteregg').map(r=>r[0]).sort())
+for(const [id,title] of Object.entries(eggNames))assert(/[가-힣]/.test(title),id)
+for(const list of [guideNotes.tips,guideNotes.eggs]){
+ assert(list.length)
+ ids(list.map(n=>n.guide))
+ for(const n of list){
+  assert(items.has(n.guide)||n.guide.startsWith('map-')&&Object.hasOwn(eggNames,n.guide.slice(4)),n.guide)
+  assert(n.title&&n.text&&n.tag,n.guide)
+ }
+}
+const rankData=catalogFile('rankings','RANK_DATA')
+assert(/^\d{4}\.\d{2}\.\d{2}$/.test(rankData.period))
+ids(rankData.vehicles.map(v=>v.slug))
+assert.equal(new Set(rankData.vehicles.map(v=>v.en)).size,rankData.vehicles.length)
+for(const v of rankData.vehicles){
+ const id=v.slug
+ assert(v.model&&v.en&&v.make&&v.type&&['car','bike'].includes(v.category),id)
+ assert.equal(v.type==='오토바이',v.category==='bike',id)
+ assert(['img.gtaboss.gg','leonidapedia.wiki'].includes(new URL(v.image).hostname),id)
+ for(const key of ['speed','strength','accel','road','offroad'])assert(amount(v[key])&&v[key]<=10,id)
+ if(v.votes!=null||v.rating!=null)assert(Number.isSafeInteger(v.votes)&&v.votes>0&&amount(v.rating)&&v.rating<=5,id)
+ if(v.guide){
+  const model=vehicles.models[vehicles.index[v.guide]]
+  assert.equal(v.en,model.en,id)
+  for(const [key,value] of Object.entries(model.stock))assert.equal(v[key],value,id+' '+key)
+ }else{
+  assert(v.profile.drive&&v.profile.weight>0,id)
+  for(const cost of [v.profile.registration,v.profile.sale])assert(cost===null||amount(cost),id)
+ }
+}
+console.log('꿀팁',guideNotes.tips.length,'추천 이스터에그',guideNotes.eggs.length,'지도 지점',Object.keys(eggNames).length)
+for(const category of ['car','bike']){
+ const rows=rankData.vehicles.filter(v=>v.category===category)
+ const rated=rows.filter(v=>v.votes>=10)
+ assert(rated.length)
+ console.log('차량 순위',category,rows.length,'10표 이상',rated.length,'최고 속도',Math.max(...rows.map(v=>v.speed)),'최대 강도',Math.max(...rows.map(v=>v.strength)))
+}
