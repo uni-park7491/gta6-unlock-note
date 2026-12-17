@@ -4,7 +4,7 @@ function matchProgress(raw,story){
  const norm=s=>s.toLowerCase().replace(/[^가-힣a-z0-9]/g,'')
  const lines=text.split(/[\n\r|]/).filter(s=>s.trim()).slice(0,160)
  const percent=s=>[...s.matchAll(/(?:^|[^0-9.,])(100(?:[.,]0{1,2})?|[0-9]{1,2}(?:[.,]\d{1,2})?)\s*%/g)].map(m=>Number(m[1].replace(',','.')))
- const chapters=[...text.matchAll(/(?:chapter|chap\.?|챕\s*터|챕\s*터\s*제)\s*[:.\-]?\s*0?([1-5])(?!\d)|(?:^|[^0-9])([1-5])\s*장(?:\s|$|[.:])/gim)].map(m=>+(m[1]||m[2]))
+ const chapters=[...text.matchAll(/(?:chapter|chap\.?|챕\s*터|챕\s*터\s*제)\s*[:.\-]?\s*0?([1-5])(?!\d)|(?:^|[^0-9])([1-5])\s*(?:장|챕\s*터)(?:\s|$|[.:])/gim)].map(m=>+(m[1]||m[2]))
  const one=arr=>new Set(arr).size===1?arr[0]:null
  const candidates=new Map()
  for(const row of lines){

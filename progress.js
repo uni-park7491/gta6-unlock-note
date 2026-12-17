@@ -18,7 +18,7 @@ function showProgress(){
   <div id="up-scan-note" role="status"></div>
   <form id="up-form" autocomplete="off">
    <fieldset><legend>현재 챕터</legend>
-    <div class="up-chapters">${[1,2,3,4,5].map(i=>`<button type="button" data-upchapter="${i}">${i}장</button>`).join('')}</div>
+    <div class="up-chapters">${[1,2,3,4,5].map(i=>`<button type="button" data-upchapter="${i}">${i}챕터</button>`).join('')}</div>
    </fieldset>
    <div class="up-fields">
     <label>최근 완료 미션<select id="up-mission"></select></label>
@@ -48,7 +48,7 @@ function showProgress(){
   }
   rows.sort((a,b)=>b.score-a.score)
   const cards=rows.map(r=>r.html)
-  $('up-list').innerHTML=`<h3>${chapter}장 추천 <small>${cards.length}</small></h3>`+
+  $('up-list').innerHTML=`<h3>${chapter}챕터 추천 <small>${cards.length}</small></h3>`+
     (cards.length?cards.slice(0,4).join('')+(cards.length>4?`<details><summary>추천 ${cards.length-4}개 더 보기</summary>${cards.slice(4).join('')}</details>`:''):'<p>이 챕터에 남은 추천이 없어요.</p>')
  }
  function choose(ch,id=''){
@@ -115,7 +115,7 @@ function showProgress(){
     scanNote.textContent=r.inconsistent?'챕터와 미션이 달라요. 맞는 미션을 선택하세요.':'최근에 완료한 미션을 선택하세요.'
     for(const p of r.list){
      const c=document.createElement('button')
-     c.textContent=p.chapter+'장 · '+missions.get(p.id).title+(p.pct!=null?' ('+p.pct+'%)':'')
+     c.textContent=p.chapter+'챕터 · '+missions.get(p.id).title+(p.pct!=null?' ('+p.pct+'%)':'')
      c.onclick=()=>apply(p)
      candidates.append(c)
     }

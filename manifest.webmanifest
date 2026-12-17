@@ -1,0 +1,12 @@
+{
+ "name": "GTA 6 해금노트",
+ "short_name": "해금노트",
+ "id": "./",
+ "scope": "./",
+ "start_url": "./",
+ "lang": "ko-KR",
+ "display": "standalone",
+ "theme_color": "#10121a",
+ "background_color": "#13151e",
+ "icons": [{"src":"icon180.png","sizes":"180x180","type":"image/png"}]
+}
