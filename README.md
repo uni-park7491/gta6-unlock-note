@@ -2,10 +2,11 @@
 
 [공략과 지도 열기](https://uni-park7491.github.io/gta6-unlock-note/) · [분홍 그라울러](https://uni-park7491.github.io/gta6-unlock-note/#car-girlypop-16) · [저주받은 나이프](https://uni-park7491.github.io/gta6-unlock-note/#g-curse)
 
-스토리 모드에서 어떤 행동을 해야 보상이 열리는지 찾아보는 한국어 팬 가이드입니다. 모바일과 PC 브라우저에서 열립니다. 회원 가입, 광고, 결제가 없습니다.
+스토리 모드에서 어떤 행동을 해야 보상이 열리는지 찾아보는 한국어 팬 가이드입니다. 모바일과 PC 브라우저에서 열립니다. 회원 가입과 결제 없이 이용할 수 있습니다. 외부 3D 뷰어를 사용하면 해당 서비스의 광고·분석 요청이 발생할 수 있습니다.
 
 - 휴대폰에서는 홈에서 카테고리를 선택하면 큰 목록으로 전환됩니다. 왼쪽 위 화살표와 브라우저 뒤로 가기로 탐색하던 목록과 위치를 불러옵니다. 로고를 누르면 홈으로 돌아갑니다.
 - 홈의 **매장 미리보기**에서 [미용실](https://uni-park7491.github.io/gta6-unlock-note/#preview-hair), [타투숍](https://uni-park7491.github.io/gta6-unlock-note/#preview-tattoo), [의류점](https://uni-park7491.github.io/gta6-unlock-note/#preview-outfit)을 엽니다. 인물·매장·종류를 골라 가격과 사진을 보고 지점 위치로 이동할 수 있습니다. 의상은 브랜드별 취급 상품이며 지점별 재고는 다를 수 있습니다. 일부 이름은 설명용 번역입니다.
+- [3D 피팅룸](https://uni-park7491.github.io/gta6-unlock-note/#preview-fitting)에서 인물을 정하고 **3D 피팅 시작**을 누르세요. 인물별 의상 24벌과 헤어 8종을 조합하고 전신이나 헤어 확대 화면에서 좌우로 밀어 돌려 볼 수 있습니다. 제이슨은 수염도 바꿀 수 있습니다. 매장 상품과 피팅용 코디는 따로 관리합니다. 상품에서 들어가면 비교용 사진을 표시합니다. 코디 이름은 외형을 설명하는 한글 표기이며 게임의 정식 명칭, 헤어, 색상과 다를 수 있습니다.
 - 매장의 **360°** 필터로 회전 자료가 있는 상품을 찾습니다. 사진 오른쪽 위의 **360° 보기**를 누르고 손가락이나 마우스로 좌우로 밀면 같은 자리에서 헤어·수염·의상 단품을 8방향으로 볼 수 있습니다. 화살표와 키보드 방향키도 지원합니다. ‘사진’으로 돌아가면 고른 색상과 원래 사진이 유지됩니다. 대표 디자인은 색상이나 장식이 다를 수 있습니다. 캐릭터가 입은 모습은 ‘착용 모습 보기’에서 확인합니다.
 - [이동수단](https://uni-park7491.github.io/gta6-unlock-note/#vehicles)은 차종으로, [컨테이너](https://uni-park7491.github.io/gta6-unlock-note/#containers)는 지역으로 좁힐 수 있습니다. 위치가 넓은 권역으로만 알려진 항목은 ‘리오나이다 (기타)’로 분류했습니다.
 - [의상](https://uni-park7491.github.io/gta6-unlock-note/#outfits)에서 자동 지급, 선택 보상, 직접 획득, 장터 구매를 구분하고 임무 중 놓치기 쉬운 시점을 확인할 수 있습니다. 다른 분류에 함께 나오는 보상은 책갈피와 완료 기록을 공유합니다.
@@ -34,6 +35,7 @@
 | [prices.js](data/prices.js) | 공략과 지도 ID별 등록비, 미등록 판매가, 범위와 거래 제한 |
 | [viewers.js](data/viewers.js) | 차량 영문 이름과 기본 3D 모델 키 연결 |
 | [salons.js](data/salons.js), [wardrobe.js](data/wardrobe.js) | 매장, 인물, 적용 부위, 사진과 옵션별 가격. 목록을 열 때 로드 |
+| [fitting.js](fitting.js), [data/fitting.js](data/fitting.js) | 인물별 3D 코디 번호, 헤어 조합 및 뷰어 설정 |
 | [spin.js](spin.js), [angles.js](data/angles.js), [guide-angles.js](data/guide-angles.js) | 사진 안에서 보는 차량 모델과 매장 상품·해금 공략별 8방향 사진 연결 |
 | [stores.js](data/stores.js), [fits.js](data/fits.js) | 지도 ID별 매장 분류와 상품·인물별 외부 피팅룸 공유 링크 |
 | [videos.js](data/videos.js) | 공략 ID별 영상 ID와 시작 시간(초) |
@@ -50,5 +52,7 @@
 Map data from [Open GTA 6 Map](https://github.com/fbritoferreira/gta6) (fbritoferreira and contributors, © 2026), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). 상세 지도는 브라우저에서 [외부 지도](https://gta6.fbritoferreira.com/)의 주간·야간 타일을 불러옵니다. 지명과 분류를 번역·편집하고, 기존 약도는 공개 좌표를 단순화해 그렸습니다. 경계와 지점은 근사값입니다.
 
 Rockstar Games 및 Take-Two Interactive와 제휴하지 않은 비공식 팬 프로젝트입니다. 게임의 상표와 이미지는 각 권리자에게 권리가 있습니다. 게임 스크린샷과 원본 지도 타일은 이 저장소에 포함하지 않습니다. 외부 사진을 볼 때는 사진 제공 서버로 요청이 전송됩니다. 회전 보기를 선택하면 [LeonidaPedia](https://leonidapedia.wiki/models/vehicles)의 공유 차량 뷰어나 [grzy.tools](https://grzy.tools/wardrobe)의 방향별 이미지가 이 사이트 안에서 로드됩니다. 착용 보기에는 피팅룸의 쿠키 선택 화면이 나올 수 있습니다. 외부 자료와 기능은 변경되거나 중단될 수 있습니다.
+
+3D 피팅을 시작하면 [GTA6SPOT](https://gta6spot.ru/odevalka-gta-6/)의 피팅 화면이 이 사이트 안에서 열립니다. 뷰어와 모델은 해당 서버에서 제공하며 여기에 저장하지 않습니다. 외부 사이트의 구성이나 접근 정책이 바뀌면 표시가 제한될 수 있습니다. 변경 시 양쪽 인물의 전신과 확대 화면을 다시 확인하세요.
 
 Leaflet과 Lucide 라이선스는 [HTML](index.html) 하단의 주석에, 문자 인식 구성 요소의 고지는 [ocr/NOTICE.txt](ocr/NOTICE.txt)에 있습니다.

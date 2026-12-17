@@ -1,6 +1,6 @@
 const Preview=(()=>{
 'use strict'
-const kinds={hair:['헤어','미용실','Scissors'],tattoo:['타투','타투숍','Sparkles'],outfit:['의상','의류점','Shirt']}
+const kinds={hair:['헤어','미용실','Scissors'],tattoo:['타투','타투숍','Sparkles'],outfit:['의상','의류점','Shirt'],fitting:['3D 피팅','3D 피팅룸','RotateCcw']}
 const box=document.getElementById('showroom')
 const buttons=(key,value,html,cls='',label='',pressed)=>`<button type="button" class="${cls}" data-look="${key}" data-key="${e(value)}"${label?` aria-label="${e(label)}"`:''}${pressed!=null?` aria-pressed="${pressed}"`:''}>${html}</button>`
 const media=(url,name,loading='lazy')=>url?`<img src="${e(url)}" alt="${e(name)}" draggable="false" loading="${loading}" decoding="async" referrerpolicy="no-referrer">`:'<span>사진 미확인</span>'
@@ -105,6 +105,12 @@ function open(spec){
  if(!Object.hasOwn(kinds,kind))return
  const v=spec.view||=initial(kind)
  box.dataset.kind=kind
+ if(kind==='fitting'){
+  box.innerHTML=top('3D 피팅룸','RotateCcw')+tabs(v)
+  show()
+  Fitting.mount(box,v)
+  return
+ }
  box.innerHTML=top('매장 미리보기')+'<div class="look-status" role="status">상품을 불러오는 중…</div>'
  show()
  const outfit=kind==='outfit'
@@ -149,14 +155,17 @@ function itemCard(i,v){
  return buttons('item',i.id,`<div class="look-thumb">${media(i.type==='tattoo'?i.icon||i.image:i.image,'')}${label?`<small>${label}</small>`:''}</div>
   <div class="look-text"><small>${e(i.who)} · ${e(hint)}</small><strong>${e(i.name)}</strong><b>${dollars(i.price)}</b></div>`,'look-card')
 }
+function tabs(v){
+ return `<div class="look-cats" role="group" aria-label="상품 분류">
+  ${Object.entries(kinds).map(([k,[text,,icon]])=>buttons('kind',k,I(icon,18)+text,'','',v.kind===k)).join('')}</div>`
+}
 function renderShelf(v){
  const {shops,items}=panels.get(v.kind),label=kinds[v.kind][1]
  const counts=new Map()
  for(const i of items)for(const store of i.shops)counts.set(store,(counts.get(store)||0)+1)
  const stores=shops.map(s=>[s.id,`${s.name}${v.kind!=='outfit'&&s.region?' · '+s.region:''} (${counts.get(s.id)||0})`])
  const parts=[...new Set(items.map(i=>i.part).filter(Boolean))].map(p=>[p,p])
- box.innerHTML=top('매장 미리보기')+`<div class="look-cats" role="group" aria-label="상품 분류">
-  ${Object.entries(kinds).map(([k,[text,,icon]])=>buttons('kind',k,I(icon,18)+text,'','',v.kind===k)).join('')}</div>
+ box.innerHTML=top('매장 미리보기')+tabs(v)+`
   <div class="look-tools">
    <div class="look-who" role="group" aria-label="착용 인물">${['','루시아','제이슨'].map(w=>buttons('who',w,w||'전체','','',w===v.who)).join('')}</div>
    <div class="look-stores">${sel('look-shop',[['',label+' 전체 · '+shops.length+'곳'],...stores],v.store,label+' 선택')}</div>
@@ -187,8 +196,10 @@ function updateButton(v){
  const holder=$('fit-button')
  if(!holder||v.kind==='tattoo')return
  const match=canTry(getItem(v),v)
- holder.innerHTML=match?buttons('studio','',I('UserRound',18)+'착용 모습 보기','model-button')+
-  '<small>대표 색상으로 입혀 봐요. 피팅룸에서 다른 색을 고를 수 있어요.</small>':''
+ holder.innerHTML=(match?buttons('studio','',I('UserRound',18)+'착용 모습 보기 · 정면','model-button')+
+  '<small>대표 색상으로 입혀 봐요. 피팅룸에서 다른 색을 고를 수 있어요.</small>':'')+
+  buttons('try3d','',I('RotateCcw',17)+'3D 피팅룸에서 코디 고르기','model-button try3d')+
+  '<small>별도 코디로 헤어와 의상을 조합하고 360° 돌려 볼 수 있어요.</small>'
 }
 function options(i){
  if(i.type==='outfit')return i.variants||[]
@@ -332,6 +343,12 @@ box.addEventListener('click',ev=>{
   case 'filter-spin':v.spinOnly=!v.spinOnly;v.scroll=0;v.limit=36;drawGrid(v);checkpoint();break
   case 'filter-fit':v.tryOn=!v.tryOn;v.scroll=0;v.limit=36;drawGrid(v);checkpoint();break
   case 'studio':model();break
+  case 'try3d':{
+   const i=getItem(v)
+   switchView({...initial('fitting'),who:i.who==='공통'?v.who:i.who,focus:v.kind==='hair',
+    reference:{name:i.name,image:options(i)[v.variant]?.image||i.image}})
+   break
+  }
   case 'location':visit('map-'+key);break
  }
 })

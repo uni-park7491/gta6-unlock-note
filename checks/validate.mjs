@@ -197,3 +197,21 @@ for(const [table,rows] of [[angles,stock],[guideAngles,guides]]){
  }
 }
 console.log('8방향 보기',...['hair','outfit'].map(t=>[t,stock.filter(i=>i.type===t&&angles[i.id]).length]),'해금 공략',Object.keys(guideAngles).length)
+
+const fitting=catalogFile('fitting','FITTING_PRESETS')
+function validChoices(list,check){
+ assert(list.length>0)
+ assert.equal(new Set(list.map(([id])=>id)).size,list.length)
+ for(const [id,name] of list)assert(check(id)&&name?.trim(),String(id))
+}
+validChoices(fitting.beard,id=>/^\d+$/.test(id))
+validChoices(fitting.colors,hex=>/^[a-f0-9]{6}$/.test(hex))
+assert(fitting.colors.some(([id])=>id==='5c3e28'))
+assert(fitting.beard.some(([id])=>id==='4812'))
+for(const [who,start] of [['lucia',48],['jason',74]]){
+ const outfits=fitting.outfits[who],styles=fitting.hair[who]
+ validChoices(outfits,id=>Number.isSafeInteger(id)&&id>0)
+ validChoices(styles,id=>/^\d+(\.\d+){0,3}$/.test(id))
+ assert(outfits.some(([id])=>id===start))
+ console.log('3D 피팅',who,'의상',outfits.length,'헤어',styles.length)
+}

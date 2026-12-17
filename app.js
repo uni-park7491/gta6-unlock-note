@@ -878,7 +878,7 @@ function info(){
  dialog('<h2>이용 안내</h2><p>GTA 6 해금노트는 스토리 모드용 비공식 팬 가이드입니다. Rockstar Games와 제휴 관계가 없습니다.</p><div class="popup-nav">'+btn('progress',I('Gamepad2')+'내 진행')+btn('storyGuide',I('BookOpen')+'스토리 안내')+btn('catalog',I('Backpack')+'게임 장비 도감')+btn('backup',I('Download')+'저장·백업')+'</div>'+
  '<h3>특별한 보상 찾기</h3><p>해금 탐색에서 ‘해금 위주’를 켜면 특정 행동이 필요한 공략을 먼저 볼 수 있습니다. 필터에서 ‘보상 사진’을 고르고 ‘얻는 것’ 아래 이름을 누르면 사진이 열립니다. 여러 장이면 좌우로 넘겨 보세요. 사진 아래 숫자는 실제 가로와 세로 픽셀 수입니다. ‘원본 크기’를 누른 뒤 사진 안에서 이동할 수 있습니다.</p>'+
  (D.public?'<h3>지도 보기</h3><p>상세 지도는 Open GTA 6 Map에서 불러오는 비공식 지도예요. 연결이 어려우면 기존 약도로 전환합니다. 표시 숨기기를 누르면 핀과 지명이 사라져요. 표시 복원을 누르거나 공략을 열면 다시 보입니다.</p>':'')+
- '<h3>매장 미리보기</h3><p>홈에서 매장 미리보기를 눌러 인물과 매장을 골라 보세요. 일부 상품은 외부 피팅룸에서 대표 색상으로 입어 볼 수 있어요. 사진 속 360° 보기를 눌러 좌우로 밀면 대표 디자인을 8방향에서 볼 수 있어요. 사진 버튼을 누르면 고른 색상으로 돌아옵니다. 매장 목록은 해금 공략이나 완료 기록에 포함되지 않아요. 상품명은 검색을 위한 번역이며 지점과 진행 상황에 따라 판매 여부와 가격이 달라질 수 있어요.</p>'+
+ '<h3>매장 미리보기</h3><p>홈에서 매장 미리보기를 눌러 인물과 매장을 골라 보세요. 일부 상품은 착용 모습 보기에서 정면을 확인할 수 있어요. 3D 피팅 탭에서는 루시아와 제이슨의 별도 코디를 고르고 인물을 직접 돌려 볼 수 있어요. 의상과 헤어를 바꾸면 3D 화면이 다시 로드돼요. 사진 속 360° 보기를 눌러 좌우로 밀면 대표 디자인을 8방향에서 볼 수 있어요. 사진 버튼을 누르면 고른 색상으로 돌아옵니다. 매장 목록은 해금 공략이나 완료 기록에 포함되지 않아요. 상품명은 검색을 위한 번역이며 지점과 진행 상황에 따라 판매 여부와 가격이 달라질 수 있어요.</p>'+
  '<h3>차량 가격과 3D 보기</h3><p>등록비는 내 차로 만들 때 드는 금액이며, 판매가는 미등록 상태의 참고 금액이에요. 전용 도색과 부품을 확인하려면 보상 사진도 함께 보세요. 사진에서 360° 보기를 눌러 차량을 직접 돌려 보세요. 3D와 착용 보기를 선택하면 외부 서버에서 자료를 불러옵니다.</p>'+
  '<h3>지도와 진행 기록</h3><p>지도 숫자는 한 구역에 모여 있는 지점 수입니다. 위치와 등장 조건은 게임 버전과 진행 상황에 따라 달라질 수 있습니다. 내 진행, 책갈피, 완료 표시는 현재 기기에 저장됩니다. Safari와 홈 화면 앱은 기록이 따로 저장될 수 있습니다. 보관함의 ‘백업’에서 책갈피와 완료 기록을 옮길 수 있어요. 외부 사진을 볼 때 사진 제공 서버로 접속합니다.</p>'+
  '<details><summary>이용 허락 및 저작권</summary><p>지도 데이터 © 2026 '+link('Open GTA 6 Map · fbritoferreira 및 기여자','https://github.com/fbritoferreira/gta6')+' · '+link('CC BY 4.0','https://creativecommons.org/licenses/by/4.0/')+'. 지명 번역, 분류 편집, 좌표 단순화 및 약도 재구성. 구역 경계는 근사치입니다.</p><p>Grand Theft Auto VI와 게임 이미지는 Rockstar Games 및 Take-Two Interactive 등 각 권리자에게 권리가 있습니다. 지도 데이터의 이용 허락은 게임 이미지에 적용되지 않습니다.</p><p>Leaflet · Lucide'+(D.public?' · '+link('글자 인식 라이선스','./ocr/NOTICE.txt'):'')+'</p></details>')
@@ -1175,7 +1175,7 @@ function startRoute(){
   else if(isStory(item))showPage('story',{chapter:String(item.chapter)})
   else showPage('guide',{cat:item.wear?'의상':item.cat})
   showItem(item.id)
- }else if(/^preview-(hair|tattoo|outfit)$/.test(hash)){
+ }else if(/^preview-(hair|tattoo|outfit|fitting)$/.test(hash)){
   showPage('guide',{home:true})
   commit()
   popup('preview:'+hash.slice(8))
