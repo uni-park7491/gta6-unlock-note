@@ -134,8 +134,10 @@ for(const [id,p] of Object.entries(prices)){
  if(reference.has(model))assert.deepEqual(p,reference.get(model),id)
  reference.set(model,p)
 }
-for(const [key,slug] of Object.entries(views)){
- assert(vehicles.models.some(m=>m.en===key)&&/^[a-z0-9-]+$/.test(slug),key)
+assert.deepEqual(Object.keys(views).sort(),vehicles.models.map(m=>m.en).sort())
+for(const [key,model] of Object.entries(views)){
+ assert(/^[a-z0-9_]+$/.test(model),key)
+ assert.equal(model==='blazer4',key.endsWith('Street Blazer'),key)
 }
 const salons=catalogFile('salons','SALONS'),wear=catalogFile('wardrobe','WARDROBE')
 const stores=catalogFile('stores','STORE_TYPES'),fits=catalogFile('fits','FITTING_LINKS')
@@ -180,3 +182,18 @@ for(const [id,looks] of Object.entries(fits)){
 }
 console.log('차량 가격표',reference.size,'등록비',[...reference.values()].filter(p=>amount(p.registration)).length,'판매가',[...reference.values()].filter(p=>amount(p.sale)).length,'차량 3D',Object.keys(views).length)
 console.log('취급점',places.length,'지도 연결',Object.keys(stores).length,'상품',stock.length,'착용 연결',Object.keys(fits).length)
+
+const angles=catalogFile('angles','PRODUCT_ANGLES'), guideAngles=catalogFile('guide-angles','GUIDE_ANGLES')
+for(const [table,rows] of [[angles,stock],[guideAngles,guides]]){
+ const lookup=new Map(rows.map(row=>[row.id,row]))
+ for(const [id,links] of Object.entries(table)){
+  const row=lookup.get(id)
+  assert(row&&Object.keys(links).length,id)
+  assert(['hair','outfit'].includes(row.type)||['의상','헤어·잡지'].includes(row.cat),id)
+  for(const [who,key] of Object.entries(links)){
+   assert(['루시아','제이슨'].includes(who)&&/^[a-f0-9]{12}$/.test(key),id)
+   assert(row.who==='공통'||row.who.startsWith(who),id)
+  }
+ }
+}
+console.log('8방향 보기',...['hair','outfit'].map(t=>[t,stock.filter(i=>i.type===t&&angles[i.id]).length]),'해금 공략',Object.keys(guideAngles).length)
