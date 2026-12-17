@@ -110,3 +110,73 @@ for(const m of vehicles.models){
  }
 }
 console.log('시점 안내',Object.keys(timing).length,'영상',Object.keys(videos).length,'차량 정보 연결',Object.keys(vehicles.index).length)
+
+// Shop stock and model links stay separate from saved guide IDs.
+function catalogFile(file,key) {
+ const src=readFileSync(new URL('../data/'+file+'.js',import.meta.url),'utf8').trim()
+ const prefix='window.'+key
+ const text=src.replace(/^\/\/[^\n]*\n/,'')
+ const delimiter=text.indexOf('=')
+ assert(text.slice(0,delimiter).trim()===prefix&&text.endsWith(';'),key)
+ return JSON.parse(text.slice(delimiter+1,-1))
+}
+const prices=catalogFile('prices','VEHICLE_PRICES')
+const views=catalogFile('viewers','VEHICLE_VIEWS')
+assert.deepEqual(Object.keys(prices).sort(),Object.keys(vehicles.index).sort())
+const reference=new Map()
+const amount=x=>Number.isFinite(x)&&x>=0
+for(const [id,p] of Object.entries(prices)){
+ const model=vehicles.index[id]
+ for(const n of [p.registration,p.sale])assert(n===null||amount(n),id)
+ if(p.saleMax!=null)assert(amount(p.sale)&&p.saleMax>p.sale,id)
+ if(p.canRegister===false)assert.equal(p.registration,null,id)
+ if(p.canSell===false)assert.equal(p.sale,null,id)
+ if(reference.has(model))assert.deepEqual(p,reference.get(model),id)
+ reference.set(model,p)
+}
+for(const [key,slug] of Object.entries(views)){
+ assert(vehicles.models.some(m=>m.en===key)&&/^[a-z0-9-]+$/.test(slug),key)
+}
+const salons=catalogFile('salons','SALONS'),wear=catalogFile('wardrobe','WARDROBE')
+const stores=catalogFile('stores','STORE_TYPES'),fits=catalogFile('fits','FITTING_LINKS')
+const stock=[...salons.items,...wear.items],places=[...salons.shops,...wear.shops]
+const products=ids(stock.map(i=>i.id))
+ids(places.map(s=>s.id))
+const shopPins={}
+for(const store of places){
+ const refs=store.mapIds||[store.mapId]
+ for(const pin of refs){
+  assert(pins.has(pin)&&!shopPins[pin],pin)
+  shopPins[pin]=store.type
+ }
+ assert(stock.some(i=>i.shops.includes(store.id)),store.id)
+}
+assert.deepEqual(stores,shopPins)
+const hosts=new Set(['gta6pocket.com','assets.gta6guides.cc','howtovideogame.com','media.viced.gg','static.allthings.how','gta6-bulgaria.com','gta6help.com'])
+for(const i of stock){
+ assert(i.name&&i.en&&i.shops.length&&!items.has(i.id),i.id)
+ assert(['루시아','제이슨','공통'].includes(i.who),i.id)
+ assert(i.shops.every(id=>places.some(s=>s.id===id&&s.type===i.type)),i.id)
+ if(i.angles)assert(i.angles.length===i.angleLabels.length&&i.angles[0]===i.image,i.id)
+ if(i.type==='tattoo')assert(i.icon,i.id)
+ for(const row of [i,...(i.variants||[])]){
+  assert(row.name&&(row.price==null||amount(row.price)),i.id)
+  const url=new URL(row.image)
+  assert(url.protocol==='https:'&&hosts.has(url.hostname)&&!url.username&&!url.password,i.id)
+ }
+ for(const src of [...(i.angles||[]),...(i.icon?[i.icon]:[])]){
+  const url=new URL(src)
+  assert(url.protocol==='https:'&&hosts.has(url.hostname),i.id)
+ }
+}
+for(const [id,looks] of Object.entries(fits)){
+ assert(products.has(id),id)
+ const item=stock.find(i=>i.id===id)
+ for(const [who,hash] of Object.entries(looks)){
+  assert(who===item.who||item.who==='공통',id)
+  assert(/^(lucia|jason):[a-f0-9]{12}(\.[a-f0-9]{12})+$/.test(hash),id)
+  assert(hash.startsWith(who==='루시아'?'lucia:':'jason:'),id)
+ }
+}
+console.log('차량 가격표',reference.size,'등록비',[...reference.values()].filter(p=>amount(p.registration)).length,'판매가',[...reference.values()].filter(p=>amount(p.sale)).length,'차량 3D',Object.keys(views).length)
+console.log('취급점',places.length,'지도 연결',Object.keys(stores).length,'상품',stock.length,'착용 연결',Object.keys(fits).length)

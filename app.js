@@ -246,6 +246,7 @@ function showSpecs(g){
  const head=`<section class="garage" aria-label="이동수단 정보">
   <div class="spec-label">${I('Gauge',18)}차량 정보</div>
   <h2>${e(c.model||name(g))}</h2><div class="en">${e(c.en||g.en)}</div>
+  ${Preview.vehicle(g)}
   <dl>${properties.map(([k,v])=>`<div><dt>${k}</dt><dd>${e(v)}</dd></div>`).join('')}</dl>
   ${c.installed?.length?`<p class="factory">기본 장착 · ${c.installed.map(e).join(' · ')}</p>`:''}
   ${c.note?`<p>${e(c.note)}</p>`:''}`
@@ -386,6 +387,7 @@ const inMap=()=>document.body.classList.contains('mapview')
 function toast(t){$('notice').textContent=t;$('notice').hidden=false;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('notice').hidden=true,2600)}
 function navbar(){
  $('nav').innerHTML=Object.entries(meta).map(([k,m])=>btn('nav:'+k,I(m[0])+m[1]+(k==='saved'&&state.book.size?'<small>'+state.book.size+'</small>':''),k===page?'active':'','',k===page?'aria-current="page"':'')).join('')
+ $('nav').insertAdjacentHTML('beforeend',btn('preview:hair',I('ShoppingBag')+'매장 미리보기','look-nav'))
  $('righthead').innerHTML=btn('nav:saved',I('Bookmark',18)+'<strong>'+state.book.size+'</strong>','quick-book','보관함 보기')+btn('progress',I('Gamepad2',19)+'내 진행','progress','내 진행')+btn('done',I('CircleCheck')+'<span>완료한 항목</span><strong>'+state.done.size+'</strong>','done','완료한 항목 보기')+btn('info',I('Info',19)+'<span>이용 안내</span>','info','이용 안내')
 }
 function mobile(on=false){document.body.classList.toggle('mapview',!!on);$('mobile').innerHTML=I(on?'List':'Map',17)+(on?(current?'공략 보기':'목록 보기'):'지도 보기');if(on){map.invalidateSize(false);draw()}}
@@ -511,7 +513,7 @@ function record(g){
   if(D.tiles['night/2,'+ty+','+tx])mini='<div class="minimap" data-tile="'+ty+','+tx+'" style="--x:'+((g.x%64)*7.5)+'px;--y:'+((g.y%64)*7.5)+'px"></div><span class="flag">지도</span>'
  }
  let thumb=isStory(g)?'<div class="chno">'+(has?I('CircleCheck',22):g.num?String(g.num).padStart(2,'0'):I('BookOpen'))+'</div>':'<div class="thumb">'+(mini||I(icon(g),29))+(img?'<img alt="" loading="lazy" decoding="async" src="'+e(smallPhoto(img,true))+'" onerror="fallback.call(this)" referrerpolicy="no-referrer">':'')+(has?'<span class="tick">'+I('Check',15)+'</span>':'')+(img&&img===g.pics?.[0]?.[1]&&g.pics[0][0].includes('지도')&&!g.atlas?'<span class="flag">지도</span>':'')+'</div>'
- return '<div class="record '+(isStory(g)?'story':'')+'" data-id="'+g.id+'" style="--c:'+color(g)+'">'+thumb+'<div class="rowtext"><div class="kicker">'+e(label)+(extra?'<span>· &nbsp;'+e(extra)+'</span>':'')+(isLimited(g)&&!isStory(g)?'<span class="alert">'+I('Clock3',12)+' 시한 주의</span>':'')+'</div><div class="item-title"><h3>'+btn('open:'+g.id,e(name(g)),'entry-open')+'</h3>'+gauge(g)+'</div><div class="loc">'+(isStory(g)?'':I('MapPin',14))+'<span>'+e(line)+'</span></div></div>'+mark(g)+'</div>'
+ return '<div class="record '+(isStory(g)?'story':'')+'" data-id="'+g.id+'" style="--c:'+color(g)+'">'+thumb+'<div class="rowtext"><div class="kicker">'+e(label)+(extra?'<span>· &nbsp;'+e(extra)+'</span>':'')+(isLimited(g)&&!isStory(g)?'<span class="alert">'+I('Clock3',12)+' 시한 주의</span>':'')+'</div><div class="item-title"><h3>'+btn('open:'+g.id,e(name(g)),'entry-open')+'</h3>'+gauge(g)+'</div><div class="loc">'+(isStory(g)?'':I('MapPin',14))+'<span>'+e(line)+'</span></div>'+Preview.costLine(g)+'</div>'+mark(g)+'</div>'
 }
 function renderList(resetScroll=true){
  let list=$('list'),html='',off=resetScroll?0:list.scrollTop
@@ -522,7 +524,8 @@ function renderList(resetScroll=true){
   const c=+S.chapter
   html='<div class="chapter"><h3>'+(c?c+'챕터 · '+chapters[c]:'제이슨과 루시아의 이야기')+'</h3><p>'+(c?overview[c-1]:'키 렌토에서 시작한 두 사람이 주 전역의 범죄 사건에 휘말린다. 메인 109개와 선택·시한 의뢰 26개, 낯선 사람 63개를 찾을 수 있다. 번호는 미션 식별용이며 실제 진행 순서는 달라질 수 있다.')+'</p>'+btn('storyGuide','줄거리와 해금 시점 '+I('ChevronRight',15))+'</div>'
  }
- if(page==='guide'&&S.cat==='이동수단'&&!S.q)html+='<div class="callout">'+btn('open:g-moses','차량 등록과 차고 '+I('ChevronRight',13))+'　발견 기록과 영구 소유는 다릅니다. 와이먼 복원 의뢰는 얼티밋 에디션 전용입니다.</div>'
+ if(hairView()||page==='guide'&&S.cat==='의상')html+=Preview.entry(S.cat)
+ if(page==='guide'&&S.cat==='이동수단'&&!S.q)html+='<div class="callout">'+btn('open:g-moses','차량 등록과 차고 '+I('ChevronRight',13))+'　판매가는 미등록 차량 기준이에요. 계기판을 누르면 등록비와 판매 조건, 3D 보기를 확인할 수 있어요. 와이먼 복원 의뢰는 얼티밋 전용입니다.</div>'
  if(page==='guide'&&S.cat==='의상'&&!S.q)html+='<div class="callout">‘시한 주의’는 임무를 넘기면 놓칠 수 있어요. 필터에서 인물과 옷 종류를 고르세요. '+btn('atlas:clothing','잠수복 포함 의류 지도 '+I('ChevronRight',13))+'</div>'
  if(page==='guide'&&S.cat==='능력치'&&!S.q)html+='<div class="callout">능력치 보상은 완료한 인물에게만 적용될 수 있습니다. 강화하고 싶은 인물로 시작하고, 시한이 있는 의뢰는 먼저 진행하세요.</div>'
  if(page==='guide'&&S.cat==='컨테이너'&&!S.q)html+='<div class="callout">'+btn('open:g-cut','절단기 얻는 법 '+I('ArrowUpRight',13))+'　SCOOP 제보 370곳과 보물·병 편지 등을 묶었습니다. 보상 미확인 지점은 끝에 표시합니다.</div>'
@@ -859,7 +862,7 @@ function detail(){
  const nearby=new Set([...gatesFor(g).map(([,x])=>x),...(reverseLinks.get(g.id)||[]).map(([,x])=>x)])
  group=[...new Set(group)].filter(item=>item&&!nearby.has(item))
  const related=group.length?'<h3>관련 공략</h3><div class="lineup">'+group.map(g=>btn('quest:'+g.id,e(g.title)+I('ChevronRight',14),'chip')).join('')+'</div>':''
- $('detail').innerHTML='<div class="dtop">'+btn('back',I('ArrowLeft')+'뒤로 가기')+'<span class="grow"></span>'+btn('complete:'+g.id,I('CircleCheck')+(done?'완료됨':'완료 표시'),done?'checked':'')+mark(g)+'</div><div class="dmain" style="--c:'+color(g)+'"><div class="kicker">'+I(icon(g),16)+e(a?g.title:guideCat(g))+(g.chapter?'<span>· '+g.chapter+'챕터</span>':'')+(st?'<span>· '+e(g.kind)+'</span>':!a?'<span>· '+e(g.cat==='헤어·잡지'&&g.who!=='공통'?'적용 '+g.who+(g.id==='style-l15'?'':' · 스캔 공통'):g.who)+'</span>':'')+(isLimited(g)?'<span class="alert">시한 주의</span>':'')+'</div><div class="item-title"><h2>'+e(title)+'</h2>'+gauge(g,true)+'</div><div class="en">'+e(a?g.type:g.en)+'</div><div id="gallery">'+gallery(g)+'</div>'+mediaLinks(g)+(locstr?'<div class="detail-place">'+I('MapPin',17)+'<div>'+e(locstr)+'</div></div>':'')+
+ $('detail').innerHTML='<div class="dtop">'+btn('back',I('ArrowLeft')+'뒤로 가기')+'<span class="grow"></span>'+btn('complete:'+g.id,I('CircleCheck')+(done?'완료됨':'완료 표시'),done?'checked':'')+mark(g)+'</div><div class="dmain" style="--c:'+color(g)+'"><div class="kicker">'+I(icon(g),16)+e(a?g.title:guideCat(g))+(g.chapter?'<span>· '+g.chapter+'챕터</span>':'')+(st?'<span>· '+e(g.kind)+'</span>':!a?'<span>· '+e(g.cat==='헤어·잡지'&&g.who!=='공통'?'적용 '+g.who+(g.id==='style-l15'?'':' · 스캔 공통'):g.who)+'</span>':'')+(isLimited(g)?'<span class="alert">시한 주의</span>':'')+'</div><div class="item-title"><h2>'+e(title)+'</h2>'+gauge(g,true)+'</div><div class="en">'+e(a?g.type:g.en)+'</div><div id="gallery">'+gallery(g)+'</div>'+Preview.vehicle(g)+Preview.related(g)+mediaLinks(g)+(locstr?'<div class="detail-place">'+I('MapPin',17)+'<div>'+e(locstr)+'</div></div>':'')+
  (routePoints.length>1?'<div class="lineup" id="route">'+routePoints.map((p,i)=>btn('seek:'+i,(i+1)+'. '+e(p.rname),'chip '+(routeIndex===i?'on':''))).join('')+'</div>':'')+
  timingBlock(g)+(st?storyText(g):a?'<div class="callout">'+(g.edition==='ultimate'?'<strong>얼티밋 에디션</strong><br>':'')+'같은 물품을 여러 곳에서 발견할 수 있어요.</div>':('<div class="reward '+(g.unknown?'caution':'')+'"><strong>'+I(g.unknown?'TriangleAlert':'Trophy',17)+(g.unknown?'위치 제보':'얻는 것'+(g.wear?' · '+e(g.wear):''))+'</strong>'+rewardBlock(g)+'</div><h3>'+(g.unknown?'위치 확인 방법':'진행 순서')+'</h3><ol class="steps">'+g.steps.map(s=>'<li>'+e(s)+'</li>').join('')+'</ol>'+(g.note?'<div class="callout">'+e(g.note)+'</div>':'')))+
  (['outfit-eris-narcos','outfit-eris-cap'].includes(g.id)?'<div class="lineup">'+btn('atlas:hoop','농구 골대 지도 열기 '+I('ArrowRight',15),'chip on')+'</div>':'')+
@@ -873,6 +876,8 @@ function info(){
  dialog('<h2>이용 안내</h2><p>GTA 6 해금노트는 스토리 모드용 비공식 팬 가이드입니다. Rockstar Games와 제휴 관계가 없습니다.</p><div class="popup-nav">'+btn('progress',I('Gamepad2')+'내 진행')+btn('storyGuide',I('BookOpen')+'스토리 안내')+btn('catalog',I('Backpack')+'게임 장비 도감')+btn('backup',I('Download')+'저장·백업')+'</div>'+
  '<h3>특별한 보상 찾기</h3><p>해금 탐색에서 ‘해금 위주’를 켜면 특정 행동이 필요한 공략을 먼저 볼 수 있습니다. 필터에서 ‘보상 사진’을 고르고 ‘얻는 것’ 아래 이름을 누르면 사진이 열립니다. 여러 장이면 좌우로 넘겨 보세요. 사진 아래 숫자는 실제 가로와 세로 픽셀 수입니다. ‘원본 크기’를 누른 뒤 사진 안에서 이동할 수 있습니다.</p>'+
  (D.public?'<h3>지도 보기</h3><p>상세 지도는 Open GTA 6 Map에서 불러오는 비공식 지도예요. 연결이 어려우면 기존 약도로 전환합니다. 표시 숨기기를 누르면 핀과 지명이 사라져요. 표시 복원을 누르거나 공략을 열면 다시 보입니다.</p>':'')+
+ '<h3>매장 미리보기</h3><p>홈에서 매장 미리보기를 눌러 인물과 매장을 골라 보세요. 일부 상품은 외부 피팅룸에서 대표 색상으로 입어 볼 수 있어요. 360° 스튜디오에서는 스타일을 따로 선택해야 합니다. 매장 목록은 해금 공략이나 완료 기록에 포함되지 않아요. 상품명은 검색을 위한 번역이며 지점과 진행 상황에 따라 판매 여부와 가격이 달라질 수 있어요.</p>'+
+ '<h3>차량 가격과 3D 보기</h3><p>등록비는 내 차로 만들 때 드는 금액이며, 판매가는 미등록 상태의 참고 금액이에요. 전용 도색과 부품을 확인하려면 보상 사진도 함께 보세요. 차량 3D 보기와 착용 보기는 버튼을 누르면 외부 서비스에 연결됩니다.</p>'+
  '<h3>지도와 진행 기록</h3><p>지도 숫자는 한 구역에 모여 있는 지점 수입니다. 위치와 등장 조건은 게임 버전과 진행 상황에 따라 달라질 수 있습니다. 내 진행, 책갈피, 완료 표시는 현재 기기에 저장됩니다. Safari와 홈 화면 앱은 기록이 따로 저장될 수 있습니다. 보관함의 ‘백업’에서 책갈피와 완료 기록을 옮길 수 있어요. 외부 사진을 볼 때 사진 제공 서버로 접속합니다.</p>'+
  '<details><summary>이용 허락 및 저작권</summary><p>지도 데이터 © 2026 '+link('Open GTA 6 Map · fbritoferreira 및 기여자','https://github.com/fbritoferreira/gta6')+' · '+link('CC BY 4.0','https://creativecommons.org/licenses/by/4.0/')+'. 지명 번역, 분류 편집, 좌표 단순화 및 약도 재구성. 구역 경계는 근사치입니다.</p><p>Grand Theft Auto VI와 게임 이미지는 Rockstar Games 및 Take-Two Interactive 등 각 권리자에게 권리가 있습니다. 지도 데이터의 이용 허락은 게임 이미지에 적용되지 않습니다.</p><p>Leaflet · Lucide'+(D.public?' · '+link('글자 인식 라이선스','./ocr/NOTICE.txt'):'')+'</p></details>')
 }
@@ -912,6 +917,7 @@ document.addEventListener('change',ev=>{
 function runAction(raw){
  const [cmd,value]=raw.split(':')
  switch(cmd){
+ case 'carview':Preview.model(index.get(value));break
  case 'specs':showSpecs(index.get(value));break
  case 'quest':showItem(value);break
  case 'progress':showProgress();break
@@ -979,14 +985,14 @@ document.addEventListener('click',ev=>{
   const row=ev.target.closest('#list .record[data-id]')
   if(row)openItem(row.dataset.id)
  }
- if(['modal','light'].includes(ev.target.id)){
+ if(['modal','light','showroom'].includes(ev.target.id)){
   let r=ev.target.getBoundingClientRect()
   if(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom)back()
  }
 })
 document.addEventListener('keydown',ev=>{
  if($('light').open){if(zoomed&&ev.key==='Escape'){ev.preventDefault();setZoom(false);return}if(!zoomed&&$('light').querySelector('[data-act="next"]')&&['ArrowRight','ArrowLeft'].includes(ev.key))action(ev.key==='ArrowRight'?'next':'prev');return}
- if($('modal').open||ev.isComposing)return
+ if($('modal').open||$('showroom').open||ev.isComposing)return
  if(ev.key==='Escape'){if(inMap()||current)back();else if(S.q)action('clear');else if(S.filter){S.filter=false;filters()}}
  if(ev.key==='/'&&ev.target.tagName!=='INPUT'){ev.preventDefault();if(current||inMap())navigate(page,{...S,home:false});$('query').focus()}
 })
@@ -1012,7 +1018,7 @@ function updateLayout(){
  document.body.classList.toggle('reading',!!current)
  document.body.dataset.page=page
  $('historyBack').hidden=(!compact&&!depth)||!!current&&!inMap()||home
- $('categoryTitle').innerHTML=home?'<h2>카테고리</h2>':''
+ $('categoryTitle').innerHTML=home?'<h2>카테고리</h2>'+btn('preview:hair',I('ShoppingBag',16)+'매장 미리보기'+I('ChevronRight',14),'look-home'):''
  $('quickShelf').innerHTML=home?'<h2>내 기록</h2><div>'+
   btn('nav:saved',I('Bookmark',18)+'보관함 <b>'+f(state.book.size)+'</b>')+
   btn('done',I('CircleCheck',18)+'완료 <b>'+f(state.done.size)+'</b>')+'</div>':''
@@ -1039,6 +1045,7 @@ function searchInput(ev){
 let depth=0,overlay=null,writing=false,restoring=false,checkpointTimer
 const mapView=()=>{const c=map.getCenter();return [[c.lat,c.lng],map.getZoom()]}
 function fragment(){
+ if(overlay?.raw?.startsWith('preview:'))return 'preview-'+overlay.raw.split(':')[1]
  if(current)return current.id
  if(page==='guide')return S.home?'guide':Object.keys(categoryPages).find(key=>categoryPages[key]===S.cat)||'all'
  return page==='saved'&&S.box==='done'?'done':page
@@ -1071,6 +1078,7 @@ function scheduleCheckpoint(){
  checkpointTimer=setTimeout(checkpoint,320)
 }
 function dismiss(){
+ Preview.close()
  if($('light').open)$('light').close()
  if($('modal').open)$('modal').close()
  overlay=null
@@ -1093,13 +1101,14 @@ function navigate(next,opts={}){travel(()=>showPage(next,opts))}
 function openItem(id){if(index.has(id))travel(()=>showItem(id))}
 function displayPopup(spec){
  overlay=spec
+ if(spec.raw==='model'||spec.raw.startsWith('preview:'))return Preview.open(spec)
  if(spec.raw==='cluster'){
   const members=spec.members.map(id=>index.get(id)).filter(Boolean)
   if(members.length)showGroup(liveGroup.push(members)-1)
  }else runAction(spec.raw)
 }
 function popup(raw,members){travel(()=>displayPopup({raw,members}))}
-const dialogs=new Set(['progress','specs','reward','info','storyGuide','catalog','backup','light','zoompic'])
+const dialogs=new Set(['preview','progress','specs','reward','info','storyGuide','catalog','backup','light','zoompic'])
 const screens=new Set(['nav','cat','kind','ch','box','open','quest','seek','hair'])
 function action(raw){
  const [cmd,value]=raw.split(':')
@@ -1164,6 +1173,10 @@ function startRoute(){
   else if(isStory(item))showPage('story',{chapter:String(item.chapter)})
   else showPage('guide',{cat:item.wear?'의상':item.cat})
   showItem(item.id)
+ }else if(/^preview-(hair|tattoo|outfit)$/.test(hash)){
+  showPage('guide',{home:true})
+  commit()
+  popup('preview:'+hash.slice(8))
  }else if(Object.hasOwn(categoryPages,hash))showPage('guide',{cat:categoryPages[hash]})
  else if(hash==='done')showPage('saved',{box:'done'})
  else if(Object.hasOwn(meta,hash)&&hash!=='guide')showPage(hash)
@@ -1174,7 +1187,7 @@ $('historyBack').innerHTML=I('ArrowLeft',21)
 $('historyBack').onclick=back
 $('home').onclick=goHome
 $('mobile').onclick=()=>{if(inMap())back();else travel(()=>mobile(true))}
-for(const dialogId of ['modal','light'])$(dialogId).addEventListener('cancel',ev=>{ev.preventDefault();back()})
+for(const dialogId of ['modal','light','showroom'])$(dialogId).addEventListener('cancel',ev=>{ev.preventDefault();back()})
 for(const id of ['list','detail','browse'])$(id).addEventListener('scroll',scheduleCheckpoint,{passive:true})
 map.on('moveend',scheduleCheckpoint)
 window.addEventListener('popstate',ev=>{
