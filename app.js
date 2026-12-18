@@ -363,10 +363,12 @@ const icon=g=>g.atlas?pinType(g.key):sty[guideCat(g)]?.[0]||'MapPin'
 const isLimited=g=>D.timing[g.id]?.before?.length||g.kind==='놓칠 수 있음'||g.tags?.some(t=>/놓치기|기간한정|기간 한정/.test(t))||/시작하기 전에|한정 의뢰/.test(g.note||'')
 const shelf=window.createUnlockStore(index),state=shelf.state
 function save(){return shelf.save()}
+D.icons.Messages='<path d="M14 13a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11l4-3z"/><path d="M8 17a2 2 0 0 0 2 2h7l5 3V11a2 2 0 0 0-2-2"/>'
 const meta={
  guide:['Compass','해금 탐색','숨겨진 보상 찾기','행동과 단서를 따라 특별한 보상을 해금하세요.','Vice_City_22'],
  atlas:['Map','전체 지도','리오나이다 전체 지도','지역별로 장소와 수집품을 찾아보세요.','Vice_City_27'],
  story:['BookOpen','스토리','스토리와 미션','챕터별 줄거리와 놓치기 쉬운 의뢰를 확인하세요.','Vice_City_11'],
+ community:['Messages','커뮤니티'],
  saved:['Bookmark','보관함','나의 보관함','저장한 공략과 완료한 항목을 이 브라우저에 보관합니다.','Vice_City_24']}
 const chapters=['','키스에서 시작된 동거','포트 겔혼의 모텔','바이스 시티로','오션 비치와 공항','두 사람의 선택']
 const overview=[
@@ -397,6 +399,13 @@ function showPage(next='guide',opts={},restoring=false){
  clearTimeout(searchTimer);current=null;page=next;S=Object.assign(blank(),opts);routeIndex=0;lastMap=null;returnScroll=0
  $('mapcard').hidden=true;$('detail').replaceChildren();$('browse').scrollTop=0
  $('browse').hidden=false;$('detail').hidden=true;mobile(false);navbar()
+ Board.leave()
+ if(page==='community'){
+  document.body.classList.remove('collection')
+  updateLayout()
+  Board.render()
+  return
+ }
  const m=meta[page];$('hero').innerHTML='<h1>'+m[2]+'</h1><p>'+m[3]+'</p>'
  $('banner').style.backgroundImage='url("'+D.art[m[4]]+'")'
  $('search').innerHTML=I('Search',20)+'<input id="query" type="text" placeholder="'+(page==='story'?'미션명, 의뢰인, 시작 위치 검색':page==='atlas'?'장소, 수집품, 영문 이름 검색':'보상, 장소, 해금 조건 검색')+'" aria-label="검색" autocomplete="off" value="'+e(S.q)+'">'+btn('clear',I('X',16),'icon','검색어 지우기')+'<kbd>/</kbd>'
@@ -560,7 +569,7 @@ function finishList(list,off){
  list.scrollTop=off
 }
 function refresh(resetScroll=true){
- if(current)return
+ if(current||page==='community')return
  rows=filtered()
  $('search').querySelector('kbd').hidden=!!S.q;$('search').querySelector('.icon').hidden=!S.q
  updateLayout();displayCats();filters();renderList(resetScroll);tools()
@@ -656,6 +665,7 @@ function route(g){
 }
 function mapDrawStatus(t=''){$('mapStatus').hidden=!t;$('mapStatus').innerHTML=t}
 function draw(){
+ if(page==='community')return
  points.clearLayers();labels.clearLayers();activePins=[];liveGroup=[]
  const z=map.getZoom(),rect=map.getBounds(),size=map.getSize()
  const data=current?routePoints:rows
@@ -881,7 +891,7 @@ function detail(){
  const related=group.length?'<h3>관련 공략</h3><div class="lineup">'+group.map(g=>btn('quest:'+g.id,e(g.title)+I('ChevronRight',14),'chip')).join('')+'</div>':''
  $('detail').innerHTML='<div class="dtop">'+btn('back',I('ArrowLeft')+'뒤로 가기')+'<span class="grow"></span>'+btn('complete:'+g.id,I('CircleCheck')+(done?'완료됨':'완료 표시'),done?'checked':'')+mark(g)+'</div><div class="dmain" style="--c:'+color(g)+'"><div class="kicker">'+I(icon(g),16)+e(a?g.title:guideCat(g))+(g.chapter?'<span>· '+g.chapter+'챕터</span>':'')+(st?'<span>· '+e(g.kind)+'</span>':!a?'<span>· '+e(g.cat==='헤어·잡지'&&g.who!=='공통'?'적용 '+g.who+(g.id==='style-l15'?'':' · 스캔 공통'):g.who)+'</span>':'')+(isLimited(g)?'<span class="alert">시한 주의</span>':'')+'</div><div class="item-title"><h2>'+e(title)+'</h2>'+gauge(g,true)+'</div><div class="en">'+e(a?(g.localName?g.en:g.type):g.en)+'</div><div id="gallery">'+gallery(g)+'</div>'+Preview.vehicle(g)+Preview.related(g)+mediaLinks(g)+(locstr?'<div class="detail-place">'+I('MapPin',17)+'<div>'+e(locstr)+'</div></div>':'')+
  (routePoints.length>1?'<div class="lineup" id="route">'+routePoints.map((p,i)=>btn('seek:'+i,(i+1)+'. '+e(p.rname),'chip '+(routeIndex===i?'on':''))).join('')+'</div>':'')+
- timingBlock(g)+(st?storyText(g):a?'<div class="callout">'+(g.edition==='ultimate'?'<strong>얼티밋 에디션</strong><br>':'')+(g.key==='easteregg'?Collections.pinNote(g):'같은 물품을 여러 곳에서 발견할 수 있어요.')+'</div>':('<div class="reward '+(g.unknown?'caution':'')+'"><strong>'+I(g.unknown?'TriangleAlert':'Trophy',17)+(g.unknown?'위치 제보':'얻는 것'+(g.wear?' · '+e(g.wear):''))+'</strong>'+rewardBlock(g)+'</div><h3>'+(g.unknown?'위치 확인 방법':'진행 순서')+'</h3><ol class="steps">'+g.steps.map(s=>'<li>'+e(s)+'</li>').join('')+'</ol>'+(g.note?'<div class="callout">'+e(g.note)+'</div>':'')))+
+ Board.guideButton(g)+timingBlock(g)+(st?storyText(g):a?'<div class="callout">'+(g.edition==='ultimate'?'<strong>얼티밋 에디션</strong><br>':'')+(g.key==='easteregg'?Collections.pinNote(g):'같은 물품을 여러 곳에서 발견할 수 있어요.')+'</div>':('<div class="reward '+(g.unknown?'caution':'')+'"><strong>'+I(g.unknown?'TriangleAlert':'Trophy',17)+(g.unknown?'위치 제보':'얻는 것'+(g.wear?' · '+e(g.wear):''))+'</strong>'+rewardBlock(g)+'</div><h3>'+(g.unknown?'위치 확인 방법':'진행 순서')+'</h3><ol class="steps">'+g.steps.map(s=>'<li>'+e(s)+'</li>').join('')+'</ol>'+(g.note?'<div class="callout">'+e(g.note)+'</div>':'')))+
  (['outfit-eris-narcos','outfit-eris-cap'].includes(g.id)?'<div class="lineup">'+btn('atlas:hoop','농구 골대 지도 열기 '+I('ArrowRight',15),'chip on')+'</div>':'')+
  (g.id==='box-kenton'?'<div class="lineup">'+btn('treasures','보물 41점 찾기 '+I('ArrowRight',15),'chip on')+'</div>':g.id==='g-cut'?'<div class="lineup">'+btn('catlink:컨테이너','컨테이너 찾기 '+I('ArrowRight',15),'chip on')+'</div>':'')+related+
  '<button class="primary '+(done?'checked':'')+'" data-act="complete:'+g.id+'">'+I(done?'CheckCheck':'CircleCheck')+(done?'완료됨 · 취소하기':'완료로 표시')+'</button></div>'
@@ -893,6 +903,7 @@ function info(){
  dialog('<h2>이용 안내</h2><p>GTA 6 해금노트는 스토리 모드용 비공식 팬 가이드입니다. Rockstar Games와 제휴 관계가 없습니다.</p><div class="popup-nav">'+btn('progress',I('Gamepad2')+'내 진행')+btn('storyGuide',I('BookOpen')+'스토리 안내')+btn('catalog',I('Backpack')+'게임 장비 도감')+btn('backup',I('Download')+'저장·백업')+'</div>'+
  '<h3>특별한 보상 찾기</h3><p>해금 탐색에서 ‘해금 위주’를 켜면 특정 행동이 필요한 공략을 먼저 볼 수 있습니다. 필터에서 ‘보상 사진’을 고르고 ‘얻는 것’ 아래 이름을 누르면 사진이 열립니다. 여러 장이면 좌우로 넘겨 보세요. 사진 아래 숫자는 실제 가로와 세로 픽셀 수입니다. ‘원본 크기’를 누른 뒤 사진 안에서 이동할 수 있습니다.</p>'+
  (D.public?'<h3>지도 보기</h3><p>상세 지도는 Open GTA 6 Map에서 불러오는 비공식 지도예요. 연결이 어려우면 기존 약도로 전환합니다. 표시 숨기기를 누르면 핀과 지명이 사라져요. 표시 복원을 누르거나 공략을 열면 다시 보입니다.</p>':'')+
+ '<h3>한국 커뮤니티</h3><p>누구나 글을 읽고 닉네임으로 질문과 제보를 올릴 수 있어요. 작성한 글과 댓글의 삭제 권한은 작성한 브라우저에 저장됩니다. 기기 변경이나 사이트 데이터 삭제 전에는 필요한 글을 정리해 주세요. 공개 글에 개인 연락처를 적지 마세요.</p>'+
  '<h3>매장 미리보기</h3><p>홈에서 매장 미리보기를 눌러 인물과 매장을 골라 보세요. 일부 상품은 착용 모습 보기에서 정면을 확인할 수 있어요. 3D 피팅 탭에서는 루시아와 제이슨의 별도 코디를 고르고 인물을 직접 돌려 볼 수 있어요. 의상과 헤어를 바꾸면 3D 화면이 다시 로드돼요. 사진 속 360° 보기를 눌러 좌우로 밀면 대표 디자인을 8방향에서 볼 수 있어요. 사진 버튼을 누르면 고른 색상으로 돌아옵니다. 매장 목록은 해금 공략이나 완료 기록에 포함되지 않아요. 상품명은 검색을 위한 번역이며 지점과 진행 상황에 따라 판매 여부와 가격이 달라질 수 있어요.</p>'+
  '<h3>차량 가격과 3D 보기</h3><p>등록비는 내 차로 만들 때 드는 금액이며, 판매가는 미등록 상태의 참고 금액이에요. 전용 도색과 부품을 확인하려면 보상 사진도 함께 보세요. 사진에서 360° 보기를 눌러 차량을 직접 돌려 보세요. 3D와 착용 보기를 선택하면 외부 서버에서 자료를 불러옵니다.</p>'+
  '<h3>지도와 진행 기록</h3><p>지도 숫자는 한 구역에 모여 있는 지점 수입니다. 위치와 등장 조건은 게임 버전과 진행 상황에 따라 달라질 수 있습니다. 내 진행, 책갈피, 완료 표시는 현재 기기에 저장됩니다. Safari와 홈 화면 앱은 기록이 따로 저장될 수 있습니다. 보관함의 ‘백업’에서 책갈피와 완료 기록을 옮길 수 있어요. 외부 사진을 볼 때 사진 제공 서버로 접속합니다.</p>'+
@@ -1013,6 +1024,11 @@ document.addEventListener('click',ev=>{
 document.addEventListener('keydown',ev=>{
  if($('light').open){if(zoomed&&ev.key==='Escape'){ev.preventDefault();setZoom(false);return}if(!zoomed&&$('light').querySelector('[data-act="next"]')&&['ArrowRight','ArrowLeft'].includes(ev.key))action(ev.key==='ArrowRight'?'next':'prev');return}
  if($('modal').open||$('showroom').open||ev.isComposing)return
+ if(page==='community'){
+  if(ev.key==='Escape'&&!ev.target.matches('textarea,input'))back()
+  if(ev.key==='/'&&!ev.target.matches('textarea,input')){ev.preventDefault();$('boardQuery')?.focus()}
+  return
+ }
  if(ev.key==='Escape'){if(inMap()||current)back();else if(S.q)action('clear');else if(S.filter){S.filter=false;filters()}}
  if(ev.key==='/'&&ev.target.tagName!=='INPUT'){ev.preventDefault();if(current||inMap())navigate(page,{...S,home:false});$('query').focus()}
 })
@@ -1032,17 +1048,17 @@ function homeCategories(){
   'category-card',n,'style="--c:'+sty[n][1]+'"')).join('')
 }
 function updateLayout(){
- const home=isHome(),compact=isMobile()&&!home
+ const home=isHome(),compact=isMobile()&&!home&&(page!=='community'||!!(S.thread||S.posting||S.linked))
  document.body.classList.toggle('landing',home)
  document.body.classList.toggle('compact',compact)
  document.body.classList.toggle('reading',!!current)
  document.body.dataset.page=page
- $('historyBack').hidden=(!compact&&!depth)||!!current&&!inMap()||home
+ $('historyBack').hidden=(!compact&&!depth)||!!current&&!inMap()||home||page==='community'&&isMobile()&&!compact
  $('categoryTitle').innerHTML=home?'<h2>카테고리</h2>'+btn('preview:hair',I('ShoppingBag',16)+'매장 미리보기'+I('ChevronRight',14),'look-home'):''
  $('quickShelf').innerHTML=home?'<h2>내 기록</h2><div>'+
   btn('nav:saved',I('Bookmark',18)+'보관함 <b>'+f(state.book.size)+'</b>')+
   btn('done',I('CircleCheck',18)+'완료 <b>'+f(state.done.size)+'</b>')+'</div>':''
- $('mobile').hidden=home
+ $('mobile').hidden=home||page==='community'
  $('mobile').setAttribute('aria-label',inMap()?(current?'공략 보기':'목록 보기'):'지도 보기')
  if(isMobile())$('mobile').innerHTML=I(inMap()?'List':'Map',17)+(inMap()?(current?'공략 보기':'목록 보기'):'지도')
  $('browse').inert=inMap()
@@ -1065,6 +1081,7 @@ function searchInput(ev){
 let depth=0,overlay=null,writing=false,restoring=false,checkpointTimer
 const mapView=()=>{const c=map.getCenter();return [[c.lat,c.lng],map.getZoom()]}
 function fragment(){
+ if(page==='community')return Board.fragment()
  if(overlay?.raw?.startsWith('preview:'))return 'preview-'+overlay.raw.split(':')[1]
  if(current)return current.id
  if(Collections.active())return Collections.fragment()
@@ -1072,7 +1089,7 @@ function fragment(){
  return page==='saved'&&S.box==='done'?'done':page
 }
 function capture(){
- return {unlock:1,depth,page,options:S,id:current?.id,overlay,
+ return {unlock:1,depth,page,options:page==='community'?{...S,boardTop:$('community').scrollTop}:S,id:current?.id,overlay,
   list:current?returnScroll:$('list').scrollTop,homeScroll:$('browse').scrollTop,
   scroll:current?$('detail').scrollTop:0,pic:pagePhoto,route:routeIndex,
   map:inMap(),view:mapView(),origin:current&&lastMap,card:!$('mapcard').hidden,hidden:hideMapLabels}
@@ -1088,7 +1105,7 @@ function commit(push=false){
  }catch{
   if(push)toast('브라우저에서 방문 기록을 갱신하지 못했어요.')
  }
- $('historyBack').hidden=(!isMobile()&&!depth)||!!current&&!inMap()||isHome()
+ $('historyBack').hidden=(!isMobile()&&!depth)||!!current&&!inMap()||isHome()||page==='community'&&isMobile()&&!document.body.classList.contains('compact')
 }
 function checkpoint(){
  if(!writing&&!restoring)commit()
@@ -1134,6 +1151,8 @@ const dialogs=new Set(['rankSpec','preview','progress','specs','reward','info','
 const screens=new Set(['nav','cat','kind','ch','box','open','quest','seek','hair'])
 function action(raw){
  const [cmd,value]=raw.split(':')
+ if(cmd==='discuss')return navigate('community',{linked:value})
+ if(cmd==='nav'&&value==='community'&&page==='community'&&!S.linked&&!S.posting&&!S.thread){Board.reload();return}
  if(dialogs.has(cmd))return popup(raw)
  if(cmd==='fitgroup'){
   const group=overlay?.members?.map(id=>index.get(id)).filter(Boolean)||liveGroup[+value]
@@ -1161,6 +1180,7 @@ function back(){
  if(depth){history.back();return}
  if(overlay)dismiss()
  else if(inMap())mobile(false)
+ else if(page==='community'&&(S.thread||S.posting||S.linked))showPage('community')
  else if(current)showPage(page,S,true)
  else showPage('guide',{home:true})
  updateLayout();commit()
@@ -1202,7 +1222,8 @@ function startRoute(){
   showPage('guide',{home:true})
   commit()
   popup('preview:'+hash.slice(8))
- }else if(Collections.route(hash))showPage('guide',Collections.route(hash))
+ }else if(Board.route(hash))showPage('community',Board.route(hash))
+ else if(Collections.route(hash))showPage('guide',Collections.route(hash))
  else if(Object.hasOwn(categoryPages,hash))showPage('guide',{cat:categoryPages[hash]})
  else if(hash==='done')showPage('saved',{box:'done'})
  else if(Object.hasOwn(meta,hash)&&hash!=='guide')showPage(hash)
@@ -1214,7 +1235,7 @@ $('historyBack').onclick=back
 $('home').onclick=goHome
 $('mobile').onclick=()=>{if(inMap())back();else travel(()=>mobile(true))}
 for(const dialogId of ['modal','light','showroom'])$(dialogId).addEventListener('cancel',ev=>{ev.preventDefault();back()})
-for(const id of ['list','detail','browse'])$(id).addEventListener('scroll',scheduleCheckpoint,{passive:true})
+for(const id of ['list','detail','browse','community'])$(id).addEventListener('scroll',scheduleCheckpoint,{passive:true})
 map.on('moveend',scheduleCheckpoint)
 window.addEventListener('popstate',ev=>{
  // A map is an alternate view of the same list. Carry manual zoom and legend changes back.
