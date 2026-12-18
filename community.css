@@ -153,3 +153,8 @@ body[data-page=community] #mobile{display:none!important}
  #community .b-article h2{font-size:20px}
  .b-side .b-box{padding:17px}
 }
+.b-head button[data-board=all]{padding:0 7px;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:380px){
+ .b-tabs{gap:3px;justify-content:space-between}
+ .b-tabs button{font-size:12px;padding-inline:clamp(4px,calc(4vw - 8px),8px)}
+}

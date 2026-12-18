@@ -98,8 +98,8 @@ const Board=(()=>{
  }
  function feed(){
   const g=index.get(S.linked)
-  return '<div class="b-head">'+(g?button('all',I('ArrowLeft',19),'b-square','전체 게시판'):button('back',I('ArrowLeft',19),'b-square b-mobile-back','뒤로 가기'))+
-   '<h1>'+(g?'공략 이야기':'커뮤니티')+'</h1>'+button('write',I('Plus',18)+'글쓰기','b-primary')+'</div>'+
+  return '<div class="b-head">'+(g?'':button('back',I('ArrowLeft',19),'b-square b-mobile-back','뒤로 가기'))+
+   '<h1>'+(g?'공략 이야기':'커뮤니티')+'</h1>'+(g?button('all','전체 글','b-quiet','전체 게시판'):'')+button('write',I('Plus',18)+'글쓰기','b-primary')+'</div>'+
    (g?place(g.id):'')+
    '<div class="b-tabs" role="group" aria-label="게시판 선택">'+['',...topics].map(t=>button('topic:'+t,t||'전체','',null,'aria-pressed="'+((S.channel||'')===t)+'"')).join('')+'</div>'+
    '<form class="b-tools" id="boardSearch"><div>'+I('Search',18)+'<input type="search" value="'+e(S.q)+'" placeholder="제목, 내용 검색" maxlength="80" id="boardQuery" aria-label="게시글 검색">'+
