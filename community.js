@@ -44,13 +44,15 @@ const Board=(()=>{
   return data
  }
  function route(hash){
+  if(hash==='community-bugs')return {channel:'버그'}
+  if(hash==='community-bugs-write')return {channel:'버그',posting:true}
   const thread=/^community-([1-9]\d{0,8})$/.exec(hash)
   if(thread)return {thread:+thread[1]}
   const topic=/^community-guide-(.+)$/.exec(hash)
   if(topic&&index.has(topic[1]))return {linked:topic[1]}
   if(hash==='community-write')return {posting:true}
  }
- const fragment=()=>S.posting?'community-write':S.thread?'community-'+S.thread:S.linked?'community-guide-'+S.linked:'community'
+ const fragment=()=>S.posting?(S.channel==='버그'?'community-bugs-write':'community-write'):S.thread?'community-'+S.thread:S.linked?'community-guide-'+S.linked:S.channel==='버그'?'community-bugs':'community'
  const guideButton=g=>btn('discuss:'+g.id,I('Messages',17)+'이 공략에 질문·제보하기'+I('ChevronRight',15),'discuss-link')
  function button(op,html,cls='',aria='',more=''){
   return '<button type="button" data-board="'+e(op)+'" class="'+cls+'" '+(aria?'aria-label="'+e(aria)+'" ':'')+more+'>'+html+'</button>'
@@ -64,7 +66,7 @@ const Board=(()=>{
   root().hidden=true
   root().replaceChildren()
  }
- const draftId=()=>S.thread?'reply-'+S.thread:'post-'+(S.linked||'')
+ const draftId=()=>S.thread?'reply-'+S.thread:'post-'+(S.linked||S.channel||'')
  function side(){
   const guides=['car-girlypop-16','g-curse','g-alien'].map(id=>index.get(id)).filter(Boolean)
   return '<div class="b-side"><div class="b-box"><h2>'+I('MapPinned',18)+'공략에서 이야기하기</h2>'+
@@ -88,11 +90,12 @@ const Board=(()=>{
  function write(){
   const d=drafts.get(draftId())||{}
   attached=d.guide??S.linked??''
+  const hint=S.channel==='버그'?'기종, 게임 버전, 챕터, 문제가 생기기 직전에 한 행동과 반복 여부를 적어 주세요.':'현재 챕터와 상황을 적으면 답변에 도움이 돼요.'
   return topBack('글쓰기')+'<form class="b-box b-form" id="boardPost"><div class="b-pair"><label class="b-field">게시판<select name="cat">'+
    topics.map(t=>'<option '+(t===(d.cat||S.channel||'질문')?'selected':'')+'>'+t+'</option>').join('')+'</select></label>'+nickname(d)+'</div>'+
    '<label class="b-field">제목<input name="title" minlength="2" maxlength="64" placeholder="무엇을 나누고 싶으세요?" required value="'+e(d.title)+'"></label>'+
    '<div class="b-field">관련 공략·지도 지점 (선택)<div id="boardAttachment">'+attachment()+'</div></div>'+
-   '<label class="b-field">내용<textarea name="body" minlength="5" maxlength="2000" rows="7" required placeholder="현재 챕터와 상황을 적으면 답변에 도움이 돼요.">'+e(d.body)+'</textarea></label>'+
+   '<label class="b-field">내용<textarea name="body" minlength="5" maxlength="2000" rows="7" required placeholder="'+hint+'">'+e(d.body)+'</textarea></label>'+
    '<label class="b-check"><input type="checkbox" name="spoiler" '+(d.spoiler?'checked':'')+'>스포일러 포함 · 목록에서 제목과 내용 가리기</label>'+
    disclosure()+'<div class="b-actions">'+button('back','취소','b-quiet')+'<button class="b-primary" type="submit">공개 등록</button></div></form>'
  }
@@ -102,6 +105,7 @@ const Board=(()=>{
    '<h1>'+(g?'공략 이야기':'커뮤니티')+'</h1>'+(g?button('all','전체 글','b-quiet','전체 게시판'):'')+button('write',I('Plus',18)+'글쓰기','b-primary')+'</div>'+
    (g?place(g.id):'')+
    '<div class="b-tabs" role="group" aria-label="게시판 선택">'+['',...topics].map(t=>button('topic:'+t,t||'전체','',null,'aria-pressed="'+((S.channel||'')===t)+'"')).join('')+'</div>'+
+   (S.channel==='버그'?btn('nav:bugs',I('FileText')+'공식 수정 내역과 이용자 제보 보기'+I('ChevronRight',15),'b-link'):'')+
    '<form class="b-tools" id="boardSearch"><div>'+I('Search',18)+'<input type="search" value="'+e(S.q)+'" placeholder="제목, 내용 검색" maxlength="80" id="boardQuery" aria-label="게시글 검색">'+
    '<button type="submit">검색</button></div><select id="boardOrder" aria-label="글 정렬"><option value="new">최신순</option><option value="hot" '+(S.order==='hot'?'selected':'')+'>추천순</option></select>'+
    button('reload',I('RotateCcw',16),'b-square','새로고침')+'</form>'+
@@ -170,16 +174,6 @@ const Board=(()=>{
   const d=Object.fromEntries(new FormData(form))
   d.guide=attached;d.spoiler=!!d.spoiler;drafts.set(draftId(),d)
  }
- function openGuide(id){
-  const g=index.get(id)
-  if(!g)return
-  travel(()=>{
-   if(g.atlas)showPage('atlas',{kind:g.key})
-   else if(isStory(g))showPage('story',{chapter:String(g.chapter)})
-   else showPage('guide',{cat:g.wear?'의상':g.cat})
-   showItem(id)
-  })
- }
  function changeLink(id){
   attached=id
   $('boardAttachment').innerHTML=attachment()
@@ -237,7 +231,7 @@ const Board=(()=>{
   if(cmd==='reload')return reload()
   if(cmd==='back')return back()
   if(cmd==='all')return nav()
-  if(cmd==='link')return openGuide(val)
+  if(cmd==='link')return openLinkedGuide(val)
   if(cmd==='talk')return nav({linked:val})
   if(cmd==='write')return nav({posting:true,linked:S.linked,channel:S.channel})
   if(cmd==='thread')return nav({thread:+val})

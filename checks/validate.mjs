@@ -216,3 +216,31 @@ for(const category of ['car','bike']){
  assert(rated.length)
  console.log('차량 순위',category,rows.length,'10표 이상',rated.length,'최고 속도',Math.max(...rows.map(v=>v.speed)),'최대 강도',Math.max(...rows.map(v=>v.strength)))
 }
+
+const news=catalogFile('updates','GTA_UPDATES')
+const isDate=d=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&new Date(d).toISOString().slice(0,10)===d
+assert(isDate(news.checked))
+const releases=ids(news.patches.map(p=>p.date))
+ids(news.issues.map(i=>i.id))
+for(const rows of [news.patches,news.issues]){
+ let previous=news.checked
+ for(const r of rows){
+  assert(isDate(r.date)&&r.date<=previous&&r.title?.trim(),r.date)
+  previous=r.date
+ }
+}
+for(const p of news.patches){
+ assert(p.ps&&p.xbox&&p.summary?.trim(),p.date)
+ assert(news.issues.some(i=>i.status!=='제보'&&i.date===p.date),p.date)
+}
+for(const i of news.issues){
+ assert(['수정','개선','제보'].includes(i.status)&&i.text?.trim(),i.id)
+ assert(['기타','미션','저장','지도·화면','차량'].includes(i.topic),i.id)
+ assert(['PS5','Xbox','PS5 · Xbox'].includes(i.platform),i.id)
+ if(i.status!=='제보')assert(releases.has(i.date),i.id)
+ if(i.mission)assert(allIds.has(i.mission),i.id)
+}
+const profiles=rankData.vehicles.filter(v=>!v.guide)
+assert.equal(new Set(Object.values(vehicles.index)).size,vehicles.models.length)
+console.log('차량 도감',vehicles.models.length+profiles.length,'제원만',profiles.length)
+console.log('업데이트',releases.size,...['수정','개선','제보'].map(s=>s+' '+news.issues.filter(i=>i.status===s).length))
