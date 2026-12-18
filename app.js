@@ -247,7 +247,7 @@ function showSpecs(g,summary='',model=specOf(g)){
  const head=`<section class="garage" aria-label="이동수단 정보">
   <div class="spec-label">${I('Gauge',18)}차량 정보</div>
   <h2>${e(c.model||name(g))}</h2><div class="en">${e(c.en||g.en)}</div>
-  ${summary}${Preview.vehicle(g,true)}
+  ${summary}${Preview.vehicle(g)}
   <dl>${properties.map(([k,v])=>`<div><dt>${k}</dt><dd>${e(v)}</dd></div>`).join('')}</dl>
   ${c.installed?.length?`<p class="factory">기본 장착 · ${c.installed.map(e).join(' · ')}</p>`:''}
   ${c.note?`<p>${e(c.note)}</p>`:''}`
@@ -546,7 +546,7 @@ function renderList(resetScroll=true){
   html='<div class="chapter"><h3>'+(c?c+'챕터 · '+chapters[c]:'제이슨과 루시아의 이야기')+'</h3><p>'+(c?overview[c-1]:'키 렌토에서 시작한 두 사람이 주 전역의 범죄 사건에 휘말린다. 메인 109개와 선택·시한 의뢰 26개, 낯선 사람 63개를 찾을 수 있다. 번호는 미션 식별용이며 실제 진행 순서는 달라질 수 있다.')+'</p>'+btn('storyGuide','줄거리와 해금 시점 '+I('ChevronRight',15))+'</div>'
  }
  if(hairView()||page==='guide'&&S.cat==='의상')html+=Preview.entry(S.cat)
- if(page==='guide'&&S.cat==='이동수단'&&!S.q)html+='<div class="callout">'+btn('cat:차량 순위',I('Trophy',14)+' 차량 순위 '+I('ChevronRight',13))+'　'+btn('open:g-moses','차량 등록과 차고 '+I('ChevronRight',13))+'　판매가는 미등록 차량 기준이에요. 계기판을 누르면 등록비와 판매 조건, 3D 보기를 확인할 수 있어요. 와이먼 복원 의뢰는 얼티밋 전용입니다.</div>'
+ if(page==='guide'&&S.cat==='이동수단'&&!S.q)html+='<div class="callout">'+btn('cat:차량 순위',I('Trophy',14)+' 차량 순위 '+I('ChevronRight',13))+'　'+btn('open:g-moses','차량 등록과 차고 '+I('ChevronRight',13))+'　판매가는 미등록 차량 기준이에요. 계기판을 누르면 등록비와 판매 조건을 확인하고 튜닝 전후의 성능을 비교할 수 있어요. 와이먼 복원 의뢰는 얼티밋 전용입니다.</div>'
  if(page==='guide'&&S.cat==='의상'&&!S.q)html+='<div class="callout">‘시한 주의’는 임무를 넘기면 놓칠 수 있어요. 필터에서 인물과 옷 종류를 고르세요. '+btn('atlas:clothing','잠수복 포함 의류 지도 '+I('ChevronRight',13))+'</div>'
  if(page==='guide'&&S.cat==='능력치'&&!S.q)html+='<div class="callout">능력치 보상은 완료한 인물에게만 적용될 수 있습니다. 강화하고 싶은 인물로 시작하고, 시한이 있는 의뢰는 먼저 진행하세요.</div>'
  if(page==='guide'&&S.cat==='컨테이너'&&!S.q)html+='<div class="callout">'+btn('open:g-cut','절단기 얻는 법 '+I('ArrowUpRight',13))+'　SCOOP 제보 370곳과 보물·병 편지 등을 묶었습니다. 보상 미확인 지점은 끝에 표시합니다.</div>'
@@ -761,10 +761,10 @@ function rewardBlock(g){
 }
 const smallPhoto=(url,isList=false)=>D.sizes?.[url]?.[isList?0:1]||photo(url)
 function gallery(g){
- if(!g.pics?.length)return window.GUIDE_ANGLES?.[g.id]?Spin.picture(g,''):''
+ if(!g.pics?.length)return ''
  const [name,u]=g.pics[pagePhoto]
  const photo='<button class="picture" data-act="light" aria-label="'+e(name)+' 사진 확대"><img alt="'+e(name)+'" src="'+e(smallPhoto(u))+'" onload="this.style.maxWidth=this.naturalWidth+\'px\'" onerror="recoverPhoto(this)"><span class="big">'+I('Expand',17)+'</span><span class="cap">'+e(name)+'</span></button>'
- return Spin.picture(g,photo)+(g.pics.length>1?'<div class="strip">'+g.pics.map((p,i)=>btn('pic:'+i,e(p[0]),i===pagePhoto?'on':'','','aria-pressed="'+(i===pagePhoto)+'"')).join('')+'</div>':'')
+ return photo+(g.pics.length>1?'<div class="strip">'+g.pics.map((p,i)=>btn('pic:'+i,e(p[0]),i===pagePhoto?'on':'','','aria-pressed="'+(i===pagePhoto)+'"')).join('')+'</div>':'')
 }
 function recoverPhoto(image){
  const url=current?.pics?.[pagePhoto]?.[1]
@@ -786,7 +786,7 @@ function showLight(url,reward=false){
  shotNo=mode==='gallery'?pagePhoto:0
  const l=$('light')
  l.setAttribute('aria-label',reward?'보상 사진':'사진 확대')
- l.innerHTML='<div class="lightbar"><strong id="shot-title"></strong><span id="shot-no"></span>'+btn('closeLight',I('X',21),'icon','사진 닫기')+'</div>'+(url?'<div id="photo-stage"></div>':Spin.picture(g,'<div id="photo-stage"></div>'))+'<div class="photo-foot"><span id="pixels" aria-live="polite"></span><button type="button" id="actual" data-act="actual" hidden></button></div>'+(shots.length>1?'<div class="shot-controls">'+btn('prev',I('ChevronLeft',20)+'이전','','이전 사진')+'<div id="shot-dots"></div>'+btn('next','다음'+I('ChevronRight',20),'','다음 사진')+'</div>':'')
+ l.innerHTML='<div class="lightbar"><strong id="shot-title"></strong><span id="shot-no"></span>'+btn('closeLight',I('X',21),'icon','사진 닫기')+'</div><div id="photo-stage"></div><div class="photo-foot"><span id="pixels" aria-live="polite"></span><button type="button" id="actual" data-act="actual" hidden></button></div>'+(shots.length>1?'<div class="shot-controls">'+btn('prev',I('ChevronLeft',20)+'이전','','이전 사진')+'<div id="shot-dots"></div>'+btn('next','다음'+I('ChevronRight',20),'','다음 사진')+'</div>':'')
  if(!l.open)l.showModal()
  paintLight()
 }
@@ -806,7 +806,6 @@ function setZoom(on,point){
  }else{stage.scrollLeft=0;stage.scrollTop=0}
 }
 function paintLight(){
- $('light').querySelector('inline-spin')?.reset()
  const {label,url}=shots[shotNo]
  $('shot-title').textContent=label
  $('shot-no').textContent=shots.length>1?(shotNo+1)+' / '+shots.length:''
@@ -847,7 +846,7 @@ function paintLight(){
  if(mode==='gallery'&&shotNo!==pagePhoto){pagePhoto=shotNo;$('gallery').innerHTML=gallery(current)}
 }
 $('light').addEventListener('touchstart',ev=>{
- touch=!zoomed&&!ev.target.closest('.spinning')&&ev.touches.length===1?[ev.touches[0].clientX,ev.touches[0].clientY]:null
+ touch=!zoomed&&ev.touches.length===1?[ev.touches[0].clientX,ev.touches[0].clientY]:null
 },{passive:true})
 $('light').addEventListener('touchend',ev=>{
  if(!touch||zoomed||shots.length<2)return
@@ -904,8 +903,8 @@ function info(){
  '<h3>특별한 보상 찾기</h3><p>해금 탐색에서 ‘해금 위주’를 켜면 특정 행동이 필요한 공략을 먼저 볼 수 있습니다. 필터에서 ‘보상 사진’을 고르고 ‘얻는 것’ 아래 이름을 누르면 사진이 열립니다. 여러 장이면 좌우로 넘겨 보세요. 사진 아래 숫자는 실제 가로와 세로 픽셀 수입니다. ‘원본 크기’를 누른 뒤 사진 안에서 이동할 수 있습니다.</p>'+
  (D.public?'<h3>지도 보기</h3><p>상세 지도는 Open GTA 6 Map에서 불러오는 비공식 지도예요. 연결이 어려우면 기존 약도로 전환합니다. 표시 숨기기를 누르면 핀과 지명이 사라져요. 표시 복원을 누르거나 공략을 열면 다시 보입니다.</p>':'')+
  '<h3>한국 커뮤니티</h3><p>누구나 글을 읽고 닉네임으로 질문과 제보를 올릴 수 있어요. 작성한 글과 댓글의 삭제 권한은 작성한 브라우저에 저장됩니다. 기기 변경이나 사이트 데이터 삭제 전에는 필요한 글을 정리해 주세요. 공개 글에 개인 연락처를 적지 마세요.</p>'+
- '<h3>매장 미리보기</h3><p>홈에서 매장 미리보기를 눌러 인물과 매장을 골라 보세요. 일부 상품은 착용 모습 보기에서 정면을 확인할 수 있어요. 3D 피팅 탭에서는 루시아와 제이슨의 별도 코디를 고르고 인물을 직접 돌려 볼 수 있어요. 의상과 헤어를 바꾸면 3D 화면이 다시 로드돼요. 사진 속 360° 보기를 눌러 좌우로 밀면 대표 디자인을 8방향에서 볼 수 있어요. 사진 버튼을 누르면 고른 색상으로 돌아옵니다. 매장 목록은 해금 공략이나 완료 기록에 포함되지 않아요. 상품명은 검색을 위한 번역이며 지점과 진행 상황에 따라 판매 여부와 가격이 달라질 수 있어요.</p>'+
- '<h3>차량 가격과 3D 보기</h3><p>등록비는 내 차로 만들 때 드는 금액이며, 판매가는 미등록 상태의 참고 금액이에요. 전용 도색과 부품을 확인하려면 보상 사진도 함께 보세요. 사진에서 360° 보기를 눌러 차량을 직접 돌려 보세요. 3D와 착용 보기를 선택하면 외부 서버에서 자료를 불러옵니다.</p>'+
+ '<h3>매장 미리보기</h3><p>홈에서 매장 미리보기를 눌러 인물과 매장을 골라 보세요. 헤어는 사진을 한 장씩 넘겨 보고, 의상은 색상이나 무늬를 선택해 보세요. 일부 상품은 ‘착용 모습 보기’에서 정면도 확인할 수 있어요. 매장 목록은 해금 공략이나 완료 기록에 포함되지 않아요. 상품명은 검색을 위한 번역이며 지점과 진행 상황에 따라 판매 여부와 가격이 달라질 수 있어요.</p>'+
+ '<h3>차량 가격과 성능</h3><p>등록비는 내 차로 만들 때 드는 금액이며, 판매가는 미등록 상태의 참고 금액이에요. 전용 도색과 부품을 확인하려면 보상 사진도 함께 보세요. 차량 정보에는 기본 성능이 먼저 나와요. 부품이나 세팅을 선택하면 달라지는 수치를 비교할 수 있어요.</p>'+
  '<h3>지도와 진행 기록</h3><p>지도 숫자는 한 구역에 모여 있는 지점 수입니다. 위치와 등장 조건은 게임 버전과 진행 상황에 따라 달라질 수 있습니다. 내 진행, 책갈피, 완료 표시는 현재 기기에 저장됩니다. Safari와 홈 화면 앱은 기록이 따로 저장될 수 있습니다. 보관함의 ‘백업’에서 책갈피와 완료 기록을 옮길 수 있어요. 외부 사진을 볼 때 사진 제공 서버로 접속합니다.</p>'+
  '<details><summary>이용 허락 및 저작권</summary><p>지도 데이터 © 2026 '+link('Open GTA 6 Map · fbritoferreira 및 기여자','https://github.com/fbritoferreira/gta6')+' · '+link('CC BY 4.0','https://creativecommons.org/licenses/by/4.0/')+'. 지명 번역, 분류 편집, 좌표 단순화 및 약도 재구성. 구역 경계는 근사치입니다.</p><p>Grand Theft Auto VI와 게임 이미지는 Rockstar Games 및 Take-Two Interactive 등 각 권리자에게 권리가 있습니다. 지도 데이터의 이용 허락은 게임 이미지에 적용되지 않습니다.</p><p>Leaflet · Lucide'+(D.public?' · '+link('글자 인식 라이선스','./ocr/NOTICE.txt'):'')+'</p></details>')
 }
@@ -1115,7 +1114,6 @@ function scheduleCheckpoint(){
  clearTimeout(checkpointTimer)
  checkpointTimer=setTimeout(checkpoint,320)
 }
-$('modal').addEventListener('close',()=>{if(!$('modal').open)$('modal').querySelector('inline-spin')?.reset()})
 function dismiss(){
  Preview.close()
  if($('light').open)$('light').close()
@@ -1212,13 +1210,13 @@ function restore(data){
 }
 function startRoute(){
  clearTimeout(checkpointTimer);depth=0;dismiss()
- const hash=location.hash.slice(1),item=index.get(hash)
+ const hash=location.hash==='#preview-fitting'?'preview-hair':location.hash.slice(1),item=index.get(hash)
  if(item){
   if(item.atlas)showPage('atlas',{kind:item.key})
   else if(isStory(item))showPage('story',{chapter:String(item.chapter)})
   else showPage('guide',{cat:item.wear?'의상':item.cat})
   showItem(item.id)
- }else if(/^preview-(hair|tattoo|outfit|fitting)$/.test(hash)){
+ }else if(/^preview-(hair|tattoo|outfit)$/.test(hash)){
   showPage('guide',{home:true})
   commit()
   popup('preview:'+hash.slice(8))

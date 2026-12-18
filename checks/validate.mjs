@@ -111,7 +111,7 @@ for(const m of vehicles.models){
 }
 console.log('시점 안내',Object.keys(timing).length,'영상',Object.keys(videos).length,'차량 정보 연결',Object.keys(vehicles.index).length)
 
-// Shop stock and model links stay separate from saved guide IDs.
+// Shop stock and front-view previews stay separate from saved guide IDs.
 function catalogFile(file,key) {
  const src=readFileSync(new URL('../data/'+file+'.js',import.meta.url),'utf8').trim()
  const prefix='window.'+key
@@ -121,7 +121,6 @@ function catalogFile(file,key) {
  return JSON.parse(text.slice(delimiter+1,-1))
 }
 const prices=catalogFile('prices','VEHICLE_PRICES')
-const views=catalogFile('viewers','VEHICLE_VIEWS')
 assert.deepEqual(Object.keys(prices).sort(),Object.keys(vehicles.index).sort())
 const reference=new Map()
 const amount=x=>Number.isFinite(x)&&x>=0
@@ -133,11 +132,6 @@ for(const [id,p] of Object.entries(prices)){
  if(p.canSell===false)assert.equal(p.sale,null,id)
  if(reference.has(model))assert.deepEqual(p,reference.get(model),id)
  reference.set(model,p)
-}
-assert.deepEqual(Object.keys(views).sort(),vehicles.models.map(m=>m.en).sort())
-for(const [key,model] of Object.entries(views)){
- assert(/^[a-z0-9_]+$/.test(model),key)
- assert.equal(model==='blazer4',key.endsWith('Street Blazer'),key)
 }
 const salons=catalogFile('salons','SALONS'),wear=catalogFile('wardrobe','WARDROBE')
 const stores=catalogFile('stores','STORE_TYPES'),fits=catalogFile('fits','FITTING_LINKS')
@@ -180,41 +174,8 @@ for(const [id,looks] of Object.entries(fits)){
   assert(hash.startsWith(who==='루시아'?'lucia:':'jason:'),id)
  }
 }
-console.log('차량 가격표',reference.size,'등록비',[...reference.values()].filter(p=>amount(p.registration)).length,'판매가',[...reference.values()].filter(p=>amount(p.sale)).length,'차량 3D',Object.keys(views).length)
+console.log('차량 가격표',reference.size,'등록비',[...reference.values()].filter(p=>amount(p.registration)).length,'판매가',[...reference.values()].filter(p=>amount(p.sale)).length)
 console.log('취급점',places.length,'지도 연결',Object.keys(stores).length,'상품',stock.length,'착용 연결',Object.keys(fits).length)
-
-const angles=catalogFile('angles','PRODUCT_ANGLES'), guideAngles=catalogFile('guide-angles','GUIDE_ANGLES')
-for(const [table,rows] of [[angles,stock],[guideAngles,guides]]){
- const lookup=new Map(rows.map(row=>[row.id,row]))
- for(const [id,links] of Object.entries(table)){
-  const row=lookup.get(id)
-  assert(row&&Object.keys(links).length,id)
-  assert(['hair','outfit'].includes(row.type)||['의상','헤어·잡지'].includes(row.cat),id)
-  for(const [who,key] of Object.entries(links)){
-   assert(['루시아','제이슨'].includes(who)&&/^[a-f0-9]{12}$/.test(key),id)
-   assert(row.who==='공통'||row.who.startsWith(who),id)
-  }
- }
-}
-console.log('8방향 보기',...['hair','outfit'].map(t=>[t,stock.filter(i=>i.type===t&&angles[i.id]).length]),'해금 공략',Object.keys(guideAngles).length)
-
-const fitting=catalogFile('fitting','FITTING_PRESETS')
-function validChoices(list,check){
- assert(list.length>0)
- assert.equal(new Set(list.map(([id])=>id)).size,list.length)
- for(const [id,name] of list)assert(check(id)&&name?.trim(),String(id))
-}
-validChoices(fitting.beard,id=>/^\d+$/.test(id))
-validChoices(fitting.colors,hex=>/^[a-f0-9]{6}$/.test(hex))
-assert(fitting.colors.some(([id])=>id==='5c3e28'))
-assert(fitting.beard.some(([id])=>id==='4812'))
-for(const [who,start] of [['lucia',48],['jason',74]]){
- const outfits=fitting.outfits[who],styles=fitting.hair[who]
- validChoices(outfits,id=>Number.isSafeInteger(id)&&id>0)
- validChoices(styles,id=>/^\d+(\.\d+){0,3}$/.test(id))
- assert(outfits.some(([id])=>id===start))
- console.log('3D 피팅',who,'의상',outfits.length,'헤어',styles.length)
-}
 
 // Collections reuse the original guide or map ID, including its saved status.
 const eggNames=catalogFile('eggs','EGG_NAMES'),guideNotes=catalogFile('notes','GUIDE_NOTES')

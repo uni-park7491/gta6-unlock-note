@@ -1,12 +1,12 @@
 const Preview=(()=>{
 'use strict'
-const kinds={hair:['헤어','미용실','Scissors'],tattoo:['타투','타투숍','Sparkles'],outfit:['의상','의류점','Shirt'],fitting:['3D 피팅','3D 피팅룸','RotateCcw']}
+const kinds={hair:['헤어','미용실','Scissors'],tattoo:['타투','타투숍','Sparkles'],outfit:['의상','의류점','Shirt']}
 const box=document.getElementById('showroom')
 const buttons=(key,value,html,cls='',label='',pressed)=>`<button type="button" class="${cls}" data-look="${key}" data-key="${e(value)}"${label?` aria-label="${e(label)}"`:''}${pressed!=null?` aria-pressed="${pressed}"`:''}>${html}</button>`
 const media=(url,name,loading='lazy')=>url?`<img src="${e(url)}" alt="${e(name)}" draggable="false" loading="${loading}" decoding="async" referrerpolicy="no-referrer">`:'<span>사진 미확인</span>'
 box.addEventListener('error',ev=>{
  const img=ev.target
- if(img.tagName!=='IMG'||img.closest('.spin-angles'))return
+ if(img.tagName!=='IMG')return
  const text=document.createElement('span')
  text.textContent='사진을 불러올 수 없어요'
  img.replaceWith(text)
@@ -23,16 +23,14 @@ function costLine(g){
  const [fee,sale]=costs(p)
  return `<div class="cost-line"><span>등록비 <b>${fee}</b></span><span>판매가 <b>${sale}</b></span></div>`
 }
-function vehicle(g,specs=false){
+function vehicle(g){
  const p=window.VEHICLE_PRICES?.[g.id]||g.pricing
- const spin=Spin.vehicleKey(g)&&(specs||!g.pics?.length)
- if(!p&&!spin)return ''
- const [fee,sale]=costs(p||{})
- return `<section class="car-prices" aria-label="차량 가격과 외형">
+ if(!p)return ''
+ const [fee,sale]=costs(p)
+ return `<section class="car-prices" aria-label="차량 가격">
   <div><div>등록비<strong>${fee}</strong></div><div>미등록 차량 판매가<strong>${sale}</strong></div></div>
-  ${p?.note?`<p>${e(p.note)}</p>`:''}
-  ${Number.isFinite(p?.sale)?'<p>실제 판매가는 차량 상태와 판매처에 따라 달라질 수 있어요.</p>':''}
-  ${spin?Spin.picture(g,''):''}
+  ${p.note?`<p>${e(p.note)}</p>`:''}
+  ${Number.isFinite(p.sale)?'<p>실제 판매가는 차량 상태와 판매처에 따라 달라질 수 있어요.</p>':''}
  </section>`
 }
 const entry=cat=>`<div class="look-links">${(cat==='의상'?['outfit']:['hair','tattoo']).map(k=>btn('preview:'+k,I(kinds[k][2],17)+kinds[k][1]+' 미리보기'+I('ChevronRight',14),'','',`style="--tint:${k==='outfit'?'#9dbbff':k==='hair'?'#cca6ff':'#ff99b8'}"`)).join('')}</div>`
@@ -51,7 +49,7 @@ function loadFile(file,property){
  if(!downloads.has(file)){
   const script=document.createElement('script')
   const promise=new Promise((resolve,reject)=>{
-   script.src=`data/${file}.js?v=${file==='angles'?11:10}`
+   script.src=`data/${file}.js?v=10`
    script.onload=()=>window[property]?resolve(window[property]):reject(new Error(file))
    script.onerror=()=>reject(new Error(file))
    document.head.append(script)
@@ -60,7 +58,7 @@ function loadFile(file,property){
  }
  return downloads.get(file)
 }
-const initial=kind=>({kind,store:'',who:'',part:'',q:'',limit:36,scroll:0,item:'',angle:0,variant:kind==='outfit'?0:-1,tryOn:false,spinOnly:false})
+const initial=kind=>({kind,store:'',who:'',part:'',q:'',limit:36,scroll:0,item:'',angle:0,variant:kind==='outfit'?0:-1,tryOn:false})
 const maps=store=>store.mapIds||[store.mapId].filter(Boolean)
 const panels=new Map()
 function catalog(kind,set){
@@ -105,12 +103,6 @@ function open(spec){
  if(!Object.hasOwn(kinds,kind))return
  const v=spec.view||=initial(kind)
  box.dataset.kind=kind
- if(kind==='fitting'){
-  box.innerHTML=top('3D 피팅룸','RotateCcw')+tabs(v)
-  show()
-  Fitting.mount(box,v)
-  return
- }
  box.innerHTML=top('매장 미리보기')+'<div class="look-status" role="status">상품을 불러오는 중…</div>'
  show()
  const outfit=kind==='outfit'
@@ -119,8 +111,7 @@ function open(spec){
   if(v.item&&$('fit-button'))updateButton(v)
   else if(!v.item&&$('look-list'))drawGrid(v)
  }).catch(()=>{})
- const angles=kind==='tattoo'?null:loadFile('angles','PRODUCT_ANGLES').catch(()=>{v.spinOnly=false})
- Promise.all([loadFile(outfit?'wardrobe':'salons',outfit?'WARDROBE':'SALONS'),angles]).then(([set])=>{
+ loadFile(outfit?'wardrobe':'salons',outfit?'WARDROBE':'SALONS').then(set=>{
   if(spec!==overlay||!box.open)return
   const data=catalog(kind,set)
   if(pin&&!spec.visited){
@@ -138,7 +129,7 @@ function open(spec){
 }
 function results(v){
  const {items}=panels.get(v.kind),q=norm(v.q)
- return items.filter(i=>(!v.spinOnly||Spin.product(i,v.who))&&(!v.tryOn||canTry(i,v))&&(!v.who||i.who===v.who||i.who==='공통')&&(!v.part||i.part===v.part)&&(!v.store||i.shops.includes(v.store))&&(!q||i.search.includes(q)))
+ return items.filter(i=>(!v.tryOn||canTry(i,v))&&(!v.who||i.who===v.who||i.who==='공통')&&(!v.part||i.part===v.part)&&(!v.store||i.shops.includes(v.store))&&(!q||i.search.includes(q)))
 }
 function shopInfo(s){
  if(!s)return ''
@@ -149,7 +140,7 @@ function shopInfo(s){
   ${pins.length>1?`<details><summary>지점 ${pins.length}곳</summary>${pins.map(site).join('')}</details>`:pins.map(site).join('')}</div>`
 }
 function itemCard(i,v){
- const label=Spin.product(i,v.who)?I('RotateCcw',13)+'360°':i.angles?.length>1?I('Images',13)+i.angles.length+'컷':i.variants?.length>1?'옵션 '+i.variants.length:''
+ const label=i.angles?.length>1?I('Images',13)+i.angles.length+'컷':i.variants?.length>1?'옵션 '+i.variants.length:''
  const store=panels.get(v.kind).byId.get(i.shops[0])
  const hint=v.store?i.part:i.shops.length>1?i.part+' · '+i.shops.length+'곳':store?.name||'판매처 미확인'
  return buttons('item',i.id,`<div class="look-thumb">${media(i.type==='tattoo'?i.icon||i.image:i.image,'')}${label?`<small>${label}</small>`:''}</div>
@@ -179,9 +170,9 @@ function renderShelf(v){
 function drawGrid(v){
  const data=panels.get(v.kind),list=$('look-list'),items=results(v)
  const banner=v.store?shopInfo(data.byId.get(v.store)):''
- const guide=v.kind==='outfit'?'브랜드별 상품이에요. 지점마다 재고가 다를 수 있어요.':v.kind==='tattoo'?'도안을 누르면 적용 부위와 가격을 확인할 수 있어요.':'디자인을 고른 뒤 사진을 좌우로 밀어 각도별로 보세요.'
- const reset=v.store||v.who||v.part||v.q||v.tryOn||v.spinOnly?buttons('clear','',I('RotateCcw',14)+'초기화','look-reset'):''
- const displayFit=v.kind==='tattoo'?'':`<div class="fit-tools">${window.FITTING_LINKS?buttons('filter-fit','',I(v.tryOn?'CircleCheck':'UserRound',15)+'착용 가능','fit-only','착용 가능한 상품만 보기',v.tryOn):''}${window.PRODUCT_ANGLES?buttons('filter-spin','',I('RotateCcw',15)+'360°','fit-only','360도 보기 가능한 상품만 보기',!!v.spinOnly):''}</div>`
+ const guide=v.kind==='outfit'?'브랜드별 상품이에요. 지점마다 재고가 다를 수 있어요.':v.kind==='tattoo'?'도안을 누르면 적용 부위와 가격을 확인할 수 있어요.':'디자인을 고르면 각도별 사진과 취급 매장을 볼 수 있어요.'
+ const reset=v.store||v.who||v.part||v.q||v.tryOn?buttons('clear','',I('RotateCcw',14)+'초기화','look-reset'):''
+ const displayFit=v.kind!=='tattoo'&&window.FITTING_LINKS?buttons('filter-fit','',I(v.tryOn?'CircleCheck':'UserRound',15)+'착용 가능','fit-only','착용 가능한 상품만 보기',v.tryOn):''
  const top=`<div class="look-summary"><b>${v.kind==='outfit'?'상품':'디자인'} <em>${f(items.length)}</em></b>${reset}${displayFit}</div>`
  const content=items.length?`<div class="look-grid">${items.slice(0,v.limit).map(i=>itemCard(i,v)).join('')}</div>`:'<div class="look-status">일치하는 디자인이 없어요. 다른 매장이나 인물을 선택해 보세요.</div>'
  list.innerHTML=banner+top+`<p class="look-tip">${guide}</p>`+content+(items.length>v.limit?buttons('more','',`더 보기　${v.limit} / ${f(items.length)}`+I('ChevronDown',16),'more'):'')
@@ -196,10 +187,8 @@ function updateButton(v){
  const holder=$('fit-button')
  if(!holder||v.kind==='tattoo')return
  const match=canTry(getItem(v),v)
- holder.innerHTML=(match?buttons('studio','',I('UserRound',18)+'착용 모습 보기 · 정면','model-button')+
-  '<small>대표 색상으로 입혀 봐요. 피팅룸에서 다른 색을 고를 수 있어요.</small>':'')+
-  buttons('try3d','',I('RotateCcw',17)+'3D 피팅룸에서 코디 고르기','model-button try3d')+
-  '<small>별도 코디로 헤어와 의상을 조합하고 360° 돌려 볼 수 있어요.</small>'
+ holder.innerHTML=match?buttons('studio','',I('UserRound',18)+'착용 모습 보기 · 정면','model-button')+
+  '<small>대표 색상으로 입혀 봐요. 피팅룸에서 다른 색을 고를 수 있어요.</small>':''
 }
 function options(i){
  if(i.type==='outfit')return i.variants||[]
@@ -216,9 +205,9 @@ function renderItem(v){
  box.innerHTML=top(kinds[v.kind][0]+' 미리보기',kinds[v.kind][2])+`<div class="look-scroll">
   <div class="look-detail">
    <div class="look-media">
-    ${Spin.style(i,v.who,`<div id="look-stage" class="${angles.length?'multi':''}"></div>`)}
+    <div id="look-stage" class="${angles.length?'multi':''}"></div>
     ${angles.length?`<div class="look-angles">${buttons('angle',-1,I('ChevronLeft',21),'','이전 각도')}<b id="angle-label" aria-live="polite"></b>${buttons('angle',1,I('ChevronRight',21),'','다음 각도')}</div>
-     <div id="angle-index">${angles.map((u,n)=>buttons('jump',n,media(u,''),'',i.angleLabels?.[n]||'사진 '+(n+1),n===v.angle)).join('')}</div><p class="look-tip">사진을 좌우로 밀어 각도별로 보세요.</p>`:''}
+     <div id="angle-index">${angles.map((u,n)=>buttons('jump',n,media(u,''),'',i.angleLabels?.[n]||'사진 '+(n+1),n===v.angle)).join('')}</div><p class="look-tip">사진을 좌우로 밀거나 작은 사진을 선택하세요.</p>`:''}
    </div>
    <div class="look-details"><small>${e(i.who)} · ${e(i.part||kinds[v.kind][0])}</small>
     <h3>${e(i.name)}</h3>${i.en&&i.en!==i.name?`<div class="look-en">${e(i.en)}</div>`:''}
@@ -234,11 +223,10 @@ function renderItem(v){
   <div class="look-bottom">${buttons('step',-1,I('ChevronLeft',19)+'이전')}<span>${pos+1} / ${f(choices.length)}</span>${buttons('step',1,'다음'+I('ChevronRight',19))}</div>`
  paint(v)
  updateButton(v)
- if(angles.length)enableDrag($('look-stage'),v)
+ if(angles.length)enableSwipe($('look-stage'),v)
  if(choices.length<2)box.querySelector('.look-bottom').hidden=true
 }
 function paint(v){
- $('look-stage').closest('inline-spin')?.reset()
  const i=getItem(v),variant=options(i)[v.variant],angle=i.angleLabels?.[v.angle]
  $('look-price').textContent=dollars(variant?variant.price:i.price)
  $('look-stage').innerHTML=media(variant?.image||i.angles?.[v.angle]||i.image,[i.name,variant?.name||angle].filter(Boolean).join(' · '),'eager')
@@ -250,19 +238,21 @@ function paint(v){
   for(const el of $(wrap).children)el.setAttribute('aria-pressed',Number(el.dataset.key)===value)
  }
 }
-function enableDrag(stage,v){
- let drag=null
+function enableSwipe(stage,v){
+ // Advance one still photo on release, leaving vertical scrolling and pinch zoom native.
+ let start
  stage.onpointerdown=ev=>{
-  if(!ev.isPrimary||ev.button!==0)return
-  drag={x:ev.clientX,angle:v.angle}
+  if(!ev.isPrimary||ev.button!==0){start=null;return}
+  start={x:ev.clientX,y:ev.clientY}
   stage.setPointerCapture(ev.pointerId)
  }
- stage.onpointermove=ev=>{
-  if(!drag||!ev.isPrimary)return
-  const steps=Math.trunc((drag.x-ev.clientX)/Math.max(38,stage.clientWidth/6))
-  chooseAngle(v,drag.angle+steps)
+ stage.onpointerup=ev=>{
+  if(!start||!ev.isPrimary)return
+  const dx=start.x-ev.clientX,dy=start.y-ev.clientY
+  start=null
+  if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))chooseAngle(v,v.angle+Math.sign(dx))
  }
- stage.onlostpointercapture=()=>{drag=null}
+ stage.onlostpointercapture=()=>{start=null}
 }
 function chooseAngle(v,n){
  const total=getItem(v).angles?.length
@@ -340,15 +330,8 @@ box.addEventListener('click',ev=>{
   case 'angle':chooseAngle(v,v.angle+Number(key));break
   case 'jump':chooseAngle(v,+key);break
   case 'variant':choice(v,key);break
-  case 'filter-spin':v.spinOnly=!v.spinOnly;v.scroll=0;v.limit=36;drawGrid(v);checkpoint();break
   case 'filter-fit':v.tryOn=!v.tryOn;v.scroll=0;v.limit=36;drawGrid(v);checkpoint();break
   case 'studio':model();break
-  case 'try3d':{
-   const i=getItem(v)
-   switchView({...initial('fitting'),who:i.who==='공통'?v.who:i.who,focus:v.kind==='hair',
-    reference:{name:i.name,image:options(i)[v.variant]?.image||i.image}})
-   break
-  }
   case 'location':visit('map-'+key);break
  }
 })
