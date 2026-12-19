@@ -1,0 +1,13 @@
+{
+  "name": "gta6kr",
+  "compatibility_date": "2026-06-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  // The two custom domains and redirect rules stay managed in the dashboard.
+  "build": { "command": "node checks/build.mjs" },
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  }
+}
