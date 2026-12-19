@@ -361,7 +361,7 @@ const guideCat=g=>g.wear&&S.cat==='의상'?'의상':g.cat
 const color=g=>g.activity?.tone||sty[guideCat(g)]?.[1]||'#ffa1bb'
 const icon=g=>g.atlas?g.activity?.icon||pinType(g.key):sty[guideCat(g)]?.[0]||'MapPin'
 const isLimited=g=>D.timing[g.id]?.before?.length||g.kind==='놓칠 수 있음'||g.tags?.some(t=>/놓치기|기간한정|기간 한정/.test(t))||/시작하기 전에|한정 의뢰/.test(g.note||'')
-const shelf=window.createUnlockStore(index),state=shelf.state
+const guestShelf=window.createUnlockStore(index),shelf=window.Sync?.attach(guestShelf,index)||guestShelf,state=shelf.state
 function save(){return shelf.save()}
 D.icons.Messages='<path d="M14 13a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11l4-3z"/><path d="M8 17a2 2 0 0 0 2 2h7l5 3V11a2 2 0 0 0-2-2"/>'
 D.icons.Bug='<path d="M8 7V6a4 4 0 0 1 8 0v1M12 11v10M3 5l3 4m12 0 3-4M2 13h4m12 0h4M3 21l4-4m10 0 4 4"/><rect x="6" y="7" width="12" height="14" rx="6"/>'
@@ -373,7 +373,7 @@ const meta={
  bugs:['Bug','버그·글리치'],
  updates:['FileText','업데이트 소식'],
  community:['Messages','커뮤니티'],
- saved:['Bookmark','보관함','나의 보관함','저장한 공략과 완료한 항목을 이 브라우저에 보관합니다.','Vice_City_24']}
+ saved:['Bookmark','보관함','나의 보관함','저장한 공략과 완료한 항목을 한눈에 확인하세요.','Vice_City_24']}
 const chapters=['','키스에서 시작된 동거','포트 겔혼의 모텔','바이스 시티로','오션 비치와 공항','두 사람의 선택']
 const overview=[
 '키 렌토에서 브라이언의 일을 처리하던 제이슨에게 루시아가 곧 출소한다는 연락이 온다. 둘은 함께 살 집을 손보고 가족 저축을 시작하지만, 함께 맡은 일 하나가 틀어진다.',
@@ -397,7 +397,7 @@ const hubRoot=()=>hubs[page]?$(hubs[page]):null
 function navbar(){
  $('nav').innerHTML=Object.entries(meta).map(([k,m])=>btn('nav:'+k,I(m[0])+m[1]+(k==='saved'&&state.book.size?'<small>'+state.book.size+'</small>':''),k===page?'active':'','',k===page?'aria-current="page"':'')).join('')
  $('nav').insertAdjacentHTML('beforeend',btn('preview:hair',I('ShoppingBag')+'<span>매장 미리보기</span>','look-nav','매장 미리보기'))
- $('righthead').innerHTML=btn('nav:saved',I('Bookmark',18)+'<strong>'+state.book.size+'</strong>','quick-book','보관함 보기')+btn('progress',I('Gamepad2',19)+'내 진행','progress','내 진행')+btn('done',I('CircleCheck')+'<span>완료한 항목</span><strong>'+state.done.size+'</strong>','done','완료한 항목 보기')+btn('info',I('Info',19)+'<span>이용 안내</span>','info','이용 안내')
+ $('righthead').innerHTML=btn('nav:saved',I('Bookmark',18)+'<strong>'+state.book.size+'</strong>','quick-book','보관함 보기')+btn('progress',I('Gamepad2',19)+'내 진행','progress','내 진행')+btn('done',I('CircleCheck')+'<span>완료한 항목</span><strong>'+state.done.size+'</strong>','done','완료한 항목 보기')+btn('info',I('Info',19)+'<span>이용 안내</span>','info','이용 안내')+btn('myAccount',I('UserRound',17)+'<span>'+(Membership.id()?'마이페이지':'로그인')+'</span>','account-nav'+(Membership.id()?' signed':''),Membership.id()?'마이페이지':'로그인 및 회원가입')
 }
 function mobile(on=false){document.body.classList.toggle('mapview',!!on);$('mobile').innerHTML=I(on?'List':'Map',17)+(on?(current?'공략 보기':'목록 보기'):'지도 보기');if(on){map.invalidateSize(false);draw()}}
 function showPage(next='guide',opts={},restoring=false){
@@ -424,6 +424,7 @@ function showPage(next='guide',opts={},restoring=false){
  if(page==='story'&&!S.chapter&&!S.q&&!restoring)S.chapter='1'
  if(restoreView)map.setView(restoreView[0],restoreView[1],{animate:false})
  refresh()
+ if(page==='saved')window.Sync?.opened()
 }
 function displayCats(){
  let html=''
@@ -558,7 +559,8 @@ function renderList(resetScroll=true){
   finishList(list,off);return
  }
  if(page==='guide'&&['이동수단','컨테이너'].includes(S.cat))html+=unlockCatalog.render(S.cat,S.group?filtered(selectedPerson(),S.tags,''):rows,S.group)
- if(page==='saved'&&!rows.length&&!S.q)html+='<div class="callout">기록이 보이지 않나요? Safari와 홈 화면 앱의 기록은 따로 저장될 수 있어요. '+btn('backup','백업 및 불러오기 '+I('ChevronRight',14))+'</div>'
+ if(page==='saved'&&window.Sync)html+=Sync.panel()
+ if(page==='saved'&&!shelf.memberId&&!rows.length&&!S.q)html+='<div class="callout">기록이 보이지 않나요? Safari와 홈 화면 앱의 기록은 따로 저장될 수 있어요. '+btn('backup','백업 및 불러오기 '+I('ChevronRight',14))+'</div>'
  if(page==='story'&&!S.q){
   const c=+S.chapter
   html='<div class="chapter"><h3>'+(c?c+'챕터 · '+chapters[c]:'제이슨과 루시아의 이야기')+'</h3><p>'+(c?overview[c-1]:'키 렌토에서 시작한 두 사람이 주 전역의 범죄 사건에 휘말린다. 메인 109개와 선택·시한 의뢰 26개, 낯선 사람 63개를 찾을 수 있다. 번호는 미션 식별용이며 실제 진행 순서는 달라질 수 있다.')+'</p>'+btn('storyGuide','줄거리와 해금 시점 '+I('ChevronRight',15))+'</div>'
@@ -577,7 +579,7 @@ function renderList(resetScroll=true){
   let n=atlas.filter(g=>match(g,S.q)).length,m=story.filter(g=>match(g,S.q)).length
   if(n||m)html+='<div class="lineup" style="margin:4px 0 7px">'+(n?btn('cross:atlas','지도에서도 '+f(n)+'곳 '+I('ArrowRight',13),'chip'):'')+(m?btn('cross:story','미션 '+m+'건 '+I('ArrowRight',13),'chip'):'')+'</div>'
  }
- if(!rows.length)html+='<div class="empty">'+I(page==='saved'?'Bookmark':'Search',28)+'<h3>'+(page==='saved'&&!S.q?'아직 기록이 없습니다':'일치하는 항목이 없습니다')+'</h3><p>'+(page==='saved'?'공략 옆 책갈피로 저장하거나 상세에서 완료를 누르세요.':'검색어를 줄이거나 필터를 초기화해 보세요.')+'</p>'+btn(page==='saved'?'nav:guide':'reset',page==='saved'?'해금 공략 둘러보기':'검색·필터 초기화','chip on')+'</div>'
+ if(!rows.length)html+='<div class="empty">'+I(page==='saved'?'Bookmark':'Search',28)+'<h3>'+(page==='saved'&&!S.q?(shelf.memberId?'보관할 공략을 찾아보세요':'아직 기록이 없습니다'):'일치하는 항목이 없습니다')+'</h3><p>'+(page==='saved'?'공략 옆 책갈피로 저장하거나 상세에서 완료를 누르세요.':'검색어를 줄이거나 필터를 초기화해 보세요.')+'</p>'+btn(page==='saved'?'nav:guide':'reset',page==='saved'?'해금 공략 둘러보기':'검색·필터 초기화','chip on')+'</div>'
  html+=rows.slice(0,S.limit).map(record).join('')
  if(rows.length>S.limit)html+=btn('more','더 보기 · '+f(S.limit)+' / '+f(rows.length)+' '+I('ChevronDown',15),'more')
  list.innerHTML=html
@@ -929,20 +931,25 @@ function info(){
  dialog('<h2>이용 안내</h2><p>GTA6 KOREA는 대한민국 GTA6 비공식 팬 커뮤니티입니다. Rockstar Games와 제휴 관계가 없습니다.</p><div class="popup-nav">'+btn('progress',I('Gamepad2')+'내 진행')+btn('storyGuide',I('BookOpen')+'스토리 안내')+btn('catalog',I('Backpack')+'게임 장비 도감')+btn('backup',I('Download')+'저장·백업')+'</div>'+
  '<h3>특별한 보상 찾기</h3><p>해금노트에서 ‘해금 위주’를 켜면 특정 행동이 필요한 공략을 먼저 볼 수 있습니다. 필터에서 ‘보상 사진’을 고르고 ‘얻는 것’ 아래 이름을 누르면 사진이 열립니다. 여러 장이면 좌우로 넘겨 보세요. 사진 아래 숫자는 실제 가로와 세로 픽셀 수입니다. ‘원본 크기’를 누른 뒤 사진 안에서 이동할 수 있습니다.</p>'+
  (D.public?'<h3>지도 보기</h3><p>상세 지도는 Open GTA 6 Map에서 불러오는 비공식 지도예요. 연결이 어려우면 기존 약도로 전환합니다. 표시 숨기기를 누르면 핀과 지명이 사라져요. 표시 복원을 누르거나 공략을 열면 다시 보입니다.</p>':'')+
- '<h3>한국 커뮤니티</h3><p>공략과 게시판은 로그인 없이 볼 수 있어요. 제보, 게시글, 댓글, 답글은 커뮤니티에서 로그인한 뒤 작성하세요. 새 글은 작성한 계정으로, 로그인 기능 도입 전의 글은 작성한 브라우저에서 삭제할 수 있어요. 아이디는 공개되지 않고 글에 적은 닉네임만 표시됩니다. 공개 글에 개인 연락처를 적지 마세요.</p>'+
+ '<h3>한국 커뮤니티</h3><p>공략과 게시판은 로그인 없이 볼 수 있어요. 제보, 게시글, 댓글, 답글은 커뮤니티에서 로그인한 뒤 작성하세요. 새 글은 작성한 계정으로, 로그인 기능 도입 전의 글은 작성한 브라우저에서 삭제할 수 있어요. 아이디는 비공개이며 닉네임과 등급, 대표 배지, 작성한 글은 공개됩니다. 마이페이지에서 계정과 활동 기록을 관리하세요. 공개 글에 개인 연락처를 적지 마세요.</p>'+
  '<h3>매장 미리보기</h3><p>홈에서 매장 미리보기를 눌러 인물과 매장을 골라 보세요. 헤어는 사진을 한 장씩 넘겨 보고, 의상은 색상이나 무늬를 선택해 보세요. 일부 상품은 ‘착용 모습 보기’에서 정면도 확인할 수 있어요. 매장 목록은 해금 공략이나 완료 기록에 포함되지 않아요. 상품명은 검색을 위한 번역이며 지점과 진행 상황에 따라 판매 여부와 가격이 달라질 수 있어요.</p>'+
  '<h3>차량 가격과 성능</h3><p>등록비는 내 차로 만들 때 드는 금액이며, 판매가는 미등록 상태의 참고 금액이에요. 전용 도색과 부품을 확인하려면 보상 사진도 함께 보세요. 차량 정보에는 기본 성능이 먼저 나와요. 부품이나 세팅을 선택하면 달라지는 수치를 비교할 수 있어요.</p>'+
- '<h3>지도와 진행 기록</h3><p>지도 숫자는 한 구역에 모여 있는 지점 수입니다. 위치와 등장 조건은 게임 버전과 진행 상황에 따라 달라질 수 있습니다. 내 진행, 책갈피, 완료 표시는 현재 기기에 저장됩니다. Safari와 홈 화면 앱은 기록이 따로 저장될 수 있습니다. 보관함의 ‘백업’에서 책갈피와 완료 기록을 옮길 수 있어요. 외부 사진을 볼 때 사진 제공 서버로 접속합니다.</p>'+
+ '<h3>지도와 진행 기록</h3><p>지도 숫자는 한 구역에 모여 있는 지점 수입니다. 위치와 등장 조건은 게임 버전과 진행 상황에 따라 달라질 수 있습니다. 로그인하고 저장한 책갈피와 완료 기록은 같은 계정으로 다른 기기에서도 볼 수 있어요. 로그인 전에 저장한 기록은 보관함에서 ‘기기 기록 합치기’를 눌러야 계정에 추가돼요. 최근 미션은 현재 브라우저에만 저장됩니다. Safari와 홈 화면 앱에 남은 기록은 각 화면에서 따로 합쳐 주세요. 외부 사진을 볼 때 사진 제공 서버로 접속합니다.</p>'+
  '<details><summary>이용 허락 및 저작권</summary><p>지도 데이터 © 2026 '+link('Open GTA 6 Map · fbritoferreira 및 기여자','https://github.com/fbritoferreira/gta6')+' · '+link('CC BY 4.0','https://creativecommons.org/licenses/by/4.0/')+'. 지명 번역, 분류 편집, 좌표 단순화 및 약도 재구성. 구역 경계는 근사치입니다.</p><p>Grand Theft Auto VI와 게임 이미지는 Rockstar Games 및 Take-Two Interactive 등 각 권리자에게 권리가 있습니다. 지도 데이터의 이용 허락은 게임 이미지에 적용되지 않습니다.</p><p>Leaflet · Lucide'+(D.public?' · '+link('글자 인식 라이선스','./ocr/NOTICE.txt'):'')+'</p></details>')
 }
 function catalog(){
  dialog('<h2>게임 장비 도감</h2><p>진행도 메뉴에서 장비 수집 기록을 확인할 수 있습니다. 찾고 싶은 분류를 골라 보세요.</p><div class="popup-nav">'+['권총','라이플','단검','샷건','도구'].map(q=>btn('gear:'+q,q+' 공략')).join('')+btn('atlas:weapon','전체 지도에서 보기')+'</div>')
 }
-function backup(){shelf.sync();dialog('<h2>보관함 백업</h2><p>책갈피 '+state.book.size+'건과 완료 '+state.done.size+'건이 있습니다. '+(shelf.persistent?'현재 기기에 저장합니다.':'현재 환경에서는 창을 닫으면 기록이 사라질 수 있습니다.')+'</p><p>Safari와 홈 화면 앱은 기록이 따로 저장될 수 있어요. 기록이 보이는 쪽에서 ‘백업 파일 저장’을 누른 뒤, 다른 쪽에서 ‘불러오기’를 누르세요. 기존 기록에 합쳐집니다. 공유 메뉴가 열리면 ‘파일에 저장’을 선택하세요.</p><p>아이콘을 삭제하거나 사이트 데이터를 지우기 전에 파일을 따로 보관하세요.</p><div class="lineup">'+btn('export',I('Download',16)+'백업 파일 저장','primary')+btn('import',I('Upload',16)+'불러오기','chip')+'</div><input type="file" accept="application/json,.json" id="importfile" hidden>')
+function backup(){
+ shelf.sync()
+ const owner=shelf.memberId
+ const explain=owner?'현재 계정에서 보이는 기록만 내보냅니다. 파일을 불러오면 이 계정의 기록에 합쳐져요. 동기화가 끝난 뒤 백업해 주세요.':'Safari와 홈 화면 앱은 비회원 기록을 따로 저장할 수 있어요. 기록이 보이는 쪽에서 ‘백업 파일 저장’을 누른 뒤 다른 쪽에서 ‘불러오기’를 누르세요. 기존 기록에 합쳐집니다.'
+ dialog('<h2>보관함 백업</h2><p>'+(owner?'계정':'이 기기')+' · 책갈피 '+state.book.size+'건과 완료 '+state.done.size+'건이 있습니다.</p><p>'+explain+'</p><p>공유 메뉴가 열리면 ‘파일에 저장’을 선택하세요. 앱이나 사이트 데이터를 삭제하기 전에 백업해 두세요.</p><div class="lineup">'+btn('export',I('Download',16)+'백업 파일 저장','primary')+btn('import',I('Upload',16)+'불러오기','chip')+'</div><input type="file" accept="application/json,.json" id="importfile" hidden>')
  $('importfile').onchange=async ev=>{
   try{
    let file=ev.target.files[0];if(!file)return;if(file.size>2000000)throw Error()
    let d=JSON.parse(await file.text());if(d.version!==1||!Array.isArray(d.book)||!Array.isArray(d.done))throw Error()
+   if(shelf.memberId!==owner||ev.target!==$('importfile'))return
    const known=k=>d[k].filter(id=>typeof id==='string'&&index.has(id))
    const book=known('book'),done=known('done')
    if(!book.length&&!done.length)throw Error()
@@ -974,6 +981,7 @@ document.addEventListener('change',ev=>{
 function runAction(raw){
  const [cmd,value]=raw.split(':')
  switch(cmd){
+ case 'credits':dialog('<h2>지도 출처</h2><p>비공식 커뮤니티 지도입니다. 게임 화면과 일부 차이가 있을 수 있어요.</p><h3>'+link('Open GTA 6 Map','https://github.com/fbritoferreira/gta6')+'</h3><p>지도 데이터 © 2026 fbritoferreira 및 기여자</p><p>지명과 분류를 한국어로 편집하고 좌표를 단순화해 약도를 재구성했습니다. 일부 구역 경계는 근사치입니다.</p><p>'+link('이용 조건 · CC BY 4.0','https://creativecommons.org/licenses/by/4.0/deed.ko')+'</p>');break
  case 'specs':showSpecs(index.get(value));break
  case 'rankSpec':Collections.specs(value);break
  case 'family':case 'metric':case 'eggs':Collections.change(cmd,value);break
@@ -1051,7 +1059,7 @@ document.addEventListener('click',ev=>{
 })
 document.addEventListener('keydown',ev=>{
  if($('light').open){if(zoomed&&ev.key==='Escape'){ev.preventDefault();setZoom(false);return}if(!zoomed&&$('light').querySelector('[data-act="next"]')&&['ArrowRight','ArrowLeft'].includes(ev.key))action(ev.key==='ArrowRight'?'next':'prev');return}
- if($('modal').open||$('showroom').open||ev.isComposing)return
+ if(document.querySelector('dialog[open]')||ev.isComposing)return
  if(hubRoot()){
   if(ev.key==='Escape'&&!ev.target.matches('textarea,input'))back()
   if(ev.key==='/'&&!ev.target.matches('textarea,input')){ev.preventDefault();hubRoot().querySelector('input[type="search"]')?.focus()}
@@ -1077,12 +1085,13 @@ function homeCategories(){
 }
 function updateBack(){
  const expandedHub=isMobile()&&hubRoot()&&!document.body.classList.contains('compact')
- $('historyBack').hidden=expandedHub?page==='community':(!isMobile()&&!depth)||!!current&&!inMap()||isHome()
+ const desktopHome=!isMobile()&&page==='guide'&&!current&&S.cat==='전체'&&!S.q&&!S.status&&!S.area&&!S.focus&&!S.tags.length
+ $('historyBack').hidden=desktopHome|| (expandedHub?page==='community':(!isMobile()&&!depth)||!!current&&!inMap()||isHome())
 }
 function updateLayout(){
  document.body.classList.toggle('hub',!!hubRoot())
  document.querySelector('main').inert=!!hubRoot()
- const home=isHome(),compact=isMobile()&&!home&&(!hubRoot()||!!(S.thread||S.posting||S.linked))
+ const home=isHome(),compact=isMobile()&&!home&&(!hubRoot()||!!(S.thread||S.posting||S.linked||S.profile))
  document.body.classList.toggle('landing',home)
  document.body.classList.toggle('compact',compact)
  document.body.classList.toggle('reading',!!current)
@@ -1193,7 +1202,7 @@ function displayPopup(spec){
  }else runAction(spec.raw)
 }
 function popup(raw,members){travel(()=>displayPopup({raw,members}))}
-const dialogs=new Set(['rankSpec','preview','progress','specs','reward','info','storyGuide','catalog','backup','light','zoompic'])
+const dialogs=new Set(['credits','rankSpec','preview','progress','specs','reward','info','storyGuide','catalog','backup','light','zoompic'])
 const screens=new Set(['nav','cat','kind','ch','box','open','quest','seek','hair'])
 function action(raw){
  const [cmd,value]=raw.split(':')
@@ -1210,10 +1219,11 @@ function action(raw){
  if(cmd==='issueReset')return navigate('bugs')
  if(cmd==='patchNotes')return navigate('updates',{patch:value})
  if(cmd==='patchIssues')return navigate('bugs',{patch:value})
+ if(cmd==='myAccount')return navigate('community',{profile:'me'})
  if(cmd==='bugBoard')return navigate('community',{channel:'버그'})
  if(cmd==='bugWrite')return navigate('community',{channel:'버그',posting:true})
  if(cmd==='discuss')return navigate('community',{linked:value})
- if(cmd==='nav'&&value==='community'&&page==='community'&&!S.linked&&!S.posting&&!S.thread&&!S.channel){Board.reload();return}
+ if(cmd==='nav'&&value==='community'&&page==='community'&&!S.linked&&!S.posting&&!S.thread&&!S.channel&&!S.profile){Board.reload();return}
  if(dialogs.has(cmd))return popup(raw)
  if(cmd==='fitgroup'){
   const group=overlay?.members?.map(id=>index.get(id)).filter(Boolean)||liveGroup[+value]
@@ -1233,7 +1243,7 @@ function action(raw){
  runAction(raw)
 }
 function goHome(){
- if(isHome()&&!overlay){$('browse').scrollTop=0;return}
+ if(page==='guide'&&S.home&&!current&&!S.q&&S.cat==='전체'&&!S.area&&!S.focus&&!S.status&&!S.tags.length&&!overlay){$('browse').scrollTop=0;$('list').scrollTop=0;return}
  navigate('guide',{home:true})
 }
 let afterBack=null
@@ -1241,7 +1251,7 @@ function back(){
  if(depth){history.back();return}
  if(overlay)dismiss()
  else if(inMap())mobile(false)
- else if(page==='community'&&(S.thread||S.posting||S.linked))showPage('community')
+ else if(page==='community'&&(S.thread||S.posting||S.linked||S.profile))showPage('community')
  else if(current)showPage(page,S,true)
  else showPage('guide',{home:true})
  updateLayout();commit()
@@ -1321,10 +1331,12 @@ narrow.addEventListener('change',()=>{
  updateLayout()
 })
 window.addEventListener('resize',()=>{map.invalidateSize(false);draw()})
+Account.init()
 if('scrollRestoration' in history)history.scrollRestoration='manual'
 if(history.state?.unlock===1)restore(history.state)
 else startRoute()
-shelf.listen(({themeChanged,warning})=>{
+shelf.listen(({themeChanged,warning,identityChanged})=>{
+ if(identityChanged&&$('modal').open&&$('importfile'))dismiss()
  if(themeChanged)baseLayer()
  navbar()
  if(current){const top=$('detail').scrollTop;detail();$('detail').scrollTop=top;draw()}

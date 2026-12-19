@@ -1,0 +1,68 @@
+/* Account shelf. Keep the status and the opt-in transfer next to the records. */
+.shelf-sync {
+  background:#1c202d;
+  border:1px solid #ffffff17;
+  border-radius:12px;
+  padding:3px 13px;
+  margin:3px 0 11px;
+  line-height:1.5;
+  font-size:13px;
+  color:#d9dcea;
+  text-align:left;
+}
+.shelf-sync .shelf-line,
+.shelf-sync .shelf-merge>div {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+.shelf-sync .shelf-line span{font-weight:600;line-height:1.4}
+.shelf-sync .shelf-line span:before {
+  content:"";
+  display:inline-block;
+  width:7px;
+  height:7px;
+  margin-right:7px;
+  border-radius:50%;
+  background:#6ae9c3;
+  vertical-align:2px;
+}
+.shelf-sync .is-guest span:before {background:#a8b0ce}
+.shelf-sync .is-error span:before {background:#ffa168}
+.shelf-sync button,.shelf-sync a {
+  display:inline-flex;
+  align-items:center;
+  min-height:40px;
+  color:#ff98b6;
+  font:inherit;
+  font-weight:680;
+  white-space:nowrap;
+}
+.shelf-sync button:hover,.shelf-sync a:hover {color:#ffc5d6}
+.shelf-sync .shelf-merge,.shelf-sync .shelf-later {border-top:1px solid #ffffff17}
+.shelf-sync .shelf-merge {padding:12px 0 10px}
+.shelf-sync .shelf-merge>strong {color:#fff;font-size:15px;font-weight:720}
+.shelf-sync .shelf-merge p {color:#bdc3d9;font-size:13px;line-height:1.6;margin:5px 0 10px}
+.shelf-sync .shelf-merge>div {justify-content:flex-end;gap:17px}
+.shelf-sync button[data-shelf=later] {color:#bdc3d9}
+.shelf-sync button[data-shelf=merge] {background:#ff88aa;color:#20121b;border-radius:9px;padding:0 13px}
+.shelf-sync button[data-shelf=merge]:hover {background:#ffacc6}
+#shelfInvite {
+  position:fixed;
+  z-index:105;
+  right:max(env(safe-area-inset-right),14px);
+  bottom:calc(env(safe-area-inset-bottom) + 16px);
+  width:min(350px,calc(100vw - 28px));
+  margin:0;
+  background:#222637;
+  box-shadow:0 6px 25px #06071166;
+}
+body[data-page=saved] #shelfInvite, body:has(#community [data-shelf-panel]) #shelfInvite {display:none}
+@media(max-width:820px) {
+  #shelfInvite{bottom:calc(env(safe-area-inset-bottom) + 69px)}
+  .shelf-sync button,.shelf-sync a {min-height:44px}
+}
+@media(max-width:365px) {
+  .shelf-sync {padding-inline:10px;font-size:12px}
+}

@@ -1,0 +1,42 @@
+#righthead .account-nav{height:32px;min-width:32px;padding-inline:7px;gap:6px;background:#ff7baa15;border:1px solid #ff7baa55;border-radius:10px;color:#ffa4c3;white-space:nowrap}
+#righthead .account-nav.signed{color:#7aebd4;background:#5ddcc716;border-color:#5ddcc755}
+#righthead .account-nav:hover{background:#ffffff1c}
+#mapArea #credit-note{padding:0;border-radius:7px 0 0}
+#mapArea #credit-note button{color:#becada;line-height:1.55;font-size:11px;padding:4px 9px}
+#mapArea #credit-note button:hover{color:white;text-decoration:underline}
+#accountSheet{width:min(430px,calc(100% - 28px));max-height:calc(90dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));background:#191b28;color:#f6f6ff;border:1px solid #ffffff27;border-radius:21px;padding:22px;box-sizing:border-box;overflow:auto;overscroll-behavior:contain;box-shadow:0 24px 72px #02061169;letter-spacing:-.03em}
+#accountSheet::backdrop{background:#050615b8;backdrop-filter:blur(5px)}
+#accountSheet[open],#accountSheet form,.ac-mail,.ac-label{display:grid;gap:13px;min-width:0}
+#accountSheet[open],#accountSheet form,.ac-mail{grid-template-columns:minmax(0,1fr)}
+#accountSheet .ac-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#accountSheet h2{font-size:20px;line-height:1.4;margin:0}
+#accountSheet h3{margin:2px 0 0;font-size:16px;color:var(--pink)}
+#accountSheet p,.ac-mail p.ac-message{margin:0;line-height:1.65;font-size:13px;color:#c4cadc;overflow-wrap:anywhere;word-break:keep-all}
+#accountSheet strong,#accountSheet code{color:#8deede;line-height:1.6;font-size:16px;user-select:all;overflow-wrap:anywhere}
+#accountSheet code{display:block;border-radius:10px;padding:13px;background:#0f111e;text-align:center}
+#accountSheet button,.ac-address [data-ac-send]{border-radius:10px;min-height:44px;font-size:14px;color:#eedfeb;background:#ffffff0d;padding:8px 12px}
+#accountSheet .ac-head button{background:transparent;min-height:35px;padding:6px}
+#accountSheet button.ac-main{font-weight:780;background:#ff80aa;color:#1a1220}
+#accountSheet .ac-choice{display:flex;gap:10px;text-align:left;padding:14px}
+#accountSheet .ac-choice span{margin-right:auto}
+#accountSheet .ac-choice[data-choice=withdraw]{color:#ffadab}
+#accountSheet .ac-alt,.ac-address [data-ac-send]{font-weight:650;color:#ffacce;background:#ff78a516;border:1px solid #ff89b43d}
+#accountSheet .ac-address button{color:#ffc2d9}
+#accountSheet button:disabled,[data-ac-send]:disabled{opacity:.6;cursor:default}
+#accountSheet button:hover:not(:disabled),[data-ac-send]:hover:not(:disabled){filter:brightness(1.14)}
+.ac-address{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}
+.ac-label{gap:7px;color:#dee1ee;font-size:14px;font-weight:650}
+.ac-label input,#community .ac-label input{font-family:inherit;font-size:16px;line-height:1.25;color:#f3f5ff;font-weight:450;min-width:0;width:100%;height:44px;padding:8px 11px;border-radius:10px;border:1px solid #ffffff2a;box-sizing:border-box;background:#10121e}
+.ac-label input:focus-visible{outline:2px solid #ff89b4;outline-offset:1px}
+#accountSheet .ac-message:not(.ok),#community .ac-message:not(.ok){color:#ff9d9b}
+#accountSheet .ac-message.ok,#community .ac-message.ok{color:#75e1d0}
+#accountSheet [hidden],.ac-mail [hidden]{display:none!important}
+@media(max-width:1620px){#righthead .account-nav span{display:none}}
+@media(min-width:821px) and (max-width:1190px){#righthead .progress{font-size:0;gap:0}#righthead{gap:9px}#nav{gap:11px}}
+@media(min-width:821px) and (max-width:1000px){header #home small,header #home svg{display:none}#nav{gap:7px}header #righthead{gap:6px}#nav button{font-size:12px}header{gap:10px}#righthead .account-nav{padding:4px;min-width:27px}}
+@media(min-width:821px) and (max-width:885px){header #nav .look-nav{padding-inline:0}header #righthead .info{display:none}header #home{font-size:15px}}
+@media(max-width:820px){#righthead .account-nav{min-height:34px;height:34px;padding:4px}#righthead,body.compact #righthead{gap:7px}#righthead .progress{font-size:0;gap:0}#mapArea #credit-note button{padding:5px 9px}}
+@media(max-width:470px){body.compact #righthead .account-nav{display:none}header #righthead{gap:6px}#righthead .info{padding-left:0}}
+@media(max-width:390px){#accountSheet{padding:16px}#accountSheet h2{font-size:18px}.ac-address{grid-template-columns:minmax(0,1fr)}#home{gap:4px}header #home svg{display:none}body:not(.compact) #righthead .done{display:none}#righthead .account-nav{min-width:30px}}
+@media(max-width:355px){header #home{font-size:15px}header #home small{font-size:8px}body:not(.compact) #righthead{gap:5px}body.compact #righthead{gap:3px}body.compact #home{font-size:14px}}
+@media(min-width:1331px) and (max-width:1720px){#nav{gap:13px}header:has(#historyBack:not([hidden])){gap:15px}}

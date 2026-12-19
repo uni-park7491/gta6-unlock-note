@@ -1,14 +1,14 @@
-// The account identifier is private. Public display names belong to individual posts.
+// The account identifier is private. The public nickname belongs to a separate profile.
 const Membership=(()=>{
  const suffix='@accounts.gta6kr.invalid'
- let client,base,publicKey,current=null,ready,changed
+ let client,current=null,ready,changed
  function open(url,key,onChange){
   if(ready)return ready
-  base=url;publicKey=key;changed=onChange
+  changed=onChange
   ready=(async()=>{
    try{
     client=new KoreaAuth.AuthClient({
-     url:base+'/auth/v1',headers:{apikey:key},storageKey:'gta6kr-member-v1',
+     url:url+'/auth/v1',headers:{apikey:key},storageKey:'gta6kr-member-v1',
      persistSession:true,autoRefreshToken:true,detectSessionInUrl:false
     })
     const initial=await client.getSession()
@@ -41,23 +41,12 @@ const Membership=(()=>{
   const login=form.elements.login.value.trim().toLowerCase(),password=form.elements.password.value
   if(!/^[a-z][a-z0-9_]{3,23}$/.test(login))throw Error('아이디는 영문으로 시작하고 영문, 숫자, 밑줄을 조합해 4~24자로 적어 주세요.')
   const signup=form.dataset.mode==='signup'
+  let backup
   if(signup){
    if(password.length<10||password.length>64||!password.trim()||new TextEncoder().encode(password).length>72)throw Error('비밀번호는 10~64자로 적어 주세요. 한글 등은 최대 72바이트까지 가능해요.')
    if(password!==form.elements.confirmPassword.value)throw Error('비밀번호가 서로 다릅니다. 다시 확인해 주세요.')
-   let res
-   try{
-    res=await fetch(base+'/functions/v1/board-join',{
-     method:'POST',credentials:'omit',referrerPolicy:'no-referrer',
-     headers:{'Content-Type':'application/json',apikey:publicKey},
-     body:JSON.stringify({login,password}),signal:AbortSignal.timeout(20000)
-    })
-   }catch{throw Error('가입 결과를 확인할 수 없어요. 입력한 아이디로 로그인해 보세요.')}
-   const data=await res.json().catch(()=>({}))
-   if(!res.ok||!data.ok)throw Error(({
-    TAKEN:'이미 사용 중인 아이디예요. 다른 아이디로 가입하거나 로그인해 주세요.',
-    WEAK:'더 안전한 비밀번호를 사용해 주세요.',RATE:'가입 요청이 많아요. 잠시 후 다시 시도해 주세요.',
-    ORIGIN:'gta6kr.com에서 가입해 주세요.'
-   })[data.code]||'가입하지 못했어요. 잠시 후 다시 시도해 주세요.')
+   const result=await Account.send({action:'join',login,password,mail:form.elements.mail.value,pin:form.elements.pin.value})
+   backup=result.backup
   }
   const {error}=await client.signInWithPassword({email:login+suffix,password})
   if(error){
@@ -66,6 +55,7 @@ const Membership=(()=>{
    if(error.code==='invalid_credentials'||error.status===400)throw Error('아이디 또는 비밀번호를 확인해 주세요.')
    throw Error('로그인하지 못했어요. 연결 상태를 확인하고 다시 시도해 주세요.')
   }
+  if(backup)Account.showBackup(backup,'가입을 마쳤어요')
  }
  return {open,access,id,enter,end,login:()=>current?.user?.email?.split('@')[0]||''}
 })()
