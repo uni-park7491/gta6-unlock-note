@@ -158,3 +158,33 @@ body[data-page=community] #mobile{display:none!important}
  .b-tabs{gap:3px;justify-content:space-between}
  .b-tabs button{font-size:12px;padding-inline:clamp(4px,calc(4vw - 8px),8px)}
 }
+
+/* Keep the reading surface public. Account controls live inside the board. */
+.b-head .b-account{margin-left:auto;flex-shrink:0;padding:0 5px;color:#dedfea}
+.b-head .b-account+.b-primary{margin-left:6px}
+.b-member{max-width:500px;margin:4px auto;padding:clamp(18px,4vw,30px);gap:17px;background:linear-gradient(145deg,#232030,#191a27 42%);scroll-margin:14px}
+.b-member-lead,.b-reply-target{display:flex;align-items:center;gap:12px}
+.b-member-lead>span{display:flex;flex:0 0 42px;height:42px;align-items:center;justify-content:center;border-radius:13px;color:#ff93b3;background:#ff749d19}
+.b-member-lead p,.b-member-note,.b-member-error,.b-removed{font-size:13px;font-weight:450;color:#bdc0d3;line-height:1.65;word-break:keep-all;margin:5px 0 0}
+.b-member-note{margin:-9px 0 0}
+.b-member-error{color:#ff9ead;margin:0}
+.b-member .b-primary{width:100%;min-height:46px;font-size:16px}
+.b-member .b-actions{border-top:1px solid var(--line);padding-top:8px}
+.b-switch,.b-answer{font-size:14px;color:#ff9ab8;min-height:36px}
+.b-member button:disabled{opacity:.68}
+.b-child{margin-left:12px;border-left:2px solid #e493cc4a;padding-left:15px;background:linear-gradient(90deg,#ff749d06,transparent)}
+.b-arrow,.b-reply-target strong{color:#e4b2ed}
+.b-reply-target{justify-content:space-between;margin-top:15px;padding:4px 12px;font-size:14px;border-radius:9px;background:#bc87eb14}
+.b-comments .b-member{margin-top:18px}
+.b-comment-login{width:100%;margin-top:15px}
+.b-removed{padding:16px 0;color:#a2a5b6}
+@media(max-width:480px){
+ .b-head{gap:6px;flex-wrap:wrap}
+ .b-head .b-account{font-size:13px;min-height:40px}
+ .b-head .b-primary{padding:0 11px;gap:4px}
+ .b-head .b-account+.b-primary{margin-left:0}
+ .b-head:has([data-board=all]) h1{font-size:20px}
+ .b-member{padding:18px 16px}
+ .b-member-lead{align-items:flex-start}
+ .b-member .b-actions button,.b-answer{min-height:40px}
+}

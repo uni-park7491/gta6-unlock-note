@@ -12,7 +12,17 @@ const Board=(()=>{
  const label=g=>[shortName(g),g.region,g.chapter?g.chapter+'챕터':''].filter(Boolean).join(' · ')
  const drafts=new Map()
  let view=0, attached='', reveal=false, readController
- const nick=()=>{try{return localStorage.getItem(nickKey)||''}catch{return ''}}
+ let memberMode='',replyTo=null,commentsById=new Map(),accountBusy=false
+ const nameKey=()=>nickKey+'-'+Membership.id()
+ const nick=()=>{try{return localStorage.getItem(nameKey())||''}catch{return ''}}
+ const members=()=>Membership.open(api.split('/rest/')[0],publishable,accountChange)
+ function accountChange(before){
+  if(before){drafts.clear();replyTo=null}
+  memberMode=''
+  if(page!=='community')return
+  const top=root().scrollTop
+  render(top)
+ }
  function token(write){
   try{
    let value=localStorage.getItem(key)
@@ -27,19 +37,33 @@ const Board=(()=>{
   return ''
  }
  async function call(action,args={}){
-  const write=!['list','thread'].includes(action)
-  const payload={...args,action,token:token(write)}, ctl=new AbortController()
+  const write=!['list','thread'].includes(action),publishing=action==='post'||action==='comment'
+  const ctl=new AbortController()
   if(!write){readController?.abort();readController=ctl}
+  const access=await Membership.access().catch(()=>'')
+  if(publishing&&!access)throw Error('로그인 후 다시 등록해 주세요.')
+  const payload={...args,action,token:token(write&&!access)}
   const timeout=setTimeout(()=>ctl.abort(),13000)
   let data
   try{
-   const res=await fetch(api,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',signal:ctl.signal,
-    headers:{'Content-Type':'application/json',apikey:publishable},body:JSON.stringify({payload})})
-   if(!res.ok)throw Error()
-   data=await res.json()
+   const request=jwt=>fetch(api,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',signal:ctl.signal,
+    headers:{'Content-Type':'application/json',apikey:publishable,...(jwt?{Authorization:'Bearer '+jwt}:{})},body:JSON.stringify({payload})})
+   let res=await request(access)
+   if(res.status===401&&access){
+    if(write)data={code:'LOGIN_REQUIRED',error:'로그인이 만료됐어요. 다시 로그인해 주세요.'}
+    else res=await request('')
+   }
+   if(!data){
+    if(!res.ok)throw Error()
+    data=await res.json()
+   }
    if(!data||!(data.error||(write?data.id:action==='list'?Array.isArray(data.posts):data.post)))throw Error()
   }catch{throw Error(write?'처리 결과를 확인할 수 없어요. 목록을 확인한 뒤 다시 시도해 주세요.':'게시판에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.')}
   finally{clearTimeout(timeout)}
+  if(data.code==='LOGIN_REQUIRED'&&access){
+   await Membership.end().catch(()=>{})
+   toast('로그인이 만료됐어요. 다시 로그인해 주세요.')
+  }
   if(data.error)throw Error(data.error)
   return data
  }
@@ -63,10 +87,11 @@ const Board=(()=>{
  const date=t=>{const d=new Date(t);return d.toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false})}
  function leave(){
   view++;readController?.abort()
+  memberMode='';replyTo=null;reveal=false;commentsById.clear()
   root().hidden=true
   root().replaceChildren()
  }
- const draftId=()=>S.thread?'reply-'+S.thread:'post-'+(S.linked||S.channel||'')
+ const draftId=()=>Membership.id()+'-'+(S.thread?'reply-'+S.thread+'-'+(replyTo?.id||0):'post-'+(S.linked||S.channel||''))
  function side(){
   const guides=['car-girlypop-16','g-curse','g-alien'].map(id=>index.get(id)).filter(Boolean)
   return '<div class="b-side"><div class="b-box"><h2>'+I('MapPinned',18)+'공략에서 이야기하기</h2>'+
@@ -79,9 +104,35 @@ const Board=(()=>{
   return '<label class="b-field">닉네임<input name="nick" value="'+e(d.nick??nick())+'" required minlength="2" maxlength="12" autocomplete="off" placeholder="닉네임 2~12자"></label>'
  }
  function disclosure(){
-  return '<details class="b-terms"><summary>삭제는 이 브라우저에서만 가능해요 · 이용 안내</summary><p>닉네임, 글과 댓글은 누구나 볼 수 있어요. 실명, 연락처, 외부 링크, 광고는 올리지 마세요. 닉네임은 중복될 수 있어요. 비방이나 스팸은 신고할 수 있고 운영자가 숨길 수 있어요.</p><p>작성 권한은 지금 사용 중인 사이트와 브라우저에 저장돼요. 사이트 데이터 삭제, 기기·주소 변경 시 삭제 권한이 사라질 수 있어요. Safari와 홈 화면 앱도 서로 다를 수 있어요. 보관함 백업에는 작성 권한이 포함되지 않아요.</p><p>게시글과 댓글, 추천, 신고는 Supabase에 저장돼요. 작성자 확인과 도배 방지를 위해 무작위 기기 키를 사용하며 서버에는 키의 해시와 요청 제한용 해시를 저장해요. 완료·보관 기록은 전송하지 않아요.</p></details>'
+  return '<details class="b-terms"><summary>공개 범위와 글 관리</summary><p>게시글과 댓글, 답글에는 입력한 닉네임만 표시돼요. 닉네임은 중복될 수 있어요. 아이디, 실명, 연락처, 외부 링크나 광고는 적지 마세요.</p><p>새 글은 작성한 계정으로 삭제할 수 있어요. 로그인 도입 전에 작성한 글은 그 글을 쓴 사이트와 브라우저에서 관리하세요.</p><p>계정과 게시판 기록은 Supabase에 저장돼요. 비회원 추천과 신고, 이전 글 관리를 위해 무작위 기기 키를 사용해요. 서버는 작성자와 요청 제한을 위한 해시를 저장해요. 완료 기록과 보관함은 따로 유지돼요.</p></details>'
  }
- const topBack=(title)=>'<div class="b-head">'+button('back',I('ArrowLeft',19),'b-square','뒤로 가기')+'<h1>'+title+'</h1></div>'
+ const account=()=>Membership.id()?button('logout','로그아웃','b-quiet b-account'):button('login','로그인','b-quiet b-account')
+ const topBack=(title,show=true)=>'<div class="b-head">'+button('back',I('ArrowLeft',19),'b-square','뒤로 가기')+'<h1>'+title+'</h1>'+(show?account():'')+'</div>'
+ function authForm(){
+  const signup=memberMode==='signup'
+  const purpose=S.posting?(S.channel==='버그'?'버그를 제보하려면':'글이나 제보를 남기려면'):S.thread?(replyTo?'답글을 남기려면':'댓글을 남기려면'):'커뮤니티에 글을 쓰려면'
+  return '<form id="memberForm" method="post" class="b-box b-form b-member" data-mode="'+(signup?'signup':'login')+'">'+
+   '<div class="b-member-lead"><span>'+I('Messages',19)+'</span><div><h2>'+(signup?'회원가입':'로그인')+'</h2><p>'+(signup?'이메일 없이 아이디와 비밀번호로 가입해요.':purpose+' 로그인해 주세요. 읽기만 할 때는 필요 없어요.')+'</p></div></div>'+
+   '<label class="b-field">아이디<input name="login" required autocomplete="username" autocapitalize="none" spellcheck="false" autocorrect="off" maxlength="24" placeholder="'+(signup?'영문으로 시작하는 4~24자':'아이디 입력')+'"></label>'+
+   (signup?'<p class="b-member-note">영문, 숫자, 밑줄(_)을 쓸 수 있어요. 글에는 별도의 닉네임을 표시해요.</p>':'')+
+   '<label class="b-field">비밀번호<input name="password" type="password" required maxlength="64" autocomplete="'+(signup?'new-password':'current-password')+'" placeholder="'+(signup?'10~64자':'비밀번호 입력')+'"></label>'+
+   (signup?'<label class="b-field">비밀번호 확인<input name="confirmPassword" type="password" required maxlength="64" autocomplete="new-password" placeholder="비밀번호 다시 입력"></label><p class="b-member-note">이메일과 전화번호를 받지 않아 비밀번호를 잊으면 복구할 수 없어요. 기기의 암호 관리자에 저장해 주세요.</p>':'')+
+   '<p class="b-member-error" role="alert" hidden></p><button class="b-primary" type="submit">'+(signup?'가입하고 계속하기':'로그인')+'</button>'+
+   '<div class="b-actions">'+button('cancelLogin','취소','b-quiet')+button(signup?'signin':'signup',signup?'기존 계정으로 로그인':'회원가입','b-switch')+'</div></form>'
+ }
+ async function authenticate(form){
+  if(accountBusy)return
+  const submit=form.querySelector('button[type=submit]'),msg=form.querySelector('[role=alert]')
+  accountBusy=true;msg.hidden=true;submit.disabled=true
+  const text=submit.textContent
+  submit.textContent='확인 중…'
+  try{
+   await Membership.enter(form)
+   if(page==='community')toast(form.dataset.mode==='signup'?'가입하고 로그인했어요.':'로그인했어요.')
+  }catch(error){
+   msg.textContent=error.message;msg.hidden=false
+  }finally{accountBusy=false;submit.textContent=text;submit.disabled=false}
+ }
  function attachment(){
   const g=index.get(attached)
   if(g)return '<div class="b-attach">'+I('MapPin')+'<span>'+e(label(g))+'</span>'+button('detach',I('X',16),'b-square','연결 해제')+'</div>'
@@ -91,6 +142,7 @@ const Board=(()=>{
   const d=drafts.get(draftId())||{}
   attached=d.guide??S.linked??''
   const hint=S.channel==='버그'?'기종, 게임 버전, 챕터, 문제가 생기기 직전에 한 행동과 반복 여부를 적어 주세요.':'현재 챕터와 상황을 적으면 답변에 도움이 돼요.'
+  if(!Membership.id())return topBack(S.channel==='버그'?'버그 제보':'글쓰기',false)+authForm()
   return topBack('글쓰기')+'<form class="b-box b-form" id="boardPost"><div class="b-pair"><label class="b-field">게시판<select name="cat">'+
    topics.map(t=>'<option '+(t===(d.cat||S.channel||'질문')?'selected':'')+'>'+t+'</option>').join('')+'</select></label>'+nickname(d)+'</div>'+
    '<label class="b-field">제목<input name="title" minlength="2" maxlength="64" placeholder="무엇을 나누고 싶으세요?" required value="'+e(d.title)+'"></label>'+
@@ -101,8 +153,9 @@ const Board=(()=>{
  }
  function feed(){
   const g=index.get(S.linked)
+  if(memberMode&&!Membership.id())return topBack('커뮤니티',false)+authForm()
   return '<div class="b-head">'+(g?'':button('back',I('ArrowLeft',19),'b-square b-mobile-back','뒤로 가기'))+
-   '<h1>'+(g?'공략 이야기':'커뮤니티')+'</h1>'+(g?button('all','전체 글','b-quiet','전체 게시판'):'')+button('write',I('Plus',18)+'글쓰기','b-primary')+'</div>'+
+   '<h1>'+(g?'공략 이야기':'커뮤니티')+'</h1>'+(g?button('all','전체 글','b-quiet','전체 게시판'):'')+account()+button('write',I('Plus',18)+'글쓰기','b-primary')+'</div>'+
    (g?place(g.id):'')+
    '<div class="b-tabs" role="group" aria-label="게시판 선택">'+['',...topics].map(t=>button('topic:'+t,t||'전체','',null,'aria-pressed="'+((S.channel||'')===t)+'"')).join('')+'</div>'+
    (S.channel==='버그'?btn('nav:bugs',I('FileText')+'공식 수정 내역과 이용자 제보 보기'+I('ChevronRight',15),'b-link'):'')+
@@ -120,18 +173,34 @@ const Board=(()=>{
    '<span>'+I('Heart',14)+'추천 '+p.votes+'</span><span>'+I('Messages',14)+'댓글 '+p.replies+'</span></span>','b-row')
  }
  function thread({post:p,comments}){
+  commentsById=new Map(comments.map(c=>[c.id,c]))
+  if(replyTo&&(!commentsById.has(replyTo.id)||commentsById.get(replyTo.id).deleted))replyTo=null
+  const count=comments.filter(c=>!c.deleted).length
   if(p.spoiler&&!reveal&&!p.mine)return '<div class="b-box b-empty">'+I('EyeOff',30)+'<h2>스포일러가 포함된 글이에요.</h2>'+button('reveal','내용 확인하기','b-primary')+'</div>'
   return '<article class="b-box b-article"><div class="b-meta">'+chip(p.cat)+author(p)+moderation(p,'post')+'</div><h2>'+e(p.title)+'</h2>'+
    place(p.guide)+'<p class="b-content">'+e(p.body)+'</p><div class="b-actions">'+
    (p.mine?'<span class="b-quiet">추천 '+p.votes+'</span>':button('vote',I('Heart',16)+'추천 '+p.votes,'b-react',null,'aria-pressed="'+p.liked+'"'))+
    button('share',I('ExternalLink',15)+'주소 복사','b-quiet')+'</div></article>'+
-   '<div class="b-box b-comments"><h2>댓글 <b>'+comments.length+'</b></h2>'+
-   comments.map(c=>'<div class="b-comment"><div class="b-meta">'+author(c)+moderation(c,'comment')+'</div><p class="b-content">'+e(c.body)+'</p></div>').join('')+
-   (comments.length>=100?'<p>댓글이 100개에 도달했어요.</p>':replyForm())+'</div>'
+   '<div class="b-box b-comments"><h2>댓글 <b>'+count+'</b></h2>'+
+   comments.map(c=>c.deleted?'<p class="b-removed">삭제되었거나 볼 수 없는 댓글입니다.</p>':
+    '<div id="comment-'+c.id+'" class="b-comment'+(c.parent?' b-child':'')+'"><div class="b-meta">'+(c.parent?'<span class="b-arrow">↳ 답글</span>':'')+
+    author(c)+moderation(c,'comment')+'</div><p class="b-content">'+e(c.body)+'</p>'+
+    (!c.parent&&count<100?button('reply:'+c.id,'답글','b-quiet b-answer',c.nick+'님에게 답글 쓰기'):'')+'</div>').join('')+
+   (count>=100?'<p>댓글이 100개에 도달했어요.</p>':'<div id="replyBox">'+replyForm()+'</div>')+'</div>'
  }
  function replyForm(){
   const d=drafts.get(draftId())||{}
-  return '<form class="b-form" id="boardComment">'+nickname(d)+'<label class="b-field">댓글<textarea name="body" rows="3" maxlength="500" required placeholder="답변이나 확인한 내용을 남겨 주세요.">'+e(d.body)+'</textarea></label>'+disclosure()+'<div class="b-actions"><button class="b-primary" type="submit">댓글 등록</button></div></form>'
+  const context=replyTo?'<div class="b-reply-target"><strong>'+e(replyTo.nick)+'님에게 답글</strong>'+button('cancelReply','취소','b-quiet')+'</div>':''
+  if(!Membership.id())return context+(memberMode?authForm():button('login',I('Messages',16)+'로그인하고 댓글 쓰기','b-react b-comment-login'))
+  const kind=replyTo?'답글':'댓글'
+  return context+'<form class="b-form" id="boardComment">'+nickname(d)+'<label class="b-field">'+kind+'<textarea name="body" rows="3" maxlength="500" required placeholder="답변이나 확인한 내용을 남겨 주세요.">'+e(d.body)+'</textarea></label>'+disclosure()+'<div class="b-actions"><button class="b-primary" type="submit">'+kind+' 등록</button></div></form>'
+ }
+ function showComposer(){
+  const box=$('replyBox')
+  if(!box)return
+  box.innerHTML=replyForm()
+  box.scrollIntoView({block:'center'})
+  box.querySelector('textarea,input[name=login]')?.focus({preventScroll:true})
  }
  function paging(more){
   return '<div class="b-paging">'+(S.offset?button('prev',I('ChevronLeft',14)+'이전'):'')+(more?button('next','다음'+I('ChevronRight',14)):'')+'</div>'
@@ -150,18 +219,22 @@ const Board=(()=>{
    if(seq!==view)return
    rows.innerHTML=S.thread?thread(data):data.posts.length?data.posts.map(preview).join('')+paging(data.more):empty()
    root().scrollTop=top
-   if(anchor==='comment')root().querySelector('.b-comment:last-of-type')?.scrollIntoView({block:'center'})
+   if(typeof anchor==='number')$('comment-'+anchor)?.scrollIntoView({block:'center'})
+   else if(replyTo)$('replyBox')?.scrollIntoView({block:'center'})
   }catch(err){
    if(seq!==view)return
    rows.innerHTML='<div class="b-box b-empty">'+I('Info',24)+'<h2>'+e(err.message)+'</h2>'+button('reload','다시 시도','b-react')+button('all','전체 게시판','b-quiet')+'</div>'
   }
  }
- function render(){
-  reveal=false
+ function render(top=S.boardTop||0){
+  const turn=++view
   root().hidden=false
-  root().innerHTML='<div class="b-wrap"><div class="b-main">'+(S.posting?write():S.thread?topBack('게시글')+'<div id="boardRows"></div>':feed())+'</div>'+side()+'</div>'
-  root().scrollTop=S.boardTop||0
-  if(!S.posting)load(S.boardTop||0)
+  members().then(()=>{
+   if(turn!==view||page!=='community')return
+   root().innerHTML='<div class="b-wrap"><div class="b-main">'+(S.posting?write():S.thread?topBack('게시글')+'<div id="boardRows"></div>':feed())+'</div>'+side()+'</div>'
+   root().scrollTop=top
+   if(!S.posting&&$('boardRows'))load(top)
+  })
  }
  function reload(){if(!S.posting)load()}
  function filter(params){
@@ -170,7 +243,7 @@ const Board=(()=>{
   checkpoint();render()
  }
  function draft(form){
-  if(!form||form.id==='boardSearch')return
+  if(!form||!['boardPost','boardComment'].includes(form.id))return
   const d=Object.fromEntries(new FormData(form))
   d.guide=attached;d.spoiler=!!d.spoiler;drafts.set(draftId(),d)
  }
@@ -200,24 +273,26 @@ const Board=(()=>{
   ev.preventDefault()
   const form=ev.target
   if(form.id==='boardSearch')return filter({q:$('boardQuery').value.trim()})
-  if(form.dataset.busy)return
+  if(form.id==='memberForm')return authenticate(form)
+  if(!['boardPost','boardComment'].includes(form.id)||!Membership.id()||form.dataset.busy)return
   const post=form.id==='boardPost', id=draftId(), data=Object.fromEntries(new FormData(form)), seq=view
   const submit=form.querySelector('[type=submit]')
   data.nick=data.nick.trim();data.body=data.body.trim()
   if(post)Object.assign(data,{guide:attached,spoiler:!!data.spoiler,title:data.title.trim()})
-  else data.id=S.thread
+  else {data.id=S.thread;if(replyTo)data.parent=replyTo.id}
   if(!data.nick||!data.body)return toast('닉네임과 내용을 입력해 주세요.')
+  if(data.nick.toLowerCase().replaceAll(' ','')===Membership.login())return toast('아이디를 보호하기 위해 다른 닉네임을 적어 주세요.')
   if(post&&(data.title.length<2||data.body.length<5))return toast('제목은 2자, 내용은 5자 이상 입력해 주세요.')
   form.dataset.busy='true';submit.disabled=true
   try{
    const result=await call(post?'post':'comment',data)
    drafts.delete(id)
-   try{localStorage.setItem(nickKey,data.nick)}catch{}
    if(view!==seq)return
+   try{localStorage.setItem(nameKey(),data.nick)}catch{}
    if(post){
     showPage('community',{thread:result.id});commit()
     toast('글을 등록했어요.')
-   }else await load(root().scrollTop,'comment')
+   }else {replyTo=null;await load(root().scrollTop,result.id)}
   }catch(err){if(view===seq)toast(err.message)}
   finally{submit.disabled=false;delete form.dataset.busy}
  })
@@ -225,6 +300,42 @@ const Board=(()=>{
   const b=ev.target.closest('[data-board]')
   if(!b||b.disabled)return
   const [cmd,val,num]=b.dataset.board.split(':')
+  if(cmd==='logout'){
+   b.disabled=true
+   try{await Membership.end();toast('로그아웃했어요.')}catch(err){toast(err.message)}finally{b.disabled=false}
+   return
+  }
+  if(cmd==='reply'||cmd==='cancelReply'){
+   const selected=cmd==='reply'?commentsById.get(+val):null
+   if(cmd==='reply'&&(!selected||selected.parent||selected.deleted))return
+   draft($('boardComment'));replyTo=selected
+   memberMode=!Membership.id()&&selected?'login':''
+   return showComposer()
+  }
+  if(['login','signup','signin','cancelLogin'].includes(cmd)){
+   if(accountBusy)return
+   if(cmd==='cancelLogin'){
+    if(S.posting)return back()
+    memberMode='';replyTo=null
+   }else memberMode=cmd==='signup'?'signup':'login'
+   if(S.thread&&$('replyBox'))return showComposer()
+   if(S.thread&&memberMode){
+    root().querySelector('.b-main').innerHTML=topBack('게시글',false)+authForm()
+    root().scrollTop=0
+    return
+   }
+   if(S.posting||$('memberForm')&&memberMode){
+    const old=$('memberForm')
+    if(old){
+     const login=old.elements.login.value
+     old.outerHTML=authForm()
+     $('memberForm').elements.login.value=login
+     $('memberForm').elements.login.focus()
+     return
+    }
+   }
+   return render()
+  }
   if(cmd==='topic')return filter({channel:val,q:$('boardQuery').value.trim()})
   if(cmd==='reset')return filter({q:'',channel:''})
   if(cmd==='prev'||cmd==='next')return filter({offset:Math.max(0,(S.offset||0)+(cmd==='prev'?-20:20))})
