@@ -1,0 +1,50 @@
+/* Activity maps share the same map controls and mobile back stack as the atlas. */
+body[data-page=guide] #collections{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+body[data-page=guide] #collections button{flex-direction:column;height:56px;gap:5px;letter-spacing:-.04em;font-size:clamp(12px,.95vw,14px);padding:0}
+body[data-page=atlas] #collections{padding-top:10px;padding-bottom:10px}
+body[data-page=atlas] #cats:empty{display:none}
+body:is([data-activity=fishing],[data-activity=robberies]) #hero{display:none}
+body:is([data-activity=fishing],[data-activity=robberies]) #banner{padding-block:15px}
+body:is([data-activity=fishing],[data-activity=robberies]) #search{margin:0}
+body[data-activity=fishing]{--theme:#65dcca}
+body[data-activity=robberies]{--theme:#ffc071}
+#bar #activityTarget,.lure-picker select{appearance:auto;color:#f0f1fd;background:#1e202d;border:1px solid #ffffff24;border-radius:9px;padding:7px 8px;max-width:47%;font:inherit;min-height:36px}
+.activity-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:4px 0 12px}
+.activity-grid button{display:grid;grid-template-columns:1fr auto;gap:5px;text-align:left;padding:10px 11px;border-radius:11px;border:1px solid #ffffff19;background:#1c1e2b;color:#f3f4fb;font-size:14px;letter-spacing:-.035em}
+.activity-grid button:is(:hover,:focus-visible){background:color-mix(in srgb,var(--accent) 13%,#161822);border-color:var(--accent)}
+.activity-grid button:active{transform:translateY(1px)}
+.activity-grid svg,.activity-grid b{color:var(--accent)}
+.activity-grid span{grid-column:1/-1;grid-row:2;font-weight:680}
+.activity-grid b{font-variant-numeric:tabular-nums;font-size:13px}
+.lure-picker{display:flex;align-items:center;justify-content:space-between;margin:8px 0 12px;gap:10px;font-size:14px;font-weight:620}
+.lure-picker label{color:#cbd0e4}
+.lure-picker select{flex:1;min-height:38px}
+.activity-note p{margin:0 0 10px;line-height:1.7;word-break:keep-all}
+.activity-note p:first-child{font-size:14px;color:var(--c);font-weight:680}
+.activity-note .lineup,.activity-intro .lineup{margin:11px 0 0;flex-wrap:wrap}
+.activity-note .lineup:empty{display:none}
+.activity-note .lineup button,.activity-intro .lineup button{white-space:normal;min-height:34px;line-height:1.4;color:#ecedfc}
+.activity-intro .activity-all{display:flex;align-items:center;gap:2px;color:var(--theme);font-size:14px;font-weight:680;padding:0 3px 7px 0}
+@media(max-width:820px){
+ body.landing[data-page=guide] #collections{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+ body.landing[data-page=guide] #collections button{grid-column:span 2;font-size:14px;height:60px}
+ body.landing[data-page=guide] #collections button.activity-link{grid-column:span 3;flex-direction:row;gap:8px;height:50px}
+ body[data-page=atlas] #collections{padding:8px var(--edge);gap:6px}
+ body[data-page=atlas] #collections button{height:39px;font-size:13px;gap:4px}
+ body.compact:is([data-activity=fishing],[data-activity=robberies]) #banner{padding-block:10px 0}
+ .activity-grid{margin-top:6px}
+ .activity-grid button{font-size:13px;padding:10px 8px}
+}
+@media(max-width:370px){
+ body.landing[data-page=guide] #collections button{font-size:13px}
+ body[data-page=atlas] #collections button{font-size:12px}
+ body[data-page=atlas] #collections button svg{width:15px}
+ .activity-grid button{font-size:12px}
+ #bar #activityTarget{padding:6px;max-width:40%;font-size:12px}
+}
+
+body:is([data-activity=fishing],[data-activity=robberies]) .record .loc{align-items:flex-start;line-height:1.5}
+body:is([data-activity=fishing],[data-activity=robberies]) .record .loc svg{margin-top:2px}
+body:is([data-activity=fishing],[data-activity=robberies]) .record .loc span{white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+.activity-grid button:last-child:nth-child(3n+1){grid-column:1/-1;grid-template-columns:auto 1fr auto;align-items:center;gap:7px}
+.activity-grid button:last-child:nth-child(3n+1) span{grid-area:1/2}

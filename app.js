@@ -212,9 +212,9 @@ const norm=v=>String(v).toLowerCase().normalize('NFC').replace(/[^가-힣ㄱ-ㅎ
 const moreNames={'loot':'상자 노랑 보관함','card':'수집품','scoop':'스쿱 상자','weapon':'아이템 장비','easteregg':'이스터에그 비밀 숨겨진','flamingo':'플라밍고','vehicle':'자동차 차량','basejump':'점프','package':'숨겨진 보물','magazine':'헤어스타일 문신','treasure':'켄턴 보물','safe':'보관함 암호'}
 const areaNames=Object.fromEntries(D.districts.map(i=>[i.ko,i.name]))
 const trans=[[/pistol|nipper|revolver|1922|k17|kalinga|es18/i,'권총 리볼버'],[/rifle|laird|vf-g1|kz-59|w-22|sm-69|m306|carbine/i,'라이플 소총'],[/knife|machete|blade/i,'나이프 단검 칼 검 근접'],[/shotgun|comshot/i,'샷건 산탄총'],[/baseball bat/i,'야구 방망이'],[/parachute/i,'낙하산'],[/scuba/i,'잠수 스쿠버 장비'],[/tattoo/i,'타투 잡지'],[/key lento/i,'키 렌토'],[/bunker/i,'벙커'],[/motel/i,'모텔'],[/station/i,'역'],[/helicopter|helipad/i,'헬기'],[/lighthouse/i,'등대'],[/boat/i,'보트'],[/dirt bike|bike|motorcycle|sanchez|bati |carbon rs|hakuchou|nightblade/i,'오토바이'],[/tiger/i,'호랑이'],[/shark/i,'상어'],[/garage/i,'차고'],[/gas station/i,'주유소'],[/watch/i,'시계'],[/barber|salon|haircut/i,'헤어 미용실'],[/cash/i,'현금'],[/gold/i,'금'],[/ghost/i,'유령'],[/alien|ufo/i,'외계인'],[/wreck/i,'잔해 난파선'],[/police/i,'경찰'],[/mushroom/i,'버섯'],[/alligator/i,'악어'],[/satan/i,'사탄'],[/pirate/i,'해적'],[/hotel/i,'호텔'],[/chopper|airfield|plane/i,'항공기 비행기'],[/water/i,'물 수중'],[/dock|pier/i,'부두'],[/snake/i,'뱀'],[/beach/i,'해변'],[/shelter/i,'은신처'],[/rooftop|roof/i,'옥상'],[/bridge/i,'다리'],[/island/i,'섬']]
-const atlas=D.atlas.map(([id,key,x,y,en,region,src,type,edition])=>{
+const atlas=[...D.atlas,...D.fishing.extra].map(([id,key,x,y,en,region,src,type,edition])=>{
  const title=D.groups[key],tags=[moreNames[key]||'',areaNames[region]||'',...trans.filter(a=>a[0].test(en+' '+type)).map(a=>a[1])]
- return {id:'map-'+id,mid:id,atlas:true,key,type,x,y,region,en,localName:window.EGG_NAMES[id],title,cat:mapCat(key),tags,edition,pics:[...(D.closeups?.[id]?[['상세 사진',D.closeups[id]]]:[]),...(src?[['지점 사진',webBase+src]]:[])]}
+ return Activities.decorate({id:'map-'+id,mid:id,atlas:true,key,type,x,y,region,en,localName:window.EGG_NAMES[id],title,cat:mapCat(key),tags,edition,pics:[...(D.closeups?.[id]?[['상세 사진',D.closeups[id]]]:[]),...(src?[['지점 사진',webBase+src]]:[])]})
 })
 const point=Object.fromEntries(atlas.map(i=>[i.mid,i])),byMid={}
 const guide=D.guides,story=D.story,all=[...guide,...story,...atlas],index=new Map(all.map(i=>[i.id,i]))
@@ -358,8 +358,8 @@ for(const t of all){t.search=norm(asString(t)+' '+timingSearch(t));t.mainName=no
 const name=g=>g.atlas?(g.localName||g.en):g.title
 const isStory=g=>g.cat==='스토리'
 const guideCat=g=>g.wear&&S.cat==='의상'?'의상':g.cat
-const color=g=>sty[guideCat(g)]?.[1]||'#ffa1bb'
-const icon=g=>g.atlas?pinType(g.key):sty[guideCat(g)]?.[0]||'MapPin'
+const color=g=>g.activity?.tone||sty[guideCat(g)]?.[1]||'#ffa1bb'
+const icon=g=>g.atlas?g.activity?.icon||pinType(g.key):sty[guideCat(g)]?.[0]||'MapPin'
 const isLimited=g=>D.timing[g.id]?.before?.length||g.kind==='놓칠 수 있음'||g.tags?.some(t=>/놓치기|기간한정|기간 한정/.test(t))||/시작하기 전에|한정 의뢰/.test(g.note||'')
 const shelf=window.createUnlockStore(index),state=shelf.state
 function save(){return shelf.save()}
@@ -427,7 +427,9 @@ function showPage(next='guide',opts={},restoring=false){
 }
 function displayCats(){
  let html=''
- if(isHome()){
+ if(Activities.active()){
+  $('query').placeholder=S.activity==='fishing'?'어종, 루어, 낚시터 검색':'갱단, 상호명, 지명, ATM 검색'
+ }else if(isHome()){
   html=homeCategories()
  }else if(page==='guide'){
   html=cats.map((n,i)=>btn('cat:'+n,I(sty[n][0],22)+short[i],n===S.cat?'on':'',n,'style="--c:'+sty[n][1]+'" aria-pressed="'+(S.cat===n)+'"')).join('')
@@ -437,7 +439,7 @@ function displayCats(){
   html=['','1','2','3','4','5'].map(ch=>btn('ch:'+ch,ch?ch+'챕터':'전체','row '+(S.chapter===ch?'on':''),'','style="--c:#ff8fae"')).join('')
  }else html=btn('box:book',I('Bookmark',15)+'저장 '+state.book.size,'row '+(S.box==='book'?'on':''),'','style="--c:#ff8fae"')+btn('box:done',I('CircleCheck',15)+'완료 '+state.done.size,'row '+(S.box==='done'?'on':''),'','style="--c:#73e1c3"')+btn('backup',I('Download',15)+'백업','row','저장 목록 내보내기 또는 불러오기')
  $('cats').innerHTML=html
- $('collections').innerHTML=Collections.links()
+ $('collections').innerHTML=Collections.links()+Activities.links()
  const special=Collections.active()
  document.body.classList.toggle('collection',special)
  $('bar').classList.toggle('collection-bar',special)
@@ -477,6 +479,7 @@ function filtered(who=selectedPerson(),tags=S.tags,group=S.group){
  let source=page==='story'?story:page==='atlas'?atlas:page==='saved'?[...state[S.box]].reverse().map(k=>index.get(k)).filter(Boolean):guide
  const bounds=map.getBounds(),c=map.getCenter(),q=S.q.trim(),words=q.split(/\s+/).map(norm),qn=norm(q)
  let r=source.filter(g=>{
+  if(Activities.active()&&!Activities.matches(g,S.target))return false
   if(S.cat!=='전체'&&guideCat(g)!==S.cat)return false
   if(group&&page==='guide'&&!unlockCatalog.matches(g,group))return false
   if(S.kind&&g.kind!==S.kind&&g.key!==S.kind)return false
@@ -494,6 +497,10 @@ function filtered(who=selectedPerson(),tags=S.tags,group=S.group){
  if(S.sort==='near')r.sort((a,b)=>near(a)-near(b))
  else if(S.sort==='name')r.sort((a,b)=>name(a).localeCompare(name(b),'ko'))
  else if(S.sort==='chapter')r.sort((a,b)=>(a.chapter||10)-(b.chapter||10))
+ else if(!qn&&Activities.active()){
+  const order=Object.keys(Activities.where().groups)
+  r.sort((a,b)=>order.indexOf(a.activity.group)-order.indexOf(b.activity.group))
+ }
  else if(!qn&&isHair&&who)r.sort((a,b)=>+b.tags.includes('헤어스타일')-+a.tags.includes('헤어스타일'))
  else if(!qn&&S.cat==='의상')r.sort((a,b)=>+(b.cat==='의상')-+(a.cat==='의상'))
  else if(qn)r.sort((a,b)=>+b.mainName.includes(qn)-a.mainName.includes(qn))
@@ -505,9 +512,9 @@ function filters(){
  const groups=Object.entries(D.groups).sort((a,b)=>a[1].localeCompare(b[1],'ko'))
  let sort=sel('sort',[['default',isstory?'진행순':isguide?'추천순':'기본순'],['name','이름순'],['near','지도 중심순'],...(isguide?[['chapter','챕터순']]:[])],S.sort,'정렬')
  if(isstory)sort=sel('kind',[['','모든 미션'],...['메인','선택','놓칠 수 있음','낯선 사람'].map(a=>[a,a])],S.kind,'미션 분류')
- if(isatlas)sort=sel('kind',[['','모든 분류'],...groups],S.kind,'지도 분류')
+ if(isatlas)sort=Activities.active()?Activities.select():sel('kind',[['','모든 분류'],...groups],S.kind,'지도 분류')
  let cnt=S.tags.filter(t=>t!=='조건 공략').length+!!selectedPerson()+!!S.district+!!S.status+(isguide&&S.chapter?1:0)
- $('bar').innerHTML='<strong>'+(S.q?'검색 결과':isguide?S.cat==='전체'?'전체 공략':S.cat:isatlas?'지도 지점':isstory?'미션':'내 기록')+' <b>'+f(rows.length)+'</b></strong><span class="grow"></span>'+(isguide?btn('tag:조건 공략',I(S.tags.includes('조건 공략')?'Check':'KeyRound',14)+'해금 위주',S.tags.includes('조건 공략')?'active fast':'fast','조건이 있는 공략 중심으로 보기','aria-pressed="'+S.tags.includes('조건 공략')+'"'):'')+sort+btn('filters',I('SlidersHorizontal',15)+'필터'+(cnt?' '+cnt:''),cnt||S.filter?'active':'','필터 열기 또는 닫기')
+ $('bar').innerHTML='<strong>'+(S.q?'검색 결과':isguide?S.cat==='전체'?'전체 공략':S.cat:isatlas?(Activities.active()?Activities.where().name:'지도 지점'):isstory?'미션':'내 기록')+' <b>'+f(rows.length)+'</b></strong><span class="grow"></span>'+(isguide?btn('tag:조건 공략',I(S.tags.includes('조건 공략')?'Check':'KeyRound',14)+'해금 위주',S.tags.includes('조건 공략')?'active fast':'fast','조건이 있는 공략 중심으로 보기','aria-pressed="'+S.tags.includes('조건 공략')+'"'):'')+sort+btn('filters',I('SlidersHorizontal',15)+'필터'+(cnt?' '+cnt:''),cnt||S.filter?'active':'','필터 열기 또는 닫기')
  let opts=[]
  if(isguide)opts.push(sel('chapter',[['','모든 챕터'],...[1,2,3,4,5].map(i=>[i,i+'챕터'])],S.chapter,'시작 챕터가 기재된 항목'))
  if(!isatlas)opts.push(sel('who',hairView()?hairPeople:[['','모든 인물'],['제이슨','제이슨'],['루시아','루시아']],selectedPerson(),hairView()?'스타일 적용 인물':'인물'))
@@ -527,10 +534,10 @@ function picFor(g){
  return g.pics[0][1]
 }
 function record(g){
- let img=picFor(g),label=isStory(g)?g.chapter+'챕터':g.atlas?g.title:guideCat(g), extra=g.wear&&guideCat(g)==='의상'?[g.chapter&&g.chapter+'챕터',g.wear].filter(Boolean).join(' · '):isStory(g)?g.kind:g.atlas?'발견 위치':g.unknown?'보상 미확인':g.id.startsWith('car-wyman')?'얼티밋 전용':g.tags.includes('현장발견')?'현장 발견':g.chapter?g.chapter+'챕터':g.tags.includes('얼티밋 에디션')?'얼티밋':g.cat==='헤어·잡지'&&g.who!=='공통'?'적용 '+g.who:g.cat==='헤어·잡지'?g.who:g.tags[0]||''
+ let img=picFor(g),label=isStory(g)?g.chapter+'챕터':g.atlas?g.title:guideCat(g), extra=g.wear&&guideCat(g)==='의상'?[g.chapter&&g.chapter+'챕터',g.wear].filter(Boolean).join(' · '):isStory(g)?g.kind:g.atlas?(g.activity?.uncertain?'위치 미확인':g.activity?.theme==='fishing'&&g.activity.group!=='gear'?'예상 수역':'발견 위치'):g.unknown?'보상 미확인':g.id.startsWith('car-wyman')?'얼티밋 전용':g.tags.includes('현장발견')?'현장 발견':g.chapter?g.chapter+'챕터':g.tags.includes('얼티밋 에디션')?'얼티밋':g.cat==='헤어·잡지'&&g.who!=='공통'?'적용 '+g.who:g.cat==='헤어·잡지'?g.who:g.tags[0]||''
  if(extra===label||extra.length>18)extra=''
  const has=state.done.has(g.id)
- let line=isStory(g)?g.en:g.atlas?g.region:g.region+' · '+g.place
+ let line=isStory(g)?g.en:g.atlas?[g.region,g.activity?.hint].filter(Boolean).join(' · '):g.region+' · '+g.place
  if(g.id==='g-alien')line='켈리 카운티 · 체력·기력·집중력 영구 증가'
  if(g.id==='car-girlypop-16')line='바이스 시티 · 베이사이드 아파트에서 시작'
  if(g.id==='g-curse')line='리틀 하딘 섬 · 세인트 루시아 등대'
@@ -564,7 +571,8 @@ function renderList(resetScroll=true){
  if(hairView())html+=hairSegments()
  if(hairView()&&!S.q)html+='<div class="callout">잡지를 스캔한 뒤 미용실이나 타투숍에서 적용하세요. '+btn('atlas:magazine','다른 잡지 위치')+'</div>'
  if(page==='guide'&&(S.cat==='아이템'||/카타나|일본도|^검$|무기/.test(S.q)))html+='<div class="callout">'+btn('catalog','게임 장비 도감 '+I('ArrowUpRight',13))+'　카타나의 획득 방법은 확인되지 않았습니다. 검·단검 검색에는 수집용 나이프도 포함됩니다.</div>'
- if(page==='atlas'&&!S.q)html+='<div class="callout">같은 수집품에도 여러 발견 지점이 있을 수 있습니다. 분류에서 금고, 보물, 잡지 등을 고르세요.</div>'
+ if(Activities.active())html+=Activities.intro()
+ else if(page==='atlas'&&!S.q)html+='<div class="callout">같은 수집품에도 여러 발견 지점이 있을 수 있습니다. 분류에서 금고, 보물, 잡지 등을 고르세요.</div>'
  if(page==='guide'&&S.q){
   let n=atlas.filter(g=>match(g,S.q)).length,m=story.filter(g=>match(g,S.q)).length
   if(n||m)html+='<div class="lineup" style="margin:4px 0 7px">'+(n?btn('cross:atlas','지도에서도 '+f(n)+'곳 '+I('ArrowRight',13),'chip'):'')+(m?btn('cross:story','미션 '+m+'건 '+I('ArrowRight',13),'chip'):'')+'</div>'
@@ -586,11 +594,14 @@ function refresh(resetScroll=true){
  updateLayout();displayCats();filters();renderList(resetScroll);tools()
  draw()
 }
-const map=L.map('map',{crs:L.CRS.Simple,minZoom:-.25,maxZoom:6.25,zoomSnap:.25,zoomDelta:.75,zoomControl:false,attributionControl:false,maxBounds:[[-884,70],[-102,742]],maxBoundsViscosity:.8,preferCanvas:true,fadeAnimation:false,zoomAnimation:false})
+const map=L.map('map',{crs:L.CRS.Simple,minZoom:-.5,maxZoom:6.25,zoomSnap:.25,zoomDelta:.75,zoomControl:false,attributionControl:false,maxBounds:[[-884,70],[-102,742]],maxBoundsViscosity:.8,preferCanvas:true,fadeAnimation:false,zoomAnimation:false})
 // 처음 열 때와 사용자가 전역을 요청할 때만 같은 범위로 맞춘다.
 function showWorld(){
  const small=map.getSize().x<500
- map.fitBounds([[-781,175],[-208,634]],{padding:small?[12,55]:[38,76],animate:false})
+ const bounds=[[-781,175],[-208,634]],pad=small?[12,55]:[38,76]
+ const minOverview=map.getSize().x<370?-.5:-.25
+ const zoom=Math.max(minOverview,map.getBoundsZoom(bounds,false,L.point(pad).multiplyBy(2)))
+ map.setView(L.latLngBounds(bounds).getCenter(),zoom,{animate:false})
 }
 showWorld()
 let layer,useDetail=true,hideMapLabels=false
@@ -662,6 +673,11 @@ function tools(){
  $('controls').innerHTML=btn('day',I(state.day?'Moon':'Sun',20),'glass',state.day?'야간 지도':'주간 지도')+btn('frame',I('LocateFixed',20),'glass','선택한 지점 전체 보기')+'<div class="glass stack">'+btn('plus',I('Plus',20),'','지도 확대')+btn('minus',I('Minus',20),'','지도 축소')+'</div>'
  $('attribution').innerHTML=btn('info',I('Info',12)+'이용 안내')
  $('legend').hidden=!!current||page==='story'||page==='saved'||Collections.active()
+ if(Activities.active()){
+  const t=Activities.where()
+  $('legend').innerHTML=btn('frame',I(t.icon,16)+e(t.groups[S.target]?.label||t.name)+' · '+f(rows.length)+'곳 '+I('Scan',14),'','선택한 활동 위치 전체 보기')
+  return
+ }
  $('legend').innerHTML=(page==='atlas'?['이동수단','아이템','컨테이너','헤어·잡지','의상','수집·기타','장소','능력치']:cats.slice(1)).map((t,i)=>{
  const key=page==='atlas'?['vehicle','weapon','scoop','magazine','clothing','card','building','event'][i]:t,cat=page==='atlas'?S.kind:S.cat
  const txt=page==='atlas'?['차량','무기','상자','잡지','의상','카드','명소','이벤트'][i]:short[i+1]
@@ -901,7 +917,7 @@ function detail(){
  const related=group.length?'<h3>관련 공략</h3><div class="lineup">'+group.map(g=>btn('quest:'+g.id,e(g.title)+I('ChevronRight',14),'chip')).join('')+'</div>':''
  $('detail').innerHTML='<div class="dtop">'+btn('back',I('ArrowLeft')+'뒤로 가기')+'<span class="grow"></span>'+btn('complete:'+g.id,I('CircleCheck')+(done?'완료됨':'완료 표시'),done?'checked':'')+mark(g)+'</div><div class="dmain" style="--c:'+color(g)+'"><div class="kicker">'+I(icon(g),16)+e(a?g.title:guideCat(g))+(g.chapter?'<span>· '+g.chapter+'챕터</span>':'')+(st?'<span>· '+e(g.kind)+'</span>':!a?'<span>· '+e(g.cat==='헤어·잡지'&&g.who!=='공통'?'적용 '+g.who+(g.id==='style-l15'?'':' · 스캔 공통'):g.who)+'</span>':'')+(isLimited(g)?'<span class="alert">시한 주의</span>':'')+'</div><div class="item-title"><h2>'+e(title)+'</h2>'+gauge(g,true)+'</div><div class="en">'+e(a?(g.localName?g.en:g.type):g.en)+'</div><div id="gallery">'+gallery(g)+'</div>'+Preview.vehicle(g)+Preview.related(g)+mediaLinks(g)+(locstr?'<div class="detail-place">'+I('MapPin',17)+'<div>'+e(locstr)+'</div></div>':'')+
  (routePoints.length>1?'<div class="lineup" id="route">'+routePoints.map((p,i)=>btn('seek:'+i,(i+1)+'. '+e(p.rname),'chip '+(routeIndex===i?'on':''))).join('')+'</div>':'')+
- Bulletins.missionLink(g)+Board.guideButton(g)+timingBlock(g)+(st?storyText(g):a?'<div class="callout">'+(g.edition==='ultimate'?'<strong>얼티밋 에디션</strong><br>':'')+(g.key==='easteregg'?Collections.pinNote(g):'같은 물품을 여러 곳에서 발견할 수 있어요.')+'</div>':('<div class="reward '+(g.unknown?'caution':'')+'"><strong>'+I(g.unknown?'TriangleAlert':'Trophy',17)+(g.unknown?'위치 제보':'얻는 것'+(g.wear?' · '+e(g.wear):''))+'</strong>'+rewardBlock(g)+'</div><h3>'+(g.unknown?'위치 확인 방법':'진행 순서')+'</h3><ol class="steps">'+g.steps.map(s=>'<li>'+e(s)+'</li>').join('')+'</ol>'+(g.note?'<div class="callout">'+e(g.note)+'</div>':'')))+
+ Bulletins.missionLink(g)+Board.guideButton(g)+timingBlock(g)+(st?storyText(g):a?'<div class="callout">'+(g.edition==='ultimate'?'<strong>얼티밋 에디션</strong><br>':'')+(g.activity?Activities.note(g):g.key==='easteregg'?Collections.pinNote(g):'같은 물품을 여러 곳에서 발견할 수 있어요.')+'</div>':('<div class="reward '+(g.unknown?'caution':'')+'"><strong>'+I(g.unknown?'TriangleAlert':'Trophy',17)+(g.unknown?'위치 제보':'얻는 것'+(g.wear?' · '+e(g.wear):''))+'</strong>'+rewardBlock(g)+'</div><h3>'+(g.unknown?'위치 확인 방법':'진행 순서')+'</h3><ol class="steps">'+g.steps.map(s=>'<li>'+e(s)+'</li>').join('')+'</ol>'+(g.note?'<div class="callout">'+e(g.note)+'</div>':'')))+
  (['outfit-eris-narcos','outfit-eris-cap'].includes(g.id)?'<div class="lineup">'+btn('atlas:hoop','농구 골대 지도 열기 '+I('ArrowRight',15),'chip on')+'</div>':'')+
  (g.id==='box-kenton'?'<div class="lineup">'+btn('treasures','보물 41점 찾기 '+I('ArrowRight',15),'chip on')+'</div>':g.id==='g-cut'?'<div class="lineup">'+btn('catlink:컨테이너','컨테이너 찾기 '+I('ArrowRight',15),'chip on')+'</div>':'')+related+
  '<button class="primary '+(done?'checked':'')+'" data-act="complete:'+g.id+'">'+I(done?'CheckCheck':'CircleCheck')+(done?'완료됨 · 취소하기':'완료로 표시')+'</button></div>'
@@ -943,6 +959,8 @@ function toggle(k,id){
 }
 document.addEventListener('change',ev=>{
  const {id,value}=ev.target
+ if(id==='activityTarget')return Activities.change(value)
+ if(id==='lure')return travel(()=>{S.lure=value;S.limit=40;refresh()})
  if(id==='collection-topic')return Collections.change('topic',value)
  if(id==='catalogGroup'){travel(()=>{S.group=value;S.limit=40;refresh()});return}
  if(id==='who'&&hairView()){chooseHairPerson(value,true);return}
@@ -951,7 +969,7 @@ document.addEventListener('change',ev=>{
   else if(value!==''){const a=mapPositions[+value];map.setView([-a.y,a.x],3.5,{animate:false})}
   ev.target.value='';return
  }
- if(['who','status','kind','district','sort','chapter'].includes(id)){S[id]=value;S.limit=40;refresh()}
+ if(['who','status','kind','district','sort','chapter'].includes(id)){S[id]=value;S.limit=40;refresh();checkpoint()}
 })
 function runAction(raw){
  const [cmd,value]=raw.split(':')
@@ -976,7 +994,7 @@ function runAction(raw){
 
  case 'open':showItem(value);break
  case 'clear':S.q='';$('query').value='';$('query').focus();refresh();checkpoint();break
- case 'reset':S={...blank(),cat:S.cat,box:S.box};$('query').value='';refresh();break
+ case 'reset':S={...blank(),cat:S.cat,box:S.box,activity:S.activity};$('query').value='';refresh();checkpoint();break
  case 'hair':chooseHairPerson(value);break
  case 'hairOnly':{
   const enable=!S.tags.includes('헤어')
@@ -1069,6 +1087,7 @@ function updateLayout(){
  document.body.classList.toggle('compact',compact)
  document.body.classList.toggle('reading',!!current)
  document.body.dataset.page=page
+ document.body.dataset.activity=Activities.active()?S.activity:''
  updateBack()
  $('categoryTitle').innerHTML=home?'<h2>카테고리</h2>'+btn('preview:hair',I('ShoppingBag',16)+'매장 미리보기'+I('ChevronRight',14),'look-home'):''
  $('quickShelf').innerHTML=home?'<h2>내 기록</h2><div>'+
@@ -1101,6 +1120,7 @@ function fragment(){
  if(overlay?.raw?.startsWith('preview:'))return 'preview-'+overlay.raw.split(':')[1]
  if(page==='bugs'||page==='updates')return Bulletins.fragment()
  if(current)return current.id
+ if(Activities.active())return Activities.fragment()
  if(Collections.active())return Collections.fragment()
  if(page==='guide')return S.home?'guide':Object.keys(categoryPages).find(key=>categoryPages[key]===S.cat)||'all'
  return page==='saved'&&S.box==='done'?'done':page
@@ -1177,6 +1197,12 @@ const dialogs=new Set(['rankSpec','preview','progress','specs','reward','info','
 const screens=new Set(['nav','cat','kind','ch','box','open','quest','seek','hair'])
 function action(raw){
  const [cmd,value]=raw.split(':')
+ if(cmd==='activity'){
+  const opts=Activities.route(value)||{}
+  if(page==='atlas'&&!current&&S.activity===opts.activity&&S.target===opts.target&&!S.q&&!S.kind&&!S.lure&&!S.district&&!S.filter&&!S.tags.length&&!S.area&&!S.status)return
+  return navigate('atlas',opts)
+ }
+ if(cmd==='target')return Activities.change(value)
  if(cmd==='navRanks')return navigate('guide',{cat:'차량 순위'})
  if(cmd==='navVehicles')return navigate('guide',{cat:'이동수단'})
  if(cmd==='guideItem')return openLinkedGuide(value)
@@ -1261,7 +1287,8 @@ function startRoute(){
  }else if(bulletin){
   const {target,...options}=bulletin
   showPage(target,options)
- }else if(Board.route(hash))showPage('community',Board.route(hash))
+ }else if(Activities.route(hash))showPage('atlas',Activities.route(hash))
+ else if(Board.route(hash))showPage('community',Board.route(hash))
  else if(Collections.route(hash))showPage('guide',Collections.route(hash))
  else if(Object.hasOwn(categoryPages,hash))showPage('guide',{cat:categoryPages[hash]})
  else if(hash==='done')showPage('saved',{box:'done'})

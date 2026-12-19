@@ -244,3 +244,32 @@ const profiles=rankData.vehicles.filter(v=>!v.guide)
 assert.equal(new Set(Object.values(vehicles.index)).size,vehicles.models.length)
 console.log('차량 도감',vehicles.models.length+profiles.length,'제원만',profiles.length)
 console.log('업데이트',releases.size,...['수정','개선','제보'].map(s=>s+' '+news.issues.filter(i=>i.status===s).length))
+
+// Activity filters reuse atlas IDs so existing bookmarks stay attached to the same location.
+const fishing=data('fishing'),robberies=data('robberies')
+const locations=new Map([...atlas,...fishing.extra].map(row=>[row[0],row]))
+assert.equal(locations.size,atlas.length+fishing.extra.length)
+for(const [label,entries,groups] of [
+ ['낚시',fishing.points,['cal','spots','gear']],
+ ['강도·약탈',robberies.points,Object.keys(robberies.groups)]
+]){
+ const counts=Object.fromEntries(groups.map(key=>[key,0]))
+ for(const [id,entry] of Object.entries(entries)){
+  const row=locations.get(id)
+  assert(row&&entry.name?.trim()&&Object.hasOwn(counts,entry.group),id)
+  assert(!Object.hasOwn(fishing.points,id)||!Object.hasOwn(robberies.points,id),id)
+  if(entry.uncertain)continue
+  const x=entry.x??row[2],y=entry.y??row[3]
+  assert(Number.isFinite(x)&&Number.isFinite(y)&&x>=70&&x<=742&&y>=102&&y<=884,id)
+  if(entry.group==='atm')assert.equal(row[1],'towatm',id)
+  if(entry.group==='gang')assert.equal(row[7],'Gang operation',id)
+  counts[entry.group]++
+ }
+ assert(Object.values(counts).every(n=>n>0))
+ console.log(label,JSON.stringify(counts))
+}
+for(const group of Object.values(robberies.groups)){
+ assert(group.label&&group.note)
+ for(const link of group.links)assert(allIds.has(link),link)
+}
+assert.equal(Object.values(fishing.points).filter(x=>x.group==='cal').length,5)
