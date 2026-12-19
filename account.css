@@ -40,3 +40,4 @@
 @media(max-width:390px){#accountSheet{padding:16px}#accountSheet h2{font-size:18px}.ac-address{grid-template-columns:minmax(0,1fr)}#home{gap:4px}header #home svg{display:none}body:not(.compact) #righthead .done{display:none}#righthead .account-nav{min-width:30px}}
 @media(max-width:355px){header #home{font-size:15px}header #home small{font-size:8px}body:not(.compact) #righthead{gap:5px}body.compact #righthead{gap:3px}body.compact #home{font-size:14px}}
 @media(min-width:1331px) and (max-width:1720px){#nav{gap:13px}header:has(#historyBack:not([hidden])){gap:15px}}
+@media(max-width:360px){#righthead .progress svg{display:block}}
