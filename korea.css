@@ -90,7 +90,13 @@ body[data-page=updates] #bulletins{background:radial-gradient(ellipse at 82% -25
 .issue-action button:hover,.patch-open:hover,.issue-links button:hover,#issueSummary button:hover{background:#ffffff16;color:white}
 .issue-action .issue-new{background:#ff8aad;color:#251120;font-weight:740}
 .issue-action .issue-new:hover{background:#ffa6c4;color:#251120}
+.issue-tabs,.patch-follow>div{display:flex;gap:7px}
+.issue-tabs{margin-bottom:14px}
+.issue-tabs button,.patch-follow button{min-height:42px;padding:0 17px;border-radius:11px;border:1px solid #ffffff1a;background:#1c1f2e;color:#cdd1e0;font-size:14px;font-weight:670;gap:5px}
+.issue-tabs button[aria-pressed=true]{color:#ff97b6;background:#ff709b1a;border-color:#ff85a878}
+.issue-tabs button:hover,.patch-follow button:hover{border-color:#ffadc6}
 .issue-filters{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,minmax(134px,15%));gap:9px}
+.issue-filters.compact{grid-template-columns:minmax(0,1fr) repeat(2,minmax(134px,18%))}
 .issue-filters label,.issue-filters select{min-width:0;min-height:46px;padding:0 13px;border:1px solid #ffffff23;background-color:#1c1f2e;border-radius:11px;font-size:14px}
 .issue-filters label{color:#c2c6d8}
 .issue-filters input{outline:0;flex:1;min-width:0;color:white;font-size:16px}
@@ -107,6 +113,16 @@ body[data-page=updates] #bulletins{background:radial-gradient(ellipse at 82% -25
 .issue-tag b{color:#75e3c7;background:#50e2bc15;border-radius:7px;padding:5px 9px}
 .issue-tag b[data-state=개선]{color:#93caff;background:#72a8ff20}
 .issue-tag b[data-state=제보]{color:#ffd198;background:#ffb98018}
+.issue-tag b[data-state=실패],.issue-tag b[data-state=중단]{color:#ff9db4;background:#ff759e1a}
+.issue-tag b[data-state=재현]{color:#c5b5ff;background:#a68aff22}
+.issue-tag b[data-state=미확인]{color:#d4d7e6;background:#ffffff11}
+.issue-card small{display:flex;align-items:center;gap:5px;color:#b5b9ce;font-size:12px;margin:12px 0}
+.issue-card details{margin-top:auto;border-top:1px solid #ffffff14}
+.issue-card summary{display:flex;align-items:center;justify-content:space-between;color:#92dfe6;cursor:pointer;list-style:none;min-height:44px;font-weight:650;font-size:14px;padding-top:4px}
+.issue-card summary::-webkit-details-marker{display:none}
+.issue-card details[open] summary svg{transform:rotate(180deg)}
+.issue-card:has(details:not([open])){padding-bottom:8px}
+.issue-card,.patch-follow,.patch-block{word-break:keep-all;overflow-wrap:anywhere}
 .issue-tag span+span:before{content:'·';margin-right:8px}
 .issue-tag time{margin-left:auto;letter-spacing:0;font-size:12px}
 .issue-links{margin-top:auto;flex-wrap:wrap;padding-top:12px;gap:5px}
@@ -119,6 +135,10 @@ body[data-page=updates] #bulletins{background:radial-gradient(ellipse at 82% -25
 .patch-date{display:flex;flex-direction:column;gap:5px;color:#bdbfd3;font-size:13px;font-variant-numeric:tabular-nums}
 .patch-date time{color:#bdbeff;font-size:18px;font-weight:720;margin-bottom:5px}
 .patch-open{margin-top:15px;color:#c6c8ff;background:#888aff14;border-color:#9295ff35}
+.patch-follow{margin-top:14px;border:1px solid #76dce52e;background:#19303973;padding:21px 27px;border-radius:16px}
+.patch-follow h2{display:flex;align-items:center;gap:8px;font-size:17px;color:#89e2eb;margin:0 0 7px}
+.patch-follow>div{margin-top:13px}
+.patch-follow button{color:#a3e8ed;background:#70e2ed10;border-color:#70e2ed40}
 @media(max-width:820px){
  .issue-wrap{padding:19px var(--edge) calc(50px + var(--safe-b))}
  .issue-intro{flex-direction:column;align-items:start;gap:13px;margin-bottom:16px}
@@ -127,6 +147,11 @@ body[data-page=updates] #bulletins{background:radial-gradient(ellipse at 82% -25
  .issue-action{width:100%;gap:8px}
  .issue-action button{flex:1;font-size:13px;padding:0 8px}
  .issue-filters{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ .issue-filters.compact{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .issue-tabs{display:grid;grid-template-columns:.75fr 1fr 1.12fr 1.12fr;gap:5px;margin-bottom:10px}
+ .issue-tabs button,.patch-follow button{padding:0 3px;font-size:13px;min-height:44px;flex:1}
+ .patch-follow{padding:16px}
+ .patch-follow p{font-size:14px}
  .issue-filters label{grid-column:1/-1;min-height:44px}
  .issue-filters select{padding:0 6px;height:44px;font-size:13px}
  #issueSummary{margin:10px 0 7px}

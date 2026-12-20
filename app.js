@@ -1385,6 +1385,7 @@ function action(raw){
  if(cmd==='navVehicles')return navigate('guide',{cat:'이동수단'})
  if(cmd==='guideItem')return openLinkedGuide(value)
  if(cmd==='issueMission')return navigate('bugs',{mission:value})
+ if(cmd==='bugView')return navigate('bugs',{section:value})
  if(cmd==='issueReset')return navigate('bugs')
  if(cmd==='patchNotes')return navigate('updates',{patch:value})
  if(cmd==='patchIssues')return navigate('bugs',{patch:value})

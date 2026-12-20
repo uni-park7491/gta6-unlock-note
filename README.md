@@ -10,7 +10,7 @@
 - [강도·약탈](https://gta6kr.com/#robberies)에서 갱단 사업장, 견인 ATM, 보석상, 숨은 현금 등을 골라 지도에서 확인하세요.
 - [숨은 차량](https://gta6kr.com/#vehicles-hidden), [조건·보상](https://gta6kr.com/#vehicles-event), [거리·주차](https://gta6kr.com/#vehicles-street), [목격 정보](https://gta6kr.com/#vehicles-sighting)에서 차종을 추가로 고를 수 있습니다. 여러 위치가 있는 공략은 번호를 누르면 해당 지도로 이동합니다.
 - [차량 도감](https://gta6kr.com/#garage)에서 차종을 고르고 기본 성능, 등록비, 판매가를 비교하세요. 획득 경로가 있는 차량과 목격 정보만 있는 차량을 구분합니다. 최고 속도와 강도는 10점 척도입니다.
-- [버그·글리치](https://gta6kr.com/#bugs)에서 기종, 상태, 증상으로 검색하세요. 공식 수정·개선 내역과 이용자 제보를 구분합니다. [버그 게시판](https://gta6kr.com/#community-bugs)의 새 글은 검토 후 요약 목록에 반영합니다.
+- [버그·글리치](https://gta6kr.com/#bugs)에서 [돈 복사](https://gta6kr.com/#bugs-money), [이동·물리](https://gta6kr.com/#bugs-physics), [일반 버그](https://gta6kr.com/#bugs-issues)를 골라 증상과 기종으로 검색하세요. 매체의 재현 기록과 이용자 제보를 구분하며, [버그 게시판](https://gta6kr.com/#community-bugs)의 새 글은 검토 후 반영합니다.
 - [업데이트 소식](https://gta6kr.com/#updates)은 공식 패치의 주요 내용을 날짜와 기종별로 정리한 자료입니다. 확인일과 패치 날짜를 따로 표시하며 직접 검토해 갱신합니다.
 - [커뮤니티](https://gta6kr.com/#community)에서 질문, 꿀팁, 위치 제보, 차량, 버그, 자유 게시판을 이용하세요. 공략이나 지도 지점의 **이 공략에 질문·제보하기**를 누르면 같은 항목의 글을 모아 볼 수 있습니다. 여기서 **글쓰기**를 누르면 관련 공략이 자동으로 붙습니다.
 - [마이페이지](https://gta6kr.com/#me)에서 **Google로 계속하기**를 선택하면 별도 비밀번호 없이 로그인할 수 있습니다. 기존 회원은 먼저 아이디로 로그인하고 **계정 관리 → Google 계정 연결**을 사용하세요. 연결 전에 Google로 가입하면 별도 계정이 만들어질 수 있습니다. Google로만 가입했다면 비밀번호와 계정 복구는 Google에서 관리하세요. [개인정보처리방침](https://gta6kr.com/privacy.html)
@@ -53,7 +53,7 @@
 
 | 파일 | 관리할 내용 |
 | --- | --- |
-| [updates.js](data/updates.js) | 확인일, 공식 패치 날짜와 기종별 버전, 수정·개선·제보 상태 및 관련 공략 ID |
+| [updates.js](data/updates.js) | 확인일, 공식 패치와 기종별 버전, 수정·개선·제보 상태 및 관련 공략 ID. 글리치는 별도 목록에 기록하며 패치별 건수에서 제외합니다. |
 | [guides.js](data/guides.js) | 검색 이름, 지역, 조건, 보상, 단계, 연결된 지도 ID |
 | [rewards.js](data/rewards.js) | 공략 ID별 보상 사진과 설명. 외부에서만 열리는 사진에는 `external`을 true로 설정 |
 | [story.js](data/story.js) | 미션과 챕터 |
