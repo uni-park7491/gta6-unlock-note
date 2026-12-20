@@ -4,6 +4,8 @@
 
 대한민국 GTA6 비공식 팬 커뮤니티입니다. 대표 가이드인 **해금노트**에서 스토리 모드의 숨겨진 보상과 해금 조건을 찾아보세요. 모바일과 PC 브라우저에서 열립니다. 공략과 커뮤니티 글은 가입 없이 무료로 읽을 수 있습니다.
 
+- [사냥](https://gta6kr.com/#hunting)에서 브렛의 타겟 덱 15개와 동물 목격지를, [레이싱](https://gta6kr.com/#racing)에서 도심·오프로드·머드 클럽 등 40개 코스의 출전 조건을 확인하세요. 같은 접수처에서 여러 경주가 열립니다.
+- [헬스장](https://gta6kr.com/#gyms)에서는 운동기구와 회원제 시설을 구분합니다. [챕터별 해금](https://gta6kr.com/#chapters)과 [유료 팩](https://gta6kr.com/#packs)에서 임무, 매장, 의상과 특전 수령 위치를 찾아보세요.
 - [낚시](https://gta6kr.com/#fishing)에서 캘의 도전 순서, 어종별 낚시터, 장비와 잡지 위치를 확인하세요. 가지고 있는 루어에 맞춰 낚시터를 고를 수 있습니다.
 - [강도·약탈](https://gta6kr.com/#robberies)에서 갱단 사업장, 견인 ATM, 보석상, 숨은 현금 등을 골라 지도에서 확인하세요.
 - [숨은 차량](https://gta6kr.com/#vehicles-hidden), [조건·보상](https://gta6kr.com/#vehicles-event), [거리·주차](https://gta6kr.com/#vehicles-street), [목격 정보](https://gta6kr.com/#vehicles-sighting)에서 차종을 추가로 고를 수 있습니다. 여러 위치가 있는 공략은 번호를 누르면 해당 지도로 이동합니다.
@@ -65,6 +67,7 @@
 | [videos.js](data/videos.js) | 공략 ID별 영상 ID와 시작 시간(초) |
 | [rules.js](data/rules.js) | 챕터 범위, 선행 미션, 시한 기준 |
 | [fishing.js](data/fishing.js), [robberies.js](data/robberies.js) | 낚시와 강도·약탈 분류, 지도 지점별 설명, 루어, 연계 공략 |
+| [field.js](data/field.js), [unlocks.js](unlocks.js) | 사냥·경주·운동 분류와 추가 핀, 챕터별 안내와 유료 특전, 미션·지도 연결 |
 | [atlas.js](data/atlas.js) | 지점 ID, 분류, x, y, 이름, 지역, 사진 경로, 유형, 에디션 |
 | [closeups.js](data/closeups.js) | 지도 ID별 상세 사진 링크 |
 | [sizes.js](data/sizes.js) | 원본 주소별 목록용·상세용 미리보기 두 개. 원본은 사진 확대 시 사용 |

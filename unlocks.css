@@ -1,0 +1,90 @@
+#unlocks{
+ position:absolute;inset:var(--h) 0 0;overflow:auto;overscroll-behavior:contain;
+ background:radial-gradient(ellipse at 78% -25%,#59325166,transparent 58%),#10121b;
+ scrollbar-color:#ffffff25 transparent;word-break:keep-all;overflow-wrap:anywhere;
+ --lilac:#cfb3ff;--mint:#7ce5ce;--plate:#191c29
+}
+.u-shell{max-width:1080px;margin:auto;padding:32px 28px calc(50px + env(safe-area-inset-bottom));letter-spacing:-.025em}
+.u-head,.u-head h1,.u-links,.u-when,.u-choice,.unlock-story,.u-intro a{display:flex;gap:9px;align-items:center}
+.u-head{justify-content:space-between;margin-bottom:22px}
+.u-head h1{font-size:26px;margin:0;letter-spacing:-.05em}
+.u-head h1 svg,.unlock-edition,.u-intro a{color:var(--pink)}
+.u-head button,.u-links button,.u-bonus,.u-products button,.u-choice button{
+ border:1px solid #ffffff22;border-radius:10px;background:#ffffff06;color:#ebeaf6;
+ min-height:40px;gap:6px;font-size:14px;letter-spacing:-.025em;padding:9px 13px
+}
+.u-head button{color:var(--lilac)}
+.u-choice{gap:7px}
+.u-choice button{flex:1;min-width:0;min-height:45px;font-weight:650;color:#b8bacf}
+.u-shell button[aria-pressed=true]{border-color:#ff89b08a;background:#ff749d1f;color:#ff9cbf}
+.u-shell h2{font-size:21px;letter-spacing:-.045em;margin:26px 0 6px}
+.u-shell p,.u-shell ul,.u-shell ol{font-size:15px;font-weight:440;line-height:1.7;color:#c8ccdd;margin:0}
+.u-shell .u-lead{margin-bottom:16px}
+.u-bonus{width:100%;background:#322b44a6;color:#e5dbf9;justify-content:flex-start;text-align:left;line-height:1.6;gap:10px;padding:13px 15px}
+.u-bonus b{color:var(--lilac);margin-right:5px}
+.u-bonus svg{flex:none;color:var(--lilac)}
+.u-bonus svg:last-child{margin-left:auto}
+.u-grid,.u-products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.u-grid{margin-top:16px}
+.u-grid article,.u-intro{border:1px solid #ffffff14;background:var(--plate);border-radius:15px;padding:21px}
+.u-grid article{display:flex;flex-direction:column;--badge:#ff98b9}
+.u-grid [data-kind="매장"]{--badge:var(--mint)}
+.u-grid [data-kind="한정"]{--badge:#ffca7e}
+.u-grid [data-kind="활동"]{--badge:#8ccaff}
+.u-grid [data-kind="특전"]{--badge:var(--lilac)}
+.u-when{color:#bec2d4;font-size:13px;line-height:1.5;font-weight:570}
+.u-when b{color:var(--badge);background:color-mix(in srgb,var(--badge) 11%,transparent);padding:4px 9px;border-radius:6px;flex:none}
+.u-grid h3{font-size:19px;letter-spacing:-.04em;line-height:1.4;margin:12px 0 7px}
+.u-grid ol,.u-intro ul{padding-left:1.25em}
+.u-grid li+li,.u-intro li+li{margin-top:6px}
+.u-grid li::marker{color:var(--lilac);font-weight:700}
+.u-links{flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:15px}
+.u-links button{font-size:13px;min-height:36px;text-align:left;line-height:1.4;padding:8px 10px}
+.u-links svg{flex:none;color:var(--badge)}
+.u-products button{flex-direction:column;align-items:flex-start;text-align:left;padding:18px 20px;border-radius:13px;line-height:1.4;justify-content:space-between;font-size:16px}
+.u-products b{font-size:22px}
+.u-shell .u-caption{color:#adb1c8;font-size:13px;margin:10px 0 0}
+.u-intro{margin:16px 0 22px}
+.u-intro h2{margin:0 0 5px}
+.u-intro ul{font-size:14px;margin:12px 0}
+.u-intro a{width:fit-content;text-decoration:none;font-size:14px;min-height:32px}
+.unlock-related{margin:14px 0;flex-wrap:wrap}
+.unlock-story{gap:16px;flex-wrap:wrap}
+.unlock-edition{font-weight:680;font-size:14px;gap:4px;margin:0 0 8px}
+@media(hover:hover){.u-shell button:hover{border-color:#ff9ab2;color:#ffd1de}}
+@media(max-width:820px){
+ .u-shell{padding:20px 16px calc(36px + env(safe-area-inset-bottom))}
+ .u-head{margin-bottom:16px}
+ .u-head h1{font-size:21px;gap:6px}
+ .u-head svg{width:19px}
+ .u-head button{font-size:13px;padding:8px 10px}
+ .u-choice{gap:5px}
+ .u-choice button{padding:8px 0;font-size:clamp(12px,3.4vw,14px)}
+ .u-shell h2{font-size:19px;margin-top:21px}
+ .u-shell p,.u-shell ul,.u-shell ol{font-size:14px}
+ .u-products,.u-grid{gap:10px}
+ .u-grid{grid-template-columns:minmax(0,1fr);margin-top:12px}
+ .u-grid article,.u-intro{padding:16px}
+ .u-grid h3{font-size:17px}
+ .u-links button{min-height:40px}
+ .u-bonus,.u-products button{font-size:14px;padding:12px}
+ .u-products b{font-size:18px}
+ .u-intro h2{margin-top:0}
+ .u-intro a{min-height:40px}
+}
+@media(max-width:360px){
+ .u-head h1{font-size:19px}
+ .u-head h1 svg{display:none}
+ .u-links button{font-size:12px}
+ .u-head button{padding:7px}
+ .u-products button{font-size:13px}
+}
+@media(min-width:821px) and (max-height:780px){
+ body[data-page=guide] #hero{display:none}
+ body[data-page=guide] #banner{padding-block:17px 12px}
+ body[data-page=guide] #search{margin-top:0}
+}
+@media(min-width:821px) and (max-height:610px){
+ #browse{display:block;overflow:auto}
+ #list{overflow:visible}
+}

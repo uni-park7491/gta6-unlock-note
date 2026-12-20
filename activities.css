@@ -1,11 +1,14 @@
 /* Activity maps share the same map controls and mobile back stack as the atlas. */
 body[data-page=guide] #collections{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
-body[data-page=guide] #collections button{flex-direction:column;height:56px;gap:5px;letter-spacing:-.04em;font-size:clamp(12px,.95vw,14px);padding:0}
+body[data-page=guide] #collections button{flex-direction:column;height:48px;gap:3px;letter-spacing:-.04em;font-size:clamp(12px,.95vw,14px);padding:0}
 body[data-page=atlas] #collections{padding-top:10px;padding-bottom:10px}
 body[data-page=atlas] #cats:empty{display:none}
-body:is([data-activity=fishing],[data-activity=robberies]) #hero{display:none}
-body:is([data-activity=fishing],[data-activity=robberies]) #banner{padding-block:15px}
-body:is([data-activity=fishing],[data-activity=robberies]) #search{margin:0}
+body[data-activity]:not([data-activity=""]) #hero{display:none}
+body[data-activity]:not([data-activity=""]) #banner{padding-block:15px}
+body[data-activity]:not([data-activity=""]) #search{margin:0}
+body[data-activity=hunting]{--theme:#a6db7e}
+body[data-activity=racing]{--theme:#ff9095}
+body[data-activity=gyms]{--theme:#84c6ff}
 body[data-activity=fishing]{--theme:#65dcca}
 body[data-activity=robberies]{--theme:#ffc071}
 #bar #activityTarget,.lure-picker select{appearance:auto;color:#f0f1fd;background:#1e202d;border:1px solid #ffffff24;border-radius:9px;padding:7px 8px;max-width:47%;font:inherit;min-height:36px}
@@ -28,10 +31,10 @@ body[data-activity=robberies]{--theme:#ffc071}
 @media(max-width:820px){
  body.landing[data-page=guide] #collections{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
  body.landing[data-page=guide] #collections button{grid-column:span 2;font-size:14px;height:60px}
- body.landing[data-page=guide] #collections button.activity-link{grid-column:span 3;flex-direction:row;gap:8px;height:50px}
+ body.landing[data-page=guide] #collections button:nth-child(n+7){grid-column:span 3;flex-direction:row;height:46px}
  body[data-page=atlas] #collections{padding:8px var(--edge);gap:6px}
  body[data-page=atlas] #collections button{height:39px;font-size:13px;gap:4px}
- body.compact:is([data-activity=fishing],[data-activity=robberies]) #banner{padding-block:10px 0}
+ body.compact[data-activity]:not([data-activity=""]) #banner{padding-block:10px 0}
  .activity-grid{margin-top:6px}
  .activity-grid button{font-size:13px;padding:10px 8px}
 }
@@ -43,8 +46,11 @@ body[data-activity=robberies]{--theme:#ffc071}
  #bar #activityTarget{padding:6px;max-width:40%;font-size:12px}
 }
 
-body:is([data-activity=fishing],[data-activity=robberies]) .record .loc{align-items:flex-start;line-height:1.5}
-body:is([data-activity=fishing],[data-activity=robberies]) .record .loc svg{margin-top:2px}
-body:is([data-activity=fishing],[data-activity=robberies]) .record .loc span{white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+body[data-activity]:not([data-activity=""]) .record .loc{align-items:flex-start;line-height:1.5}
+body[data-activity]:not([data-activity=""]) .record .loc svg{margin-top:2px}
+body[data-activity]:not([data-activity=""]) .record .loc span{white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
 .activity-grid button:last-child:nth-child(3n+1){grid-column:1/-1;grid-template-columns:auto 1fr auto;align-items:center;gap:7px}
 .activity-grid button:last-child:nth-child(3n+1) span{grid-area:1/2}
+
+/* WebKit can retain the hidden state of a native picker after leaving a full-page guide. */
+body:not(.hub) #bar select{visibility:visible}

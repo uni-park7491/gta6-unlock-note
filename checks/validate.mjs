@@ -308,3 +308,50 @@ for(const group of Object.values(robberies.groups)){
  for(const link of group.links)assert(allIds.has(link),link)
 }
 assert.equal(Object.values(fishing.points).filter(x=>x.group==='cal').length,5)
+
+// A course may share a start point. Pin IDs and links must remain unambiguous.
+const field=data('field'), themes=['hunting','racing','gyms'].map(k=>field[k])
+const extendedPins=ids([...locations.keys(),...themes.flatMap(t=>t.extra.map(r=>r[0]))])
+const targets=ids([...allIds,...Array.from(extendedPins,id=>'map-'+id)])
+ids([fishing,robberies,...themes].flatMap(t=>Object.keys(t.points)))
+const checkLinks=({links=[]})=>{
+ for(const id of ids(links))assert(targets.has(id),'연결 누락 '+id)
+}
+for(const id of Object.keys(field.places))assert(extendedPins.has(id),id)
+for(const t of themes){
+ checkLinks(t)
+ for(const [id,kind,x,y,en,region,src] of t.extra){
+  assert(t.points[id]&&kind&&en&&region&&Number.isFinite(x)&&Number.isFinite(y)&&x>=70&&x<=742&&y>=102&&y<=884,id)
+  if(src)assert(/^screenshots\/[a-z0-9-]+\.(?:jpg|webp)$/.test(src),src)
+ }
+ for(const [key,g] of Object.entries(t.groups)){
+  assert(/^[a-z]+$/.test(key)&&g.label&&g.note&&Object.values(t.points).some(p=>p.group===key),key)
+  checkLinks(g)
+ }
+ for(const [id,p] of Object.entries(t.points)){
+  assert(extendedPins.has(id)&&t.groups[p.group]&&p.hint&&p.name&&p.note,id)
+  checkLinks(p)
+ }
+}
+const decks=Object.values(field.hunting.points).filter(p=>p.group==='bret'&&p.name.startsWith('타겟 덱'))
+assert.deepEqual(decks.map(p=>Number(p.name.match(/\d+/)[0])),Array.from({length:15},(_,i)=>i+1))
+assert.equal(Object.keys(field.racing.points).length,40)
+assert.equal(field.chapters.length,5)
+for(const chapter of field.chapters){
+ assert(chapter.length)
+ for(const c of chapter){
+  assert(c.kind&&c.when&&c.title&&c.note&&c.links.length)
+  checkLinks(c)
+ }
+}
+assert.deepEqual(field.packs.map(p=>p.id),['ultimate','vintage'])
+assert.equal(locations.get('garage-014')[8],'vintage')
+for(const p of field.packs){
+ assert(/^https:\/\/store\.playstation\.com\/ko-kr\/product\/[A-Z0-9_-]+$/.test(p.store)&&p.price>0)
+ for(const item of p.items){
+  assert(item.steps.length&&item.title&&item.when&&item.links.length)
+  if(item.chapter!==undefined)assert(Number.isInteger(item.chapter)&&field.chapters[item.chapter-1])
+  checkLinks(item)
+ }
+}
+console.log('사냥·레이싱·헬스장',themes.map(t=>Object.keys(t.points).length),'챕터별 안내',field.chapters.flat().length,'유료 팩 안내',field.packs.map(p=>p.items.length))

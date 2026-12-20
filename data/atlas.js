@@ -2784,7 +2784,7 @@ D.atlas = [
 ["random-event-014","event",449.3,679.6,"Gas Redneck","키 렌토","screenshots/gta6-random-event-014.webp","Random event",""],
 ["random-event-015","event",389.4,677.2,"Smuggler Boat Explosion","남부","screenshots/gta6-random-event-015.webp","Random event",""],
 ["vehicle-spawn-004","vehicle",573.8,492.4,"Vapid Stanier '55 (Vintage Vice City Pack)","바이스 비치","screenshots/gta6-vehicle-spawn-004.webp","Vehicle spawn",""],
-["garage-014","safehouse",573.4,485.1,"Shore Court Garage","바이스 비치","screenshots/gta6-garage-014.webp","Garage","ultimate"],
+["garage-014","safehouse",573.4,485.1,"Shore Court Garage","바이스 비치","screenshots/gta6-garage-014.webp","Garage","vintage"],
 ["card-vice-city-narcos-002","card",454.7,602.3,"Vice City Narcos card: Leroy Rook","바이스 시티","screenshots/card-vice-city-narcos-002.webp","Vice City Narcos card",""],
 ["weapon-spawn-010","weapon",455.8,600.8,"Sticky Bombs","바이스 시티","screenshots/weapon-spawn-010.webp","Weapon pickup",""],
 ["collectible-card-111","card",437.2,617.5,"Ed Comics Universe card: Vaccerine","햄릿","screenshots/collectible-card-111.webp","Ed Comics card",""],
