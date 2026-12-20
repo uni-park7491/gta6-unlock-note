@@ -2,6 +2,7 @@
 window.Account=(()=>{
  'use strict'
  const warnings={
+  GOOGLE_REAUTH:'본인 확인 시간이 지났어요. Google로 다시 인증해 주세요.',
   CURRENT:'현재 비밀번호를 확인해 주세요.', INVALID:'인증번호나 복구 코드를 확인해 주세요. 만료됐다면 다시 요청하세요.',
   EXPIRED:'인증 시간이 지났어요. 다시 본인 인증을 해 주세요.', MISSING:'인증한 이메일에 연결된 계정이 없어요.',
   BOUND:'이미 가입한 이메일이에요. 로그인 화면에서 아이디를 찾을 수 있어요.',
@@ -12,8 +13,13 @@ window.Account=(()=>{
   DELIVERY:'인증 메일을 보내지 못했어요. 잠시 후 다시 시도하거나 복구 코드를 사용해 주세요.',
   ORIGIN:'gta6kr.com에서 진행해 주세요.',LOGIN_REQUIRED:'다시 로그인해 주세요.'
  }
+ const googleMark='<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 18 18" aria-hidden="true" focusable="false">'+
+  '<path fill="#4285F4" d="M17.64 9.205c0-.638-.057-1.252-.164-1.841H9v3.481h4.844a4.14 4.14 0 0 1-1.796 2.716v2.258h2.909c1.702-1.567 2.683-3.875 2.683-6.614Z"/>'+
+  '<path fill="#34A853" d="M9 18c2.43 0 4.468-.806 5.957-2.181l-2.909-2.258c-.806.54-1.837.859-3.048.859-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18Z"/>'+
+  '<path fill="#FBBC05" d="M3.964 10.709A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.71V4.96H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.041l3.007-2.332Z"/>'+
+  '<path fill="#EA4335" d="M9 3.58c1.322 0 2.508.454 3.44 1.346l2.582-2.581C13.464.892 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.96l3.007 2.33C4.672 5.163 6.656 3.58 9 3.58Z"/></svg>'
  const unavailable='연결이 원활하지 않아요. 잠시 후 다시 시도해 주세요.'
- let sheet,attended='',pending=false
+ let sheet,attended='',pending=false,withdrawalPromptShown=false
  async function rpc(name,payload){
   const {base,key}=Board.connection(),owner=Membership.id(),access=await Membership.access()
   const isPublic=name==='member_hub'&&payload.id&&['profile','history'].includes(payload.action)
@@ -155,39 +161,88 @@ window.Account=(()=>{
    })
   form.querySelector('.ac-alt').onclick=()=>recover(byMail?'backup':'mail')
  }
+ const withdrawalNote='<p>계정, 보관함과 완료 기록, 등급·배지가 영구 삭제돼요. 작성한 글과 댓글은 탈퇴회원으로 남아요. 지울 내용은 먼저 직접 삭제해 주세요.</p>'
+ const withdrawalConfirm=()=>input('계속하려면 ‘회원탈퇴’를 입력하세요.','confirmWord','text','pattern="회원탈퇴" autocomplete="off"')
+ async function finishWithdrawal(uid){
+  Sync.forget(uid)
+  try{localStorage.removeItem('unlock-community-name-v1-'+uid)}catch{}
+  if(uid!==Membership.id())return
+  await Membership.end().catch(()=>{})
+  sheet.close()
+  goHome()
+  toast('회원 탈퇴가 완료됐어요.')
+ }
+ function googleWithdrawal(uid){
+  if(!Membership.freshGoogle()){
+   task('회원 탈퇴',withdrawalNote+'<p>본인 확인을 위해 같은 Google 계정으로 다시 로그인해 주세요. 로그인 후 탈퇴 여부를 최종 확인해요.</p>','Google로 본인 확인',async()=>{
+    if(uid!==Membership.id()||!Membership.googleOnly())throw Error(warnings.LOGIN_REQUIRED)
+    await Membership.google('withdraw')
+   })
+   return
+  }
+  task('회원 탈퇴',withdrawalNote+withdrawalConfirm(),'계정 영구 삭제',async data=>{
+   if(uid!==Membership.id()||!Membership.googleOnly())throw Error(warnings.LOGIN_REQUIRED)
+   if(!Membership.freshGoogle())return googleWithdrawal(uid)
+   if(data.confirmWord!=='회원탈퇴')throw Error('회원탈퇴를 공백 없이 입력해 주세요.')
+   await send({action:'withdrawGoogle',confirm:data.confirmWord},true)
+   await finishWithdrawal(uid)
+  })
+ }
+ function googleConnection(uid){
+  const linked=Membership.googleLinked()
+  const title=linked?'Google 계정 연결 해제':'Google 계정 연결'
+  const text=linked?'연결을 해제하면 이 계정에 아이디와 비밀번호로 로그인해야 해요. 보관함과 활동 기록은 그대로 유지돼요.':
+   '앞으로 아이디와 Google 중 편한 방법으로 로그인할 수 있어요. 지금 사용 중인 계정에 연결할 Google 계정을 선택해 주세요.'
+  task(title,'<p>'+text+'</p>',linked?'연결 해제':'Google 계정 선택',async(_,host)=>{
+   if(uid!==Membership.id()||Membership.googleOnly())throw Error(warnings.LOGIN_REQUIRED)
+   if(!linked)return Membership.google('link')
+   await Membership.unlinkGoogle()
+   if(host.isConnected&&sheet.open&&uid===Membership.id()){
+    security()
+    toast('Google 계정 연결을 해제했어요.')
+   }
+  })
+ }
  async function security(){
   const uid=Membership.id()
   if(!uid)return
+  if(Membership.googleOnly()){
+   if(Membership.freshGoogle()&&!withdrawalPromptShown){
+    withdrawalPromptShown=true
+    return googleWithdrawal(uid)
+   }
+   panel('계정 관리','<div class="ac-provider">'+googleMark+'Google로 로그인 중</div>'+
+    '<p>Google 계정에서 비밀번호와 복구 방법을 관리할 수 있어요. 다른 기기에서도 같은 Google 계정으로 로그인해 주세요.</p>'+
+    '<p>회원 탈퇴는 GTA6 KOREA에만 적용돼요. Google 계정은 그대로 유지돼요.</p>'+
+    option('withdraw','회원 탈퇴','UserRound'))
+   sheet.querySelector('[data-choice=withdraw]').onclick=()=>googleWithdrawal(uid)
+   return
+  }
   panel('계정 관리','<p>내 아이디 <strong>'+e(Membership.login())+'</strong></p><p id="verifiedMail">이메일 등록 상태 확인 중…</p>'+
+   '<button type="button" class="ac-choice" data-choice="google">'+googleMark+'<span>'+(Membership.googleLinked()?'Google 계정 연결 해제':'Google 계정 연결')+'</span>'+I('ChevronRight',16)+'</button>'+
    option('link','복구 이메일 등록·변경','Messages')+option('password','비밀번호 변경','KeyRound')+option('rotate','복구 코드 재발급','KeyRound')+option('withdraw','회원 탈퇴','UserRound'))
   const status=sheet.querySelector('#verifiedMail')
   for(const el of sheet.querySelectorAll('[data-choice]'))el.onclick=()=>{
    const action=el.dataset.choice
+   if(action==='google')return googleConnection(uid)
    const forms={
     link:['복구 이메일 등록·변경',mailFields('link')+'<p>새로 인증한 주소로만 복구할 수 있어요.</p>','이메일 저장'],
     password:['비밀번호 변경',fresh()+'<p>변경 후 새 비밀번호로 다시 로그인해 주세요.</p>','변경하고 로그아웃'],
     rotate:['복구 코드 재발급','<p>재발급하면 이전 코드를 사용할 수 없어요.</p>','새 코드 발급'],
-    withdraw:['회원 탈퇴','<p>계정, 보관함과 완료 기록, 등급·배지가 영구 삭제돼요. 작성한 글과 댓글은 탈퇴회원으로 남아요. 지울 내용은 먼저 직접 삭제해 주세요.</p>'+input('계속하려면 ‘회원탈퇴’를 입력하세요.','confirmWord','text','pattern="회원탈퇴" autocomplete="off"'),'계정 영구 삭제']
+    withdraw:['회원 탈퇴',withdrawalNote+withdrawalConfirm(),'계정 영구 삭제']
    }
    const [title,extra,caption]=forms[action]
    task(title,current()+extra,caption,async(d,host)=>{
     if(uid!==Membership.id())throw Error(warnings.LOGIN_REQUIRED)
     const data=await send({action,current:d.current,mail:d.mail,pin:d.pin,password:d.password,confirm:d.confirmWord},true)
     if(action==='link'){if(host.isConnected){sheet.close();toast('복구 이메일을 저장했어요.')}return}
-    if(action==='withdraw')Sync.forget(uid)
-    if(action==='withdraw'||action==='password'){
-     if(uid===Membership.id())await Membership.end().catch(()=>{})
-     if(action==='withdraw'){
-      sheet.close()
-      try{localStorage.removeItem('unlock-community-name-v1-'+uid)}catch{}
-      goHome();toast('회원 탈퇴가 완료됐어요.');return
-     }
-    }
+    if(action==='withdraw')return finishWithdrawal(uid)
+    if(action==='password'&&uid===Membership.id())await Membership.end().catch(()=>{})
     showBackup(data.backup,action==='rotate'?'새 코드를 발급했어요':'새 비밀번호로 로그인해 주세요')
    })
   }
   try{const r=await send({action:'status'},true);status.textContent=r.verified?'복구 이메일 인증 완료':'분실에 대비해 복구 이메일을 등록해 주세요.'}
   catch(err){status.textContent=err.message}
  }
- return {rpc,send,init,changed,security,recover,signupFields,showBackup}
+ return {rpc,send,init,changed,security,recover,signupFields,showBackup,googleMark}
 })()

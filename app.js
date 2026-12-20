@@ -218,6 +218,68 @@ const atlas=[...D.atlas,...D.fishing.extra].map(([id,key,x,y,en,region,src,type,
 })
 const point=Object.fromEntries(atlas.map(i=>[i.mid,i])),byMid={}
 const guide=D.guides,story=D.story,all=[...guide,...story,...atlas],index=new Map(all.map(i=>[i.id,i]))
+// 'screenshots'에도 차량 도감 렌더와 아이템 메뉴가 섞여 있어 지점과 현장 사진을 함께 대조한다.
+// 새 사진은 실제 플레이 장면을 확인한 뒤 해당 파일 번호만 추가한다.
+function prepareFieldPhotos(){
+ const checked=new Map()
+ const files={
+  'gta6-random-event':'62 75 137 815',
+  'gta6-standout-vehicle':'1 3 7 11 14-15 17-18 26-31 33 35-36 38 42 46-47 49 56 61 66 68 70-71 73 75 78 81 84-85 88 104 106-108 111 115 121-122 128-130 139-141 144-146 294 296-298 302-310',
+  'gta6-gang-operation':'25 41',
+  'gta6-easter-egg':'171',
+  'gta6-unique-weapon':'7 18-19 21 43 91 96',
+  'gta6-fence':'7 14',
+  'weapon-spawn':'2',
+  'gta6-hidden-package':'17 90',
+  'gta6-weapon-spawn':'20 28 77',
+  'parachuting':'2',
+  'safehouse':'3',
+  'gta6-playlist':'3 7',
+  'random-event':'27',
+  'gta6-meditation':'10',
+  'gta6-kitty-litter-lab':'1',
+  'gta6-waink-curiosity':'4',
+  'gta6-cocaine-flamingo':'1',
+  'card-vice-city-flamingos':'8',
+  'gta6-basketball':'70',
+  'book-swap':'7',
+  'landmark':'22',
+  'standout-vehicle':'32 34 37 39-41 44-45 48 51-53 55 62 82-83 94-96',
+  'gta6-scoop-container':'2-4 6-9 11-15 17-25 27 29-47 49-55 57-64 67-68 70 72-74 78-92 94-101 103-113 115-125 127-157 159-176 178-196 198-217 221 225 227 235 245-246 252-253 259 262 268 274 278 282 290 292-294 297 299 306 308-311 313-328 330-379',
+  'garage':'1',
+  'gta6-treasure':'10-50',
+  'gta6-underwater':'4',
+  'message-bottle':'1-6',
+  'gta6-vehicle-spawn':'127 143 168',
+ }
+ for(const [prefix,ranges] of Object.entries(files)){
+  const ext=['safehouse','landmark','garage'].includes(prefix)?'jpg':'webp'
+  for(const range of ranges.split(' ')){
+   const [first,last=first]=range.split('-').map(Number)
+   for(let n=first;n<=last;n++){
+    const file=prefix+'-'+String(n).padStart(3,'0')
+    checked.set(file.replace(/^gta6-/,''),webBase+'screenshots/'+file+'.'+ext)
+   }
+  }
+ }
+ checked.set('story-get-shirleys-rum',checked.get('random-event-075'))
+ checked.set('story-ufo-abduction',checked.get('random-event-815'))
+ const wyman=['suite-03',4,6,'suite-01',17,19,9,11,15,13,21,24,27,29,31]
+ wyman.forEach((n,i)=>{
+  const file=typeof n==='string'?'gta-guide-wyman-'+n:'gta-6-guide-wyman-'+n
+  checked.set('wyman-car-'+String(i+1).padStart(3,'0'),'https://static.actugaming.net/media/2026/11/'+file+'.jpg')
+ })
+ checked.set('scoop-container-005',checked.get('wyman-car-013'))
+ for(const g of [...guide,...story]){
+  const photos=g.pics||[]
+  for(const p of photos)if(p[0]==='현장'&&p[1]!==checked.get(g.mapId||g.id))p[1]=''
+  if((g.cat==='이동수단'&&photos.length===1&&photos[0][0]==='차량')||(g.cat==='컨테이너'&&!photos.length)){
+   g.pics=[...photos,['현장','']]
+  }
+ }
+}
+prepareFieldPhotos()
+const hasPhotos=g=>g.pics?.some(([,url])=>!!url)
 // 게임 내 수치와 의뢰 연결은 항목 ID로 대조한다.
 const specOf=g=>D.vehicles?.models[D.vehicles.index[g.id]]
 D.icons.Gauge='<path d="M3 18a10 10 0 1 1 18 0M12 14l4-5M5.8 13H7m5-6V5.5M17 13h1.2"/><circle cx="12" cy="15" r="1.6"/>'
@@ -342,7 +404,7 @@ function mediaLinks(g){
   const label=Math.floor(time/60)+':'+String(time%60).padStart(2,'0')
   links.push(link('현장 영상 '+label,'https://www.youtube.com/watch?v='+code+'&t='+time+'s'))
  }
- if(g.hasMap&&(!g.pics?.length||!isStory(g)&&!g.atlas&&routePoints.length===1))links.push(btn('seek:0',I('MapPin',15)+'위치 확대'))
+ if(g.hasMap&&(!hasPhotos(g)||!isStory(g)&&!g.atlas&&routePoints.length===1))links.push(btn('seek:0',I('MapPin',15)+'위치 확대'))
  return links.length?'<div class="media-tools">'+links.join('')+'</div>':''
 }
 
@@ -491,7 +553,7 @@ function filtered(who=selectedPerson(),tags=S.tags,group=S.group){
   if(S.area&&(!g.hasMap||!bounds.contains([-g.y,g.x])))return false
   if(q==='검'&&!/단검|나이프|근접|마체테|knife|blade|machete/i.test(g.search))return false
   if(q&&q!=='검'&&!g.search.includes(qn)&&!words.every(w=>g.search.includes(w)))return false
-  if(tags.some(t=>S.cat==='의상'&&outfitTags.includes(t)?!g.tags.includes(t):hairTypes.includes(t)&&S.cat==='헤어·잡지'?!g.tags.some(u=>norm(u).includes(norm(t))):t==='검'?!/단검|나이프|마체테|knife|blade/i.test(g.search):t==='보상 사진'?!rewardPhotos(g).length:t==='사진 있음'?!g.pics?.length:t==='위치 있음'?!g.hasMap:t==='시한 주의'?!isLimited(g):t==='보상 미확인'?!g.unknown:t==='조건 공략'?!isAction(g):t==='보상 기재'?g.unknown:!g.search.includes(norm(t))))return false
+  if(tags.some(t=>S.cat==='의상'&&outfitTags.includes(t)?!g.tags.includes(t):hairTypes.includes(t)&&S.cat==='헤어·잡지'?!g.tags.some(u=>norm(u).includes(norm(t))):t==='검'?!/단검|나이프|마체테|knife|blade/i.test(g.search):t==='보상 사진'?!rewardPhotos(g).length:t==='사진 있음'?!hasPhotos(g):t==='위치 있음'?!g.hasMap:t==='시한 주의'?!isLimited(g):t==='보상 미확인'?!g.unknown:t==='조건 공략'?!isAction(g):t==='보상 기재'?g.unknown:!g.search.includes(norm(t))))return false
   return true
  })
  const near=g=>g.hasMap?Math.hypot(g.y+c.lat,g.x-c.lng):1e9
@@ -531,7 +593,7 @@ function fallback(){this.hidden=true;this.parentNode.classList.add('broken')}
 function picFor(g){
  if(guideCat(g)==='의상'&&rewardPhotos(g)[0]?.url)return rewardPhotos(g)[0].url
  if(['car-girlypop-16','car-ultra-luxe-1'].includes(g.id))return rewardPhotos(g).find(p=>p.url.includes('data.mappulse.gg'))?.url||g.pics[0][1]
- if(!g.pics?.length)return rewardPhotos(g).find(p=>!p.external)?.url||''
+ if(!hasPhotos(g))return rewardPhotos(g).find(p=>!p.external)?.url||''
  return g.pics[0][1]
 }
 function record(g){
@@ -673,7 +735,7 @@ function tools(){
  $('mapTools').innerHTML='<label class="glass">'+I('MapPin',16)+sel('jump',[['','지역 이동'],['world','리오나이다 전역'],...mapPositions.map((l,i)=>[i,l.ko])],'','지역 이동')+'</label>'+(current?btn('frame',I('Scan',16)+'경로 전체','glass'):btn('area',I(S.area?'Check':'Scan',16)+'이 지역만 보기','glass '+(S.area?'active':'')))
  $('compass').innerHTML='N<svg width="34" height="36" viewBox="0 0 34 36"><circle cx="17" cy="18" r="16" fill="#121928bb" stroke="#ffffff77"/><path d="M17 4l-7 19 7-4z" fill="#ff709d"/><path d="M17 4l7 19-7-4z" fill="white"/><path d="M17 22l-4 2 4 7 4-7z" fill="#c0c6d3"/></svg>'
  $('controls').innerHTML=btn('day',I(state.day?'Moon':'Sun',20),'glass',state.day?'야간 지도':'주간 지도')+btn('frame',I('LocateFixed',20),'glass','선택한 지점 전체 보기')+'<div class="glass stack">'+btn('plus',I('Plus',20),'','지도 확대')+btn('minus',I('Minus',20),'','지도 축소')+'</div>'
- $('attribution').innerHTML=btn('info',I('Info',12)+'이용 안내')
+ $('attribution').innerHTML=btn('info',I('Info',12)+'이용 안내')+'<a class="privacy-link" href="./privacy.html">개인정보처리방침</a>'
  $('legend').hidden=!!current||page==='story'||page==='saved'||Collections.active()
  if(Activities.active()){
   const t=Activities.where()
@@ -789,17 +851,23 @@ function rewardBlock(g){
  return (separate?'<a target="_blank" rel="noopener noreferrer" class="show-reward" href="'+e(images[0].url)+'" aria-label="'+e(label)+' 사진 새 창에서 열기">'+content+'</a>':btn('reward',content,'show-reward',label+' 사진 보기','aria-haspopup="dialog"'))+(g.id==='car-girlypop-16'?'<span class="bonus">차고 이용권도 함께 얻습니다.</span>':'')
 }
 const smallPhoto=(url,isList=false)=>D.sizes?.[url]?.[isList?0:1]||photo(url)
+const fieldPending='<div class="picture field-pending" role="img" aria-label="현장 사진 준비중">준비중</div>'
 function gallery(g){
  if(!g.pics?.length)return ''
  const [name,u]=g.pics[pagePhoto]
- const photo='<button class="picture" data-act="light" aria-label="'+e(name)+' 사진 확대"><img alt="'+e(name)+'" src="'+e(smallPhoto(u))+'" onload="this.style.maxWidth=this.naturalWidth+\'px\'" onerror="recoverPhoto(this)"><span class="big">'+I('Expand',17)+'</span><span class="cap">'+e(name)+'</span></button>'
+ const photo=name==='현장'&&!u?fieldPending:'<button class="picture" data-act="light" aria-label="'+e(name)+' 사진 확대"><img alt="'+e(name)+'" src="'+e(smallPhoto(u))+'" onload="this.style.maxWidth=this.naturalWidth+\'px\'" onerror="recoverPhoto(this)"><span class="big">'+I('Expand',17)+'</span><span class="cap">'+e(name)+'</span></button>'
  return photo+(g.pics.length>1?'<div class="strip">'+g.pics.map((p,i)=>btn('pic:'+i,e(p[0]),i===pagePhoto?'on':'','','aria-pressed="'+(i===pagePhoto)+'"')).join('')+'</div>':'')
 }
 function recoverPhoto(image){
- const url=current?.pics?.[pagePhoto]?.[1]
+ if(!image.isConnected)return
+ const [label,url]=current?.pics?.[pagePhoto]||[]
  if(url&&!image.dataset.retried&&D.sizes?.[url]){
   image.dataset.retried='1'
   image.src=url
+  return
+ }
+ if(label==='현장'){
+  image.closest('.picture').outerHTML=fieldPending
   return
  }
  image.hidden=true
@@ -844,6 +912,10 @@ function paintLight(){
  $('pixels').textContent=''
  zoomed=false
  stage.classList.remove('zoom','canzoom')
+ if($('shot-dots'))$('shot-dots').innerHTML=shots.map((_,i)=>'<i class="'+(i===shotNo?'lit':'')+'"></i>').join('')
+ if(mode==='gallery'&&shotNo!==pagePhoto){pagePhoto=shotNo;$('gallery').innerHTML=gallery(current)}
+ const field=mode==='gallery'&&label==='현장'
+ if(field&&!url){stage.innerHTML=fieldPending;return}
  stage.innerHTML='<span role="status">사진 불러오는 중…</span>'
  const img=new Image()
  img.alt=label
@@ -866,13 +938,11 @@ function paintLight(){
   if(!img.dataset.retried&&D.sizes?.[url]){
    img.dataset.retried='1';img.src=smallPhoto(url);return
   }
-  stage.innerHTML='<p>사진을 불러오지 못했습니다.<br>'+link('사진 새 창에서 열기',url)+'</p>'
+  stage.innerHTML=field?fieldPending:'<p>사진을 불러오지 못했습니다.<br>'+link('사진 새 창에서 열기',url)+'</p>'
  }
  img.hidden=true
  stage.append(img)
  img.src=photo(url)
- if($('shot-dots'))$('shot-dots').innerHTML=shots.map((_,i)=>'<i class="'+(i===shotNo?'lit':'')+'"></i>').join('')
- if(mode==='gallery'&&shotNo!==pagePhoto){pagePhoto=shotNo;$('gallery').innerHTML=gallery(current)}
 }
 $('light').addEventListener('touchstart',ev=>{
  touch=!zoomed&&ev.touches.length===1?[ev.touches[0].clientX,ev.touches[0].clientY]:null
@@ -928,7 +998,7 @@ function showStory(){
  dialog('<h2>제이슨과 루시아의 이야기</h2><p>바이스 시티가 있는 리오나이다 주. 출소한 루시아 카미노와 제이슨 듀발은 둘만의 생활을 꾸리려 하지만, 작은 일 하나가 어긋나면서 주 전역의 범죄에 얽힌다.</p><div class="callout">게임 내 분홍색 바탕의 표식은 주요 임무다. 모래시계가 뜨는 선택 의뢰는 미루지 않는 편이 좋다.</div>'+chapters.slice(1).map((s,i)=>'<details '+(String(i+1)===S.chapter?'open':'')+'><summary>'+(i+1)+'챕터 · '+s+'</summary><p>'+overview[i]+'</p><p>'+milestones[i]+'</p>'+btn('chapterlinks:'+(i+1),'이 챕터의 해금 공략 '+I('ArrowRight',14),'chip on')+'</details>').join('')+endings())
 }
 function info(){
- dialog('<h2>이용 안내</h2><p>GTA6 KOREA는 대한민국 GTA6 비공식 팬 커뮤니티입니다. Rockstar Games와 제휴 관계가 없습니다.</p><div class="popup-nav">'+btn('progress',I('Gamepad2')+'내 진행')+btn('storyGuide',I('BookOpen')+'스토리 안내')+btn('catalog',I('Backpack')+'게임 장비 도감')+btn('backup',I('Download')+'저장·백업')+'</div>'+
+ dialog('<h2>이용 안내</h2><p>GTA6 KOREA는 대한민국 GTA6 비공식 팬 커뮤니티입니다. Rockstar Games와 제휴 관계가 없습니다. <a href="./privacy.html">개인정보처리방침</a></p><div class="popup-nav">'+btn('progress',I('Gamepad2')+'내 진행')+btn('storyGuide',I('BookOpen')+'스토리 안내')+btn('catalog',I('Backpack')+'게임 장비 도감')+btn('backup',I('Download')+'저장·백업')+'</div>'+
  '<h3>특별한 보상 찾기</h3><p>해금노트에서 ‘해금 위주’를 켜면 특정 행동이 필요한 공략을 먼저 볼 수 있습니다. 필터에서 ‘보상 사진’을 고르고 ‘얻는 것’ 아래 이름을 누르면 사진이 열립니다. 여러 장이면 좌우로 넘겨 보세요. 사진 아래 숫자는 실제 가로와 세로 픽셀 수입니다. ‘원본 크기’를 누른 뒤 사진 안에서 이동할 수 있습니다.</p>'+
  (D.public?'<h3>지도 보기</h3><p>상세 지도는 Open GTA 6 Map에서 불러오는 비공식 지도예요. 연결이 어려우면 기존 약도로 전환합니다. 표시 숨기기를 누르면 핀과 지명이 사라져요. 표시 복원을 누르거나 공략을 열면 다시 보입니다.</p>':'')+
  '<h3>한국 커뮤니티</h3><p>공략과 게시판은 로그인 없이 볼 수 있어요. 제보, 게시글, 댓글, 답글은 커뮤니티에서 로그인한 뒤 작성하세요. 새 글은 작성한 계정으로, 로그인 기능 도입 전의 글은 작성한 브라우저에서 삭제할 수 있어요. 아이디는 비공개이며 닉네임과 등급, 대표 배지, 작성한 글은 공개됩니다. 마이페이지에서 계정과 활동 기록을 관리하세요. 공개 글에 개인 연락처를 적지 마세요.</p>'+
@@ -1084,9 +1154,9 @@ function homeCategories(){
   'category-card',n,'style="--c:'+sty[n][1]+'"')).join('')
 }
 function updateBack(){
- const expandedHub=isMobile()&&hubRoot()&&!document.body.classList.contains('compact')
- const desktopHome=!isMobile()&&page==='guide'&&!current&&S.cat==='전체'&&!S.q&&!S.status&&!S.area&&!S.focus&&!S.tags.length
- $('historyBack').hidden=desktopHome|| (expandedHub?page==='community':(!isMobile()&&!depth)||!!current&&!inMap()||isHome())
+ // Desktop navigation uses browser history. Standalone phone windows need a visible back control.
+ const expandedHub=hubRoot()&&!document.body.classList.contains('compact')
+ $('historyBack').hidden=!isMobile()||(expandedHub?page==='community':!!current&&!inMap()||isHome())
 }
 function updateLayout(){
  document.body.classList.toggle('hub',!!hubRoot())
@@ -1101,7 +1171,7 @@ function updateLayout(){
  $('categoryTitle').innerHTML=home?'<h2>카테고리</h2>'+btn('preview:hair',I('ShoppingBag',16)+'매장 미리보기'+I('ChevronRight',14),'look-home'):''
  $('quickShelf').innerHTML=home?'<h2>내 기록</h2><div>'+
   btn('nav:saved',I('Bookmark',18)+'보관함 <b>'+f(state.book.size)+'</b>')+
-  btn('done',I('CircleCheck',18)+'완료 <b>'+f(state.done.size)+'</b>')+'</div>':''
+  btn('done',I('CircleCheck',18)+'완료 <b>'+f(state.done.size)+'</b>')+'</div><a class="privacy-link" href="./privacy.html">개인정보처리방침</a>':''
  $('mobile').hidden=home||!!hubRoot()
  $('mobile').setAttribute('aria-label',inMap()?(current?'공략 보기':'목록 보기'):'지도 보기')
  if(isMobile())$('mobile').innerHTML=I(inMap()?'List':'Map',17)+(inMap()?(current?'공략 보기':'목록 보기'):'지도')

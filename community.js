@@ -116,6 +116,10 @@ const Board=(()=>{
   const purpose=S.profile?'마이페이지를 보려면':S.posting?(S.channel==='버그'?'버그를 제보하려면':'글이나 제보를 남기려면'):S.thread?(replyTo?'답글을 남기려면':'댓글을 남기려면'):'커뮤니티에 글을 쓰려면'
   return '<form id="memberForm" method="post" class="b-box b-form b-member" data-mode="'+(signup?'signup':'login')+'">'+
    '<div class="b-member-lead"><span>'+I('Messages',19)+'</span><div><h2>'+(signup?'회원가입':'로그인')+'</h2><p>'+(signup?'가입 후 공개 닉네임을 설정할 수 있어요.':purpose+' 로그인해 주세요. 공략과 게시판은 로그인 없이 볼 수 있어요.')+'</p></div></div>'+
+   '<div class="ac-social">'+button('google',Account.googleMark+'Google로 계속하기','ac-google','','aria-describedby="googleHint"')+
+   '<p id="googleHint">기존 회원은 아이디로 먼저 로그인한 뒤 <b>마이페이지 → 계정 관리</b>에서 Google 계정을 연결해 주세요. Google로 먼저 가입하면 별도 계정이 생길 수 있어요. <a href="./privacy.html">개인정보처리방침</a></p>'+
+   '<p class="ac-google-error" aria-live="polite" hidden></p></div>'+
+   '<div class="ac-or">또는 아이디로 '+(signup?'가입':'로그인')+'</div>'+
    '<label class="b-field">아이디<input name="login" required autocomplete="username" autocapitalize="none" spellcheck="false" autocorrect="off" maxlength="24" placeholder="'+(signup?'영문으로 시작하는 4~24자':'아이디 입력')+'"></label>'+
    (signup?'<p class="b-member-note">영문, 숫자, 밑줄(_)을 쓸 수 있어요. 글에는 별도의 닉네임을 표시해요.</p>':'')+
    '<label class="b-field">비밀번호<input name="password" type="password" required maxlength="64" autocomplete="'+(signup?'new-password':'current-password')+'" placeholder="'+(signup?'10~64자':'비밀번호 입력')+'"></label>'+
@@ -343,6 +347,16 @@ const Board=(()=>{
   const [cmd,val,num]=b.dataset.board.split(':')
   if(cmd==='me')return nav({profile:'me'})
   if(cmd==='member')return nav({profile:val===identity?.id?'me':val})
+  if(cmd==='google'){
+   if(accountBusy)return
+   const msg=b.closest('.ac-social').querySelector('.ac-google-error')
+   accountBusy=true;b.disabled=true;msg.hidden=true
+   b.setAttribute('aria-busy','true')
+   try{await Membership.google('login')}
+   catch(error){msg.textContent=error.message||'Google 로그인을 시작하지 못했어요. 다시 시도해 주세요.';msg.hidden=false}
+   finally{accountBusy=false;b.disabled=false;b.removeAttribute('aria-busy')}
+   return
+  }
   if(cmd==='recovery')return Account.recover()
   if(cmd==='security')return Account.security()
   if(cmd==='accept'){
