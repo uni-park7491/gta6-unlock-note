@@ -207,7 +207,7 @@ const cats=Object.keys(sty).slice(0,8),short=['전체','능력치','이동수단
 const mapCat=k=>({vehicle:'이동수단',weapon:'아이템',clothing:'의상',scoop:'컨테이너',loot:'컨테이너',safe:'컨테이너',magazine:'헤어·잡지',event:'능력치',easteregg:'능력치',shop:'장소',food:'장소',transport:'장소',building:'장소',safehouse:'장소',civic:'장소',store:'장소',bank:'장소',fence:'장소'})[k]||'수집·기타'
 const pinType=k=>({vehicle:'CarFront',easteregg:'Puzzle',event:'Sparkles',scoop:'Box',weapon:'Backpack',magazine:'BookOpen',loot:'PackageOpen',safe:'LockKeyhole',store:'ShoppingBag',transport:'Navigation',food:'Utensils',safehouse:'House',meditation:'Heart',underwater:'Anchor',card:'Ticket',treasure:'Gem',clothing:'Shirt'})[k]||sty[mapCat(k)][0]
 const asString=o=>[o.title,o.en,o.localName,o.region,o.place,o.who,o.cat,o.wear,o.areas?.join(' '),o.routeLabels?.join(' '),o.reward,o.note,o.tags?.join(' '),o.steps?.join(' '),o.type,o.giver,o.kind,o.mission,o.id,o.chapter?o.chapter+'챕터 '+o.chapter+'장 챕터'+o.chapter:''].join(' ')
-const aliases={'악세사리':'액세서리','헤드셋':'헤드폰','헤드세트':'헤드폰','이어버드':'이어폰','썬글라스':'선글라스','트랙스':'스랙스','레오니다':'리오나이다','레오니더':'리오나이다','루목스':'루먹스','럼목스':'루먹스','모세스':'모제스','모지스':'모제스','겔호른':'겔혼','바이스시티':'vicecity','vicecity':'vicecity','스탈릿':'스타렛','스탈렛':'스타렛','차량':'자동차','바이크':'오토바이','이륜차':'오토바이','피스톨':'권총','머리스타일':'헤어','헤어스타일':'헤어','스태미나':'기력','스테미나':'기력','소총':'라이플','무기들':'무기','체력증가':'체력','오브젝트':'아이템','스쿱':'scoop','이동수단':'자동차','특수차':'자동차','탈것':'자동차','문신':'타투','캘':'칼','커피타임':'커피브레이크','히든':'숨겨진','유에프오':'ufo','바이스비치':'vicebeach','헤어컷':'헤어','권총류':'권총','퍼즐':'퍼즐'}
+const aliases={'코멧':'코메트','카니스':'캐니스','악세사리':'액세서리','헤드셋':'헤드폰','헤드세트':'헤드폰','이어버드':'이어폰','썬글라스':'선글라스','트랙스':'스랙스','레오니다':'리오나이다','레오니더':'리오나이다','루목스':'루먹스','럼목스':'루먹스','모세스':'모제스','모지스':'모제스','겔호른':'겔혼','바이스시티':'vicecity','vicecity':'vicecity','스탈릿':'스타렛','스탈렛':'스타렛','차량':'자동차','바이크':'오토바이','이륜차':'오토바이','피스톨':'권총','머리스타일':'헤어','헤어스타일':'헤어','스태미나':'기력','스테미나':'기력','소총':'라이플','무기들':'무기','체력증가':'체력','오브젝트':'아이템','스쿱':'scoop','이동수단':'자동차','특수차':'자동차','탈것':'자동차','문신':'타투','캘':'칼','커피타임':'커피브레이크','히든':'숨겨진','유에프오':'ufo','바이스비치':'vicebeach','헤어컷':'헤어','권총류':'권총','퍼즐':'퍼즐'}
 const norm=v=>String(v).toLowerCase().normalize('NFC').replace(/[^가-힣ㄱ-ㅎa-z0-9]/g,'').replace(new RegExp(Object.keys(aliases).join('|'),'g'),s=>aliases[s])
 const moreNames={'loot':'상자 노랑 보관함','card':'수집품','scoop':'스쿱 상자','weapon':'아이템 장비','easteregg':'이스터에그 비밀 숨겨진','flamingo':'플라밍고','vehicle':'자동차 차량','basejump':'점프','package':'숨겨진 보물','magazine':'헤어스타일 문신','treasure':'켄턴 보물','safe':'보관함 암호'}
 const areaNames=Object.fromEntries(D.districts.map(i=>[i.ko,i.name]))
@@ -282,14 +282,22 @@ prepareFieldPhotos()
 const hasPhotos=g=>g.pics?.some(([,url])=>!!url)
 // 게임 내 수치와 의뢰 연결은 항목 ID로 대조한다.
 const specOf=g=>D.vehicles?.models[D.vehicles.index[g.id]]
+// 같은 차종을 가리키는 지도·도감·순위에서는 같은 전시 기록을 보여 준다.
+const companyMission=index.get('story-company-cars')
+const companyByModel=new Map((companyMission?.showroom||[]).map(car=>[specOf(index.get(car.guide)),car]))
+function companySearch(model){
+ const car=companyByModel.get(model)
+ return car?[companyMission.title,companyMission.en,'4챕터 전시차',car.model].join(' '):''
+}
 D.icons.Gauge='<path d="M3 18a10 10 0 1 1 18 0M12 14l4-5M5.8 13H7m5-6V5.5M17 13h1.2"/><circle cx="12" cy="15" r="1.6"/>'
 function gauge(g,full=false){
  if(g.cat!=='이동수단'&&!specOf(g))return ''
  return btn('specs:'+g.id,I('Gauge',full?20:18)+(full?'차량 정보':''),'gauge',name(g)+' 기본 정보와 성능 튜닝','aria-haspopup="dialog"')
 }
-const metrics=[['speed','최고 속도'],['accel','가속력'],['road','도로 핸들링'],['offroad','비포장 핸들링'],['strength','강도'],['roadRating','도로 점수'],['offroadRating','비포장 점수']]
+const metrics=[['speed','속도'],['accel','가속도'],['road','아스팔트 핸들링'],['offroad','오프로드 핸들링'],['strength','내구성'],['offroadRating','오프로드 레이팅'],['roadRating','아스팔트 레이팅']]
+const ratingHelp='속도부터 내구성까지는 10점 만점이에요. 레이팅은 게임 화면의 산(오프로드), 도로(아스팔트) 순서예요.'
 const dollars=value=>Number.isFinite(value)?'$'+f(value):'가격 미확인'
-function compareValues(original,pick,one){
+function compareValues(original,pick,one,company=false){
  const stat=(v,points)=>Number.isFinite(v)?(points?f(v):v.toFixed(1)):'—'
  const rows=metrics.map(([key,title])=>{
   const points=key.endsWith('Rating'),base=original[key]
@@ -301,20 +309,45 @@ function compareValues(original,pick,one){
   return `<tr class="${points?'rating':''}"><th scope="row">${title}</th><td>${stat(base,points)}</td>${pick?`<td>${stat(value,points)}</td><td class="${known&&diff>0?'gain':known&&diff<0?'loss':''}">${delta}</td>`:''}</tr>`+
     (points?'':`<tr class="metric-line" aria-hidden="true"><td colspan="${pick?4:2}"><div><i style="width:${bar(base)}%"></i>${known?`<b style="width:${bar(value)}%"></b>`:''}</div></td></tr>`)
  }).join('')
- return `<table class="values" aria-label="${pick?'차량 성능 비교':'차량 기본 성능'}"><thead><tr><th>성능</th><th>기본</th>${pick?`<th>${pick.estimated?'예상':'적용 후'}</th><th>변화</th>`:''}</tr></thead><tbody>${rows}</tbody></table>`
+ const headings=company?'<th>일반형</th><th>전시차</th><th>차이</th>':'<th>기본</th>'+(pick?`<th>${pick.estimated?'예상':'적용 후'}</th><th>변화</th>`:'')
+ return `<table class="values" aria-label="${pick?'차량 성능 비교':'차량 기본 성능'}"><thead><tr><th>성능</th>${headings}</tr></thead><tbody>${rows}</tbody></table>`
 }
-function showSpecs(g,summary='',model=specOf(g)){
+function showSpecs(g,summary='',model=specOf(g),initial='stock'){
+ const car=companyByModel.get(model)
+ const views=car?`<div class="spec-tabs spec-origin" role="group" aria-label="차량 구분">
+  <button data-spec-view="stock">일반형</button>
+  <button data-spec-view="company">4챕터 법인 차량</button>
+ </div>`:''
+ dialog(`<section class="garage" aria-label="이동수단 정보">
+  <div class="spec-label">${I('Gauge',18)}차량 정보</div>
+  <h2>${e(car?model.make+' '+car.model:model?.model||name(g))}</h2><div class="en">${e(model?.en||g.en)}</div>
+  ${views}<div id="spec-body"></div></section>`)
+ const body=$('spec-body'),buttons=$('modal').querySelectorAll('[data-spec-view]')
+ function choose(view){
+  buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.specView===view)))
+  if(!car||view!=='company')return showStock(body,g,model,summary)
+  const different=metrics.filter(([key])=>car.stats[key]!==model.stock[key]).map(([,label])=>label)
+  const note=!different.length?'일반형과 7개 수치가 모두 같아요.':different.length===1?different[0]+'만 일반형과 달라요.':`일반형과 ${different.length}개 수치가 달라요.`
+  body.innerHTML=`<p class="showroom-note"><strong>전시장 기준</strong> ${note}</p>
+   ${compareValues(model.stock,car.stats,false,true)}
+   <p class="spec-help">차이는 전시차에서 일반형을 뺀 값이에요. ${ratingHelp}</p>
+   <p>임무에서 선택한 차량은 무료로 등록돼요. 수령 후에도 전시 수치가 유지되는지는 확인되지 않았어요.</p>
+   ${current===companyMission?'':btn('guideItem:'+companyMission.id,'법인 차량 5대 비교 '+I('ChevronRight',15),'chip on')}`
+ }
+ buttons.forEach(b=>b.onclick=()=>{
+  if(b.getAttribute('aria-pressed')!=='true')choose(b.dataset.specView)
+ })
+ choose(initial)
+}
+function showStock(body,g,model,summary){
  const c=model||{},drive=({RWD:'후륜',FWD:'전륜',AWD:'사륜'})[c.drive]
  const properties=[['제조사',c.make],['분류',c.type||g.type],['연식',c.year&&c.year+'년'],['좌석',c.seats&&c.seats+'인승'],['구동',drive],['변속기',c.gears&&c.gears+'단'],['중량',c.weight&&f(c.weight)+'kg']].filter(a=>a[1])
- const head=`<section class="garage" aria-label="이동수단 정보">
-  <div class="spec-label">${I('Gauge',18)}차량 정보</div>
-  <h2>${e(c.model||name(g))}</h2><div class="en">${e(c.en||g.en)}</div>
-  ${summary}${Preview.vehicle(g)}
+ const head=`${summary}${Preview.vehicle(g)}
   <dl>${properties.map(([k,v])=>`<div><dt>${k}</dt><dd>${e(v)}</dd></div>`).join('')}</dl>
   ${c.installed?.length?`<p class="factory">기본 장착 · ${c.installed.map(e).join(' · ')}</p>`:''}
   ${c.note?`<p>${e(c.note)}</p>`:''}`
  if(!c.stock){
-  dialog(head+`<div class="callout">${e([g.region,g.place].filter(Boolean).join(' · '))}</div><p>이 모델의 기본 성능과 튜닝 수치는 아직 확인되지 않았어요.</p></section>`)
+  body.innerHTML=head+`<div class="callout">${e([g.region,g.place].filter(Boolean).join(' · '))}</div><p>이 모델의 기본 성능과 튜닝 수치는 아직 확인되지 않았어요.</p>`
   return
  }
  const combo=[c.road,c.offroad].find(x=>x?.performanceOnly)
@@ -324,7 +357,7 @@ function showSpecs(g,summary='',model=specOf(g)){
  if(c.road&&!c.road.performanceOnly)modes.push(['road','도로 세팅'])
  if(c.offroad&&!c.offroad.performanceOnly)modes.push(['offroad','비포장 세팅'])
  const tabs=modes.length>1?`<div class="spec-tabs" role="group" aria-label="기본 성능과 튜닝">${modes.map(([k,label])=>`<button data-tune="${k}" aria-pressed="false">${label}</button>`).join('')}</div>`:''
- dialog(head+tabs+'<div id="part-choice"></div><div id="spec-results" aria-live="polite"></div></section>')
+ body.innerHTML=head+tabs+'<div id="part-choice"></div><div id="spec-results" aria-live="polite"></div>'
  const box=$('modal'),control=$('part-choice')
  let part=''
  function change(pick){
@@ -333,7 +366,7 @@ function showSpecs(g,summary='',model=specOf(g)){
   $('spec-results').innerHTML=`${pick?`<div class="estimate"><span>${pick.estimated?'예상 수치':'매체 확인 수치'}</span><b>${dollars(pick.cost)}</b></div><p>${explanation}</p>`:''}
    ${pick?.parts?.length?`<details class="partlist"><summary>장착 부품 ${pick.parts.length}개</summary>${pick.parts.map(e).join(' · ')}</details>`:''}
    ${compareValues(c.stock,pick,one)}
-   <p class="spec-help">속도부터 강도까지는 게임 내 10점 척도예요. 도로·비포장 점수는 별도 종합 점수예요.${pick&&(one||!Number.isFinite(pick.strength))?' ‘—’는 변화량 미확인이에요.':''}${pick?.estimated?' 예상치는 게임에서 달라질 수 있어요.':''}</p>`
+   <p class="spec-help">${ratingHelp}${pick&&(one||!Number.isFinite(pick.strength))?' ‘—’는 변화량 미확인이에요.':''}${pick?.estimated?' 예상치는 게임에서 달라질 수 있어요.':''}</p>`
  }
  function tabSelect(k){
   box.querySelectorAll('[data-tune]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tune===k)))
@@ -365,7 +398,7 @@ for(const g of [...guide,...story]){
 }
 function timingSearch(g){
  const c=specOf(g)
- return [D.timing[g.id]?.hint,...gatesFor(g).map(([,m])=>m.title+' '+m.en),c?.make,c?.type,c?.en,c?.model].filter(Boolean).join(' ')
+ return [D.timing[g.id]?.hint,...gatesFor(g).map(([,m])=>m.title+' '+m.en),c?.make,c?.type,c?.en,c?.model,companySearch(c),g.showroom?.map(car=>car.model).join(' ')].filter(Boolean).join(' ')
 }
 function questButton(g,done,addCategory=false){
  const label=(isStory(g)?g.chapter+'챕터 · ':addCategory?g.cat+' · ':'')+name(g)
@@ -1077,9 +1110,50 @@ $('light').addEventListener('close',()=>{if(!$('light').open){$('light').replace
 function endings(){
  return '<details><summary>결말 스포일러 열기 · 다리에서의 선택</summary><p>다리까지 온 경로에서 ‘항복은 없다’를 선택하거나 ‘헤엄쳐 도망치기’를 선택하고 루시아가 내리지 않으면 두 사람이 모두 목숨을 잃는다.</p><p>‘헤엄쳐 도망치기’ 이후 하차까지 선택하면 루시아가 뛰어들고 제이슨은 체포된다. 한 사례에서는 ‘보호 구금’ 전에 가족 저축에 200만 달러를 넣어 둔 경우 석방과 재회의 장면이 이어졌다.</p><p>이 돈은 모든 엔딩의 필수 조건이 아니다. 관계와 범죄 성향에 따라 다리에 가지 않는 경로도 보고됐다. 일부 분기는 아직 확인되지 않았다.</p></details>'
 }
+const showroomTabs=[
+ ['performance','주행 성능',[['speed','속도'],['accel','가속도'],['strength','내구성']]],
+ ['handling','핸들링',[['road','아스팔트'],['offroad','오프로드']]],
+ ['rating','레이팅',[['offroadRating','오프로드'],['roadRating','아스팔트']]]
+]
+function showroomRows(tab){
+ const [key,label,columns]=tab
+ const cars=companyMission.showroom
+ const best=columns.map(([field])=>Math.max(...cars.map(car=>car.stats[field])))
+ const headings=columns.map(([,title])=>`<span>${title}</span>`).join('')
+ const rows=cars.map(car=>{
+  const title=`<span><small>${e(specOf(index.get(car.guide)).make)}</small>${e(car.model)}</span>`
+  const numbers=columns.map(([field,heading],i)=>{
+   const n=car.stats[field],val=key==='rating'?f(n):n.toFixed(1)
+   return `<span class="${n===best[i]?'best':''}" aria-label="${heading} ${val}">${val}</span>`
+  }).join('')
+  return btn('company:'+car.guide,title+numbers+I('ChevronRight',14),'showroom-row','','aria-haspopup="dialog"')
+ }).join('')
+ return `<div class="showroom-table ${key}" role="group" aria-label="전시차 ${label} 비교">
+  <div class="showroom-row showroom-head"><span>차량</span>${headings}</div>${rows}</div>`
+}
+function changeShowroomTab(key){
+ const tab=showroomTabs.find(t=>t[0]===key)
+ if(!tab||current!==companyMission)return
+ S.showroomTab=key
+ for(const b of $$('#company-showroom .spec-tabs button'))b.setAttribute('aria-pressed',String(b.dataset.act==='showroomTab:'+key))
+ $('showroom-rows').innerHTML=showroomRows(tab)
+ checkpoint()
+}
+function showroomList(g){
+ if(!g.showroom)return ''
+ const active=showroomTabs.find(t=>t[0]===S.showroomTab)||showroomTabs[0]
+ const tabs=showroomTabs.map(([key,label])=>btn('showroomTab:'+key,label,'','',`aria-pressed="${key===active[0]}"`)).join('')
+ return `<section id="company-showroom">
+  <h3>전시차 5대 비교</h3>
+  <p>차량을 누르면 일반형과 전시차의 차이를 볼 수 있어요.</p>
+  <div class="spec-tabs" role="group" aria-label="비교 항목">${tabs}</div>
+  <div id="showroom-rows" aria-live="polite">${showroomRows(active)}</div>
+  <div class="showroom-foot"><span>항목별 최고점</span>${btn('guideItem:map-car-dealership-001',I('MapPin',15)+'전시장 위치','chip')}</div>
+ </section>`
+}
 function storyText(g){
  let c=g.chapter
- return (g.mission?'<div class="reward"><strong>'+I('Flag',16)+'미션 포인트</strong>'+e(g.mission)+'</div>':'')+followUps(g)+'<div class="detail-place">'+I('UserRound',16)+e([g.giver&&'의뢰인 '+g.giver,g.who&&'진행 '+g.who].filter(Boolean).join(' · ')||c+'챕터')+'</div><div class="chapter"><h3>'+c+'챕터 · '+chapters[c]+'</h3><p>'+overview[c-1]+'</p></div><h3>이 챕터에서 놓치기 쉬운 것</h3><p>'+milestones[c-1]+'</p>'+(g.kind==='놓칠 수 있음'?'<div class="callout"><strong>시한 주의</strong>　모래시계가 보이면 다른 메인 의뢰보다 먼저 진행하세요.</div>':'')+btn('chapterlinks:'+c,'시작 챕터가 같은 공략 '+I('ArrowRight',15),'chip on')+(c===5?endings():'')
+ return (g.mission?'<div class="reward"><strong>'+I('Flag',16)+'미션 포인트</strong>'+e(g.mission)+'</div>':'')+showroomList(g)+followUps(g)+'<div class="detail-place">'+I('UserRound',16)+e([g.giver&&'의뢰인 '+g.giver,g.who&&'진행 '+g.who].filter(Boolean).join(' · ')||c+'챕터')+'</div><div class="chapter"><h3>'+c+'챕터 · '+chapters[c]+'</h3><p>'+overview[c-1]+'</p></div><h3>이 챕터에서 놓치기 쉬운 것</h3><p>'+milestones[c-1]+'</p>'+(g.kind==='놓칠 수 있음'?'<div class="callout"><strong>시한 주의</strong>　모래시계가 보이면 다른 메인 의뢰보다 먼저 진행하세요.</div>':'')+btn('chapterlinks:'+c,'시작 챕터가 같은 공략 '+I('ArrowRight',15),'chip on')+(c===5?endings():'')
 }
 function detail(){
  let g=current,st=isStory(g),a=g.atlas,done=state.done.has(g.id),saved=state.book.has(g.id)
@@ -1177,6 +1251,8 @@ function runAction(raw){
  switch(cmd){
  case 'credits':dialog('<h2>지도 출처</h2><p>비공식 커뮤니티 지도입니다. 게임 화면과 일부 차이가 있을 수 있어요.</p><h3>'+link('Open GTA 6 Map','https://github.com/fbritoferreira/gta6')+'</h3><p>지도 데이터 © 2026 fbritoferreira 및 기여자</p><p>지명과 분류를 한국어로 편집하고 좌표를 단순화해 약도를 재구성했습니다. 일부 구역 경계는 근사치입니다.</p><p>'+link('이용 조건 · CC BY 4.0','https://creativecommons.org/licenses/by/4.0/deed.ko')+'</p>');break
  case 'specs':showSpecs(index.get(value));break
+ case 'company':showSpecs(index.get(value),'',undefined,'company');break
+ case 'showroomTab':changeShowroomTab(value);break
  case 'rankSpec':Collections.specs(value);break
  case 'family':case 'metric':case 'eggs':Collections.change(cmd,value);break
  case 'clearSection':S.q='';S.topic='';S.area=false;S.limit=40;$('query').value='';refresh();checkpoint();break
@@ -1399,7 +1475,7 @@ function displayPopup(spec){
  }else runAction(spec.raw)
 }
 function popup(raw,members){travel(()=>displayPopup({raw,members}))}
-const dialogs=new Set(['credits','rankSpec','preview','progress','specs','reward','info','storyGuide','catalog','backup','light','zoompic'])
+const dialogs=new Set(['company','credits','rankSpec','preview','progress','specs','reward','info','storyGuide','catalog','backup','light','zoompic'])
 const screens=new Set(['nav','cat','kind','ch','box','open','quest','seek','hair'])
 function action(raw){
  const [cmd,value]=raw.split(':')

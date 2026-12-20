@@ -118,8 +118,8 @@ function intro(){
  if(!isRank())return isEgg()?(eggMap()?'지도에 제보된 위치예요. 위치를 누르면 등록된 현장 사진도 볼 수 있어요.':'숨겨진 장면과 오마주를 찾는 방법이에요. 전체 위치는 ‘지도 지점’에서 지역별로 볼 수 있어요.'):''
  const key=metric(),all=tables[family()][key],title=types[family()]
  if(key==='rating')return '팬 사이트 이용자 평점 5점 만점 · '+minVotes+'표 이상 '+f(all.length)+'종 · '+ratingPeriod+' 기준. 동점은 공동 순위예요.'
- if(key==='strength'&&all.length&&all[0].v.strength===all.at(-1).v.strength)return title+' '+all.length+'종 모두 기본 강도 '+all[0].v.strength.toFixed(1)+'점으로 공동 1위예요. 같은 점수에서는 최고 속도가 높은 순으로 보여 줘요.'
- return '튜닝 전 '+title+' '+all.length+'종 · '+(key==='speed'?'게임의 속도 점수 기준이에요. 실제 주행 속도는 도로와 주행 방식에 따라 달라져요.':'게임의 강도 점수 기준이에요. 방탄 여부와 견딜 수 있는 폭발 횟수는 따로 확인해야 해요.')
+ if(key==='strength'&&all.length&&all[0].v.strength===all.at(-1).v.strength)return title+' '+all.length+'종 모두 기본 내구성 '+all[0].v.strength.toFixed(1)+'점으로 공동 1위예요. 같은 점수에서는 최고 속도가 높은 순으로 보여 줘요.'
+ return '튜닝 전 '+title+' '+all.length+'종 · '+(key==='speed'?'게임의 속도 점수 기준이에요. 실제 주행 속도는 도로와 주행 방식에 따라 달라져요.':'게임의 내구성 점수 기준이에요. 방탄 여부와 견딜 수 있는 폭발 횟수는 따로 확인해야 해요.')
 }
 function list(){
  const message=intro()

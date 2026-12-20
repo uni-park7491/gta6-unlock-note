@@ -9,7 +9,8 @@
 - [낚시](https://gta6kr.com/#fishing)에서 캘의 도전 순서, 어종별 낚시터, 장비와 잡지 위치를 확인하세요. 가지고 있는 루어에 맞춰 낚시터를 고를 수 있습니다.
 - [강도·약탈](https://gta6kr.com/#robberies)에서 갱단 사업장, 견인 ATM, 보석상, 숨은 현금 등을 골라 지도에서 확인하세요.
 - [숨은 차량](https://gta6kr.com/#vehicles-hidden), [조건·보상](https://gta6kr.com/#vehicles-event), [거리·주차](https://gta6kr.com/#vehicles-street), [목격 정보](https://gta6kr.com/#vehicles-sighting)에서 차종을 추가로 고를 수 있습니다. 여러 위치가 있는 공략은 번호를 누르면 해당 지도로 이동합니다.
-- [차량 도감](https://gta6kr.com/#garage)에서 차종을 고르고 기본 성능, 등록비, 판매가를 비교하세요. 획득 경로가 있는 차량과 목격 정보만 있는 차량을 구분합니다. 최고 속도와 강도는 10점 척도입니다.
+- [차량 도감](https://gta6kr.com/#garage)에서 차종을 고르고 기본 성능, 등록비, 판매가를 비교하세요. 획득 경로가 있는 차량과 목격 정보만 있는 차량을 구분합니다. 속도와 내구성은 10점 척도입니다.
+- [4챕터 법인 차량](https://gta6kr.com/#story-company-cars)에서 다섯 대의 주행 성능, 핸들링과 레이팅을 비교하세요. 차량을 누르면 일반형과 전시차 수치를 나란히 볼 수 있습니다. 도감 검색창에 ‘법인 차량’을 입력해도 다섯 대를 찾을 수 있습니다. 가격·튜닝·순위는 일반형 기준이며 수령 후 전시 수치가 유지되는지는 확인되지 않았습니다.
 - [버그·글리치](https://gta6kr.com/#bugs)에서 [돈 복사](https://gta6kr.com/#bugs-money), [이동·물리](https://gta6kr.com/#bugs-physics), [일반 버그](https://gta6kr.com/#bugs-issues)를 골라 증상과 기종으로 검색하세요. 매체의 재현 기록과 이용자 제보를 구분하며, [버그 게시판](https://gta6kr.com/#community-bugs)의 새 글은 검토 후 반영합니다.
 - [업데이트 소식](https://gta6kr.com/#updates)은 공식 패치의 주요 내용을 날짜와 기종별로 정리한 자료입니다. 확인일과 패치 날짜를 따로 표시하며 직접 검토해 갱신합니다.
 - [커뮤니티](https://gta6kr.com/#community)에서 질문, 꿀팁, 위치 제보, 차량, 버그, 자유 게시판을 이용하세요. 공략이나 지도 지점의 **이 공략에 질문·제보하기**를 누르면 같은 항목의 글을 모아 볼 수 있습니다. 여기서 **글쓰기**를 누르면 관련 공략이 자동으로 붙습니다.
@@ -23,7 +24,7 @@
 - 홈의 **매장 미리보기**에서 [미용실](https://gta6kr.com/#preview-hair), [타투숍](https://gta6kr.com/#preview-tattoo), [의류점](https://gta6kr.com/#preview-outfit)을 엽니다. 인물·매장·종류를 골라 가격과 사진을 보고 지점 위치로 이동할 수 있습니다. 의상은 브랜드별 취급 상품이며 지점별 재고는 다를 수 있습니다. 일부 이름은 설명용 번역입니다.
 - 매장에서 헤어 디자인을 골라 정면과 옆모습 사진을 한 장씩 넘겨 볼 수 있습니다. 의상은 색상·무늬, 타투는 도안과 적용 모습을 확인하세요. **착용 가능**을 켜면 인물의 정면 착용 미리보기를 지원하는 상품만 나옵니다.
 - [꿀팁 모음](https://gta6kr.com/#tips)에서 주제별 요령과 관련 공략을 확인하세요. [이스터에그](https://gta6kr.com/#easter-eggs)는 추천 공략과 [지역별 지도 지점](https://gta6kr.com/#easter-eggs-map)으로 나눴습니다. 같은 공략이나 지점은 기존 목록과 보관·완료 기록을 공유합니다.
-- [차량 순위](https://gta6kr.com/#rankings)에서 자동차와 [오토바이](https://gta6kr.com/#rankings-bike-speed)를 나눠 최고 속도, 강도, 선호도를 비교하세요. 검색해도 전체 순위가 유지됩니다. 차량을 누르면 기본 성능과 확인된 가격을 볼 수 있습니다.
+- [차량 순위](https://gta6kr.com/#rankings)에서 자동차와 [오토바이](https://gta6kr.com/#rankings-bike-speed)를 나눠 최고 속도, 내구성, 선호도를 비교하세요. 검색해도 전체 순위가 유지됩니다. 차량을 누르면 기본 성능과 확인된 가격을 볼 수 있습니다.
 - [이동수단](https://gta6kr.com/#vehicles)은 차종으로, [컨테이너](https://gta6kr.com/#containers)는 지역으로 좁힐 수 있습니다. 위치가 넓은 권역으로만 알려진 항목은 ‘리오나이다 (기타)’로 분류했습니다.
 - [마스크](https://gta6kr.com/#masks)는 [발견·보상](https://gta6kr.com/#masks-found)과 [매장 구매](https://gta6kr.com/#masks-shops)로 나뉩니다. [매장 미리보기](https://gta6kr.com/#preview-masks)에서 인물별 가격과 무늬를 비교하세요. [황금 가면](https://gta6kr.com/#box-treasure-026)은 켄턴에게 파는 보물입니다.
 - [모자·헬멧](https://gta6kr.com/#hats)과 [시계](https://gta6kr.com/#watches)에서 지도와 획득 순서를 볼 수 있습니다. [액세서리](https://gta6kr.com/#accessories)에서는 [헤드셋·이어폰](https://gta6kr.com/#headsets), [안경](https://gta6kr.com/#eyewear), [장갑과 휴대폰 케이스](https://gta6kr.com/#extras)를 골라 보세요. 임무 복장 저장 제보는 게임 버전에 따라 결과가 다를 수 있습니다.
@@ -45,7 +46,7 @@
 
 2026년 12월 17일에 확인한 자료로 집계했습니다. 같은 모델의 여러 등장 위치는 한 번만 셉니다. 두 차종은 각각 따로 순위를 매기며 점수가 같으면 공동 순위입니다.
 
-- [GTABoss](https://www.gtaboss.gg/gta-6/vehicles)의 자동차 탭 334종과 오토바이 분류 65종을 대상으로 튜닝 전 Speed와 Strength 점수(10점 만점)를 비교합니다. 실측 최고 속도나 피격 횟수, 방탄 여부는 이 점수로 판단할 수 없습니다. 오토바이는 모두 강도가 4.0점이라 공동 1위 안에서 속도순으로 표시합니다.
+- [GTABoss](https://www.gtaboss.gg/gta-6/vehicles)의 자동차 탭 334종과 오토바이 분류 65종을 대상으로 튜닝 전 Speed와 Strength 점수(10점 만점)를 비교합니다. 실측 최고 속도나 피격 횟수, 방탄 여부는 이 점수로 판단할 수 없습니다. 오토바이는 모두 내구성이 4.0점이라 공동 1위 안에서 속도순으로 표시합니다.
 - 선호도는 [GTABase](https://www.gtabase.com/gta-6/vehicles/) 방문자의 5점 만점 평점입니다. 적은 평가가 순위에 미치는 영향을 줄이기 위해 해금노트에서 10표를 최소 기준으로 정했습니다. 자동차 226종, 오토바이 30종이 해당하며 동점 안에서는 평가 수가 많은 순으로 표시합니다. 전체 플레이어의 이용률과는 차이가 있을 수 있습니다. 평점과 평가 수는 자료를 갱신할 때 반영합니다.
 
 ## 업데이트

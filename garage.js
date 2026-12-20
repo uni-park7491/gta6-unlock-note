@@ -1,7 +1,7 @@
 const GarageBook=(()=>{
 'use strict'
 const batch=24
-const sorts=[['','기본순'],['speed','최고 속도순'],['strength','강도순'],['registration','등록비 낮은 순'],['sale','판매가 높은 순'],['name','이름순']]
+const sorts=[['','기본순'],['speed','최고 속도순'],['strength','내구성순'],['registration','등록비 낮은 순'],['sale','판매가 높은 순'],['name','이름순']]
 const scopes=[['','전체'],['linked','공략·위치'],['profile','목격 정보']]
 let catalog,types
 
@@ -31,7 +31,7 @@ function entry(v,guide,rank){
   v,guide,pricing:pricing||{},stock:guide?v.stock:rank,scope:guide&&guide.ride!=='sighting'?'linked':'profile',
   action:guide?'specs:'+guide.id:'rankSpec:'+rank.slug,
   image:rank?.image||(photo&&smallPhoto(photo,true)),
-  search:norm([v.make,v.model,v.en,v.type,v.year&&v.year+'년',guide?.title,rank?.category==='car'?'자동차':''].join(' '))
+  search:norm([v.make,v.model,v.en,v.type,v.year&&v.year+'년',guide?.title,companySearch(v),rank?.category==='car'?'자동차':''].join(' '))
  }
 }
 
@@ -76,11 +76,11 @@ function card({v,guide,pricing:p,stock,image,action}){
     <div class="gb-photo" aria-hidden="true">${I('CarFront',28)}${photo}</div>
     <div class="gb-caption">
      <div><strong>${e(v.type)}</strong> ${e(meta)}</div>
-     <h3>${e(v.model)}</h3>
+     <h3>${e(companyByModel.get(v)?.model||v.model)}</h3>
      <span lang="en">${e(v.en)}</span>
     </div>
    </div>
-   <div class="gb-stats" aria-label="기본 성능 10점 만점">${metric('최고 속도',stock?.speed)}${metric('강도',stock?.strength)}</div>
+   <div class="gb-stats" aria-label="기본 성능 10점 만점">${metric('최고 속도',stock?.speed)}${metric('내구성',stock?.strength)}</div>
    <div class="gb-cost"><div>등록비 <b>${fee}</b></div><div>판매가 <b>${sale}</b></div></div>
    <div class="gb-actions">${details}${guideLink}</div>
   </article>`

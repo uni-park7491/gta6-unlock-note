@@ -1470,7 +1470,74 @@ D.story = [
     "x": 573.031,
     "y": 462.812,
     "cat": "스토리",
-    "mission": "산티노에게 말을 걸어 둘의 차를 한 대씩 고르면 톰슨 코트의 두 칸짜리 차고도 열린다."
+    "mission": "산티노와 대화한 뒤 Status Auto Imports 전시장으로 가세요. 제이슨과 루시아가 한 대씩 고르면 두 대 모두 무료로 등록되고 톰슨 코트의 두 칸짜리 차고가 열려요.",
+    "showroom": [
+      {
+        "guide": "ride-pfister-comet-88",
+        "model": "’88 코메트",
+        "stats": {
+          "speed": 6.2,
+          "accel": 6.4,
+          "road": 6.1,
+          "offroad": 4.6,
+          "strength": 3,
+          "offroadRating": 379,
+          "roadRating": 625
+        }
+      },
+      {
+        "guide": "ride-kamacho",
+        "model": "카마초",
+        "stats": {
+          "speed": 3.7,
+          "accel": 4.7,
+          "road": 3.4,
+          "offroad": 6.7,
+          "strength": 6.2,
+          "offroadRating": 580,
+          "roadRating": 409
+        }
+      },
+      {
+        "guide": "ride-pfister-comet-s2-cabrio",
+        "model": "코메트 S2",
+        "stats": {
+          "speed": 7.8,
+          "accel": 8,
+          "road": 7.2,
+          "offroad": 3.6,
+          "strength": 3,
+          "offroadRating": 239,
+          "roadRating": 767
+        }
+      },
+      {
+        "guide": "ride-grotti-carbonizzare",
+        "model": "카보니자르",
+        "stats": {
+          "speed": 6.3,
+          "accel": 7.1,
+          "road": 6,
+          "offroad": 3.6,
+          "strength": 3,
+          "offroadRating": 236,
+          "roadRating": 657
+        }
+      },
+      {
+        "guide": "ride-gallivanter-baller-st-d",
+        "model": "발러 ST-D",
+        "stats": {
+          "speed": 5.3,
+          "accel": 6.4,
+          "road": 4.2,
+          "offroad": 5,
+          "strength": 3,
+          "offroadRating": 441,
+          "roadRating": 540
+        }
+      }
+    ]
   },
   {
     "id": "story-attend-eddie-acostas-party",

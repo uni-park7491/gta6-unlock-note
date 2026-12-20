@@ -129,6 +129,32 @@ for(const g of guides.filter(x=>x.cat==='이동수단'||x.ride)){
  for(const id of g.related||[])assert(items.has(id)&&id!==g.id,g.id)
 }
 assert.equal(coveredModels.size,vehicles.models.length,'차량 도감 공략 연결 누락')
+// The game shows the mountain rating first. Keep the separate showroom cards
+// attached to their exact guides even when the vehicle catalog is reordered.
+const company=story.find(m=>m.id==='story-company-cars')
+assert.equal(company.chapter,4)
+assert(pins.has('car-dealership-001'))
+const showroomStats=new Map([
+ ['ride-pfister-comet-88',["Pfister Comet '88",[6.2,6.4,6.1,4.6,3,379,625]]],
+ ['ride-kamacho',['Canis Kamacho',[3.7,4.7,3.4,6.7,6.2,580,409]]],
+ ['ride-pfister-comet-s2-cabrio',['Pfister Comet S2',[7.8,8,7.2,3.6,3,239,767]]],
+ ['ride-grotti-carbonizzare',['Grotti Carbonizzare',[6.3,7.1,6,3.6,3,236,657]]],
+ ['ride-gallivanter-baller-st-d',['Gallivanter Baller ST-D',[5.3,6.4,4.2,5,3,441,540]]]
+])
+const fields=['speed','accel','road','offroad','strength','offroadRating','roadRating']
+assert.equal(company.showroom.length,showroomStats.size)
+assert.equal(new Set(company.showroom.map(c=>vehicles.index[c.guide])).size,showroomStats.size)
+for(const car of company.showroom){
+ const model=vehicles.models[vehicles.index[car.guide]]
+ const [name,stats]=showroomStats.get(car.guide)
+ assert(items.has(car.guide)&&car.model&&model.stock,car.guide)
+ assert.equal(model.en,name)
+ assert.deepEqual(fields.map(k=>car.stats[k]),stats,name)
+ const stock=car.guide==='ride-pfister-comet-88'?[6.1,6.4,6.5,4,3.7,279,640]:
+  car.guide==='ride-kamacho'?[3.7,4.7,3.4,6.7,3,580,409]:stats
+ assert.deepEqual(fields.map(k=>model.stock[k]),stock,name+' 일반형')
+}
+console.log('법인 차량 일반형·전시차',company.showroom.length,'종 × 7개 항목')
 console.log('차종별 안내',coveredModels.size,'목격 정보',guides.filter(g=>g.ride==='sighting').length)
 for(const m of vehicles.models){
  const check=(k,v)=>assert(Number.isFinite(v)&&v>=0&&(k.endsWith('Rating')||v<=10),m.en+' '+k)
