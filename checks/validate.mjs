@@ -60,6 +60,15 @@ for(const g of guides){
   for(const other of g.related||[])assert(items.has(other)&&other!==g.id,g.id)
  }
 }
+// An NPC pin marks a search area. A second pin can be a changing room.
+for(const g of guides.filter(g=>g.npc)){
+ assert(g.cat==='의상'&&g.wear==='NPC 착용품'&&['모자','선글라스','안경'].includes(g.npc),g.id)
+ assert(g.tags.includes(g.npc),g.id)
+ const location=atlas.find(([id])=>id===g.mapId)
+ assert(location&&location[2]===g.x&&location[3]===g.y,g.id)
+ assert(!g.saveAt||g.route?.length&&g.routeLabels?.length>=2,g.id)
+}
+for(const g of guides.filter(g=>g.wear&&g.tags.includes('가면')))assert(g.tags.includes('마스크'),g.id)
 const allIds=new Set([...items,...missions])
 const chapters=new Map(story.map(g=>[g.id,g.chapter]))
 for(const m of story){

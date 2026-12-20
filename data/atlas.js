@@ -8790,5 +8790,6 @@ D.atlas = [
 ["hidden-package-391","package",427.2188,623.2812,"Mailbox","햄릿","screenshots/gta6-hidden-package-391.webp","Hidden package",""],
 ["hidden-package-392","package",304.25,509.5,"Mailbox","카프리","screenshots/gta6-hidden-package-392.webp","Hidden package",""],
 ["scoop-container-379","scoop",295.8438,692.375,"SCOOP Container (military base)","남부","screenshots/gta6-scoop-container-379.webp","Scoop Container",""],
-["yellow-loot-box-912","loot",557.4062,454.9062,"Yellow Loot Box (phone box by the roof ladder)","바이스 비치","screenshots/gta6-yellow-loot-box-912.webp","Yellow Loot Box",""]
+["yellow-loot-box-912","loot",557.4062,454.9062,"Yellow Loot Box (phone box by the roof ladder)","바이스 비치","screenshots/gta6-yellow-loot-box-912.webp","Yellow Loot Box",""],
+["clothing-pickups-060","clothing",478.5625,481.9688,"Surgeon Mask","바이스 시티","screenshots/gta6-clothing-pickups-060.webp","Clothing Pickups",""]
 ];

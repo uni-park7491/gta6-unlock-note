@@ -33,8 +33,10 @@ function vehicle(g){
   ${Number.isFinite(p.sale)?'<p>실제 판매가는 차량 상태와 판매처에 따라 달라질 수 있어요.</p>':''}
  </section>`
 }
-const entry=cat=>`<div class="look-links">${(cat==='의상'?['outfit']:['hair','tattoo']).map(k=>btn('preview:'+k,I(kinds[k][2],17)+kinds[k][1]+' 미리보기'+I('ChevronRight',14),'','',`style="--tint:${k==='outfit'?'#9dbbff':k==='hair'?'#cca6ff':'#ff99b8'}"`)).join('')}</div>`
+const entry=cat=>cat==='마스크'?'<div class="look-links">'+btn('preview:outfit:masks',I('ShoppingBag',16)+'매장 마스크 디자인·가격 보기'+I('ChevronRight',14),'','','style="--tint:#9dbbff"')+'</div>':`<div class="look-links">${(cat==='의상'?['outfit']:['hair','tattoo']).map(k=>btn('preview:'+k,I(kinds[k][2],17)+kinds[k][1]+' 미리보기'+I('ChevronRight',14),'','',`style="--tint:${k==='outfit'?'#9dbbff':k==='hair'?'#cca6ff':'#ff99b8'}"`)).join('')}</div>`
 function related(g){
+ if(g.npc)return ''
+ if(g.wear&&g.tags.includes('마스크'))return entry('마스크')
  if(g.atlas){
   const k=window.STORE_TYPES?.[g.mid]
   return k?btn('preview:'+k+':'+g.mid,I('ShoppingBag',17)+'매장 상품 보기'+I('ChevronRight',15),'look-related'):''
@@ -115,8 +117,8 @@ function open(spec){
   if(spec!==overlay||!box.open)return
   const data=catalog(kind,set)
   if(pin&&!spec.visited){
-   const shop=data.shops.find(s=>maps(s).includes(pin))
-   if(shop)v.store=shop.id
+   if(outfit&&pin==='masks')v.part='마스크'
+   else v.store=data.shops.find(s=>maps(s).includes(pin))?.id||''
    spec.visited=true
   }
   if(v.item&&data.items.some(i=>i.id===v.item))renderItem(v)

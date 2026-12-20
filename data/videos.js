@@ -534,5 +534,17 @@ D.videos = {
   "outfit-yard": [
     "AlYGKjObIkM",
     158
+  ],
+  "outfit-senator": [
+    "RpjKt66qS2o",
+    12
+  ],
+  "npc-salon-specs": [
+    "4O1cISS-qI8",
+    0
+  ],
+  "npc-wash-specs": [
+    "rWhVXQs0iH4",
+    0
   ]
 };

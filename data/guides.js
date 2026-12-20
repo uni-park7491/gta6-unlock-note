@@ -4279,7 +4279,10 @@ D.guides = [
         "https://fbritoferreira.github.io/gta6/screenshots/random-event-027.webp"
       ]
     ],
-    "action": true
+    "action": true,
+    "related": [
+      "npc-alvan"
+    ]
   },
   {
     "id": "collect-summit",
@@ -30095,13 +30098,15 @@ D.guides = [
       "특수 의상",
       "복장",
       "코스튬",
-      "승리 후 획득"
+      "승리 후 획득",
+      "숨겨진 마스크"
     ],
     "steps": [
       "햄릿의 분 스피드웨이 근처에서 뒷마당에 레슬링 링이 있는 흰색과 초록색 트레일러를 찾으세요.",
       "초록색 문을 두드린 뒤 잠시 기다렸다가 한 번 더 두드리세요. 상대가 나오면 뒷마당에서 경기를 시작하세요.",
       "더 젠트리파이어를 상대로 승리한 뒤 트레일러 안으로 들어가세요.",
-      "B.A.M. 게시판 바로 아래 책상에 놓인 가면을 직접 챙기세요."
+      "B.A.M. 게시판 바로 아래 책상에 놓인 가면을 직접 챙기세요.",
+      "다시 쓰려면 옷장의 마스크 → 스키 마스크(Ski Masks)에서 찾아보세요."
     ],
     "reward": "남색·빨강·은색 루차도르 마스크",
     "note": "경기가 끝나자마자 자리를 떠나면 책상에 놓인 보상을 놓칠 수 있어요.",
@@ -30116,6 +30121,10 @@ D.guides = [
       [
         "경기장 위치 지도",
         "https://gta6-japan.com/images/articles/random-encounter-clothing-rewards-body-2.webp"
+      ],
+      [
+        "착용 모습",
+        "https://www.middleeastgamer.com/wp-content/uploads/2026/12/gta-6-luchador-mask.jpg"
       ]
     ],
     "wear": "승리 후 획득",
@@ -30446,12 +30455,31 @@ D.guides = [
       "특수 의상",
       "복장",
       "코스튬",
-      "선택 보상"
+      "선택 보상",
+      "Creepy Woman Mask",
+      "Old Person Mask",
+      "Caricature Mask",
+      "기괴한 여성",
+      "복면",
+      "숨겨진 마스크"
     ],
     "cat": "의상",
     "unknown": false,
     "action": true,
-    "pics": [],
+    "pics": [
+      [
+        "노인 가면",
+        "https://www.middleeastgamer.com/wp-content/uploads/2026/12/gta-6-old-person-mask.jpg"
+      ],
+      [
+        "캐리커처",
+        "https://gta6-japan.com/images/articles/random-encounter-clothing-rewards-body-1.webp"
+      ],
+      [
+        "여성 가면 디자인",
+        "https://gta6help.com/images/clothing/items/creepy-woman-mask/putty.webp"
+      ]
+    ],
     "wear": "선택 보상",
     "x": 500.781,
     "y": 459.062
@@ -30871,15 +30899,21 @@ D.guides = [
       "특수 의상",
       "복장",
       "코스튬",
-      "직접 획득"
+      "직접 획득",
+      "복면",
+      "숨겨진 마스크"
     ],
     "cat": "의상",
     "unknown": false,
     "action": false,
     "pics": [
       [
-        "페인트가 놓인 작업대",
-        "https://map.informant.gg/atlas-directory/photo/clothing-pickups-006.webp?v=296834c4a733"
+        "수영장 옆 작업대",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-clothing-pickups-006.webp"
+      ],
+      [
+        "착용 모습",
+        "https://www.middleeastgamer.com/wp-content/uploads/2026/12/gta-6-paint-stained-respirator-lucia.jpg"
       ]
     ],
     "wear": "직접 획득",
@@ -30888,16 +30922,17 @@ D.guides = [
   },
   {
     "id": "outfit-surgical",
-    "title": "항구 작업대의 하늘색 수술용 마스크",
+    "title": "하늘색 수술용 마스크를 찾는 두 곳",
     "en": "Surgical Mask · Light Blue",
     "region": "카프리",
-    "place": "북쪽 카루소 부두(Caruso Quay) · 벌카 마린 보트 정비소",
+    "place": "카루소 부두 또는 바이스 시티 록리지 병원",
     "who": "공통",
     "mapId": "clothing-pickups-009",
     "steps": [
-      "카프리 북쪽 해안을 따라가다 ‘Land Ho’ 간판이 보이면 물가 쪽으로 가세요.",
-      "앞이 트인 벌카 마린(Vulcar Marine) 작업장에 들어가 왼쪽의 빨간 작업대를 찾으세요.",
-      "테이프와 공구 옆의 하늘색 마스크를 주우세요. 옷장의 액세서리 → 마스크(Masks) → 고유(Unique)에서 확인할 수 있어요."
+      "① 카프리 북쪽 카루소 부두에서 Land Ho 간판을 찾으세요. 물가를 따라 앞이 트인 벌카 마린(Vulcar Marine) 정비소에 들어가세요.",
+      "왼쪽 빨간 작업대에서 테이프와 공구 옆에 놓인 하늘색 마스크를 집으세요.",
+      "② 바이스 시티가 더 가깝다면 록리지 병원 1층으로 가세요. 카페를 지나 약제실 안쪽 방으로 들어가 물품이 놓인 카트를 확인하세요.",
+      "옷장의 액세서리 → 마스크 → 고유(Unique)에서 착용할 수 있어요."
     ],
     "reward": "하늘색 수술용 마스크 · 두 주인공이 함께 사용",
     "note": "한 번만 주워도 두 사람의 옷장에 등록돼요. 획득 직후 게임에서 수배가 걸린 사례가 있어요.",
@@ -30915,15 +30950,41 @@ D.guides = [
       "특수 의상",
       "복장",
       "코스튬",
-      "직접 획득"
+      "직접 획득",
+      "복면",
+      "숨겨진 마스크"
     ],
     "cat": "의상",
     "unknown": false,
     "action": false,
-    "pics": [],
+    "pics": [
+      [
+        "부두 작업대",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-clothing-pickups-009.webp"
+      ],
+      [
+        "병원 약제실",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-clothing-pickups-060.webp"
+      ],
+      [
+        "착용 모습",
+        "https://www.middleeastgamer.com/wp-content/uploads/2026/12/gta-6-surgical-mask.jpg"
+      ]
+    ],
     "wear": "직접 획득",
     "x": 303.5312,
-    "y": 493.0625
+    "y": 493.0625,
+    "atlasLinks": [
+      "clothing-pickups-060",
+      "hospital-003"
+    ],
+    "route": [
+      "clothing-pickups-060"
+    ],
+    "routeLabels": [
+      "카프리 정비소",
+      "록리지 병원"
+    ]
   },
   {
     "id": "outfit-raul",
@@ -30964,7 +31025,10 @@ D.guides = [
     "pics": [],
     "wear": "직접 획득",
     "x": 501.8438,
-    "y": 459.5938
+    "y": 459.5938,
+    "related": [
+      "npc-smoky"
+    ]
   },
   {
     "id": "outfit-snakeskin",
@@ -31217,5 +31281,1131 @@ D.guides = [
     "wear": "도전 보상",
     "x": 390.8,
     "y": 489.9
+  },
+  {
+    "id": "outfit-senator",
+    "title": "도주 밴 속 상원의원 가면",
+    "en": "Senator Mask · Peach Beige",
+    "region": "바이스 비치",
+    "place": "오션 비치 그레이프 거리 · 로코코 리치 앞",
+    "who": "제이슨",
+    "mapId": "random-event-246",
+    "steps": [
+      "지도 핀은 보석상 Rococo Rich 앞이에요. 바이크를 탄 강도들이 가게를 터는 장면이 보일 때 시작하세요. 가게만 보이면 다른 때 다시 지나가 보세요.",
+      "강도들이 떠나면 바이크가 시야에서 사라지지 않을 만큼 거리를 두고 뒤따라가세요. 가게 앞에서 일행을 막거나 싸우면 밴까지 따라가기 어려워요.",
+      "골목에서 강도들이 흰 밴에 바이크를 싣는지 확인하세요. 뒤쪽 문이 열리면 짐칸 안쪽, 바이크 뒷바퀴 옆의 얼굴 모양 가면에 다가가 주우세요.",
+      "제이슨의 옷장에서 액세서리 → 마스크 → Faces & Heads를 열고 Senator Mask를 확인하세요."
+    ],
+    "reward": "살구색 상원의원 마스크",
+    "tags": [
+      "의상",
+      "옷장",
+      "가면",
+      "복면",
+      "마스크",
+      "숨겨진 마스크",
+      "돌발 이벤트",
+      "강도",
+      "보석상",
+      "정치인",
+      "로코코 리치",
+      "NPC 강도단",
+      "Grape St"
+    ],
+    "cat": "의상",
+    "unknown": false,
+    "action": true,
+    "pics": [
+      [
+        "강도 사건",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-random-event-246.webp"
+      ],
+      [
+        "밴 짐칸",
+        "https://www.middleeastgamer.com/wp-content/uploads/2026/12/gta-6-senator-mask-van.jpg"
+      ],
+      [
+        "착용 모습",
+        "https://www.middleeastgamer.com/wp-content/uploads/2026/12/gta-6-senator-mask.jpg"
+      ]
+    ],
+    "wear": "돌발 이벤트",
+    "x": 567.5312,
+    "y": 491.6875,
+    "note": "사건이 끝난 뒤 다시 발생하는지, 루시아도 착용할 수 있는지는 확인되지 않았어요.",
+    "atlasLinks": [
+      "smash-n-grab-028"
+    ]
+  },
+  {
+    "id": "outfit-mint-mask",
+    "title": "보석상 진열장의 민트색 스키 마스크",
+    "en": "3 Hole Ski Mask · Mint",
+    "region": "바이스 비치",
+    "place": "아요카 보석상 · 리틀 쿠바 패스트 캐시에서도 제보",
+    "who": "공통",
+    "mapId": "random-event-717",
+    "steps": [
+      "① 아요카 보석상에서 여성 강도 두 명이 매장에 갇힌 사건을 찾으세요. 한 명이 천장에 걸린 장면이 단서예요.",
+      "강도들이 빠져나가도록 도와주세요. 정문이 막혀 있다면 문을 부숴 길을 열고 두 사람이 가게를 떠날 때까지 기다리세요.",
+      "가게 안 유리 진열장으로 다가가 민트색 무늬의 복면을 챙기세요. 눈 두 곳과 입에 구멍이 있는 디자인이에요.",
+      "② 바이스 시티 리틀 쿠바의 Fast Cash에서도 비슷한 사건으로 얻었다는 제보가 있어요. 첫 장소에서 이미 주웠다면 두 번째 장소까지 갈 필요는 없어요."
+    ],
+    "reward": "민트색 무늬의 3홀 스키 마스크",
+    "tags": [
+      "의상",
+      "옷장",
+      "가면",
+      "복면",
+      "마스크",
+      "숨겨진 마스크",
+      "돌발 이벤트",
+      "강도",
+      "절도",
+      "아유카",
+      "Ayoka Jewelers",
+      "Fast Cash",
+      "비키니",
+      "세 구멍",
+      "NPC 강도단"
+    ],
+    "cat": "의상",
+    "unknown": false,
+    "action": true,
+    "pics": [
+      [
+        "보석상 안",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-random-event-717.webp"
+      ],
+      [
+        "패스트 캐시",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-random-event-243.webp"
+      ],
+      [
+        "디자인",
+        "https://gta6help.com/images/clothing/items/3-hole-ski-mask/mint.webp"
+      ]
+    ],
+    "wear": "돌발 이벤트",
+    "x": 564.0406,
+    "y": 469.8469,
+    "note": "로코코 리치에서 바이크를 쫓는 사건과 구별하세요. 패스트 캐시에서 같은 보상이 나오는지는 추가 확인이 필요해요.",
+    "route": [
+      "random-event-243"
+    ],
+    "routeLabels": [
+      "아요카 보석상",
+      "패스트 캐시 · 제보"
+    ],
+    "atlasLinks": [
+      "smash-n-grab-025",
+      "smash-n-grab-014",
+      "random-event-243"
+    ]
+  },
+  {
+    "id": "npc-star-shades",
+    "title": "노란 별 모양 선글라스",
+    "en": "Novelty Shades · Yellow",
+    "region": "바이스 시티",
+    "place": "크로스타운 파티 손님 · 워싱턴 비치도 확인",
+    "who": "루시아",
+    "mapId": "public-transport-033",
+    "steps": [
+      "루시아로 크로스타운을 돌아보세요. ① 메트로무버역은 동네를 찾기 위한 기준점이에요. 역 주변부터 파티 차림의 사람들이 모인 거리로 이동하세요.",
+      "눈 둘레가 노란 별 두 개로 보이는 안경을 찾으세요. 제이슨용 주황빛 별 모양과 색이 달라요.",
+      "② 워싱턴 비치의 Oomph! 인근에도 출현 제보가 있어요. 미용실 밖의 행인을 확인하세요."
+    ],
+    "reward": "노란 별 모양 선글라스",
+    "tags": [
+      "의상",
+      "옷장",
+      "선글라스",
+      "NPC 착용품",
+      "엔피씨",
+      "줍기",
+      "주워서",
+      "드롭",
+      "저장",
+      "Found Eyewear",
+      "선글래스",
+      "썬글라스",
+      "안경"
+    ],
+    "cat": "의상",
+    "unknown": false,
+    "action": true,
+    "pics": [
+      [
+        "탐색 장소",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-public-transport-033.webp"
+      ],
+      [
+        "디자인",
+        "https://gta6help.com/images/clothing/items/novelty-shades/yellow.webp"
+      ]
+    ],
+    "wear": "NPC 착용품",
+    "x": 491.8,
+    "y": 480.7,
+    "npc": "선글라스",
+    "route": [
+      "haircut-014"
+    ],
+    "routeLabels": [
+      "크로스타운 일대",
+      "워싱턴 비치 일대"
+    ],
+    "related": [
+      "npc-honey-stars"
+    ]
+  },
+  {
+    "id": "npc-spider-cap",
+    "title": "뒷면에 거미가 그려진 야구 모자",
+    "en": "Harsh Souls Cap · Black & Yellow",
+    "region": "포트 겔혼",
+    "place": "킹핀 볼링장 밖에 모인 사람들",
+    "who": "제이슨",
+    "mapId": "gang-operation-004",
+    "steps": [
+      "킹핀 볼링장이 보이면 건물 안으로 들어가기 전에 입구와 길가에 모인 NPC를 살펴보세요.",
+      "검은 모자에 노란 챙과 빨간 글씨가 보이면 뒤쪽도 확인하세요. 거미 그림이 뒤에 있어서 앞에서만 보면 놓치기 쉬워요."
+    ],
+    "reward": "뒷면에 거미가 그려진 야구 모자",
+    "tags": [
+      "의상",
+      "옷장",
+      "모자",
+      "NPC 착용품",
+      "엔피씨",
+      "줍기",
+      "주워서",
+      "드롭",
+      "저장",
+      "Found Headwear"
+    ],
+    "cat": "의상",
+    "unknown": false,
+    "action": true,
+    "pics": [
+      [
+        "탐색 장소",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-gang-operation-004.webp"
+      ],
+      [
+        "디자인",
+        "https://gta6help.com/images/clothing/items/harsh-souls-cap/black-and-yellow.webp"
+      ]
+    ],
+    "wear": "NPC 착용품",
+    "x": 312.4,
+    "y": 411.5,
+    "note": "핀은 볼링장 위치예요. 모자를 얻으려고 갱단 작전을 시작할 필요는 없어요.",
+    "npc": "모자"
+  },
+  {
+    "id": "npc-salon-specs",
+    "saveAt": "② 데코 지구 Nola의 옷걸이 표시 탈의실",
+    "title": "루시아의 무테 사각 안경",
+    "en": "Rectangle Specs · Clip & Fade",
+    "region": "바이스 시티",
+    "place": "스톡야드 미용사 → 데코 지구 놀라",
+    "who": "루시아",
+    "mapId": "haircut-013",
+    "steps": [
+      "① 루시아로 스톡야드의 Clip & Fade 안에 들어가세요. 미용 메뉴를 열기 전에 가는 다리와 투명한 렌즈의 안경을 쓴 여성 미용사를 찾으세요.",
+      "미용사 발밑과 의자 사이를 보세요. 안경의 테가 가늘어 바닥 색과 비슷하게 보일 수 있어요."
+    ],
+    "reward": "루시아의 무테 사각 안경",
+    "tags": [
+      "의상",
+      "옷장",
+      "안경",
+      "NPC 착용품",
+      "엔피씨",
+      "줍기",
+      "주워서",
+      "드롭",
+      "저장",
+      "Found Eyewear",
+      "투명 안경"
+    ],
+    "cat": "의상",
+    "unknown": false,
+    "action": true,
+    "pics": [
+      [
+        "탐색 장소",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-haircut-013.webp"
+      ]
+    ],
+    "wear": "NPC 착용품",
+    "x": 502.9,
+    "y": 455.5,
+    "npc": "안경",
+    "route": [
+      "clothing-040"
+    ],
+    "routeLabels": [
+      "클립 앤 페이드",
+      "놀라 탈의실"
+    ],
+    "related": [
+      "npc-wash-specs",
+      "npc-bartender"
+    ]
+  },
+  {
+    "id": "npc-wash-specs",
+    "saveAt": "② Dr Froogal 매장의 Cave of Wonders 아치 뒤 탈의실",
+    "title": "제이슨의 세차장 사각 안경",
+    "en": "Square Specs · Vice Vinyl",
+    "region": "바이스 시티",
+    "place": "바이스 바이닐 세차 직원 → 닥터 프루걸",
+    "who": "제이슨",
+    "mapId": "vehicle-mod-shop-011",
+    "steps": [
+      "① 스톡야드와 베이사이드 경계에 있는 바이스 바이닐 튜닝숍 옆 마당으로 가세요. 빨간 차에 물을 뿌리는 남자 직원이 투명한 사각 안경을 썼는지 확인하세요.",
+      "안경이 떨어지면 직원과 차 사이의 바닥을 살펴보세요. 이 근처에서 볼 수 있는 라울 스타일 선글라스는 렌즈가 짙어요."
+    ],
+    "reward": "제이슨의 세차장 사각 안경",
+    "tags": [
+      "의상",
+      "옷장",
+      "안경",
+      "NPC 착용품",
+      "엔피씨",
+      "줍기",
+      "주워서",
+      "드롭",
+      "저장",
+      "Found Eyewear",
+      "투명 안경"
+    ],
+    "cat": "의상",
+    "unknown": false,
+    "action": true,
+    "pics": [
+      [
+        "탐색 장소",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-vehicle-mod-shop-011.webp"
+      ],
+      [
+        "저장할 매장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-clothing-069.webp"
+      ]
+    ],
+    "wear": "NPC 착용품",
+    "x": 500,
+    "y": 459,
+    "npc": "안경",
+    "route": [
+      "clothing-069"
+    ],
+    "routeLabels": [
+      "세차하는 마당",
+      "닥터 프루걸 탈의실"
+    ],
+    "related": [
+      "npc-salon-specs",
+      "npc-smoky",
+      "npc-alvan"
+    ]
+  },
+  {
+    "id": "npc-pink-cowboy",
+    "title": "진분홍 카우보이 모자",
+    "en": "Genuine Cowboy Hat · Fuchsia & Magenta",
+    "region": "바이스 비치",
+    "place": "오션 비치의 보디빌더",
+    "who": "루시아",
+    "mapId": "gym-002",
+    "steps": [
+      "오션 비치 야외 운동장을 기준으로 해변을 따라 걸어보세요. 운동하는 사람과 근육질의 보디빌더 NPC가 대상이에요.",
+      "양옆 챙이 위로 휘고 머리 부분까지 진분홍인 모자를 찾으세요. 달턴 섬에도 출현 제보가 있어요."
+    ],
+    "reward": "진분홍 카우보이 모자",
+    "tags": [
+      "의상",
+      "옷장",
+      "모자",
+      "NPC 착용품",
+      "엔피씨",
+      "줍기",
+      "주워서",
+      "드롭",
+      "저장",
+      "Found Headwear"
+    ],
+    "cat": "의상",
+    "unknown": false,
+    "action": true,
+    "pics": [
+      [
+        "탐색 장소",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-gym-002.webp"
+      ],
+      [
+        "디자인",
+        "https://gta6help.com/images/clothing/items/genuine-cowboy-hat-npc/fuchsia-and-magenta.webp"
+      ]
+    ],
+    "wear": "NPC 착용품",
+    "x": 575.3,
+    "y": 499.4,
+    "npc": "모자",
+    "related": [
+      "npc-chestnut"
+    ]
+  },
+  {
+    "id": "npc-smoky",
+    "title": "라울 스타일의 짙은 선글라스",
+    "en": "Raul’s Sunglasses · Black & Smoky",
+    "region": "바이스 시티",
+    "place": "스톡야드 바이스 바이닐 주변 행인",
+    "who": "공통",
+    "mapId": "vehicle-mod-shop-011",
+    "steps": [
+      "스톡야드의 바이스 바이닐 앞 인도와 옆 골목에서 검은 테에 녹색빛이 도는 짙은 렌즈를 쓴 NPC를 찾으세요.",
+      "투명한 안경을 쓴 세차 직원과 구분하세요. 원하는 안경을 쓰고 있는 사람을 찾았다면 떨어진 안경을 주워 색을 다시 확인하세요."
+    ],
+    "reward": "라울 스타일의 짙은 선글라스",
+    "tags": [
+      "의상",
+      "옷장",
+      "선글라스",
+      "NPC 착용품",
+      "엔피씨",
+      "줍기",
+      "주워서",
+      "드롭",
+      "저장",
+      "Found Eyewear",
+      "선글래스",
+      "썬글라스",
+      "안경"
+    ],
+    "cat": "의상",
+    "unknown": false,
+    "action": true,
+    "pics": [
+      [
+        "탐색 장소",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-vehicle-mod-shop-011.webp"
+      ],
+      [
+        "디자인",
+        "https://gta6help.com/images/clothing/items/raul-s-sunglasses-npc/black-and-smoky.webp"
+      ]
+    ],
+    "wear": "NPC 착용품",
+    "x": 500,
+    "y": 459,
+    "note": "작전실 책상에 남겨진 라울의 선글라스는 별도 공략에서 볼 수 있어요.",
+    "npc": "선글라스",
+    "related": [
+      "outfit-raul",
+      "npc-wash-specs"
+    ]
+  },
+  {
+    "id": "npc-top-hat",
+    "title": "성조기 실크햇",
+    "en": "Stars & Stripes Top Hat · Red & Blue",
+    "region": "바이스 비치",
+    "place": "오션 비치 247 편의점 근처 노숙인",
+    "who": "제이슨",
+    "mapId": "convenience-store-050",
+    "steps": [
+      "오션 비치의 247 편의점 바깥부터 근처 보도까지 둘러보세요. 거리의 노숙인 NPC를 살펴보세요.",
+      "세로로 긴 원통형 모자에 빨강·흰색 줄무늬가 있고, 아래쪽 파란 띠에 흰 별이 있어요. 다운타운에서도 찾을 수 있다는 제보가 있어요."
+    ],
+    "reward": "성조기 실크햇",
+    "tags": [
+      "의상",
+      "옷장",
+      "모자",
+      "NPC 착용품",
+      "엔피씨",
+      "줍기",
+      "주워서",
+      "드롭",
+      "저장",
+      "Found Headwear"
+    ],
+    "cat": "의상",
+    "unknown": false,
+    "action": true,
+    "pics": [
+      [
+        "탐색 장소",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-convenience-store-050.webp"
+      ],
+      [
+        "디자인",
+        "https://gta6help.com/images/clothing/items/stars-and-stripes-top-hat/red-and-blue.webp"
+      ]
+    ],
+    "wear": "NPC 착용품",
+    "x": 568.8,
+    "y": 502.2,
+    "npc": "모자"
+  },
+  {
+    "id": "npc-cat-eye",
+    "title": "형광 주황색 캣아이 선글라스",
+    "en": "Oval Cat Eye Shades · Neon Orange & Pewter",
+    "region": "바이스 비치",
+    "place": "워싱턴 비치와 오션 비치의 관광객",
+    "who": "루시아",
+    "mapId": "marina-002",
+    "steps": [
+      "① 워싱턴 비치 선착장에서 해변 산책로 쪽으로 나와 관광객을 확인하세요. ② 오션 비치의 베이식 비치 가판대 주변도 둘러볼 수 있어요.",
+      "양쪽 끝이 위로 올라가고 테가 선명한 주황색인 선글라스예요. 얼굴을 옆에서 보면 테 끝이 뾰족하게 보여요."
+    ],
+    "reward": "형광 주황색 캣아이 선글라스",
+    "tags": [
+      "의상",
+      "옷장",
+      "선글라스",
+      "NPC 착용품",
+      "엔피씨",
+      "줍기",
+      "주워서",
+      "드롭",
+      "저장",
+      "Found Eyewear",
+      "선글래스",
+      "썬글라스",
+      "안경"
+    ],
+    "cat": "의상",
+    "unknown": false,
+    "action": true,
+    "pics": [
+      [
+        "탐색 장소",
+        "https://fbritoferreira.github.io/gta6/screenshots/marina-002.webp"
+      ],
+      [
+        "디자인",
+        "https://gta6help.com/images/clothing/items/oval-cat-eye-shades-npc/neon-orange-and-pewter.webp"
+      ]
+    ],
+    "wear": "NPC 착용품",
+    "x": 565.3,
+    "y": 453,
+    "npc": "선글라스",
+    "route": [
+      "street-food-054"
+    ],
+    "routeLabels": [
+      "워싱턴 비치 일대",
+      "오션 비치 일대"
+    ],
+    "related": [
+      "npc-square-sun",
+      "npc-sun-hat"
+    ]
+  },
+  {
+    "id": "npc-sun-hat",
+    "title": "크림색 챙 넓은 여름 모자",
+    "en": "Wide Brim Sun Hat · Cream & Walnut",
+    "region": "바이스 비치",
+    "place": "오션 비치 가판대 인근 관광객과 피서객",
+    "who": "루시아",
+    "mapId": "street-food-048",
+    "steps": [
+      "오션 비치의 Basic Beach 가판대를 기준으로 해변에 있는 관광객과 피서객을 살펴보세요. 지도에는 해안을 따라 있는 두 가판대를 표시했어요.",
+      "챙이 넓고 부드럽게 휘어지며 크림색 몸통을 어두운 띠가 감싼 모자예요. 카프리도 탐색 후보예요."
+    ],
+    "reward": "크림색 챙 넓은 여름 모자",
+    "tags": [
+      "의상",
+      "옷장",
+      "모자",
+      "NPC 착용품",
+      "엔피씨",
+      "줍기",
+      "주워서",
+      "드롭",
+      "저장",
+      "Found Headwear"
+    ],
+    "cat": "의상",
+    "unknown": false,
+    "action": true,
+    "pics": [
+      [
+        "탐색 장소",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-street-food-048.webp"
+      ],
+      [
+        "디자인",
+        "https://gta6help.com/images/clothing/items/wide-brim-sun-hat-npc/cream-and-walnut.webp"
+      ]
+    ],
+    "wear": "NPC 착용품",
+    "x": 580.8,
+    "y": 484.9,
+    "npc": "모자",
+    "route": [
+      "street-food-054"
+    ],
+    "routeLabels": [
+      "북쪽 가판대 주변",
+      "남쪽 가판대 주변"
+    ],
+    "related": [
+      "npc-cat-eye"
+    ]
+  },
+  {
+    "id": "npc-honey-stars",
+    "title": "꿀색 별 모양 선글라스",
+    "en": "Novelty Shades · Honey",
+    "region": "바이스 시티",
+    "place": "크로스타운의 파티 손님",
+    "who": "제이슨",
+    "mapId": "public-transport-033",
+    "steps": [
+      "크로스타운 메트로무버역을 길잡이로 삼고 근처에서 파티 복장을 한 NPC들이 모여 있는 곳을 둘러보세요.",
+      "주황빛 테가 별 모양이고 렌즈가 어두운 선글라스를 찾으세요. 워싱턴 비치의 Oomph! 인근에도 목격 사례가 있어요."
+    ],
+    "reward": "꿀색 별 모양 선글라스",
+    "tags": [
+      "의상",
+      "옷장",
+      "선글라스",
+      "NPC 착용품",
+      "엔피씨",
+      "줍기",
+      "주워서",
+      "드롭",
+      "저장",
+      "Found Eyewear",
+      "선글래스",
+      "썬글라스",
+      "안경"
+    ],
+    "cat": "의상",
+    "unknown": false,
+    "action": true,
+    "pics": [
+      [
+        "탐색 장소",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-public-transport-033.webp"
+      ],
+      [
+        "디자인",
+        "https://gta6help.com/images/clothing/items/novelty-shades/honey.webp"
+      ]
+    ],
+    "wear": "NPC 착용품",
+    "x": 491.8,
+    "y": 480.7,
+    "npc": "선글라스",
+    "route": [
+      "haircut-014"
+    ],
+    "routeLabels": [
+      "크로스타운 일대",
+      "워싱턴 비치 일대"
+    ],
+    "related": [
+      "npc-star-shades",
+      "npc-white-novelty"
+    ]
+  },
+  {
+    "id": "npc-bucket",
+    "title": "레자르 빨간 버킷햇",
+    "en": "Lézard Bucket Hat · Red",
+    "region": "바이스 시티",
+    "place": "스톡야드 스케이터와 파티 손님",
+    "who": "제이슨",
+    "mapId": "clothing-001",
+    "steps": [
+      "스톡야드의 Stock 305 간판 주변 거리에서 스케이트보드를 타거나 파티 차림을 한 NPC를 찾으세요. 상점 안으로 들어갈 필요는 없어요.",
+      "붉은색 벙거지 앞에 작은 흰 로고가 있는지 확인하세요. 오션 비치 쪽에도 같은 모자를 쓴 NPC가 나타날 수 있어요."
+    ],
+    "reward": "레자르 빨간 버킷햇",
+    "tags": [
+      "의상",
+      "옷장",
+      "모자",
+      "NPC 착용품",
+      "엔피씨",
+      "줍기",
+      "주워서",
+      "드롭",
+      "저장",
+      "Found Headwear"
+    ],
+    "cat": "의상",
+    "unknown": false,
+    "action": true,
+    "pics": [
+      [
+        "탐색 장소",
+        "https://fbritoferreira.github.io/gta6/screenshots/clothing-001.jpg"
+      ],
+      [
+        "디자인",
+        "https://gta6help.com/images/clothing/items/lezard-bucket-hat-npc/red.webp"
+      ]
+    ],
+    "wear": "NPC 착용품",
+    "x": 501.5,
+    "y": 456.8,
+    "npc": "모자"
+  },
+  {
+    "id": "npc-bartender",
+    "title": "바텐더의 검은 무테 안경",
+    "en": "Rimless Metal Specs · Black",
+    "region": "포트 겔혼",
+    "place": "포트 겔혼 247 편의점 인근의 바텐더",
+    "who": "루시아",
+    "mapId": "convenience-store-066",
+    "steps": [
+      "포트 겔혼 247 편의점을 기준으로 근처 술집을 찾아가세요. 찾는 사람은 카운터에서 술을 내주는 바텐더예요.",
+      "렌즈 둘레에 굵은 테가 없고 검은 금속 다리만 가늘게 보이는 안경을 확인하세요. 햄릿의 바텐더도 탐색 후보예요."
+    ],
+    "reward": "바텐더의 검은 무테 안경",
+    "tags": [
+      "의상",
+      "옷장",
+      "안경",
+      "NPC 착용품",
+      "엔피씨",
+      "줍기",
+      "주워서",
+      "드롭",
+      "저장",
+      "Found Eyewear",
+      "투명 안경"
+    ],
+    "cat": "의상",
+    "unknown": false,
+    "action": true,
+    "pics": [
+      [
+        "탐색 장소",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-convenience-store-066.webp"
+      ],
+      [
+        "디자인",
+        "https://gta6help.com/images/clothing/items/rimless-metal-specs/black.webp"
+      ]
+    ],
+    "wear": "NPC 착용품",
+    "x": 313.3,
+    "y": 401.6,
+    "npc": "안경",
+    "related": [
+      "npc-salon-specs"
+    ]
+  },
+  {
+    "id": "npc-chestnut",
+    "title": "밤색 카우보이 모자",
+    "en": "Cowboy Hat · Chestnut & Dark Brown",
+    "region": "왓슨 베이",
+    "place": "왓슨 베이 갱단 은신처 일대",
+    "who": "제이슨",
+    "mapId": "gang-operation-042",
+    "steps": [
+      "왓슨 베이의 라 폴리야 네그라 은신처 주변을 지나는 NPC의 모자를 살펴보세요. 은신처 내부 전리품을 찾는 공략과는 별개예요.",
+      "갈색 가죽에 장식 띠가 달린 카우보이 모자를 찾으세요. 키 렌토와 칼라가산 일대에서도 착용 사례가 있어요."
+    ],
+    "reward": "밤색 카우보이 모자",
+    "tags": [
+      "의상",
+      "옷장",
+      "모자",
+      "NPC 착용품",
+      "엔피씨",
+      "줍기",
+      "주워서",
+      "드롭",
+      "저장",
+      "Found Headwear"
+    ],
+    "cat": "의상",
+    "unknown": false,
+    "action": true,
+    "pics": [
+      [
+        "탐색 장소",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-gang-operation-042.webp"
+      ],
+      [
+        "디자인",
+        "https://gta6help.com/images/clothing/items/cowboy-hat-npc/chestnut-and-dark-brown.webp"
+      ]
+    ],
+    "wear": "NPC 착용품",
+    "x": 369,
+    "y": 603.8,
+    "npc": "모자",
+    "related": [
+      "npc-pink-cowboy",
+      "outfit-cowboy"
+    ]
+  },
+  {
+    "id": "npc-square-sun",
+    "title": "커다란 사각 선글라스",
+    "en": "Oversized Square Shades · Black",
+    "region": "바이스 비치",
+    "place": "오션 비치 모래사장과 산책로의 관광객",
+    "who": "루시아",
+    "mapId": "street-food-054",
+    "steps": [
+      "오션 비치의 Basic Beach 가판대에서 시작해 주변 해변을 따라 걸으며 관광객을 살펴보세요.",
+      "일반 사각 안경보다 렌즈가 훨씬 크고 진한 색이라 눈가를 넓게 덮는 디자인을 찾으세요."
+    ],
+    "reward": "커다란 사각 선글라스",
+    "tags": [
+      "의상",
+      "옷장",
+      "선글라스",
+      "NPC 착용품",
+      "엔피씨",
+      "줍기",
+      "주워서",
+      "드롭",
+      "저장",
+      "Found Eyewear",
+      "선글래스",
+      "썬글라스",
+      "안경"
+    ],
+    "cat": "의상",
+    "unknown": false,
+    "action": true,
+    "pics": [
+      [
+        "탐색 장소",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-street-food-054.webp"
+      ],
+      [
+        "디자인",
+        "https://gta6help.com/images/clothing/items/oversized-square-shades/black.webp"
+      ]
+    ],
+    "wear": "NPC 착용품",
+    "x": 579,
+    "y": 499.2,
+    "npc": "선글라스",
+    "related": [
+      "npc-cat-eye"
+    ]
+  },
+  {
+    "id": "npc-white-novelty",
+    "title": "흰 테 고양이 귀 선글라스",
+    "en": "Novelty Shades · White & Pewter",
+    "region": "바이스 비치",
+    "place": "워싱턴 비치 거리의 행인",
+    "who": "제이슨",
+    "mapId": "haircut-014",
+    "steps": [
+      "워싱턴 비치의 Oomph! 앞을 기준으로 근처 거리에서 NPC들의 안경을 확인하세요. 달턴 섬에도 출현 제보가 있어요.",
+      "동그란 흰색 테 위로 고양이 귀처럼 작은 삼각형이 두 개 솟은 모양을 찾으세요."
+    ],
+    "reward": "흰 테 고양이 귀 선글라스",
+    "tags": [
+      "의상",
+      "옷장",
+      "선글라스",
+      "NPC 착용품",
+      "엔피씨",
+      "줍기",
+      "주워서",
+      "드롭",
+      "저장",
+      "Found Eyewear",
+      "선글래스",
+      "썬글라스",
+      "안경"
+    ],
+    "cat": "의상",
+    "unknown": false,
+    "action": true,
+    "pics": [
+      [
+        "탐색 장소",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-haircut-014.webp"
+      ],
+      [
+        "디자인",
+        "https://gta6help.com/images/clothing/items/novelty-shades/white-and-pewter.webp"
+      ]
+    ],
+    "wear": "NPC 착용품",
+    "x": 571.7,
+    "y": 461.4,
+    "npc": "선글라스",
+    "related": [
+      "npc-honey-stars"
+    ]
+  },
+  {
+    "id": "npc-pink-cap",
+    "title": "형광 분홍 레터링 캡",
+    "en": "I’m That Bitch Cap · Neon Pink",
+    "region": "바이스 시티",
+    "place": "베이사이드 다이내믹스 피트니스 부근의 이벤트 NPC",
+    "who": "루시아",
+    "mapId": "gym-006",
+    "steps": [
+      "베이사이드의 Dynamix Fitness 인근에서 이벤트가 벌어지면 등장 인물의 모자를 살펴보세요.",
+      "밝은 핑크색 야구 모자 앞에 흰색 필기체가 크게 쓰인 디자인을 찾으세요. 워싱턴 비치의 올드비 섬 근처도 후보예요."
+    ],
+    "reward": "형광 분홍 레터링 캡",
+    "tags": [
+      "의상",
+      "옷장",
+      "모자",
+      "NPC 착용품",
+      "엔피씨",
+      "줍기",
+      "주워서",
+      "드롭",
+      "저장",
+      "Found Headwear"
+    ],
+    "cat": "의상",
+    "unknown": false,
+    "action": true,
+    "pics": [
+      [
+        "탐색 장소",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-gym-006.webp"
+      ],
+      [
+        "디자인",
+        "https://gta6help.com/images/clothing/items/i-m-that-bitch-cap/neon-pink.webp"
+      ]
+    ],
+    "wear": "NPC 착용품",
+    "x": 500.8,
+    "y": 464.8,
+    "npc": "모자"
+  },
+  {
+    "id": "npc-ranger",
+    "title": "레인저 배지가 달린 검은 챙모자",
+    "en": "Campaign Hat · Black Ranger Badge",
+    "region": "카프리",
+    "place": "카프리와 겔혼 일대의 경찰 NPC",
+    "who": "공통",
+    "mapId": "police-station-007",
+    "steps": [
+      "카프리 또는 겔혼에서 경찰과 마주쳤을 때 챙이 넓고 앞쪽에 금속 배지가 달린 검은 모자를 확인하세요. 지도에 표시한 경찰서는 지역을 찾기 위한 기준점이에요.",
+      "바닥에 모자가 떨어졌을 때 착용 안내가 나타나는지 확인하세요. 제복용 모자는 착용 후에도 옷장 저장이 제한될 수 있어요."
+    ],
+    "reward": "레인저 배지가 달린 검은 챙모자",
+    "tags": [
+      "의상",
+      "옷장",
+      "모자",
+      "NPC 착용품",
+      "엔피씨",
+      "줍기",
+      "주워서",
+      "드롭",
+      "저장",
+      "Found Headwear"
+    ],
+    "cat": "의상",
+    "unknown": false,
+    "action": true,
+    "pics": [
+      [
+        "탐색 장소",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-police-station-007.webp"
+      ],
+      [
+        "디자인",
+        "https://gta6help.com/images/clothing/items/ranger-badge-campaign-hat/black-and-pewter.webp"
+      ]
+    ],
+    "wear": "NPC 착용품",
+    "x": 292.3,
+    "y": 505.8,
+    "npc": "모자",
+    "route": [
+      "police-station-003"
+    ],
+    "routeLabels": [
+      "카프리 일대",
+      "겔혼 일대"
+    ],
+    "saveUnconfirmed": true
+  },
+  {
+    "id": "npc-street-specs",
+    "title": "길거리에서 찾는 투명 안경",
+    "en": "Clear Glasses · Found Eyewear",
+    "region": "햄릿",
+    "place": "미용실 앞 행인 또는 키 렌토 식당 손님",
+    "who": "공통",
+    "mapId": "haircut-001",
+    "steps": [
+      "① 햄릿의 Sara’s Unisex Salon 바깥에 서 있는 사람을 확인하세요. 미용실 안에 들어가지 않아도 돼요.",
+      "② 키 렌토에서는 분홍색 새우 간판이 있는 Shrimp & Save 주변에서 일행과 식사하는 손님을 살펴보세요.",
+      "테 모양을 먼저 확인하세요. 원하는 안경이 주변에 떨어졌다면 다른 안경과 섞이기 전에 착용하세요."
+    ],
+    "reward": "길거리에서 찾는 투명 안경",
+    "tags": [
+      "의상",
+      "옷장",
+      "안경",
+      "NPC 착용품",
+      "엔피씨",
+      "줍기",
+      "주워서",
+      "드롭",
+      "저장",
+      "Found Eyewear",
+      "투명 안경"
+    ],
+    "cat": "의상",
+    "unknown": false,
+    "action": true,
+    "pics": [
+      [
+        "탐색 장소",
+        "https://fbritoferreira.github.io/gta6/screenshots/haircut-001.jpg"
+      ],
+      [
+        "키 렌토 식당",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-cafe-takeout-011.webp"
+      ]
+    ],
+    "wear": "NPC 착용품",
+    "x": 431.9,
+    "y": 618.3,
+    "npc": "안경",
+    "route": [
+      "cafe-takeout-011"
+    ],
+    "routeLabels": [
+      "햄릿 미용실 앞",
+      "키 렌토 식당"
+    ],
+    "related": [
+      "npc-salon-specs",
+      "npc-wash-specs"
+    ]
+  },
+  {
+    "id": "npc-alvan",
+    "saveAt": "② 포트 겔혼 바겐 월드 탈의실",
+    "title": "앨번 웨스트의 두꺼운 사각 안경",
+    "en": "Alvan West · Square Specs",
+    "region": "포트 겔혼",
+    "place": "실종자 조사 창고 → 바겐 월드 탈의실",
+    "who": "제이슨",
+    "mapId": "random-event-027",
+    "steps": [
+      "「포트 겔혼의 실종 관광객」에서 사진 세 장의 장소를 찾아 각각 제보하세요. 후속 임무 「실종자」의 연락이 오면 ① 사진을 조사했던 창고로 돌아가세요.",
+      "제이슨으로 창고 안 사건을 진행하세요. 루시아의 도움을 받은 직후 앨번이 쓰러진 자리 바닥에서 안경 표시를 확인하세요.",
+      "창고 밖으로 먼저 나가면 다시 들어오기 어려울 수 있어요. 안경이 보이는 동안 챙기세요."
+    ],
+    "reward": "앨번 웨스트의 두꺼운 사각 안경",
+    "tags": [
+      "의상",
+      "옷장",
+      "안경",
+      "NPC 착용품",
+      "엔피씨",
+      "줍기",
+      "주워서",
+      "드롭",
+      "저장",
+      "Found Eyewear",
+      "투명 안경",
+      "시한",
+      "놓치기쉬움",
+      "알반"
+    ],
+    "cat": "의상",
+    "unknown": false,
+    "action": true,
+    "pics": [
+      [
+        "탐색 장소",
+        "https://fbritoferreira.github.io/gta6/screenshots/random-event-027.webp"
+      ],
+      [
+        "저장할 매장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-clothing-070.webp"
+      ]
+    ],
+    "wear": "NPC 착용품",
+    "x": 311.5,
+    "y": 408.2,
+    "npc": "안경",
+    "route": [
+      "clothing-070"
+    ],
+    "routeLabels": [
+      "사진 조사 창고 일대",
+      "바겐 월드 탈의실"
+    ],
+    "related": [
+      "collect-missing",
+      "npc-wash-specs"
+    ],
+    "chapter": 2
+  },
+  {
+    "id": "outfit-pollo-cap",
+    "title": "드라이브스루 직원이 주는 메쉬 모자",
+    "en": "Pollo Diablo Cap · Light Teal & Yellow Mesh",
+    "region": "밀포트",
+    "place": "폴로 디아블로 드라이브스루",
+    "who": "공통",
+    "mapId": "random-event-699",
+    "steps": [
+      "밀포트 폴로 디아블로의 차량 주문 창구로 가세요. 차 안의 손님이 치즈만 달라며 직원과 실랑이하는지 살펴보세요.",
+      "상호작용 선택지가 나오면 직원을 도와주세요. 번호판을 찍어 달라는 요청이 나오면 게임 속 휴대폰 카메라로 손님의 차량 번호판을 촬영하세요.",
+      "사건을 마친 뒤 매장 안으로 들어가 계산대 직원을 만나세요. 바로 받지 못했다면 음식을 주문한 뒤 다시 확인해 보세요."
+    ],
+    "reward": "청록색과 노란색 폴로 디아블로 모자",
+    "tags": [
+      "의상",
+      "옷장",
+      "모자",
+      "보상",
+      "치즈",
+      "Pollo Diablo",
+      "저스트 치즈",
+      "야구 모자"
+    ],
+    "cat": "의상",
+    "unknown": false,
+    "action": true,
+    "pics": [
+      [
+        "주문 창구",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-random-event-699.webp"
+      ],
+      [
+        "디자인",
+        "https://gta6help.com/images/clothing/items/pollo-diablo-cap/light-teal-and-yellow-mesh.webp"
+      ]
+    ],
+    "wear": "돌발 이벤트",
+    "x": 468.3438,
+    "y": 310.5938,
+    "note": "음식을 주문한 뒤 받았다는 사례도 있어요. 주문이 꼭 필요한지는 확인되지 않았어요."
   }
 ];

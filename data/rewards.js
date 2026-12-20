@@ -2369,6 +2369,10 @@ D.rewards = {
   ],
   "outfit-wrestler": [
     {
+      "label": "제이슨 · 루차도르 마스크",
+      "url": "https://www.middleeastgamer.com/wp-content/uploads/2026/12/gta-6-luchador-mask.jpg"
+    },
+    {
       "label": "루차도르 마스크",
       "url": "https://gta6-japan.com/images/articles/random-encounter-clothing-rewards-body-0.webp"
     }
@@ -2395,6 +2399,14 @@ D.rewards = {
     {
       "label": "캐리커처 선택 시 제이슨의 가면",
       "url": "https://gta6-japan.com/images/articles/random-encounter-clothing-rewards-body-1.webp"
+    },
+    {
+      "label": "루시아 · 기괴한 여성 가면 디자인",
+      "url": "https://gta6help.com/images/clothing/items/creepy-woman-mask/putty.webp"
+    },
+    {
+      "label": "제이슨 · 노인 가면",
+      "url": "https://www.middleeastgamer.com/wp-content/uploads/2026/12/gta-6-old-person-mask.jpg"
     }
   ],
   "outfit-cellerica-cap": [
@@ -2407,6 +2419,126 @@ D.rewards = {
     {
       "label": "악어 무늬 티셔츠",
       "url": "https://fbritoferreira.github.io/gta6/screenshots/gta6-clothing-pickups-002.webp"
+    }
+  ],
+  "outfit-senator": [
+    {
+      "label": "제이슨 · 상원의원 가면",
+      "url": "https://www.middleeastgamer.com/wp-content/uploads/2026/12/gta-6-senator-mask.jpg"
+    }
+  ],
+  "outfit-mint-mask": [
+    {
+      "label": "3홀 스키 마스크 · 민트",
+      "url": "https://gta6help.com/images/clothing/items/3-hole-ski-mask/mint.webp"
+    }
+  ],
+  "outfit-surgical": [
+    {
+      "label": "하늘색 수술용 마스크",
+      "url": "https://www.middleeastgamer.com/wp-content/uploads/2026/12/gta-6-surgical-mask.jpg"
+    }
+  ],
+  "outfit-respirator": [
+    {
+      "label": "루시아 · 페인트가 묻은 반쪽 마스크",
+      "url": "https://www.middleeastgamer.com/wp-content/uploads/2026/12/gta-6-paint-stained-respirator-lucia.jpg"
+    }
+  ],
+  "npc-star-shades": [
+    {
+      "label": "노란 별 모양 선글라스 · 디자인",
+      "url": "https://gta6help.com/images/clothing/items/novelty-shades/yellow.webp"
+    }
+  ],
+  "npc-spider-cap": [
+    {
+      "label": "뒷면에 거미가 그려진 야구 모자 · 디자인",
+      "url": "https://gta6help.com/images/clothing/items/harsh-souls-cap/black-and-yellow.webp"
+    }
+  ],
+  "npc-pink-cowboy": [
+    {
+      "label": "진분홍 카우보이 모자 · 디자인",
+      "url": "https://gta6help.com/images/clothing/items/genuine-cowboy-hat-npc/fuchsia-and-magenta.webp"
+    }
+  ],
+  "npc-smoky": [
+    {
+      "label": "라울 스타일의 짙은 선글라스 · 디자인",
+      "url": "https://gta6help.com/images/clothing/items/raul-s-sunglasses-npc/black-and-smoky.webp"
+    }
+  ],
+  "npc-top-hat": [
+    {
+      "label": "성조기 실크햇 · 디자인",
+      "url": "https://gta6help.com/images/clothing/items/stars-and-stripes-top-hat/red-and-blue.webp"
+    }
+  ],
+  "npc-cat-eye": [
+    {
+      "label": "형광 주황색 캣아이 선글라스 · 디자인",
+      "url": "https://gta6help.com/images/clothing/items/oval-cat-eye-shades-npc/neon-orange-and-pewter.webp"
+    }
+  ],
+  "npc-sun-hat": [
+    {
+      "label": "크림색 챙 넓은 여름 모자 · 디자인",
+      "url": "https://gta6help.com/images/clothing/items/wide-brim-sun-hat-npc/cream-and-walnut.webp"
+    }
+  ],
+  "npc-honey-stars": [
+    {
+      "label": "꿀색 별 모양 선글라스 · 디자인",
+      "url": "https://gta6help.com/images/clothing/items/novelty-shades/honey.webp"
+    }
+  ],
+  "npc-bucket": [
+    {
+      "label": "레자르 빨간 버킷햇 · 디자인",
+      "url": "https://gta6help.com/images/clothing/items/lezard-bucket-hat-npc/red.webp"
+    }
+  ],
+  "npc-bartender": [
+    {
+      "label": "바텐더의 검은 무테 안경 · 디자인",
+      "url": "https://gta6help.com/images/clothing/items/rimless-metal-specs/black.webp"
+    }
+  ],
+  "npc-chestnut": [
+    {
+      "label": "밤색 카우보이 모자 · 디자인",
+      "url": "https://gta6help.com/images/clothing/items/cowboy-hat-npc/chestnut-and-dark-brown.webp"
+    }
+  ],
+  "npc-square-sun": [
+    {
+      "label": "커다란 사각 선글라스 · 디자인",
+      "url": "https://gta6help.com/images/clothing/items/oversized-square-shades/black.webp"
+    }
+  ],
+  "npc-white-novelty": [
+    {
+      "label": "흰 테 고양이 귀 선글라스 · 디자인",
+      "url": "https://gta6help.com/images/clothing/items/novelty-shades/white-and-pewter.webp"
+    }
+  ],
+  "npc-pink-cap": [
+    {
+      "label": "형광 분홍 레터링 캡 · 디자인",
+      "url": "https://gta6help.com/images/clothing/items/i-m-that-bitch-cap/neon-pink.webp"
+    }
+  ],
+  "npc-ranger": [
+    {
+      "label": "레인저 배지가 달린 검은 챙모자 · 디자인",
+      "url": "https://gta6help.com/images/clothing/items/ranger-badge-campaign-hat/black-and-pewter.webp"
+    }
+  ],
+  "outfit-pollo-cap": [
+    {
+      "label": "폴로 디아블로 모자",
+      "url": "https://gta6help.com/images/clothing/items/pollo-diablo-cap/light-teal-and-yellow-mesh.webp"
     }
   ]
 };
