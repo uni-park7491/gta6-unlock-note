@@ -2,7 +2,7 @@ const GarageBook=(()=>{
 'use strict'
 const batch=24
 const sorts=[['','기본순'],['speed','최고 속도순'],['strength','강도순'],['registration','등록비 낮은 순'],['sale','판매가 높은 순'],['name','이름순']]
-const scopes=[['','전체'],['linked','공략·위치'],['profile','제원만']]
+const scopes=[['','전체'],['linked','공략·위치'],['profile','목격 정보']]
 let catalog,types
 
 // Multiple guide IDs and map points can identify the same model. Only follow explicit links.
@@ -28,7 +28,7 @@ function entry(v,guide,rank){
  const pricing=guide?window.VEHICLE_PRICES?.[guide.id]:rank?.profile
  const photo=guide&&(rewardPhotos(guide).find(p=>!p.external)?.url||picFor(guide))
  return {
-  v,guide,pricing:pricing||{},stock:guide?v.stock:rank,scope:guide?'linked':'profile',
+  v,guide,pricing:pricing||{},stock:guide?v.stock:rank,scope:guide&&guide.ride!=='sighting'?'linked':'profile',
   action:guide?'specs:'+guide.id:'rankSpec:'+rank.slug,
   image:rank?.image||(photo&&smallPhoto(photo,true)),
   search:norm([v.make,v.model,v.en,v.type,v.year&&v.year+'년',guide?.title,rank?.category==='car'?'자동차':''].join(' '))
@@ -70,7 +70,7 @@ function card({v,guide,pricing:p,stock,image,action}){
  const meta=[v.make,v.year&&v.year+'년'].filter(Boolean).join(' · ')
  const photo=image?`<img alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="${e(image)}" onerror="this.hidden=true">`:''
  const details=btn(action,I('Gauge',16)+'차량 정보','gb-info',v.model+' 차량 정보','aria-haspopup="dialog"')
- const guideLink=guide?btn('guideItem:'+guide.id,I('MapPin',15)+(guide.atlas?'발견 위치':'획득 공략'),'gb-guide'):'<span class="gb-missing">위치 미확인</span>'
+ const guideLink=guide?btn('guideItem:'+guide.id,I('MapPin',15)+(guide.atlas?'발견 위치':guide.ride==='sighting'?'차량 식별':'획득 공략'),'gb-guide'):'<span class="gb-missing">위치 미확인</span>'
  return `<article class="gb-card">
    <div class="gb-model">
     <div class="gb-photo" aria-hidden="true">${I('CarFront',28)}${photo}</div>

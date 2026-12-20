@@ -5076,7 +5076,7 @@ D.guides = [
     ],
     "mapId": "scoop-container-110",
     "x": 319.5,
-    "y": 387.84375,
+    "y": 387.8438,
     "unknown": false,
     "chapter": 3,
     "pics": [
@@ -5089,7 +5089,14 @@ D.guides = [
         "https://fbritoferreira.github.io/gta6/screenshots/gta6-scoop-container-110.webp"
       ]
     ],
-    "action": true
+    "action": true,
+    "route": [
+      "standout-vehicle-317"
+    ],
+    "routeLabels": [
+      "노란 컨테이너",
+      "콘크리트 관 쪽 진입로"
+    ]
   },
   {
     "id": "car-street-racer-12",
@@ -5247,7 +5254,7 @@ D.guides = [
     "title": "하이웨이맨 산체스",
     "en": "Highwayman Sanchez",
     "region": "포트 겔혼",
-    "place": "빌리의 두 번째 의뢰 종료 지점",
+    "place": "포트 겔혼 · 빌리 의뢰 차량 목격 지점",
     "who": "공통",
     "steps": [
       "2챕터에 머드 클럽에서 빌리의 「스릴빌리」 경주를 마치세요.",
@@ -5272,14 +5279,17 @@ D.guides = [
         "https://data.mappulse.gg/games/gta-6/vehicles/maibatsu-highwayman-sanchez.webp"
       ]
     ],
-    "action": true
+    "action": true,
+    "mapId": "standout-vehicle-322",
+    "x": 315.8125,
+    "y": 378.0625
   },
   {
     "id": "car-race-bikes-5",
     "cat": "이동수단",
     "title": "KD의 SFB 1000",
     "en": "KD’s SFB 1000",
-    "region": "리오나이다",
+    "region": "바이스 시티",
     "place": "드레콴의 선물 수령 표시",
     "who": "공통",
     "steps": [
@@ -5306,14 +5316,20 @@ D.guides = [
         "https://data.mappulse.gg/games/gta-6/vehicles/nagasaki-kds-sfb-1000.webp"
       ]
     ],
-    "action": true
+    "action": true,
+    "mapId": "standout-vehicle-323",
+    "x": 477.09375,
+    "y": 474.21875,
+    "routeLabels": [
+      "라 펄 선물 수령 지점"
+    ]
   },
   {
     "id": "car-all-terrain-2",
     "cat": "이동수단",
     "title": "브렛의 레블",
     "en": "Bret’s Rebel",
-    "region": "리오나이다",
+    "region": "북부",
     "place": "브렛의 마지막 의뢰",
     "who": "공통",
     "steps": [
@@ -5337,7 +5353,10 @@ D.guides = [
         "https://data.mappulse.gg/games/gta-6/vehicles/karin-brets-rebel.webp"
       ]
     ],
-    "action": true
+    "action": true,
+    "mapId": "standout-vehicle-318",
+    "x": 425.03125,
+    "y": 281.15625
   },
   {
     "id": "car-leonida-man-8",
@@ -5520,13 +5539,14 @@ D.guides = [
     "cat": "이동수단",
     "title": "블랙 드래곤 말라드",
     "en": "Black Dragon Mallard",
-    "region": "레너드 카운티",
+    "region": "웨이닝 샌즈",
     "place": "레너드 카운티 비행장",
     "who": "공통",
     "steps": [
       "진행도에서 나이프 비행(Knife Flights) 40곳의 기록을 확인하세요.",
       "완료 표시가 없는 장소를 찾아 남은 도전을 마치세요.",
       "레너드 카운티 비행장으로 가서 검정과 보라색으로 칠한 말라드 비행기를 찾으세요.",
+      "같은 도색의 비행기가 왓슨 베이에서도 목격됐어요. 두 번째 핀은 야간에 동쪽 활주로 끝에서 등록 번호 BD2410을 확인한 제보예요.",
       "방향키 ↑를 길게 눌러 WAiNK를 열고, 화면 중앙에 대상을 맞춘 뒤 R1(PS) 또는 RB(Xbox)로 스캔하세요."
     ],
     "reward": "전용 도장 말라드 출현",
@@ -5545,7 +5565,17 @@ D.guides = [
         "https://data.mappulse.gg/games/gta-6/vehicles/lapwing-black-dragon-mallard.webp"
       ]
     ],
-    "action": true
+    "action": true,
+    "mapId": "standout-vehicle-177",
+    "x": 486.9406,
+    "y": 374.8125,
+    "route": [
+      "standout-vehicle-315"
+    ],
+    "routeLabels": [
+      "나이프 비행 보상",
+      "야간 동쪽 활주로 · BD2410 제보"
+    ]
   },
   {
     "id": "car-leonida-man-5",
@@ -5631,7 +5661,7 @@ D.guides = [
     "cat": "이동수단",
     "title": "카일의 말라드",
     "en": "Kyle’s Mallard",
-    "region": "리오나이다",
+    "region": "앰브로시아",
     "place": "맥키트릭 농장",
     "who": "공통",
     "steps": [
@@ -5655,7 +5685,10 @@ D.guides = [
         "https://data.mappulse.gg/games/gta-6/vehicles/lapwing-kyles-mallard.webp"
       ]
     ],
-    "action": true
+    "action": true,
+    "mapId": "standout-vehicle-184",
+    "x": 385.8156,
+    "y": 385
   },
   {
     "id": "car-blinged-up-5",
@@ -9778,7 +9811,15 @@ D.guides = [
         "https://fbritoferreira.github.io/gta6/screenshots/gta6-scoop-container-114.webp"
       ]
     ],
-    "action": true
+    "action": true,
+    "ride": "hidden",
+    "route": [
+      "standout-vehicle-319"
+    ],
+    "routeLabels": [
+      "포트 겔혼 남쪽 고속도로 서편 야적장 · 주차장 부근",
+      "포트 겔혼 컨테이너"
+    ]
   },
   {
     "id": "box-033",
@@ -14343,7 +14384,13 @@ D.guides = [
         "https://data.mappulse.gg/games/gta-6/vehicles/buckingham-diamond-jubilee.webp"
       ]
     ],
-    "action": false
+    "action": false,
+    "mapId": "standout-vehicle-300",
+    "x": 280.625,
+    "y": 500.375,
+    "routeLabels": [
+      "카프리 차고"
+    ]
   },
   {
     "id": "car-ultra-luxe-8",
@@ -15201,7 +15248,13 @@ D.guides = [
         "https://data.mappulse.gg/games/gta-6/vehicles/annis-drifter-elegy.webp"
       ]
     ],
-    "action": false
+    "action": false,
+    "mapId": "standout-vehicle-116",
+    "x": 301.375,
+    "y": 433.9062,
+    "routeLabels": [
+      "겔혼 레이스웨이의 차고"
+    ]
   },
   {
     "id": "car-street-racer-6",
@@ -15390,7 +15443,13 @@ D.guides = [
         "https://data.mappulse.gg/games/gta-6/vehicles/benefactor-nightlight-schafter.webp"
       ]
     ],
-    "action": false
+    "action": false,
+    "mapId": "standout-vehicle-050",
+    "x": 477,
+    "y": 499,
+    "routeLabels": [
+      "리틀 쿠바 과르디아 형제 건물"
+    ]
   },
   {
     "id": "car-street-racer-13",
@@ -15525,7 +15584,7 @@ D.guides = [
     "cat": "이동수단",
     "title": "뮤리카 도미네이터",
     "en": "Murica Dominator",
-    "region": "바이스 시티",
+    "region": "동부",
     "place": "바이스 시티 항구의 노란 SCOOP 컨테이너",
     "who": "공통",
     "steps": [
@@ -15553,7 +15612,16 @@ D.guides = [
         "https://data.mappulse.gg/games/gta-6/vehicles/vapid-murica-dominator.webp"
       ]
     ],
-    "action": false
+    "action": false,
+    "mapId": "standout-vehicle-295",
+    "x": 527.5938,
+    "y": 534.7188,
+    "routeLabels": [
+      "바이스 시티 항구 컨테이너"
+    ],
+    "related": [
+      "box-332"
+    ]
   },
   {
     "id": "car-stock-car-2",
@@ -15624,7 +15692,17 @@ D.guides = [
         "https://data.mappulse.gg/games/gta-6/vehicles/maibatsu-blue-drake-penumbra.webp"
       ]
     ],
-    "action": false
+    "action": false,
+    "mapId": "standout-vehicle-172",
+    "x": 418.0031,
+    "y": 367.7812,
+    "route": [
+      "vehicle-spawn-124"
+    ],
+    "routeLabels": [
+      "앰브로시아 레이스웨이",
+      "겔혼 레이스웨이 건물 뒤 컨테이너"
+    ]
   },
   {
     "id": "car-stock-car-5",
@@ -16076,12 +16154,12 @@ D.guides = [
     "cat": "이동수단",
     "title": "샌드블래스티드 클리프행어",
     "en": "Sandblasted Cliffhanger",
-    "region": "마리아나 카운티",
-    "place": "북부 컨테이너 더미 꼭대기의 노란 컨테이너 속 흰 바이크",
+    "region": "왓슨 베이",
+    "place": "브레이크워터 채석장 · 컨테이너 더미 위 흰 바이크",
     "who": "공통",
     "steps": [
       "3챕터 「헤더 부부의 안부」에서 절단기를 받은 뒤 진행하세요.",
-      "마리아나 카운티 북부에서 컨테이너가 쌓인 곳을 찾으세요.",
+      "브레이크워터 채석장의 연못 옆으로 가세요. 회색과 파란색이 섞인 컨테이너 위에서 맞은편을 향해 대각선으로 뛰어 건너세요.",
       "맨 위의 노란 컨테이너가 목표예요. 안에 흰색 바이크가 있어요.",
       "노란 SCOOP 컨테이너 앞에서 화면에 뜨는 절단기 동작을 마친 뒤 안쪽의 이동수단을 스캔하세요."
     ],
@@ -16105,7 +16183,13 @@ D.guides = [
         "https://data.mappulse.gg/games/gta-6/vehicles/western-sandblasted-cliffhanger.webp"
       ]
     ],
-    "action": false
+    "action": false,
+    "mapId": "standout-vehicle-321",
+    "x": 385.78125,
+    "y": 556.25,
+    "related": [
+      "box-130"
+    ]
   },
   {
     "id": "car-all-terrain-13",
@@ -16495,7 +16579,17 @@ D.guides = [
         "https://data.mappulse.gg/games/gta-6/vehicles/pegassi-gold-rush-tempesta.webp"
       ]
     ],
-    "action": false
+    "action": false,
+    "mapId": "standout-vehicle-240",
+    "x": 574.7219,
+    "y": 486.5938,
+    "route": [
+      "standout-vehicle-090"
+    ],
+    "routeLabels": [
+      "오션 비치 식당 앞",
+      "바이스 비치 추가 제보"
+    ]
   },
   {
     "id": "car-blinged-up-10",
@@ -16989,7 +17083,13 @@ D.guides = [
         "https://data.mappulse.gg/games/gta-6/vehicles/imponte-turbo-ruiner.webp"
       ]
     ],
-    "action": false
+    "action": false,
+    "mapId": "standout-vehicle-098",
+    "x": 442.4,
+    "y": 694.1,
+    "routeLabels": [
+      "키 렌토 주택 앞"
+    ]
   },
   {
     "id": "car-ripped-shredded-1",
@@ -17552,7 +17652,7 @@ D.guides = [
     "cat": "이동수단",
     "title": "피콕 소버린",
     "en": "Peacock Sovereign",
-    "region": "마리아나 카운티",
+    "region": "카프리",
     "place": "편의점 뒤 잠긴 흰색 차고",
     "who": "공통",
     "steps": [
@@ -17578,7 +17678,13 @@ D.guides = [
         "https://data.mappulse.gg/games/gta-6/vehicles/western-peacock-sovereign.webp"
       ]
     ],
-    "action": false
+    "action": false,
+    "mapId": "standout-vehicle-100",
+    "x": 317.2,
+    "y": 536.8,
+    "routeLabels": [
+      "주유소 뒤 차고"
+    ]
   },
   {
     "id": "car-retro-15",
@@ -18038,7 +18144,13 @@ D.guides = [
         "https://data.mappulse.gg/games/gta-6/vehicles/karin-cheshire-rebel.webp"
       ]
     ],
-    "action": false
+    "action": false,
+    "mapId": "standout-vehicle-105",
+    "x": 335.8125,
+    "y": 371.6562,
+    "routeLabels": [
+      "헛간 안쪽"
+    ]
   },
   {
     "id": "car-demolition-derby-3",
@@ -18472,7 +18584,13 @@ D.guides = [
         "https://data.mappulse.gg/games/gta-6/vehicles/vapid-driveshaft-marshall.webp"
       ]
     ],
-    "action": false
+    "action": false,
+    "mapId": "standout-vehicle-113",
+    "x": 313.2188,
+    "y": 376.0625,
+    "routeLabels": [
+      "포트 겔혼 주택 앞"
+    ]
   },
   {
     "id": "car-driveshaft-famous-3",
@@ -18542,7 +18660,13 @@ D.guides = [
         "https://data.mappulse.gg/games/gta-6/vehicles/bravado-driveshaft-banshee.webp"
       ]
     ],
-    "action": false
+    "action": false,
+    "mapId": "standout-vehicle-284",
+    "x": 420.1594,
+    "y": 622.3125,
+    "routeLabels": [
+      "햄릿 폐차장"
+    ]
   },
   {
     "id": "car-driveshaft-famous-5",
@@ -19091,7 +19215,13 @@ D.guides = [
         "https://data.mappulse.gg/games/gta-6/vehicles/shitzu-street-art-squalo.webp"
       ]
     ],
-    "action": false
+    "action": false,
+    "mapId": "standout-vehicle-093",
+    "x": 429.7,
+    "y": 697,
+    "routeLabels": [
+      "키 렌토 주택 뒤"
+    ]
   },
   {
     "id": "car-fine-art-14",
@@ -19137,7 +19267,7 @@ D.guides = [
     "cat": "이동수단",
     "title": "서드 아이 유가",
     "en": "Third Eye Youga",
-    "region": "그레이슨",
+    "region": "북부",
     "place": "중앙 교차로 가장자리 또는 바로 남쪽 점술가 집 옆의 보라색 밴",
     "who": "공통",
     "steps": [
@@ -19161,7 +19291,17 @@ D.guides = [
         "https://data.mappulse.gg/games/gta-6/vehicles/bravado-third-eye-youga.webp"
       ]
     ],
-    "action": false
+    "action": false,
+    "mapId": "standout-vehicle-012",
+    "x": 338.6,
+    "y": 298.7,
+    "route": [
+      "standout-vehicle-013"
+    ],
+    "routeLabels": [
+      "그레이슨 길모퉁이",
+      "점술가 집 인근"
+    ]
   },
   {
     "id": "car-fine-art-16",
@@ -19998,7 +20138,16 @@ D.guides = [
         "https://data.mappulse.gg/games/gta-6/vehicles/dinka-donk-verus.webp"
       ]
     ],
-    "action": false
+    "action": false,
+    "mapId": "vehicle-spawn-167",
+    "x": 465.7188,
+    "y": 492,
+    "routeLabels": [
+      "록리지 물가의 컨테이너"
+    ],
+    "related": [
+      "box-336"
+    ]
   },
   {
     "id": "car-leonida-man-12",
@@ -20067,7 +20216,13 @@ D.guides = [
         "https://data.mappulse.gg/games/gta-6/vehicles/osprey-erotic-journey.webp"
       ]
     ],
-    "action": false
+    "action": false,
+    "mapId": "standout-vehicle-277",
+    "x": 383.7531,
+    "y": 607.25,
+    "routeLabels": [
+      "왓슨 베이 캠핑카 단지"
+    ]
   },
   {
     "id": "car-leonida-man-14",
@@ -20530,7 +20685,13 @@ D.guides = [
         "https://data.mappulse.gg/games/gta-6/vehicles/maibatsu-speedy-boomazoom.webp"
       ]
     ],
-    "action": false
+    "action": false,
+    "mapId": "standout-vehicle-058",
+    "x": 477.8,
+    "y": 513.3,
+    "routeLabels": [
+      "리틀 쿠바 차고"
+    ]
   },
   {
     "id": "car-leonida-man-28",
@@ -20713,7 +20874,17 @@ D.guides = [
         "https://data.mappulse.gg/games/gta-6/vehicles/albany-sunrise-emperor.webp"
       ]
     ],
-    "action": false
+    "action": false,
+    "mapId": "standout-vehicle-114",
+    "x": 503.375,
+    "y": 456.875,
+    "route": [
+      "standout-vehicle-299"
+    ],
+    "routeLabels": [
+      "벽화 골목",
+      "실내 주차 지점"
+    ]
   },
   {
     "id": "car-lowriders-4",
@@ -20825,7 +20996,13 @@ D.guides = [
         "https://data.mappulse.gg/games/gta-6/vehicles/mer-can-love-buggy-outlaw.webp"
       ]
     ],
-    "action": false
+    "action": false,
+    "mapId": "standout-vehicle-110",
+    "x": 315.4688,
+    "y": 371.4688,
+    "routeLabels": [
+      "포트 겔혼 차고"
+    ]
   },
   {
     "id": "car-mudder-2",
@@ -20904,7 +21081,7 @@ D.guides = [
     "cat": "이동수단",
     "title": "토멘터 스트리트 블레이저",
     "en": "Tormentor Street Blazer",
-    "region": "보난자",
+    "region": "북부",
     "place": "러먹스 카운티 북쪽 나무 오두막 안 사륜 바이크",
     "who": "공통",
     "steps": [
@@ -20930,7 +21107,13 @@ D.guides = [
         "https://data.mappulse.gg/games/gta-6/vehicles/nagasaki-tormentor-street-blazer.webp"
       ]
     ],
-    "action": false
+    "action": false,
+    "mapId": "standout-vehicle-143",
+    "x": 387.2812,
+    "y": 247.0625,
+    "routeLabels": [
+      "북쪽 오두막"
+    ]
   },
   {
     "id": "car-mudder-5",
@@ -21962,7 +22145,17 @@ D.guides = [
         "https://data.mappulse.gg/games/gta-6/vehicles/declasse-bugstars-burrito.webp"
       ]
     ],
-    "action": false
+    "action": false,
+    "mapId": "standout-vehicle-059",
+    "x": 306.9,
+    "y": 513.4,
+    "route": [
+      "standout-vehicle-312"
+    ],
+    "routeLabels": [
+      "카프리 주택 앞",
+      "주차장 경사로 안쪽"
+    ]
   },
   {
     "id": "car-throwback-3",
@@ -22046,7 +22239,7 @@ D.guides = [
     "cat": "이동수단",
     "title": "체리 포퍼 박스빌",
     "en": "Cherry Popper Boxville",
-    "region": "그래스리버스",
+    "region": "왓슨 베이",
     "place": "아이스크림 가게 앞 분홍색 아이스크림 트럭",
     "who": "공통",
     "steps": [
@@ -22071,7 +22264,13 @@ D.guides = [
         "https://data.mappulse.gg/games/gta-6/vehicles/brute-cherry-popper-boxville.webp"
       ]
     ],
-    "action": false
+    "action": false,
+    "mapId": "standout-vehicle-067",
+    "x": 385.2,
+    "y": 591.1,
+    "routeLabels": [
+      "그래스리버스 체리 포퍼 앞"
+    ]
   },
   {
     "id": "car-topper-2",
@@ -32407,5 +32606,14803 @@ D.guides = [
     "x": 468.3438,
     "y": 310.5938,
     "note": "음식을 주문한 뒤 받았다는 사례도 있어요. 주문이 꼭 필요한지는 확인되지 않았어요."
+  },
+  {
+    "id": "ride-pfister-gentrifier-comet",
+    "cat": "이동수단",
+    "title": "젠트리파이어 코메트",
+    "en": "Pfister Gentrifier Comet",
+    "region": "바이스 시티",
+    "place": "햄릿 북쪽 전파탑 → 솔턴 남부 모텔",
+    "who": "공통",
+    "steps": [
+      "햄릿 북쪽의 높은 전파탑에 올라가 새 둥지에 있는 알을 던지세요. 알이 자동차 앞유리에 떨어지는 장면을 확인하세요.",
+      "바이스 시티 솔턴 남부로 이동해 낡은 모텔처럼 생긴 건물 앞 주차 구역에서 노란색 코메트를 찾으세요.",
+      "주차장이 비었다면 근처 솔턴 콘도의 키티 리터 제조소를 정리하고 며칠 뒤 다시 확인해 보세요. 제조소 정리가 필수인지는 확인되지 않았어요."
+    ],
+    "reward": "젠트리파이어 코메트",
+    "note": "등록 가능",
+    "tags": [
+      "젠트리파이어 코메트",
+      "피스터",
+      "스포츠카",
+      "조건 보상",
+      "임무",
+      "해금",
+      "자동차"
+    ],
+    "ride": "event",
+    "action": true,
+    "unknown": false,
+    "mapId": "standout-vehicle-272",
+    "x": 466.4406,
+    "y": 552.4688,
+    "route": [
+      "hidden-package-076",
+      "kitty-litter-lab-011"
+    ],
+    "routeLabels": [
+      "솔턴 주차장",
+      "새 둥지 전파탑",
+      "솔턴 콘도"
+    ],
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_gentrifiercomet/hero-9efc5962-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-bravado-circles-of-hell-youga",
+    "cat": "이동수단",
+    "title": "서클스 오브 헬 유가",
+    "en": "Bravado Circles of Hell Youga",
+    "region": "포트 겔혼",
+    "place": "포트 겔혼 북부 겔혼 애비뉴의 붉은 차고",
+    "who": "공통",
+    "steps": [
+      "밤에 혼자 붉은 조명의 차고에서 데이브 일행을 만나 밴에 타세요. 캠프에서 불을 바라보고 마지막 보스까지 쓰러뜨리세요.",
+      "게임 시간으로 하루가 지난 뒤 처음 일행을 만났던 차고로 돌아오세요. 사건 진행 중 타고 간 밴을 도중에 가져올 필요는 없어요.",
+      "차고 옆에 헤비메탈 그림이 그려진 밴이 서 있는지 확인하세요. 없다면 하루 더 기다렸다가 찾아가세요.",
+      "주차된 유가는 문이 열려 있고 추적기도 없어요. 차고에 자리를 확보한 뒤 모제스에게 가져가 등록하세요."
+    ],
+    "reward": "서클스 오브 헬 유가",
+    "note": "등록 가능",
+    "tags": [
+      "서클스 오브 헬 유가",
+      "브라바도",
+      "밴",
+      "조건 보상",
+      "임무",
+      "해금",
+      "자동차"
+    ],
+    "ride": "event",
+    "action": true,
+    "unknown": false,
+    "chapter": 2,
+    "related": [
+      "g-satan"
+    ],
+    "mapId": "standout-vehicle-024",
+    "x": 313.7,
+    "y": 375.2,
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_circlesofhellyouga/hero-27193ea9-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-western-malibu-zombie-bobber",
+    "cat": "이동수단",
+    "title": "말리부 좀비 바버",
+    "en": "Western Malibu Zombie Bobber",
+    "region": "바이스 비치",
+    "place": "키 렌토 배저 전파탑 → 2호기 → 워싱턴 비치 파라디소",
+    "who": "공통",
+    "steps": [
+      "관련 공략 「토미 베르세티의 하와이안 셔츠」를 열고 전파탑과 12개 변전소의 버튼·레버를 순서대로 조작하세요. 조작 도중에는 인물을 바꾸지 마세요.",
+      "REACTOR 2 문자를 받은 뒤 게임 속 저녁 7시~다음 날 새벽 6시에 T.H. 발전소 2호기 레버를 당기세요. 옛 말리부 클럽 위층에서 켄트 폴을 만난 뒤 포털로 돌아오세요.",
+      "현재의 워싱턴 비치에서 파라디소의 분홍 간판 주변을 둘러보세요. 성조기 무늬의 긴 오토바이가 목격된 지점이에요. 항상 같은 자리에 나타나지는 않아요.",
+      "탑승할 때 차량명에 Malibu Zombie Bobber가 뜨는지 확인하세요. 등록 전에 먼저 스캔하고 Throwback 수집 기록을 확인하세요."
+    ],
+    "reward": "말리부 좀비 바버",
+    "note": "등록 가능",
+    "tags": [
+      "말리부 좀비 바버",
+      "웨스턴",
+      "오토바이",
+      "조건 보상",
+      "임무",
+      "해금",
+      "바이크"
+    ],
+    "ride": "event",
+    "action": true,
+    "unknown": false,
+    "related": [
+      "outfit-portal"
+    ],
+    "mapId": "standout-vehicle-217",
+    "x": 569.4094,
+    "y": 462.9688,
+    "route": [
+      "vice-city-portal-001",
+      "vice-city-portal-014"
+    ],
+    "routeLabels": [
+      "파라디소 인근",
+      "배저 전파탑",
+      "발전소 2호기"
+    ],
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_malibuzombiebobber/hero-9a59bc9e-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-albany-cereza-manana",
+    "cat": "이동수단",
+    "title": "세레사 마냐나",
+    "en": "Albany Cereza Manana",
+    "region": "바이스 비치",
+    "place": "오션 비치 선라이트 모텔 → 왁스먼 섬 사바나 식당 남쪽 부두",
+    "who": "공통",
+    "steps": [
+      "다른 지역에 있다가 정오 무렵 선라이트 모텔로 가세요. 건물 옆을 지나 뒷계단으로 올라가 손잡이 색이 다른 방문을 열어 보세요.",
+      "잠긴 것을 확인한 뒤 같은 뒷계단으로 내려오세요. 식당 앞으로 이동해 총격과 빨간 차가 떠나는 장면을 보세요. 이때 차를 추격할 필요는 없어요.",
+      "왁스먼 섬 사바나 식당 남쪽 부두에 가면 보트 트레일러 사이에서 빨간 오픈카를 찾을 수 있어요. 트렁크에서 하와이안 셔츠도 챙기세요.",
+      "차량을 스캔하고 정비소에서 등록하세요."
+    ],
+    "reward": "세레사 마냐나",
+    "note": "등록 가능",
+    "tags": [
+      "세레사 마냐나",
+      "알바니",
+      "머슬카",
+      "조건 보상",
+      "임무",
+      "해금",
+      "자동차"
+    ],
+    "ride": "event",
+    "action": true,
+    "unknown": false,
+    "related": [
+      "outfit-scarface"
+    ],
+    "mapId": "standout-vehicle-246",
+    "x": 572.8156,
+    "y": 498.5938,
+    "route": [
+      "vehicle-spawn-231"
+    ],
+    "routeLabels": [
+      "모텔 사건",
+      "빨간 오픈카"
+    ],
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_cerezamanana/hero-9bc93b5b-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-invetero-rauls-coquette-classic",
+    "cat": "이동수단",
+    "title": "라울의 코켓 클래식",
+    "en": "Invetero Raul's Coquette Classic",
+    "region": "바이스 비치",
+    "place": "오션 비치 마리나 · 라울의 하우스보트로 가는 통로 옆",
+    "who": "공통",
+    "steps": [
+      "오션 비치 마리나로 가서 라울의 하우스보트로 이어지는 통로 입구를 찾으세요.",
+      "작은 주차장 안에 하늘색 클래식 스포츠카가 있는지 확인하세요. 녹색 템페스타와 별개인 라울의 코켓 클래식이에요.",
+      "보이지 않으면 4챕터 「일몰」을 마치고 5챕터에 다시 들러 보세요. 정비소에 가져가 등록할 수 있어요."
+    ],
+    "reward": "라울의 코켓 클래식",
+    "note": "등록 가능",
+    "tags": [
+      "라울의 코켓 클래식",
+      "인베테로",
+      "머슬카",
+      "숨은 차량",
+      "숨겨진",
+      "희귀",
+      "자동차"
+    ],
+    "ride": "hidden",
+    "action": false,
+    "unknown": false,
+    "related": [
+      "car-ultra-luxe-16"
+    ],
+    "mapId": "standout-vehicle-314",
+    "x": 557.625,
+    "y": 515.8438,
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_raulscoquetteclassic/hero-fa14b245-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-classique-rampant-stallion",
+    "cat": "이동수단",
+    "title": "램펀트 스탤리언",
+    "en": "Classique Rampant Stallion",
+    "region": "웨이닝 샌즈",
+    "place": "웨이닝 샌즈 · 맥주통으로 막힌 차고",
+    "who": "공통",
+    "steps": [
+      "웨이닝 샌즈 지도 지점에서 문 앞에 맥주통이 쌓인 차고를 찾으세요.",
+      "게임에서 맥주통을 발로 차서 출입구와 차가 빠져나올 공간을 확보하세요. 문에 가까이 가서 표시되는 동작으로 여세요.",
+      "엔진과 슈퍼차저가 보닛 위로 드러난 1968년형 스탤리언을 확인한 뒤 정비소로 가져가세요."
+    ],
+    "reward": "램펀트 스탤리언",
+    "note": "등록 가능",
+    "tags": [
+      "램펀트 스탤리언",
+      "클래시크",
+      "머슬카",
+      "숨은 차량",
+      "숨겨진",
+      "희귀",
+      "자동차"
+    ],
+    "ride": "hidden",
+    "action": false,
+    "unknown": false,
+    "mapId": "standout-vehicle-181",
+    "x": 498.3781,
+    "y": 380.0312,
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_rampantstallion/hero-160b1925-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-dinka-shes-all-that-blista",
+    "cat": "이동수단",
+    "title": "쉬즈 올 댓 블리스타",
+    "en": "Dinka She's All That Blista",
+    "region": "포트 겔혼",
+    "place": "포트 겔혼 · 쉬즈 올 댓 미용용품점 앞",
+    "who": "공통",
+    "steps": [
+      "포트 겔혼에서 She’s All That 간판을 찾으세요. 매장 바로 앞의 노상 주차 구역을 살펴보세요.",
+      "화려하게 꾸민 1985년형 해치백을 찾으세요. 보이지 않으면 게임 속 정오에 다시 방문해 보세요.",
+      "키 복제기가 필요 없는 차량이에요. 탑승한 뒤 정비소에서 등록하세요."
+    ],
+    "reward": "쉬즈 올 댓 블리스타",
+    "note": "등록 가능",
+    "tags": [
+      "쉬즈 올 댓 블리스타",
+      "딩카",
+      "쿠페",
+      "숨은 차량",
+      "숨겨진",
+      "희귀",
+      "자동차"
+    ],
+    "ride": "hidden",
+    "action": false,
+    "unknown": false,
+    "mapId": "standout-vehicle-132",
+    "x": 312.125,
+    "y": 403.7188,
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_shesallthatblista/hero-1c365152-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-maibatsu-pink-champagne-caddy",
+    "cat": "이동수단",
+    "title": "핑크 샴페인 캐디",
+    "en": "Maibatsu Pink Champagne Caddy",
+    "region": "웨이닝 샌즈",
+    "place": "웨이닝 샌즈 남부 · 주택가 길가 주차 공간",
+    "who": "공통",
+    "steps": [
+      "웨이닝 샌즈 남부 주택가에서 집 앞 도로를 따라가세요. 차고 밖 노상 주차 칸을 확인하세요.",
+      "분홍색 골프 카트를 찾으면 가까이 가서 스캔한 뒤 타 보세요. 지도에 있는 다른 캐디와 달리 핑크 샴페인 차량인지 확인하세요."
+    ],
+    "reward": "핑크 샴페인 캐디",
+    "note": "등록 불가 · 현장 탑승과 수집 기록만 가능",
+    "tags": [
+      "핑크 샴페인 캐디",
+      "마이바츠",
+      "다목적차",
+      "숨은 차량",
+      "숨겨진",
+      "희귀",
+      "자동차"
+    ],
+    "ride": "hidden",
+    "action": false,
+    "unknown": false,
+    "mapId": "standout-vehicle-194",
+    "x": 514.5969,
+    "y": 393.9062,
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_pinkchampagnecaddy/hero-73561ca8-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-albany-cotton-candy-devanity",
+    "cat": "이동수단",
+    "title": "코튼 캔디 데버니티",
+    "en": "Albany Cotton Candy Devanity",
+    "region": "동부",
+    "place": "웨이닝 샌즈 최남단 · 분홍색 저택의 차고",
+    "who": "공통",
+    "steps": [
+      "웨이닝 샌즈 남쪽 끝으로 가세요. 테니스 코트가 있는 집 바로 남쪽의 분홍색 저택을 찾으세요.",
+      "격자무늬 대문을 넘고 차고 옆문을 스냅 건으로 여세요. 차고 안에서 뒤쪽 꼬리 날개가 솟은 분홍색 클래식카를 확인하세요.",
+      "출발 전에 차고 안의 해럴드 토이 분홍색 수집 카드도 확인하세요. 차량은 키 복제기 없이 탑승할 수 있어요."
+    ],
+    "reward": "코튼 캔디 데버니티",
+    "note": "등록 가능",
+    "tags": [
+      "코튼 캔디 데버니티",
+      "알바니",
+      "머슬카",
+      "숨은 차량",
+      "숨겨진",
+      "희귀",
+      "자동차"
+    ],
+    "ride": "hidden",
+    "action": false,
+    "unknown": false,
+    "mapId": "standout-vehicle-198",
+    "x": 537.4719,
+    "y": 402.4375,
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_cottoncandydevanity/hero-21df5c18-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-ubermacht-glitterbomb-apoc",
+    "cat": "이동수단",
+    "title": "글리터밤 APOC",
+    "en": "Übermacht Glitterbomb APOC",
+    "region": "중부",
+    "place": "벨빌 하모니 드라이브 주택 차고",
+    "who": "공통",
+    "steps": [
+      "벨빌의 Harmony Dr에서 지도에 표시한 주택을 찾으세요. 도로에서 차고 문까지 걸어가세요.",
+      "차고 문에 표시되는 도구를 써서 안으로 들어가세요. 보라색 컨버터블 APOC가 목표예요.",
+      "차가 없으면 게임 내 저장 후 다시 불러오거나 다른 날 돌아오세요. 차량 문은 슬림 짐으로 열 수 있어요."
+    ],
+    "reward": "글리터밤 APOC",
+    "note": "등록 가능",
+    "tags": [
+      "글리터밤 APOC",
+      "우베르막트",
+      "쿠페",
+      "숨은 차량",
+      "숨겨진",
+      "희귀",
+      "자동차"
+    ],
+    "ride": "hidden",
+    "action": false,
+    "unknown": false,
+    "mapId": "standout-vehicle-202",
+    "x": 466.2219,
+    "y": 426.25,
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_glitterbombapoc/hero-4aee432e-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-vapid-vickis-65-dominator",
+    "cat": "이동수단",
+    "title": "비키의 1965년형 도미네이터",
+    "en": "Vapid Vicki's '65 Dominator",
+    "region": "포트 겔혼",
+    "place": "포트 겔혼 딜라이츠 뒷주차장",
+    "who": "루시아",
+    "steps": [
+      "루시아로 비키의 임무를 시작하고 딜라이츠 안으로 들어가세요. 1층 무대를 지나 뒤쪽 바 옆 창고 문으로 들어가면 프랭키의 사무실이 나와요.",
+      "대화를 마치고 비키를 따라 건물 뒤 주차장으로 나가세요. 목표가 비키의 차에 타기로 바뀔 때까지 기다리세요.",
+      "노란 오픈카에 탑승해 표시되는 이름에 Vicki’s가 붙는지 확인하세요. 같은 연식의 일반 도미네이터와 구별됩니다."
+    ],
+    "reward": "비키의 1965년형 도미네이터",
+    "note": "임무 중 탑승 · 임무 후 개인 등록 미확인",
+    "tags": [
+      "비키의 1965년형 도미네이터",
+      "바피드",
+      "머슬카",
+      "조건 보상",
+      "임무",
+      "해금",
+      "자동차",
+      "임무 중"
+    ],
+    "ride": "event",
+    "action": true,
+    "unknown": false,
+    "chapter": 2,
+    "mapId": "nightclub-002",
+    "x": 312.8,
+    "y": 400.1,
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_vickis65dominator/hero-5ce39ea0-capture.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-willard-dr-bills-transient",
+    "cat": "이동수단",
+    "title": "빌 박사의 트랜지언트",
+    "en": "Willard Dr. Bill's Transient",
+    "region": "포트 겔혼",
+    "place": "포트 겔혼 · 덩크의 트레일러 → 사레나의 할인점",
+    "who": "루시아",
+    "steps": [
+      "덩크의 트레일러 앞에서 임무를 시작하고 Sarena’s Bargain Store로 이동하세요. 덩크와 함께 초록색 쓰레기통 뒤에서 기다리세요.",
+      "빌 박사가 개와 함께 파란색 윌라드 세단에서 내리면 덩크를 따라 가게 안으로 들어가세요.",
+      "가게 밖 대면 장면이 끝나고 운전 목표가 뜨면 빌 박사의 트랜지언트에 타세요. 안내 경로를 따라 포트 겔혼 북쪽 조선소까지 운전하세요."
+    ],
+    "reward": "닥터 빌의 트랜지언트",
+    "note": "임무 중 운전 · 임무 후 개인 등록 미확인",
+    "tags": [
+      "닥터 빌의 트랜지언트",
+      "윌라드",
+      "세단",
+      "조건 보상",
+      "임무",
+      "해금",
+      "자동차",
+      "임무 중"
+    ],
+    "ride": "event",
+    "action": true,
+    "unknown": false,
+    "chapter": 2,
+    "mapId": "convenience-store-065",
+    "x": 307.6,
+    "y": 399.3,
+    "route": [
+      "fence-008"
+    ],
+    "routeLabels": [
+      "빌 박사의 차",
+      "임무 시작점"
+    ],
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_drbillstransient/hero-54b33f54-capture.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-ubermacht-dogfight-fcr",
+    "cat": "이동수단",
+    "title": "도그파이트 FCR",
+    "en": "Übermacht Dogfight FCR",
+    "region": "바이스 시티",
+    "place": "바이스 시티 국제공항 비행학교 · 2번 차고",
+    "who": "공통",
+    "steps": [
+      "공항 근처 Arrow Gas 주유소에서 두 블록 남쪽으로 이동하세요. 대형 여객기가 있는 비행학교 부지를 찾으세요.",
+      "비행기 뒤편 격납고 옆으로 가면 셔터가 달린 차고가 나란히 있어요. 오른쪽 2번 셔터를 여세요.",
+      "운반대 옆에 전투기 무늬가 그려진 오토바이가 있어요. 도그파이트 FCR인지 확인한 뒤 몰고 나와 등록하세요."
+    ],
+    "reward": "도그파이트 FCR",
+    "note": "등록 가능",
+    "tags": [
+      "도그파이트 FCR",
+      "우베르막트",
+      "오토바이",
+      "숨은 차량",
+      "숨겨진",
+      "희귀",
+      "바이크"
+    ],
+    "ride": "hidden",
+    "action": false,
+    "unknown": false,
+    "mapId": "standout-vehicle-320",
+    "x": 463.6875,
+    "y": 545.625,
+    "route": [
+      "gas-station-032"
+    ],
+    "routeLabels": [
+      "비행학교 2번 차고",
+      "애로우 주유소"
+    ],
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_dogfightfcr/hero-e634d087-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-buckingham-lacewing-maverick",
+    "cat": "이동수단",
+    "title": "레이스윙 매버릭",
+    "en": "Buckingham Lacewing Maverick",
+    "region": "바이스 시티",
+    "place": "크로스타운 · 바이스데일 경찰서 옥상 PVT 헬기장",
+    "who": "공통",
+    "steps": [
+      "크로스타운 고가철도 동쪽에서 Vice-Dale Police 글자가 붙은 건물을 찾으세요. 다운타운 경찰서의 파란 헬기와 달라요.",
+      "헬기로 옥상에 접근해 PVT 표시 옆 빈 공간에 착륙하세요. 초록색과 흰색이 섞인 헬기가 목표예요.",
+      "비행 중에는 스캔할 수 없으니 내려서 먼저 기록하세요. 그다음 레이스윙 매버릭의 조종석으로 옮겨 타세요."
+    ],
+    "reward": "레이스윙 매버릭",
+    "note": "등록 불가 · 현장 탑승과 수집 기록만 가능",
+    "tags": [
+      "레이스윙 매버릭",
+      "버킹엄",
+      "헬리콥터",
+      "숨은 차량",
+      "숨겨진",
+      "희귀"
+    ],
+    "ride": "hidden",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-268",
+    "x": 487.4062,
+    "y": 488.1875
+  },
+  {
+    "id": "ride-vapid-montagne-xl",
+    "cat": "이동수단",
+    "title": "쥬라기 공원 투어카 몽타뉴 XL",
+    "en": "Vapid Montagne XL",
+    "region": "북부",
+    "place": "밀포트 체스트넛 드라이브 · 교회 옆 온실이 있는 집",
+    "who": "공통",
+    "steps": [
+      "밀포트에서 교회 근처의 온실이 딸린 단층집을 찾으세요. 도로 쪽 앞마당을 확인하세요.",
+      "노란색과 초록색이 섞인 차체에 빨간 지붕, 노란 바퀴가 달린 SUV가 목표예요. 뒤쪽의 RAWWRR 번호판을 확인하세요.",
+      "번호판까지 남기려면 먼저 사진을 찍어 두세요. 슬림 짐으로 문을 열어 운전하고 차고에 보관하려면 정비소에서 등록하세요."
+    ],
+    "reward": "몽타뉴 XL",
+    "note": "등록 가능 · 등록하면 특수 번호판이 교체될 수 있음",
+    "tags": [
+      "몽타뉴 XL",
+      "바피드",
+      "SUV",
+      "숨은 차량",
+      "숨겨진",
+      "희귀",
+      "자동차"
+    ],
+    "ride": "hidden",
+    "action": false,
+    "unknown": false,
+    "mapId": "easter-egg-131",
+    "x": 477.3438,
+    "y": 313.5312,
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_montagnexl/hero-a8d2295d-render.webp"
+      ]
+    ],
+    "related": [
+      "ride-vapid-montagne-xl-street"
+    ]
+  },
+  {
+    "id": "ride-vapid-montagne-xl-street",
+    "cat": "이동수단",
+    "title": "몽타뉴 XL · 일반형",
+    "en": "Vapid Montagne XL",
+    "region": "동부",
+    "place": "글로리아나 키 선착장 북동쪽 노상 주차 칸",
+    "who": "공통",
+    "steps": [
+      "선착장에서 북동쪽으로 이동해 인도에 붙은 블록 포장 주차 구역을 찾으세요.",
+      "큰 주차장 안쪽보다 길을 따라 일렬로 늘어선 주차 칸을 먼저 확인하세요. 뒷부분이 각진 XL 모델을 찾으면 돼요.",
+      "차량명과 추적기 유무를 스캔으로 확인한 뒤, 보관하려면 정비소에서 소유 등록하세요."
+    ],
+    "reward": "몽타뉴 XL",
+    "note": "일반형은 소유 등록 가능해요.",
+    "tags": [
+      "몽타뉴 XL",
+      "바피드",
+      "SUV",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "areaOnly": true,
+    "mapId": "marina-014",
+    "x": 523.0312,
+    "y": 572.9375,
+    "routeLabels": [
+      "탐색 시작점"
+    ],
+    "areas": [
+      "바이스 시티 국제공항",
+      "햄릿",
+      "오션 비치"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_montagnexl/hero-a8d2295d-render.webp"
+      ]
+    ],
+    "related": [
+      "ride-vapid-montagne-xl"
+    ]
+  },
+  {
+    "id": "ride-ubermacht-sentinel-85",
+    "cat": "이동수단",
+    "title": "에어 서스펜션이 달린 1985년형 센티넬",
+    "en": "Übermacht Sentinel '85",
+    "region": "카프리",
+    "place": "카프리 · 주차장 안쪽의 낮은 빨간 오픈카",
+    "who": "공통",
+    "steps": [
+      "카프리 주차장 안쪽으로 가서 흰색 후미등이 달린 빨간 1985년형 센티넬을 찾으세요.",
+      "슬림 짐으로 열고 탑승하세요. 방향키 왼쪽을 길게 눌러 차량 메뉴의 Air Bag Suspension을 확인하세요.",
+      "자동 설정을 선택해 차체 높이가 바뀌는지 보세요. 차고에 등록한 뒤에도 이 기능을 쓰려면 휠과 서스펜션 개조 전에 별도 저장해 두세요."
+    ],
+    "reward": "센티넬",
+    "note": "등록 가능 · 타이어나 리프트 키트를 바꾸면 특수 기능이 사라질 수 있음",
+    "tags": [
+      "센티넬",
+      "우베르막트",
+      "스포츠카",
+      "숨은 차량",
+      "숨겨진",
+      "희귀",
+      "자동차"
+    ],
+    "ride": "hidden",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-089",
+    "x": 301.0312,
+    "y": 506.0938,
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_sentinel85/hero-4b83640d-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-maibatsu-tropical-manchez",
+    "cat": "이동수단",
+    "title": "트로피컬 맨체즈",
+    "en": "Maibatsu Tropical Manchez",
+    "region": "바이스 시티",
+    "place": "바이스 시티 사우스사이드 · PTT 영인스 창고",
+    "who": "공통",
+    "steps": [
+      "SW 13th St 근처 Krystal Inc. Electronics 창고를 찾으세요. 출입구에는 경비가 있으니 지붕의 열린 출입구도 살펴보세요.",
+      "창고 안쪽 사무실 주변에서 열대 무늬로 꾸민 흙길용 오토바이를 찾으세요. 추적기가 없고 키 복제기가 필요하지 않아요.",
+      "셔터를 열고 오토바이를 몰고 나오세요. 차고에 자리를 비운 뒤 정비소에서 등록할 수 있어요."
+    ],
+    "reward": "트로피컬 맨체즈",
+    "note": "등록 가능",
+    "tags": [
+      "트로피컬 맨체즈",
+      "마이바츠",
+      "오토바이",
+      "조건 보상",
+      "임무",
+      "해금",
+      "바이크",
+      "얼티밋 에디션"
+    ],
+    "ride": "event",
+    "action": true,
+    "unknown": false,
+    "mapId": "standout-vehicle-064",
+    "x": 459,
+    "y": 569.2,
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_tropicalmanchez/hero-ac1a5ae7-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-grotti-preziosa-cheetah",
+    "cat": "이동수단",
+    "title": "프레치오사 치타",
+    "en": "Grotti Preziosa Cheetah",
+    "region": "바이스 시티",
+    "place": "테퀘스타 리트리트 · 페가시 레지던스 지하 1층",
+    "who": "공통",
+    "steps": [
+      "임무가 끝난 뒤 지도 색인의 탐험 항목에서 보라색 차량 표시를 확인하세요.",
+      "페가시 레지던스에 들어가 엘리베이터를 타고 B1 주차장으로 내려가세요.",
+      "조르지오의 펜트하우스 아래에 있는 흰색 치타를 찾으세요. 탑승한 뒤 진행도에서 프레치오사 치타가 기록됐는지 확인하세요."
+    ],
+    "reward": "프레치오사 치타",
+    "note": "등록 가능",
+    "tags": [
+      "프레치오사 치타",
+      "그로티",
+      "슈퍼카",
+      "조건 보상",
+      "임무",
+      "해금",
+      "자동차",
+      "얼티밋 에디션"
+    ],
+    "ride": "event",
+    "action": true,
+    "unknown": false,
+    "chapter": 5,
+    "mapId": "standout-vehicle-268",
+    "x": 510.2844,
+    "y": 541.5625,
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_preziosacheetah/hero-e7e5778e-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-annis-venturas-blvd-elegy-90",
+    "cat": "이동수단",
+    "title": "벤투라스 BLVD 엘레지",
+    "en": "Annis Venturas BLVD Elegy '90",
+    "region": "바이스 시티",
+    "place": "크로스타운 · 칼레도니아 대로 차고",
+    "who": "공통",
+    "steps": [
+      "3챕터에서 「헤더 부부의 안부」를 거쳐 라울의 「자동차 서비스」까지 진행하세요. GTA+ 콘텐츠를 이용할 수 있다는 알림이 뜨면 지도를 여세요.",
+      "칼레도니아 대로의 차고 아이콘을 선택하세요. SHUNTER 간판이 붙은 정비소 옆에서 낡은 타이어와 빨간 사고 차량이 보이는 골목으로 들어가세요.",
+      "차고 셔터 앞에서 열기를 선택한 뒤 안의 1990년형 엘레지에 탑승하세요."
+    ],
+    "reward": "벤투라스 BLVD 엘레지",
+    "note": "전용 차고와 차량 지급",
+    "tags": [
+      "벤투라스 BLVD 엘레지",
+      "아니스",
+      "쿠페",
+      "조건 보상",
+      "임무",
+      "해금",
+      "자동차",
+      "GTA+"
+    ],
+    "ride": "event",
+    "action": true,
+    "unknown": false,
+    "chapter": 3,
+    "mapId": "standout-vehicle-223",
+    "x": 491.0312,
+    "y": 468.7812,
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_venturasblvdelegy90/hero-d13b3660-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-shitzu-typhoon-squalo",
+    "cat": "이동수단",
+    "title": "타이푼 스콸로",
+    "en": "Shitzu Typhoon Squalo",
+    "region": "동부",
+    "place": "워싱턴 비치 운하 · 지붕이 있는 선착장",
+    "who": "공통",
+    "steps": [
+      "4챕터에 들어간 뒤 지도 색인의 개인 항목에서 배 표시를 확인하세요.",
+      "워싱턴 비치의 운하를 따라 지붕이 있는 작은 선착장으로 가세요. 열대 무늬가 들어간 스피드보트를 찾으세요.",
+      "선착장에서 보트로 옮겨 탄 뒤 진행도에 타이푼 스콸로가 기록됐는지 확인하세요. 스토리 종료 후에도 선착장에서 찾을 수 있어요."
+    ],
+    "reward": "타이푼 스콸로",
+    "note": "일반 차량 등록 불가 · 전용 선착장 확인",
+    "tags": [
+      "타이푼 스콸로",
+      "시츄",
+      "선박",
+      "조건 보상",
+      "임무",
+      "해금",
+      "얼티밋 에디션"
+    ],
+    "ride": "event",
+    "action": true,
+    "unknown": false,
+    "chapter": 4,
+    "mapId": "standout-vehicle-212",
+    "x": 569.0344,
+    "y": 460.5625,
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_typhoonsqualo/hero-598fe093-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-buckingham-avalanche-supervolito",
+    "cat": "이동수단",
+    "title": "애벌랜치 슈퍼볼리토",
+    "en": "Buckingham Avalanche Supervolito",
+    "region": "바이스 시티",
+    "place": "바이스 시티 테퀘스타 · 네오 팔로마 아파트 옥상",
+    "who": "공통",
+    "steps": [
+      "네오 팔로마 루프톱 바 표시에서 남동쪽을 살펴 아파트 로비로 들어가세요.",
+      "로비 안 엘리베이터를 타고 옥상으로 이동하세요. 옥상 헬기장에 있는 전용 도색 헬기가 목표예요.",
+      "먼저 옥상에서 차량을 스캔한 뒤 애벌랜치 슈퍼볼리토에 탑승하세요."
+    ],
+    "reward": "애벌랜치 슈퍼볼리토",
+    "note": "등록 불가 · 현장 탑승과 수집 기록만 가능",
+    "tags": [
+      "애벌랜치 슈퍼볼리토",
+      "버킹엄",
+      "헬리콥터",
+      "숨은 차량",
+      "숨겨진",
+      "희귀"
+    ],
+    "ride": "hidden",
+    "action": false,
+    "unknown": false,
+    "mapId": "standout-vehicle-311",
+    "x": 484.9375,
+    "y": 538.0312,
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_avalanchesupervolito/hero-72b6f8a9-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-brute-boxville",
+    "cat": "이동수단",
+    "title": "타이니 프랭크의 박스빌",
+    "en": "Brute Tiny Frank's Boxville",
+    "region": "키 렌토",
+    "place": "키 렌토 의류점 뒤편 · 배송차 주차 공간",
+    "who": "공통",
+    "steps": [
+      "키 렌토의 의류점에 도착하면 가게 안으로 들어가지 말고 건물을 따라 뒤편으로 이동하세요.",
+      "화물을 싣고 내리는 공간에서 타이니 프랭크의 박스빌 배달 트럭을 찾아보세요. 차량이 보이면 스캔과 탑승 표시를 확인하세요."
+    ],
+    "reward": "타이니 프랭크의 박스빌",
+    "note": "일반형과 도색이 다른 배송차예요. 이 사양을 등록할 수 있는지는 미확인이에요.",
+    "tags": [
+      "박스빌",
+      "브루트",
+      "밴",
+      "숨은 차량",
+      "숨겨진",
+      "희귀",
+      "자동차"
+    ],
+    "ride": "hidden",
+    "action": false,
+    "unknown": false,
+    "mapId": "standout-vehicle-291",
+    "x": 427.6875,
+    "y": 702.2188,
+    "related": [
+      "ride-brute-boxville-street"
+    ]
+  },
+  {
+    "id": "ride-brute-boxville-street",
+    "cat": "이동수단",
+    "title": "2004년형 박스빌 · 일반형",
+    "en": "Brute Boxville",
+    "region": "웨이닝 샌즈",
+    "place": "웨이닝 샌즈 목격 지점",
+    "who": "공통",
+    "steps": [
+      "지도에서 웨이닝 샌즈의 목격 지점을 열고 주변에서 박스빌 모델을 찾아보세요.",
+      "WAiNK로 박스빌 모델인지 확인하고 운전석 쪽에서 탑승을 시도하세요. 잠긴 차량이라면 화면에 표시된 도구가 필요할 수 있어요."
+    ],
+    "reward": "박스빌",
+    "note": "이 차종은 개인 차량으로 등록할 수 없어요.",
+    "tags": [
+      "박스빌",
+      "브루트",
+      "밴",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "standout-vehicle-021",
+    "x": 522.5,
+    "y": 368.1,
+    "areas": [
+      "바이스 시티 국제공항",
+      "햄릿",
+      "카프리"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/boxville2/hero-f06b84d1-render.webp"
+      ]
+    ],
+    "related": [
+      "ride-brute-boxville"
+    ]
+  },
+  {
+    "id": "ride-vapid-riata-classic",
+    "cat": "이동수단",
+    "title": "1970년형 리아타 · 인질극 현장의 차",
+    "en": "Vapid Riata '70",
+    "region": "바이스 시티",
+    "place": "바이스 시티에서 출발해 하버사이드 파크 창고로",
+    "who": "공통",
+    "steps": [
+      "정차 중 정장을 입은 남자가 타고 들어와 운전을 강요하는 사건을 찾으세요. 핀은 납치가 제보된 지점이며 리아타가 세워진 곳은 아니에요.",
+      "남자의 지시에 따라 하버사이드 파크의 거래 장소까지 운전하세요. 창고 밖에 세워진 차들 중 각진 오프로드 트럭을 살펴보세요.",
+      "차량 이름에 1970년형 Riata가 표시되는지 확인하세요. 와이먼이 복원하는 Survivor Riata나 지도에 표시된 폐차와 달라요.",
+      "차에 올라 현장을 벗어나고 수배가 풀린 뒤 정비소로 가져가세요. 매번 같은 차량이 나타나는지는 확인되지 않았어요."
+    ],
+    "reward": "1970년형 리아타",
+    "note": "일반판에서도 등록한 사례가 있음",
+    "tags": [
+      "1970년형 리아타",
+      "바피드",
+      "SUV",
+      "조건 보상",
+      "임무",
+      "해금",
+      "자동차",
+      "위치 제보"
+    ],
+    "ride": "event",
+    "action": true,
+    "unknown": false,
+    "related": [
+      "car-wyman-04"
+    ],
+    "mapId": "random-event-674",
+    "x": 472.7812,
+    "y": 510.75,
+    "route": [
+      "vehicle-spawn-513"
+    ],
+    "routeLabels": [
+      "바이스 시티에서 출발해 하버사이드 파크 창고로",
+      "1970년형 리아타 목격"
+    ],
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_riataclassic/hero-f18bbb9e-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-bf-injection-73",
+    "cat": "이동수단",
+    "title": "1973년형 인젝션 · 머드 레이스 동승자",
+    "en": "BF Injection '73",
+    "region": "북부",
+    "place": "머드 레이스 동승 요청 → 스릴빌리 머드 클럽",
+    "who": "공통",
+    "steps": [
+      "길에서 차 위에 올라가 발을 구르거나 머드 레이스에 태워 달라고 하는 남자를 찾으세요. 핀은 동승 요청이 제보된 지점이에요.",
+      "남자를 태우고 스릴빌리 머드 클럽으로 이동해 주차하는 구간에서 주변의 바퀴가 크고 차체가 높은 버기를 확인하세요.",
+      "차량명이 Sludge Wraith로 시작하면 별도 수집 차량이에요. 일반형 1973년형 BF Injection에 탑승할 수 있는지 확인하세요.",
+      "일반형에 타고 정비소에서 등록했다는 제보가 있어요. 레이스 전용으로만 보이거나 탑승이 막힐 때도 있으니 차량명을 먼저 확인하세요."
+    ],
+    "reward": "1973년형 인젝션",
+    "note": "개인 차량으로 등록한 사례가 있음",
+    "tags": [
+      "1973년형 인젝션",
+      "BF",
+      "오프로드",
+      "조건 보상",
+      "임무",
+      "해금",
+      "자동차",
+      "위치 제보"
+    ],
+    "ride": "event",
+    "action": true,
+    "unknown": false,
+    "related": [
+      "car-all-terrain-13",
+      "ride-bf-injection-73-street"
+    ],
+    "mapId": "random-event-752",
+    "x": 395.75,
+    "y": 344.6875,
+    "route": [
+      "landmark-022"
+    ],
+    "routeLabels": [
+      "동승 요청 제보",
+      "머드 클럽 일대"
+    ],
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_injection73/hero-f3b3e165-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-bf-injection-73-street",
+    "cat": "이동수단",
+    "title": "1973년형 인젝션 · 일반형",
+    "en": "BF Injection '73",
+    "region": "포트 겔혼",
+    "place": "포트 겔혼 · 웨이스트랜드 오프로드 남쪽 화물장",
+    "who": "공통",
+    "steps": [
+      "웨이스트랜드 오프로드 개조점 남쪽으로 내려가 화물 컨테이너가 쌓인 야적장을 찾으세요.",
+      "컨테이너 사이 통로를 따라가며 바깥에 세워진 큰 바퀴의 작은 버기를 살펴보세요. 컨테이너 내부를 여는 공략과는 별개예요.",
+      "차량명과 추적기 유무를 스캔으로 확인한 뒤, 보관하려면 정비소에서 소유 등록하세요."
+    ],
+    "reward": "1973년형 인젝션",
+    "note": "일반형은 소유 등록 가능해요.",
+    "tags": [
+      "1973년형 인젝션",
+      "BF",
+      "오프로드",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "areaOnly": true,
+    "mapId": "vehicle-mod-shop-014",
+    "x": 315,
+    "y": 379.9,
+    "routeLabels": [
+      "탐색 시작점"
+    ],
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_injection73/hero-f3b3e165-render.webp"
+      ]
+    ],
+    "related": [
+      "ride-bf-injection-73"
+    ]
+  },
+  {
+    "id": "ride-maibatsu-boomazoom",
+    "cat": "이동수단",
+    "title": "부마줌 · 일반형 전동 스쿠터",
+    "en": "Maibatsu Boomazoom",
+    "region": "웨이닝 샌즈",
+    "place": "웨이닝 샌즈 · 카프리 · 오션 비치 일대",
+    "who": "공통",
+    "steps": [
+      "웨이닝 샌즈에서 먼저 찾아보세요. 지도 주유소는 동네를 찾기 위한 기준점이에요. 주차 구역과 주변 도로에서 1인승 세 바퀴 전동 스쿠터를 살펴보세요.",
+      "카프리와 오션 비치에도 목격 정보가 있어요. 시간을 달리해 방문하세요.",
+      "차량 이름에 Nugget, Speedy, Lowrider 등 별명이 붙지 않고 Maibatsu Boomazoom만 뜨는지 확인하세요. 스탠드아웃 버전은 별도로 분류돼요."
+    ],
+    "reward": "부마줌",
+    "note": "등록 여부 자료 불일치 · 현장 탑승 후 정비소 메뉴에서 확인",
+    "tags": [
+      "부마줌",
+      "마이바츠",
+      "오토바이",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "바이크",
+      "위치 제보"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "areaOnly": true,
+    "related": [
+      "car-leonida-man-27",
+      "car-leonida-man-17"
+    ],
+    "mapId": "gas-station-004",
+    "x": 502.9,
+    "y": 380.4,
+    "route": [
+      "gas-station-011",
+      "gas-station-042"
+    ],
+    "routeLabels": [
+      "웨이닝 샌즈 일대",
+      "카프리 일대",
+      "오션 비치 일대"
+    ],
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_boomazoom/hero-73816bf9-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-vapid-golfer-32",
+    "cat": "이동수단",
+    "title": "1932년형 골퍼 · 기본형",
+    "en": "Vapid Golfer '32",
+    "region": "바이스 시티",
+    "place": "바이스데일 카운티 일대 · 정확한 위치 미확인",
+    "who": "공통",
+    "steps": [
+      "바이스데일 카운티의 주변 도로와 주차 공간에서 작은 빈티지 로드스터처럼 생긴 1인승 골프 카트를 찾으세요. 한 지점에 계속 나타나는 차량인지는 확인되지 않았어요.",
+      "차량명이 Vapid ’32 Golfer인지 확인하세요. 검은 차체에 파란 불꽃이 그려진 Brimstone Golfer는 별도 수집 차량이에요.",
+      "기본형을 발견하면 스캔이나 탑승으로 진행도에서 기록 여부를 확인하세요. 개인 차고에는 등록할 수 없어요."
+    ],
+    "reward": "1932년형 골퍼",
+    "note": "등록 불가",
+    "tags": [
+      "1932년형 골퍼",
+      "바피드",
+      "다목적차",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차",
+      "위치 제보"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "areaOnly": true,
+    "related": [
+      "car-hot-rods-3"
+    ],
+    "mapId": "landmark-060",
+    "x": 489.0938,
+    "y": 512.0938,
+    "routeLabels": [
+      "탐색 시작점"
+    ],
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_golfer32/hero-ade260e4-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-benefactor-dubsta",
+    "cat": "이동수단",
+    "title": "드레콴의 검은 와이드보디 덥스타",
+    "en": "Benefactor Dre'Quan's Dubsta",
+    "region": "바이스 비치",
+    "place": "바이스 비치 소방서 부근 → 개인 차고 → 오션 비치 정비소",
+    "who": "공통",
+    "steps": [
+      "오션 비치에서 빌리의 의뢰를 진행하세요. 보석상에서 빠져나온 뒤 오토바이로 도주하다가 물길을 건너는 구간을 주의 깊게 보세요.",
+      "착지 후 옆으로 빠져서 멈추는 검은 SUV를 찾으세요. 소방서는 목격 당시 화면에 잡힌 건물이에요. 바퀴 주변이 넓고 뒷문에 예비 바퀴가 달린 차량이에요.",
+      "덥스타에 올라 수배를 풀고 임무를 끝내기 전에 개인 차고로 가져가세요. 주차 알림에 Dre’Quan’s Dubsta가 뜨는지 확인하세요.",
+      "다른 차로 합류 지점까지 이동해 임무를 마치세요. 차고에서 덥스타를 다시 꺼낸 뒤 정비소의 등록 메뉴를 확인하세요. 이 경로는 플레이어 제보로 매번 재현되는지는 확인되지 않았어요."
+    ],
+    "reward": "덥스타",
+    "note": "임무 도중 보관한 뒤 20,750달러에 등록한 사례가 있음",
+    "tags": [
+      "덥스타",
+      "베네팩터",
+      "SUV",
+      "조건 보상",
+      "임무",
+      "해금",
+      "자동차",
+      "위치 제보",
+      "임무 중"
+    ],
+    "ride": "event",
+    "action": true,
+    "unknown": false,
+    "chapter": 3,
+    "mapId": "fire-station-011",
+    "x": 559.1,
+    "y": 460,
+    "route": [
+      "pay-n-spray-013",
+      "vehicle-spawn-482"
+    ],
+    "routeLabels": [
+      "도주 중 목격 지점",
+      "등록 가능한 정비소",
+      "랜디 의뢰 차량 주차 지점"
+    ],
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/dubsta/hero-79f909c2-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-vapid-stanier-55",
+    "cat": "이동수단",
+    "title": "오션 뷰 호텔의 1955년형 스태니어와 전용 차고",
+    "en": "Vapid Stanier '55",
+    "region": "바이스 비치",
+    "place": "오션 뷰 호텔 정문 → 쇼어 코트 차고",
+    "who": "공통",
+    "steps": [
+      "지도 탐험 메뉴에서 55 바피드 스태니어 획득 목표를 선택하세요. 목표가 없다면 일시정지 메뉴의 상점에서 팩 보유 여부를 확인하세요.",
+      "호텔 입구의 야외 탁자와 분홍색 파라솔 옆으로 가세요. 지붕과 보닛은 노란색이고 옆면은 크림색인 클래식 세단을 찾으세요.",
+      "운전석에 타면 스태니어가 현재 차량으로 바뀌고 차고도 열려요. 이전에 타던 개인 차량은 화면에 뜨는 보관 안내를 읽고 쇼어 코트 차고에서 확인하세요."
+    ],
+    "reward": "1955년형 스태니어 · 쇼어 코트 차고",
+    "note": "특전 차량은 탑승 시 소유 목록에 등록돼요. 일반형 가격과 다르게 적용되는 특전이에요.",
+    "tags": [
+      "1955년형 스태니어",
+      "바피드",
+      "머슬카",
+      "조건 보상",
+      "임무",
+      "해금",
+      "자동차"
+    ],
+    "ride": "event",
+    "action": true,
+    "unknown": false,
+    "chapter": 3,
+    "mapId": "vehicle-spawn-004",
+    "x": 573.8,
+    "y": 492.4,
+    "route": [
+      "garage-014"
+    ],
+    "routeLabels": [
+      "스태니어 수령",
+      "쇼어 코트 차고"
+    ],
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_stanier55/hero-f9d59c48-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-pfister-comet-s2-cabrio",
+    "cat": "이동수단",
+    "title": "SO SALTY 번호판의 코메트 S2",
+    "en": "Pfister Comet S2",
+    "region": "웨이닝 샌즈",
+    "place": "웨이닝 샌즈 · I-97 서쪽 호숫가 차고",
+    "who": "공통",
+    "steps": [
+      "웨이닝 샌즈 정비소 남서쪽에서 긴 호수를 찾으세요. 고속도로에서 바로 진입하기 어려우니 호수를 둘러싼 주택가 도로로 들어가세요.",
+      "호수 동쪽을 따라 북쪽으로 가면서 물 반대편인 오른쪽 차고들을 확인하세요. 파란 차체 중앙에 검은 줄이 있고 앞번호판에 빨간 글씨로 SO SALTY가 적혀 있어요.",
+      "시동을 걸기 전에 번호판을 먼저 사진으로 남겨 두세요. 키 복제기를 사용하고 고급 추적기 차량을 처리할 수 있는 정비소에서 등록하세요."
+    ],
+    "reward": "코메트 S2",
+    "note": "등록 가능 · 고급 추적기 장착",
+    "tags": [
+      "코메트 S2",
+      "피스터",
+      "스포츠카",
+      "숨은 차량",
+      "숨겨진",
+      "희귀",
+      "자동차"
+    ],
+    "ride": "hidden",
+    "action": false,
+    "unknown": false,
+    "chapter": 3,
+    "mapId": "vehicle-spawn-146",
+    "x": 516.5938,
+    "y": 400.8125,
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/comet7/hero-89d35a62-render.webp"
+      ]
+    ],
+    "related": [
+      "ride-pfister-comet-s2-cabrio-street"
+    ]
+  },
+  {
+    "id": "ride-pfister-comet-s2-cabrio-street",
+    "cat": "이동수단",
+    "title": "코메트 S2 · 일반형",
+    "en": "Pfister Comet S2",
+    "region": "카프리",
+    "place": "카프리 볼케이노 커피 일대 · 키 렌토 1번 국도",
+    "who": "공통",
+    "steps": [
+      "커피숍 근처 상가 건물 아래로 내려가 둥근 콘크리트 기둥 사이 그늘진 주차 칸부터 확인하세요.",
+      "주차장에서 못 찾으면 키 렌토에서 구스 키 방향 1번 국도를 따라가세요. 구스 키 표지판 아래 신호 대기 중인 컨버터블도 확인해 보세요.",
+      "문이 잠겼다면 키 클로너가 필요한지 확인하세요. 차량명과 추적기 유무를 스캔으로 확인한 뒤, 보관하려면 정비소에서 소유 등록하세요."
+    ],
+    "reward": "코메트 S2",
+    "note": "일반형은 소유 등록 가능해요.",
+    "tags": [
+      "코메트 S2",
+      "피스터",
+      "스포츠카",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "areaOnly": true,
+    "mapId": "cafe-takeout-024",
+    "x": 294.4,
+    "y": 497.4,
+    "routeLabels": [
+      "탐색 시작점",
+      "브라이언 선착장 앞 도로변 · 키 클로너 필요",
+      "겔혼 레이스웨이 지붕 있는 주차장"
+    ],
+    "route": [
+      "vehicle-spawn-433",
+      "vehicle-spawn-491"
+    ],
+    "areas": [
+      "카프리",
+      "오션 비치",
+      "바이스 시티 국제공항"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/comet7/hero-89d35a62-render.webp"
+      ]
+    ],
+    "related": [
+      "ride-pfister-comet-s2-cabrio"
+    ]
+  },
+  {
+    "id": "ride-albany-v-str",
+    "cat": "이동수단",
+    "title": "겔혼 경주장 13번 V-STR과 일반형",
+    "en": "Albany V-STR",
+    "region": "포트 겔혼",
+    "place": "겔혼 국제 경주장 · 바이스 비치 병원 · 다운타운 대관람차",
+    "who": "공통",
+    "steps": [
+      "① 포트 겔혼 남쪽 국제 경주장 안에서 13번과 Buckin Bay, Alpha Connect 로고를 붙인 레이스 도색을 찾으세요. 문이 열려 있고 추적기가 없었다는 제보가 있어요. 현장에서 스캔해 확인하세요.",
+      "② 일반형은 바이스 비치의 세인트 비투스 의료센터 인근 주차장에서도 확인됐어요. 낮은 생울타리와 흰 사선 옆 파란색 주차 칸을 살펴보세요.",
+      "③ 다운타운의 카탈란 웨이 선착장에서는 대관람차와 다각형 건물 사이의 주차 구역을 돌아보세요. 긴 보닛을 가진 4도어 차를 스캔해 V-STR인지 확인하세요."
+    ],
+    "reward": "V-STR",
+    "note": "일반형은 소유 등록이 가능해요. 잠금과 추적기 상태를 차량별로 확인하세요.",
+    "tags": [
+      "V-STR",
+      "알바니",
+      "스포츠카",
+      "숨은 차량",
+      "숨겨진",
+      "희귀",
+      "자동차"
+    ],
+    "ride": "hidden",
+    "action": false,
+    "unknown": false,
+    "related": [
+      "g-clone"
+    ],
+    "mapId": "vehicle-spawn-279",
+    "x": 301.1562,
+    "y": 440.8125,
+    "route": [
+      "drone-race-019",
+      "landmark-016"
+    ],
+    "routeLabels": [
+      "경주장 13번",
+      "병원 주차장 일대",
+      "관람차 옆 선착장"
+    ],
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/vstr/hero-06770ff2-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-pegassi-toros",
+    "cat": "이동수단",
+    "title": "곰 습격 사건에서 목격된 금색 토로스",
+    "en": "Pegassi Toros",
+    "region": "북부",
+    "place": "탤러로코 · 도로에서 구조를 요청하는 관광객",
+    "who": "공통",
+    "steps": [
+      "도로에서 검은곰에게 쫓기는 사람이 도움을 요청하는지 확인하세요. 지도에는 차량이 목격된 곳과 그 동쪽 사건 지점을 따로 표시했어요.",
+      "게임에서 관광객을 구조한 뒤 일대에 금색 SUV가 있는지 확인하세요. 같은 사건이라도 다른 장소에서 일어나거나 차량이 보이지 않을 수 있어요.",
+      "차량이 보이면 올라타기 전에 이름을 확인하세요. 카사노바섬 저택의 러스트러스 토로스와는 목격 경로가 달라요."
+    ],
+    "reward": "토로스",
+    "note": "이 차량의 개별 등록 여부 미확인",
+    "tags": [
+      "토로스",
+      "페가시",
+      "SUV",
+      "조건 보상",
+      "임무",
+      "해금",
+      "자동차",
+      "위치 제보"
+    ],
+    "ride": "event",
+    "action": true,
+    "unknown": false,
+    "related": [
+      "car-blinged-up-11"
+    ],
+    "mapId": "vehicle-spawn-479",
+    "x": 448.15625,
+    "y": 299.28125,
+    "route": [
+      "random-event-838"
+    ],
+    "routeLabels": [
+      "금색 차량 제보",
+      "동쪽의 곰 습격 제보"
+    ],
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/toros/hero-9ae0ba76-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-vapid-guardian-tx2",
+    "cat": "이동수단",
+    "title": "스톡야드의 로우라이더 가디언 TX2",
+    "en": "Vapid Guardian TX2",
+    "region": "바이스 시티",
+    "place": "바이스 시티 스톡야드 스피드숍 앞",
+    "who": "공통",
+    "steps": [
+      "바이스 시티 스톡야드 스피드숍 건물 앞의 도로로 가세요. 매장 지도 표시에서 조금 남쪽을 확인하세요.",
+      "차체를 낮게 개조한 큰 픽업트럭을 찾으세요. 매장 판매 목록과 관계없이 도로 쪽 주차 공간에 나타날 수 있어요.",
+      "탑승 표시가 뜨면 차량 이름을 확인하세요. 보이지 않으면 다른 시간대에 다시 둘러보세요."
+    ],
+    "reward": "가디언 TX2",
+    "note": "등록 불가 · 현장 탑승용",
+    "tags": [
+      "가디언 TX2",
+      "바피드",
+      "상용차",
+      "숨은 차량",
+      "숨겨진",
+      "희귀",
+      "자동차",
+      "위치 제보"
+    ],
+    "ride": "hidden",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-032",
+    "x": 504.3438,
+    "y": 451.3438,
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_guardiantx2/hero-e5ecc05c-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-vapid-ganado",
+    "cat": "이동수단",
+    "title": "제이슨의 첫 차와 맥클레인 차고 되찾기",
+    "en": "Vapid Ganado '70",
+    "region": "햄릿",
+    "place": "햄릿 동쪽 팰메토 애비뉴 · 빅 샷 총포상 뒤",
+    "who": "공통",
+    "steps": [
+      "스토리 엔딩을 보고 자유 이동으로 돌아온 뒤, 햄릿 동쪽의 빅 샷 총포상으로 가세요. 초반에 같은 차고를 찾아가도 차량 회수는 아직 열리지 않아요.",
+      "총포상 정문을 마주 보고 왼쪽 골목으로 들어가 건물 뒤편 맥클레인 차고의 셔터를 여세요.",
+      "안에 있는 1970년형 가나도가 소유 목록에 들어왔는지 확인하세요. 1챕터에서 해 둔 튜닝이 남아 있어요. 이때 차고도 함께 받아요.",
+      "출발하기 전에 뒤쪽 파란색 양문을 열고 사무실 책상 위를 확인하세요. 브라이언의 1922 권총도 챙길 수 있어요."
+    ],
+    "reward": "1970년형 가나도 · 맥클레인 차고",
+    "note": "차고와 함께 자동 등록돼요. 제이슨의 원래 차를 되찾을 때 등록비는 없어요.",
+    "tags": [
+      "1970년형 가나도",
+      "바피드",
+      "머슬카",
+      "조건 보상",
+      "임무",
+      "해금",
+      "자동차"
+    ],
+    "ride": "event",
+    "action": true,
+    "unknown": false,
+    "mapId": "garage-021",
+    "x": 438.7188,
+    "y": 619.1562,
+    "route": [
+      "vehicle-spawn-524"
+    ],
+    "routeLabels": [
+      "햄릿 동쪽 팰메토 애비뉴 · 빅 샷 총포상 뒤",
+      "키스에 있는 제이슨 집 앞 · 초반"
+    ],
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_ganado/hero-8d08083d-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-maibatsu-penumbra-paul-walker-tribute",
+    "cat": "이동수단",
+    "title": "영화 분노의 질주 속 폴 워커의 연두색 페넘브라 FF",
+    "en": "Maibatsu Penumbra (Paul Walker Tribute)",
+    "region": "동부",
+    "place": "베스푸치 아일랜드 · 중앙 교차로 북쪽 저택 서편 차고",
+    "who": "공통",
+    "steps": [
+      "연두색 도색과 데칼을 유지하려면 2챕터 「모제스」에서 다른 차로 등록 연습을 먼저 끝내세요. 임무 중 첫 등록 차량은 재도색을 요구받을 수 있어요.",
+      "베스푸치 아일랜드의 중앙 교차로에서 북쪽 저택을 찾으세요. 서쪽의 흰색 차고문을 바라보고 오른쪽 유리문으로 들어가세요.",
+      "안쪽 왼편 보안 장치를 끄고 차고문을 여세요. 검은 보닛과 옆면의 무늬가 특징인 연두색 차예요. 슬림 짐을 쓸 수 있고 키 복제기는 필요 없어요.",
+      "차고에 빈자리를 마련한 다음 모제스의 정비소 또는 페이 앤 스프레이로 가져가 소유 등록하세요."
+    ],
+    "reward": "페넘브라 (폴 워커 헌정)",
+    "note": "등록 가능. 적용되는 등록비가 달라질 수 있어 정비소 화면에서 결제 전 확인하세요.",
+    "tags": [
+      "페넘브라 (폴 워커 헌정)",
+      "마이바츠",
+      "쿠페",
+      "숨은 차량",
+      "숨겨진",
+      "희귀",
+      "자동차"
+    ],
+    "ride": "hidden",
+    "action": false,
+    "unknown": false,
+    "mapId": "standout-vehicle-086",
+    "x": 529.5,
+    "y": 472,
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_penumbrapaulwalkertribute/hero-cc560982-capture.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-maibatsu-penumbra",
+    "cat": "이동수단",
+    "title": "이웃 셜리의 발자국 무늬 페넘브라 빌리기",
+    "en": "Maibatsu Penumbra (Shirley’s)",
+    "region": "키 렌토",
+    "place": "키 렌토 · 제이슨 옆집 현관 옆",
+    "who": "제이슨",
+    "steps": [
+      "1챕터에서 제이슨으로 옆집 셜리에게 말을 거세요. 스리 시츠 주류점에서 럼을 받아 셜리에게 건네세요.",
+      "게임에서 하루쯤 보낸 뒤 낮에 셜리에게 다시 들러 「페기의 스쿠터 가져오기」를 받으세요. 바로 안 뜨면 며칠 뒤 다시 확인하세요.",
+      "근처 페기 집 앞마당에 표시된 분홍색 스쿠터를 타고 돌아오세요. 셜리 집 바깥 길가에 두면 끝나지 않아요. 현관 안쪽까지 타고 들어가 정차하세요.",
+      "셜리가 차를 빌려도 된다고 하는 대화까지 들으세요. 현관 옆에 주차된 발자국 무늬 페넘브라를 찾아 탈 수 있어요."
+    ],
+    "reward": "페넘브라",
+    "note": "무료 대여예요. 개인 차량으로 자동 등록되는 보상은 아니며 다음 챕터 이후의 이용은 미확인이에요.",
+    "tags": [
+      "페넘브라",
+      "마이바츠",
+      "스포츠카",
+      "조건 보상",
+      "임무",
+      "해금",
+      "자동차"
+    ],
+    "ride": "event",
+    "action": true,
+    "unknown": false,
+    "chapter": 1,
+    "related": [
+      "g-rum"
+    ],
+    "mapId": "vehicle-spawn-144",
+    "x": 440.4375,
+    "y": 684.7812,
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/penumbra/hero-86ae9993-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-vapid-hustler-32",
+    "cat": "이동수단",
+    "title": "핼리팩스의 비밀 창고에 숨겨진 1932년형 허슬러",
+    "en": "Vapid Hustler '32",
+    "region": "앰브로시아",
+    "place": "카프리 골동품점 → 앰브로시아의 임대 창고",
+    "who": "제이슨",
+    "steps": [
+      "연락 목표가 생기면 게임 속 휴대폰에서 핼리팩스에게 전화하세요. 받지 않으면 카프리의 골동품점 뒤로 가세요.",
+      "낮은 지붕과 에어컨 실외기 위의 창문을 통해 들어가 북쪽 구석 책상 서랍을 조사하세요. 옆 모텔에서 투숙객에게 물어보고 서쪽 2층 방문을 두드리세요.",
+      "나중에 에블린이 알려 주는 주소로 가세요. 수상 오토바이로 핼리팩스를 추격하고, 창고 안에서 직접 움직일 수 있을 때까지 임무를 진행하세요.",
+      "문이 열려 있는 창고 안에서 차량명이 바피드 ’32 허슬러인지 확인하세요. 현금과 보석을 챙긴 뒤 바로 차를 타고 나오세요. 창고가 다시 닫히면 회수가 어려울 수 있어요."
+    ],
+    "reward": "허슬러",
+    "note": "운전만 해서는 소유 차량이 되지 않아요. 추적기를 확인하고 정비소에서 직접 등록하세요.",
+    "tags": [
+      "허슬러",
+      "바피드",
+      "쿠페",
+      "조건 보상",
+      "임무",
+      "해금",
+      "자동차"
+    ],
+    "ride": "event",
+    "action": true,
+    "unknown": false,
+    "chapter": 3,
+    "related": [
+      "outfit-halifax-watch"
+    ],
+    "mapId": "vehicle-spawn-180",
+    "x": 421,
+    "y": 380.3125,
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_hustler32/hero-fc20545e-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-dinka-enduro",
+    "cat": "이동수단",
+    "title": "제이슨의 집 아래 군용 무늬 엔듀로",
+    "en": "Dinka Enduro '72",
+    "region": "키 렌토",
+    "place": "키 렌토 · 제이슨의 집 아래 그늘",
+    "who": "제이슨",
+    "steps": [
+      "제이슨이 사는 물가의 집으로 돌아가세요. 계단을 오르지 말고 집 아래를 받치는 기둥 사이로 들어가세요.",
+      "군용 위장 무늬의 딩카 엔듀로를 찾아 바로 탑승하세요. 물가의 카약도 같은 에디션 특전이에요.",
+      "1챕터를 떠나기 전에 타 두세요. 이 위치에 나오는 특전 바이크와 일반 엔듀로는 획득 조건이 달라요."
+    ],
+    "reward": "엔듀로",
+    "note": "키 렌토에서 탑승 가능해요. 다른 챕터에서 이 특전 도색을 그대로 회수할 수 있는지는 미확인이에요.",
+    "tags": [
+      "엔듀로",
+      "딩카",
+      "오토바이",
+      "조건 보상",
+      "임무",
+      "해금",
+      "바이크",
+      "얼티밋 에디션"
+    ],
+    "ride": "event",
+    "action": true,
+    "unknown": false,
+    "chapter": 1,
+    "mapId": "vehicle-spawn-068",
+    "x": 438.375,
+    "y": 684.7812,
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/enduro/hero-769dac7d-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-coil-raiden",
+    "cat": "이동수단",
+    "title": "코일 레이든을 찾는 주차장 세 곳",
+    "en": "Coil Raiden",
+    "region": "키 렌토",
+    "place": "키 렌토 상가 주차장 · 카프리 중앙 로터리",
+    "who": "공통",
+    "steps": [
+      "① 키 렌토의 슈림프 앤 세이브 주차장에서 4도어 전기차를 찾으세요. 휴대폰으로 차량명을 확인하세요.",
+      "② 같은 섬의 인크드 머메이드 타투숍과 척스 태클 앤 샷 총포상이 함께 쓰는 주차장도 살펴보세요.",
+      "③ 카프리에서는 중앙 로터리를 바라보는 빅토리아 리 보석상 앞과 주변 주차 구역에서 목격됐어요. 차량은 방문할 때마다 달라질 수 있어요.",
+      "특수 도난 방지 기능이 작동하면 차량이 스스로 경찰서로 향할 수 있어요. 모든 레이든에서 나타나는 현상인지는 확인되지 않았어요."
+    ],
+    "reward": "레이든",
+    "note": "등록 가능해요. 경보와 추적기를 확인한 다음 정비소에서 등록하세요.",
+    "tags": [
+      "레이든",
+      "코일",
+      "스포츠카",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "related": [
+      "g-clone"
+    ],
+    "mapId": "cafe-takeout-011",
+    "x": 424.2,
+    "y": 709.6,
+    "route": [
+      "tattoo-002",
+      "smash-n-grab-003"
+    ],
+    "routeLabels": [
+      "슈림프 앤 세이브",
+      "인크드 머메이드 상가",
+      "빅토리아 리 보석상"
+    ],
+    "areas": [
+      "다운타운",
+      "라 펄",
+      "햄릿"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/raiden/hero-3b06f1a2-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-bravado-buffalo",
+    "cat": "이동수단",
+    "title": "2007년형 버팔로",
+    "en": "Bravado Buffalo '07",
+    "region": "바이스 시티",
+    "place": "데코 지구 · 크리에이티브 마켓 앞",
+    "who": "공통",
+    "steps": [
+      "놀라 매장 핀은 데코 지구를 찾는 기준점이에요. 이 구역에서 인피니티 타워와 크리에이티브 마켓을 찾으세요.",
+      "CREATIVE MARKET이라고 쓰인 초록색 벽을 따라가며 주황색 고깔 옆에 세워진 차를 확인하세요. 2019년형보다 이른 2007년형 버팔로예요.",
+      "차량명과 추적기 유무를 스캔으로 확인한 뒤, 보관하려면 정비소에서 소유 등록하세요."
+    ],
+    "reward": "2007년형 버팔로",
+    "note": "일반형은 소유 등록 가능해요.",
+    "tags": [
+      "2007년형 버팔로",
+      "브라바도",
+      "스포츠카",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "areaOnly": true,
+    "mapId": "clothing-040",
+    "x": 504.6,
+    "y": 444,
+    "routeLabels": [
+      "탐색 시작점"
+    ],
+    "areas": [
+      "햄릿",
+      "발세로",
+      "앰브로시아"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/buffalo/hero-3da2ecdd-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-declasse-vigero-zx-convertible",
+    "cat": "이동수단",
+    "title": "비게로 ZX 컨버터블",
+    "en": "Declasse Vigero ZX Convertible",
+    "region": "바이스 비치",
+    "place": "오션 비치 남쪽 · 벽돌 산책로 옆",
+    "who": "공통",
+    "steps": [
+      "로미오 콜 해변 바에서 서쪽으로 걸어가며 벽돌 산책로와 나무 그늘이 있는 주차장으로 가세요.",
+      "산책로 옆 노란색 선을 따라 2도어 컨버터블을 찾으세요. 도로를 달리는 차량을 찾는다면 애틀랜틱 애비뉴의 카페 델피나와 지피렌트 부근도 후보예요.",
+      "문이 잠겼다면 키 클로너가 필요한지 확인하세요. 차량명과 추적기 유무를 스캔으로 확인한 뒤, 보관하려면 정비소에서 소유 등록하세요."
+    ],
+    "reward": "비게로 ZX 컨버터블",
+    "note": "일반형은 소유 등록 가능해요.",
+    "tags": [
+      "비게로 ZX 컨버터블",
+      "디클라스",
+      "머슬카",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "bar-080",
+    "x": 575.3,
+    "y": 513.8,
+    "areas": [
+      "바이스 시티 국제공항",
+      "카프리",
+      "오션 비치"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/vigero3/hero-0cfbad5a-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-dinka-sugoi",
+    "cat": "이동수단",
+    "title": "스고이",
+    "en": "Dinka Sugoi",
+    "region": "포트 겔혼",
+    "place": "겔혼 국제 경주장 북쪽 · 타이어 선반 옆",
+    "who": "공통",
+    "steps": [
+      "경주장 동쪽 큰길에서 서쪽 진입로로 들어가세요. 관람객 주차 구역을 따라 북쪽 정비 구역까지 이동하세요.",
+      "관람석 계단을 왼편에 두고 아스팔트를 가로질러 낮은 차양 아래를 살펴보세요. 검은 타이어가 쌓인 빨간색 선반 옆에서 연두색 차체에 보라색 무늬가 있는 스고이가 목격됐어요.",
+      "이 개체는 키 클로너와 추적기 표시가 있었다고 해요. 정비소에 가기 전 차량 상태를 확인하세요.",
+      "차량명과 추적기 유무를 스캔으로 확인한 뒤, 보관하려면 정비소에서 소유 등록하세요."
+    ],
+    "reward": "스고이",
+    "note": "일반형은 소유 등록 가능해요.",
+    "tags": [
+      "스고이",
+      "딩카",
+      "스포츠카",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "landmark-004",
+    "x": 301,
+    "y": 440.2,
+    "areas": [
+      "다운타운",
+      "햄릿",
+      "라 펄"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/sugoi/hero-f435d525-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-invetero-coquette",
+    "cat": "이동수단",
+    "title": "코켓",
+    "en": "Invetero Coquette",
+    "region": "바이스 비치",
+    "place": "오션 비치 쇼어 드라이브 · 호텔 넵튠 쪽",
+    "who": "공통",
+    "steps": [
+      "정류장 핀은 쇼어 드라이브를 찾는 기준점이에요. 해변 산책로를 따라 호텔 넵튠이 있는 블록을 찾아가세요.",
+      "분홍색 인도 옆에 오토바이가 일렬로 주차된 곳을 보세요. 오토바이 뒤로 길에 나란히 주차된 2도어 차량이 목격됐어요.",
+      "문이 잠겼다면 키 클로너가 필요한지 확인하세요. 차량명과 추적기 유무를 스캔으로 확인한 뒤, 보관하려면 정비소에서 소유 등록하세요."
+    ],
+    "reward": "코켓",
+    "note": "일반형은 소유 등록 가능해요.",
+    "tags": [
+      "코켓",
+      "인베테로",
+      "스포츠카",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "areaOnly": true,
+    "mapId": "bus-stop-167",
+    "x": 572.1,
+    "y": 511.3,
+    "route": [
+      "vehicle-spawn-460",
+      "vehicle-spawn-503"
+    ],
+    "routeLabels": [
+      "오션 비치 쇼어 드라이브 · 호텔 넵튠 쪽",
+      "건물 오른쪽에 여성이 주차한 차량",
+      "패스트 캐시 전당포 옆 · 남색"
+    ],
+    "areas": [
+      "카프리",
+      "오션 비치",
+      "다운타운"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/coquette/hero-4d9f4224-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-ubermacht-apoc",
+    "cat": "이동수단",
+    "title": "아포크",
+    "en": "Übermacht Apoc",
+    "region": "카프리",
+    "place": "카프리 LTD 주유소 북쪽 상가",
+    "who": "공통",
+    "steps": [
+      "카프리 LTD 주유소에서 러스티 타운 방향으로 북쪽의 상가를 찾으세요.",
+      "파란색 외관의 낮은 가게 앞 포장된 주차 공간을 확인하세요. 글리터밤 특수 도색과 구분되는 일반형 아포크예요.",
+      "차량명과 추적기 유무를 스캔으로 확인한 뒤, 보관하려면 정비소에서 소유 등록하세요."
+    ],
+    "reward": "아포크",
+    "note": "일반형은 소유 등록 가능해요.",
+    "tags": [
+      "아포크",
+      "우베르막트",
+      "쿠페",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "gas-station-028",
+    "x": 297.6,
+    "y": 495,
+    "areas": [
+      "바이스 시티 국제공항",
+      "오션 비치",
+      "라 펄"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_apoc/hero-f28e8287-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-vapid-dominator-buggy-67",
+    "cat": "이동수단",
+    "title": "1967년형 도미네이터 버기",
+    "en": "Vapid Dominator Buggy '67",
+    "region": "북부",
+    "place": "밀포트 · 랜처스 부근 비포장 주차장",
+    "who": "공통",
+    "steps": [
+      "핀은 밀포트 도심 기준점이에요. 랜처스 근처의 붉은색 외벽 건물 뒤로 돌아가세요.",
+      "자갈밭에 모여 있는 오프로드 차들 중 앞 유리 위쪽에 보조등 여러 개가 달린 머슬카를 확인하세요. 이 공략은 와이먼의 에디션 보상과 별개인 일반형 목격 사례예요.",
+      "차량명과 추적기 유무를 스캔으로 확인한 뒤, 보관하려면 정비소에서 소유 등록하세요."
+    ],
+    "reward": "1967년형 도미네이터 버기",
+    "note": "일반형은 소유 등록 가능해요.",
+    "tags": [
+      "1967년형 도미네이터 버기",
+      "바피드",
+      "오프로드",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "areaOnly": true,
+    "mapId": "city-town-013",
+    "x": 491.6562,
+    "y": 312.1562,
+    "route": [
+      "vehicle-spawn-515"
+    ],
+    "routeLabels": [
+      "밀포트 · 랜처스 부근 비포장 주차장",
+      "일반형 도미네이터 버기 무작위 출현"
+    ],
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_dominatorbuggy67/hero-e50f1a6f-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-grotti-cheetah-95",
+    "cat": "이동수단",
+    "title": "시계상과 만나는 옥상의 흰색 1995년형 치타",
+    "en": "Grotti Cheetah '95",
+    "region": "바이스 비치",
+    "place": "오션 비치 · 크루다 주차장 옥상",
+    "who": "제이슨",
+    "steps": [
+      "드레콴과 시계 가게에서 나온 뒤 목표로 안내되는 크루다 주차장으로 가세요. 지도는 같은 옥상의 스턴트 점프 지점이에요. 점프할 필요는 없어요.",
+      "노란 기둥을 기준으로 오른쪽 진입로의 흰 화살표를 따라 옥상까지 올라가세요. 파란색 통로와 흰 사선 지지대 옆에서 줄무늬 없는 흰색 쿠페를 찾으세요.",
+      "시계상과의 대치가 끝나고 탈출할 때 그 차에 타세요. 미니맵 위에 그로티 95 치타가 뜨는지 확인하고 놀라 매장을 다녀온 뒤에도 같은 차를 이용하세요."
+    ],
+    "reward": "1995년형 치타",
+    "note": "임무 중 운전은 가능해요. 임무 뒤 등록에 성공한 제보와 실패한 제보가 모두 있어요. 등록을 시도한다면 차를 바꾸기 전에 정비소에서 확인하세요.",
+    "tags": [
+      "1995년형 치타",
+      "그로티",
+      "슈퍼카",
+      "조건 보상",
+      "임무",
+      "해금",
+      "자동차",
+      "임무 중"
+    ],
+    "ride": "event",
+    "action": true,
+    "unknown": false,
+    "chapter": 4,
+    "related": [
+      "outfit-nola"
+    ],
+    "mapId": "stunt-jump-076",
+    "x": 558.5,
+    "y": 496.8,
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_cheetah95/hero-8f9ab2f2-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-principe-alvino-v1",
+    "cat": "이동수단",
+    "title": "카프리 주택과 9번가의 알비노 V1",
+    "en": "Principe Alvino V1",
+    "region": "카프리",
+    "place": "카프리 주택 왼쪽 차고 · 바이스 시티 NW 9번가",
+    "who": "공통",
+    "steps": [
+      "① 카프리에서 표시된 주택을 바라보고 왼쪽 차고를 확인하세요. 문 안쪽에 알비노가 있었다는 제보예요.",
+      "② 바이스 시티에서는 NW 9번가의 중앙분리대가 있는 큰길 서쪽을 찾아보세요. 인도와 도로 사이에 스포츠 바이크가 여럿 모여 있는 구간이 후보예요.",
+      "카본 RS와 더블 T도 같은 구간에 나타날 수 있으니 한 대씩 모델명을 확인하세요."
+    ],
+    "reward": "알비노 V1",
+    "note": "일반형은 정비소에서 등록할 수 있어요.",
+    "tags": [
+      "알비노 V1",
+      "프린시페",
+      "오토바이",
+      "숨은 차량",
+      "숨겨진",
+      "희귀",
+      "바이크"
+    ],
+    "ride": "hidden",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-097",
+    "x": 283.3438,
+    "y": 503.875,
+    "route": [
+      "bus-stop-069",
+      "vehicle-spawn-423"
+    ],
+    "routeLabels": [
+      "카프리 차고",
+      "9번가 탐색",
+      "주유소 뒤 고가도로 아래 오른쪽 창고 · 신발 상자 옆"
+    ],
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_alvinov1/hero-62c0c5df-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-maibatsu-manchez",
+    "cat": "이동수단",
+    "title": "지붕 해치로 들어가는 만체스",
+    "en": "Maibatsu Manchez",
+    "region": "바이스 시티",
+    "place": "바이스 시티 남부 · 건물 왼쪽 계단",
+    "who": "공통",
+    "steps": [
+      "지도 핀에 있는 건물 왼쪽 외부 계단을 찾으세요. 지상 출입구에서 찾지 못하면 계단을 따라 위로 올라가세요.",
+      "옥상의 해치를 통해 건물 안으로 들어가 오토바이를 확인하세요. 트로피컬 도색의 특수 차량과 구분하세요."
+    ],
+    "reward": "만체스",
+    "note": "일반형은 등록 가능한 차종이에요. 이 지점의 개별 차량 등록 여부는 현장에서 확인하세요.",
+    "tags": [
+      "만체스",
+      "마이바츠",
+      "오토바이",
+      "숨은 차량",
+      "숨겨진",
+      "희귀",
+      "바이크"
+    ],
+    "ride": "hidden",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-228",
+    "x": 460.5625,
+    "y": 563.5625,
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/manchez/hero-25ac204b-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-airgator-airboat-09",
+    "cat": "이동수단",
+    "title": "에어보트 09 · 습지 수로",
+    "en": "Airgator Airboat 09",
+    "region": "중부",
+    "place": "중부 습지와 남쪽 선착장",
+    "who": "공통",
+    "steps": [
+      "습지에서 지도에 표시된 수로로 가세요. 배 뒤쪽에 큰 프로펠러가 달린 에어보트를 찾으세요.",
+      "가까운 두 지점에 배가 없으면 남쪽 선착장도 확인하세요. 물가에서 좌석에 다가가 탑승 표시가 뜨는지 보세요."
+    ],
+    "reward": "에어보트 09",
+    "note": "이 차종은 개인 차량으로 등록할 수 없어요.",
+    "tags": [
+      "에어보트 09",
+      "에어게이터",
+      "선박",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "위치 제보"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-280",
+    "x": 398,
+    "y": 632.5312,
+    "route": [
+      "vehicle-spawn-041",
+      "vehicle-spawn-415",
+      "vehicle-spawn-473"
+    ],
+    "routeLabels": [
+      "습지 수로",
+      "북서쪽 수로",
+      "남서쪽 물가",
+      "남쪽 선착장"
+    ],
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_airboat09/hero-f1510354-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-albany-hermes-50",
+    "cat": "이동수단",
+    "title": "1950년형 헤르메스 · 경주장 트레일러",
+    "en": "Albany Hermes '50",
+    "region": "햄릿",
+    "place": "분 스피드웨이 남쪽 흙바닥 공터",
+    "who": "공통",
+    "steps": [
+      "경주장 남쪽으로 나가 흙바닥 공터에 있는 노란 화물 컨테이너를 찾으세요.",
+      "옆 트레일러에 실린 차를 확인하세요. 헤르메스가 보이면 탑승 후 화면의 트레일러 분리 안내를 확인하세요.",
+      "경주장에 없다면 바이스 시티의 스톡야드 스피드숍 근처 벽화 앞에도 목격 제보가 있어요."
+    ],
+    "reward": "헤르메스",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "헤르메스",
+      "알바니",
+      "머슬카",
+      "숨은 차량",
+      "숨겨진",
+      "희귀",
+      "자동차",
+      "위치 제보"
+    ],
+    "ride": "hidden",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-361",
+    "x": 416.3,
+    "y": 622.6,
+    "route": [
+      "vehicle-spawn-497"
+    ],
+    "routeLabels": [
+      "경주장 트레일러",
+      "벽화 앞"
+    ],
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_hermes50/hero-9b4e2c20-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-b3000-excavator",
+    "cat": "이동수단",
+    "title": "B3000 굴착기 · 포트 겔혼",
+    "en": "B3000 Excavator",
+    "region": "포트 겔혼",
+    "place": "포트 겔혼 · 모제스 인근",
+    "who": "공통",
+    "steps": [
+      "모제스가 있는 곳에서 남쪽으로 내려가 지도에 표시된 지점을 확인하세요.",
+      "길게 뻗은 굴절식 팔 끝에 흙을 뜨는 버킷이 달린 장비를 찾으세요. 운전석 옆에서 탑승 표시와 모델명을 확인하세요."
+    ],
+    "reward": "B3000 굴착기",
+    "note": "이 차종은 개인 차량으로 등록할 수 없어요.",
+    "tags": [
+      "B3000 굴착기",
+      "산업 차량",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "위치 제보"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-186",
+    "x": 309.8125,
+    "y": 412.7812,
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_b3000excavator/hero-989dc9a1-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-benefactor-schutzen",
+    "cat": "이동수단",
+    "title": "슈첸 · 저택 대문 안 진입로",
+    "en": "Benefactor Schutzen",
+    "region": "동부",
+    "place": "바이스 시티 동쪽 저택 · 동물 우리 옆 차고",
+    "who": "공통",
+    "steps": [
+      "저택의 대문 안쪽으로 이어지는 진입로를 보세요. 큰 고양잇과 동물이 갇혀 있는 차고가 이 집의 특징이에요.",
+      "차고 옆 진입로에 슈첸이 주차돼 있는지 보세요. 비어 있으면 서쪽에 표시된 다른 저택의 검은 대문 안도 확인하세요."
+    ],
+    "reward": "슈첸",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "슈첸",
+      "베네팩터",
+      "쿠페",
+      "숨은 차량",
+      "숨겨진",
+      "희귀",
+      "자동차",
+      "위치 제보"
+    ],
+    "ride": "hidden",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-084",
+    "x": 527.1562,
+    "y": 471.1562,
+    "route": [
+      "vehicle-spawn-129"
+    ],
+    "routeLabels": [
+      "저택 앞 진입로",
+      "검은 대문 안"
+    ],
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_schutzen/hero-344f98bd-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-bf-77-bandito",
+    "cat": "이동수단",
+    "title": "1977년형 밴디토 · 플라밍고 동굴 옆",
+    "en": "BF Bandito '77",
+    "region": "중부",
+    "place": "습지 · 플라밍고 동굴 옆 도로",
+    "who": "공통",
+    "steps": [
+      "플라밍고 수집품이 있는 동굴로 가세요. 입구 옆 도로에서 1인승 버기를 찾아보세요.",
+      "탑승할 때 1977년형 밴디토인지 확인하세요. 2챕터에서 모제스의 의뢰가 떴다면 의뢰 지점도 확인할 수 있어요."
+    ],
+    "reward": "밴디토",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "밴디토",
+      "BF",
+      "오프로드",
+      "숨은 차량",
+      "숨겨진",
+      "희귀",
+      "자동차",
+      "위치 제보"
+    ],
+    "ride": "hidden",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-332",
+    "x": 363.5625,
+    "y": 587.8438,
+    "route": [
+      "vehicle-request-010"
+    ],
+    "routeLabels": [
+      "동굴 옆 도로",
+      "모제스 의뢰 지점"
+    ],
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_77bandito/hero-f7b3be38-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-bombora-s23-ccs",
+    "cat": "이동수단",
+    "title": "S23 CCS · 2인승 강 보트",
+    "en": "Bombora S23 CCS",
+    "region": "남부",
+    "place": "더즈 섬 부근 물가와 북부 수역",
+    "who": "공통",
+    "steps": [
+      "남쪽 더즈 섬 부근 물가에서 좌석이 두 개인 작은 강 보트를 찾아보세요.",
+      "선체 옆에서 탑승해 S23 CCS인지 확인하세요. 북쪽에서 출발한다면 서로 가까운 두 지점부터 확인하세요."
+    ],
+    "reward": "S23 CCS",
+    "note": "이 차종은 개인 차량으로 등록할 수 없어요.",
+    "tags": [
+      "S23 CCS",
+      "봄보라",
+      "선박",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "위치 제보"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-163",
+    "x": 322.5312,
+    "y": 664.8125,
+    "route": [
+      "vehicle-spawn-033",
+      "vehicle-spawn-034"
+    ],
+    "routeLabels": [
+      "더즈 섬 부근",
+      "북부 서쪽 물가",
+      "북부 동쪽 물가"
+    ],
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_s23ccs/hero-0e0daa90-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-bravado-swamp-blaster",
+    "cat": "이동수단",
+    "title": "스왐프 블래스터 · 대형 습지 버기",
+    "en": "Bravado Swamp Blaster",
+    "region": "왓슨 베이",
+    "place": "왓슨 베이 · 체리 포퍼 부근",
+    "who": "공통",
+    "steps": [
+      "체리 포퍼 부근에서 트랙터처럼 커다란 타이어 네 개가 달린 차를 찾으세요.",
+      "차체가 높고 지붕 없이 여러 줄의 좌석이 드러나 있어요. 운전석 쪽에 다가가 스왐프 블래스터인지 확인하세요.",
+      "차가 없다면 남쪽 습지나 북쪽 벅스킨 마리나 근처의 다른 지점을 확인하세요."
+    ],
+    "reward": "스왐프 블래스터",
+    "note": "개인 차량으로 등록하거나 판매할 수 있는지는 확인되지 않았어요.",
+    "tags": [
+      "스왐프 블래스터",
+      "브라바도",
+      "오프로드",
+      "숨은 차량",
+      "숨겨진",
+      "희귀",
+      "자동차",
+      "위치 제보"
+    ],
+    "ride": "hidden",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-166",
+    "x": 384.75,
+    "y": 591.7812,
+    "route": [
+      "standout-vehicle-097",
+      "vehicle-spawn-424"
+    ],
+    "routeLabels": [
+      "체리 포퍼 부근",
+      "남쪽 습지",
+      "벅스킨 마리나 부근"
+    ],
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_swampblaster/hero-9e6ca709-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-caracara-4x4",
+    "cat": "이동수단",
+    "title": "카라카라 4×4 · 지붕으로 들어가는 차고",
+    "en": "Vapid Caracara 4×4",
+    "region": "북부",
+    "place": "북쪽 맥앨리스터 금광 근처 차고",
+    "who": "공통",
+    "steps": [
+      "금광 근처에 표시된 차고로 가세요. 바깥에서 셔터가 열리지 않으면 건물 지붕으로 올라가세요.",
+      "지붕에서 안쪽으로 내려갈 곳을 찾아 들어간 뒤 내부에서 차고 문을 여세요. 픽업에 타고 열린 문으로 나오세요.",
+      "다른 지점에서는 웨이닝 샌즈 차고 안, Cooper Scott Shipping 건물 옆의 짙은 회색 픽업, 다리 옆 Davey’s 낚시점을 확인하세요."
+    ],
+    "reward": "카라카라 4×4",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "카라카라 4×4",
+      "바피드",
+      "오프로드",
+      "숨은 차량",
+      "숨겨진",
+      "희귀",
+      "자동차",
+      "위치 제보"
+    ],
+    "ride": "hidden",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-218",
+    "x": 402.6562,
+    "y": 274.7188,
+    "route": [
+      "vehicle-spawn-121",
+      "vehicle-spawn-502",
+      "vehicle-spawn-520"
+    ],
+    "routeLabels": [
+      "금광 근처 차고",
+      "웨이닝 샌즈 차고",
+      "운송사 건물 옆",
+      "다리 옆 낚시점"
+    ],
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/caracara2/hero-fec98cbf-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-decker-crake",
+    "cat": "이동수단",
+    "title": "크레이크 · 옥상 헬기장",
+    "en": "Decker Crake",
+    "region": "바이스 비치",
+    "place": "워싱턴 비치 건물 옥상",
+    "who": "공통",
+    "steps": [
+      "워싱턴 비치에 표시된 건물 옥상으로 가세요. 지상에서는 헬기가 가려질 수 있어요.",
+      "옥상에 문이 잠기지 않은 크레이크가 있다는 제보예요. 조종석으로 접근해 모델명을 확인하세요.",
+      "테퀘스타 경찰서의 헬기장에서도 같은 기종이 목격됐어요."
+    ],
+    "reward": "크레이크",
+    "note": "이 차종은 개인 차량으로 등록할 수 없어요.",
+    "tags": [
+      "크레이크",
+      "데커",
+      "헬리콥터",
+      "숨은 차량",
+      "숨겨진",
+      "희귀",
+      "위치 제보"
+    ],
+    "ride": "hidden",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-085",
+    "x": 562.7188,
+    "y": 433.4062,
+    "route": [
+      "vehicle-spawn-407"
+    ],
+    "routeLabels": [
+      "워싱턴 비치 옥상",
+      "테퀘스타 경찰서 헬기장"
+    ],
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_crake/hero-5603faf5-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-declasse-mamba-gt",
+    "cat": "이동수단",
+    "title": "1964년형 맘바 GT · 정비소 옆 트레일러",
+    "en": "Declasse Mamba GT '64",
+    "region": "포트 겔혼",
+    "place": "포트 겔혼 · 모제스 정비소와 북쪽 오프로드 정비소",
+    "who": "공통",
+    "steps": [
+      "포트 겔혼의 모제스 정비소 주변에서 1964년형 맘바 GT를 찾으세요. 매번 나타나지 않는 차량이에요.",
+      "차가 없다면 북쪽 웨이스트랜드 오프로드 정비소 근처에서 픽업에 연결된 차량 운반 트레일러를 찾아보세요.",
+      "실려 있는 차종이 매번 달라질 수 있어요. 맘바 GT라면 트레일러를 낮춘 뒤 차에 타고 분리 안내를 따라 내려오세요.",
+      "랜디의 목록에 맘바 GT가 떴다면 바이스 비치에 표시한 별도 의뢰 지점도 확인하세요."
+    ],
+    "reward": "맘바 GT",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "맘바 GT",
+      "디클라스",
+      "스포츠카",
+      "숨은 차량",
+      "숨겨진",
+      "희귀",
+      "자동차",
+      "위치 제보"
+    ],
+    "ride": "hidden",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-512",
+    "x": 310,
+    "y": 409.28125,
+    "route": [
+      "vehicle-mod-shop-014",
+      "vehicle-request-023"
+    ],
+    "routeLabels": [
+      "모제스 정비소 옆",
+      "오프로드 정비소",
+      "랜디 의뢰 지점"
+    ],
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_mambagt/hero-e7c5a8c5-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-hauners-brigade",
+    "cat": "이동수단",
+    "title": "브리게이드 · 야간 경찰 작전 현장",
+    "en": "Hauners Brigade",
+    "region": "북부",
+    "place": "그레이슨 · 경찰 급습 현장",
+    "who": "공통",
+    "steps": [
+      "해가 지면 그레이슨에 표시된 지점에서 경찰 작전이 진행 중인지 확인하세요.",
+      "현장에 세워진 특수부대 대형 트럭을 찾으세요. 주변 시야를 피해 운전석에 접근한 뒤 탑승하세요."
+    ],
+    "reward": "브리게이드",
+    "note": "이 차종은 개인 차량으로 등록할 수 없어요.",
+    "tags": [
+      "브리게이드",
+      "하우너스",
+      "긴급 차량",
+      "조건 보상",
+      "임무",
+      "해금",
+      "자동차",
+      "위치 제보"
+    ],
+    "ride": "event",
+    "action": true,
+    "unknown": false,
+    "mapId": "vehicle-spawn-388",
+    "x": 336.9062,
+    "y": 298.2812,
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_brigade/hero-c4ab2ad8-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-lure-predator-l35p",
+    "cat": "이동수단",
+    "title": "L35P · 리틀 하딘 섬 특수 도색 보트",
+    "en": "Lure Predator L35P",
+    "region": "북부",
+    "place": "리틀 하딘 섬 최북단",
+    "who": "공통",
+    "steps": [
+      "리틀 하딘 섬의 북쪽 끝까지 이동하세요. 해안을 따라 선체에 독특한 무늬가 있는 L35P를 찾아보세요.",
+      "모델명과 선체 무늬를 함께 확인하세요. 다른 두 지점은 같은 모델의 목격지이고 특수 도색까지 같다는 제보는 없어요.",
+      "잠수 장비를 찾는다면 북서쪽에 표시된 두 번째 지점에서 보트 안을 살펴보세요."
+    ],
+    "reward": "L35P",
+    "note": "이 차종은 개인 차량으로 등록할 수 없어요.",
+    "tags": [
+      "L35P",
+      "루어프레데터",
+      "선박",
+      "숨은 차량",
+      "숨겨진",
+      "희귀",
+      "위치 제보"
+    ],
+    "ride": "hidden",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-249",
+    "x": 530.2812,
+    "y": 308.7188,
+    "route": [
+      "vehicle-spawn-438",
+      "vehicle-spawn-470"
+    ],
+    "routeLabels": [
+      "섬 북쪽 끝",
+      "잠수 장비가 있는 배",
+      "북부 선착장"
+    ],
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_l35p/hero-868d234a-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-mammoth-patriot-92",
+    "cat": "이동수단",
+    "title": "1992년형 패트리어트 · 버려진 건물",
+    "en": "Mammoth Patriot '92",
+    "region": "남부",
+    "place": "남부 · 복엽기와 헛간 근처 폐건물",
+    "who": "공통",
+    "steps": [
+      "지도 지점에서 헛간 부근의 버려진 건물을 찾으세요. 도로 쪽 입구에서 안 보이면 건물 반대편 끝까지 가세요.",
+      "각진 대형 차량을 찾으면 운전석으로 다가가세요. 패트리어트의 연식이 1992년형인지 확인하세요."
+    ],
+    "reward": "패트리어트",
+    "note": "이 차종은 개인 차량으로 등록할 수 없어요.",
+    "tags": [
+      "패트리어트",
+      "매머드",
+      "군용 차량",
+      "숨은 차량",
+      "숨겨진",
+      "희귀",
+      "위치 제보"
+    ],
+    "ride": "hidden",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-064",
+    "x": 427.8125,
+    "y": 645.4688,
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_patriot92/hero-4bad1f12-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-progen-emerus",
+    "cat": "이동수단",
+    "title": "에메루스 · 창고 뒷문과 주차장",
+    "en": "Progen Emerus",
+    "region": "바이스 비치",
+    "place": "바이스 비치 · 창고 뒷문으로 연결된 차고",
+    "who": "공통",
+    "steps": [
+      "창고 정문 앞에서 건물을 따라 뒤편으로 돌아가세요. 뒷문에서 게임에 표시되는 잠금 해제 도구를 쓰세요.",
+      "안쪽 차고로 들어가 에메루스에 탑승하세요. 이 경로는 전투 없이 접근할 수 있다는 제보예요.",
+      "도구가 없으면 글로리아나 키 주차장도 확인하세요. 추적기 없는 차량이 목격됐어요. 바이스 시티 지점에서는 1층 벽 뒤를 보세요."
+    ],
+    "reward": "에메루스",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "에메루스",
+      "프로젠",
+      "슈퍼카",
+      "숨은 차량",
+      "숨겨진",
+      "희귀",
+      "자동차",
+      "위치 제보"
+    ],
+    "ride": "hidden",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-286",
+    "x": 567.0938,
+    "y": 499.75,
+    "route": [
+      "vehicle-spawn-237",
+      "vehicle-spawn-149"
+    ],
+    "routeLabels": [
+      "창고 뒷문",
+      "글로리아나 키 주차장",
+      "바이스 시티 1층 벽 뒤"
+    ],
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/emerus/hero-96033c4f-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-seashark-hydroblast",
+    "cat": "이동수단",
+    "title": "하이드로블라스트 · 트레일러에 실린 수상 오토바이",
+    "en": "Seashark Hydroblast",
+    "region": "키 렌토",
+    "place": "키 렌토 · 집 앞 진입로",
+    "who": "공통",
+    "steps": [
+      "키 렌토에서 집 앞 진입로에 세워진 트레일러를 찾아보세요. 도로와 집 사이를 확인하세요.",
+      "트레일러 위의 2인승 수상 오토바이를 확인하세요. 물에 띄우기 전에 차량명과 분리 안내를 살펴보세요.",
+      "서쪽 습지의 연구소 부근에도 하이드로블라스트 목격 지점이 있어요."
+    ],
+    "reward": "하이드로블라스트",
+    "note": "이 차종은 개인 차량으로 등록할 수 없어요.",
+    "tags": [
+      "하이드로블라스트",
+      "시샤크",
+      "선박",
+      "숨은 차량",
+      "숨겨진",
+      "희귀",
+      "위치 제보"
+    ],
+    "ride": "hidden",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-071",
+    "x": 439,
+    "y": 684.9062,
+    "route": [
+      "standout-vehicle-080"
+    ],
+    "routeLabels": [
+      "진입로 트레일러",
+      "서쪽 습지"
+    ],
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_hydroblast/hero-55a3b392-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-th42-telehandler",
+    "cat": "이동수단",
+    "title": "TH42 텔레핸들러 · 컨테이너 옆 장비",
+    "en": "TH42 Telehandler",
+    "region": "서부",
+    "place": "서부 화물 컨테이너 적재 구역",
+    "who": "공통",
+    "steps": [
+      "컨테이너를 쌓아 둔 곳으로 가서 적재 구역 가장자리를 살펴보세요.",
+      "차체 옆에 길게 뻗는 팔과 화물 받침이 있는 장비를 찾으세요. 운전석에 접근해 TH42라고 표시되는지 보세요.",
+      "포트 겔혼에 있으면 두 번째 지점, 바이스 시티 항구에 있으면 크레인 근처 컨테이너 더미 옆을 확인하세요."
+    ],
+    "reward": "TH42 텔레핸들러",
+    "note": "이 차종은 개인 차량으로 등록할 수 없어요.",
+    "tags": [
+      "TH42 텔레핸들러",
+      "다목적차",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차",
+      "위치 제보"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-419",
+    "x": 347.5625,
+    "y": 538.7188,
+    "route": [
+      "vehicle-spawn-170",
+      "vehicle-spawn-450"
+    ],
+    "routeLabels": [
+      "서부 컨테이너 옆",
+      "포트 겔혼",
+      "바이스 시티 항구"
+    ],
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_th42telehandler/hero-4cd33e81-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-truffade-thrax",
+    "cat": "이동수단",
+    "title": "스랙스 · 경주장과 테퀘스타",
+    "en": "Truffade Thrax",
+    "region": "햄릿",
+    "place": "분 스피드웨이 남쪽 공터",
+    "who": "공통",
+    "steps": [
+      "분 스피드웨이에 도착하기 전 게임을 따로 저장하세요. 남쪽 공터에서 스랙스를 찾아보세요.",
+      "차가 없다면 저장한 게임을 불러와 다시 방문하세요. 여러 번 시도해도 나타나지 않을 수 있어요.",
+      "테퀘스타의 플리카 은행 근처에는 파란 스랙스가 목격됐어요. 랜디 의뢰가 떴다면 세 번째 지점인 돌턴 섬도 확인하세요."
+    ],
+    "reward": "스랙스",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "스랙스",
+      "트루페이드",
+      "슈퍼카",
+      "숨은 차량",
+      "숨겨진",
+      "희귀",
+      "자동차",
+      "위치 제보"
+    ],
+    "ride": "hidden",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-060",
+    "x": 416.1875,
+    "y": 622.75,
+    "route": [
+      "vehicle-spawn-463",
+      "vehicle-request-022"
+    ],
+    "routeLabels": [
+      "경주장 공터",
+      "테퀘스타",
+      "랜디 의뢰 지점"
+    ],
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/thrax/hero-f0fd902e-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-walter-crusher",
+    "cat": "이동수단",
+    "title": "크러셔 · 반쯤 열린 차고 안 자전거",
+    "en": "Walter Crusher",
+    "region": "바이스 시티",
+    "place": "바이스 시티 국제공항 물류 시설 부근",
+    "who": "공통",
+    "steps": [
+      "공항 물류 시설 부근에서 차고 문이 반쯤 올라간 건물을 찾으세요.",
+      "차고에 방울뱀이 있다는 제보가 있어요. 체력을 채우고 바닥부터 살핀 뒤 자전거로 다가가세요.",
+      "크러셔가 맞는지 확인하고 타세요. 바이스 비치의 인도에서도 같은 모델이 목격됐어요."
+    ],
+    "reward": "크러셔",
+    "note": "이 차종은 개인 차량으로 등록할 수 없어요.",
+    "tags": [
+      "크러셔",
+      "월터",
+      "자전거",
+      "숨은 차량",
+      "숨겨진",
+      "희귀",
+      "위치 제보"
+    ],
+    "ride": "hidden",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-304",
+    "x": 458.7188,
+    "y": 556.0625,
+    "route": [
+      "vehicle-spawn-471"
+    ],
+    "routeLabels": [
+      "공항 차고",
+      "바이스 비치 인도"
+    ],
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_crusher/hero-d4b81fa0-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-sirius-transgressor-67",
+    "cat": "이동수단",
+    "title": "1967년형 트랜스그레서 · 일반판 트레일러",
+    "en": "Sirius Transgressor '67",
+    "region": "바이스 시티",
+    "place": "크로스타운 I-97 고가도로 아래 경찰 압류 보관소",
+    "who": "공통",
+    "steps": [
+      "크로스타운에 도착하기 전에 게임을 저장하세요. 고가도로 아래 울타리로 둘러싸인 압류 보관소에 들어가세요.",
+      "트럭 뒤에 연결된 트레일러 위를 보세요. 다른 차가 실렸다면 저장한 게임을 불러와 다시 방문하세요.",
+      "1967년형 트랜스그레서가 보이면 차에 타고 트레일러에서 내린 뒤 정비소로 가져가세요."
+    ],
+    "reward": "1967년형 트랜스그레서",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "1967년형 트랜스그레서",
+      "시리우스",
+      "머슬카",
+      "숨은 차량",
+      "숨겨진",
+      "희귀",
+      "자동차",
+      "위치 제보"
+    ],
+    "ride": "hidden",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-527",
+    "x": 484.5625,
+    "y": 482.90625,
+    "routeLabels": [
+      "I-97 고가도로 아래 압류장 트레일러"
+    ],
+    "pics": [
+      [
+        "차량",
+        "https://leonidapedia.wiki/media/renders/vehicle_config/transgressor/0/model.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-schyster-deviant",
+    "cat": "이동수단",
+    "title": "1972년형 데비언트 · 일반판 트레일러",
+    "en": "Schyster Deviant '72",
+    "region": "포트 겔혼",
+    "place": "포트 겔혼 · 웨이스트랜드 오프로드 오른쪽",
+    "who": "공통",
+    "steps": [
+      "정비소 정면을 바라보고 오른쪽으로 이동하세요. 픽업에 연결된 차량 운반 트레일러를 찾으세요.",
+      "실린 차량을 확인하세요. 다른 차종이 나올 수 있어요. 데비언트라면 트레일러를 낮추고 차에 타세요.",
+      "화면에 표시되는 분리 동작을 한 뒤 천천히 차를 내려 정비소로 가져가세요."
+    ],
+    "reward": "1972년형 디비언트",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "1972년형 디비언트",
+      "슈이스터",
+      "머슬카",
+      "숨은 차량",
+      "숨겨진",
+      "희귀",
+      "자동차",
+      "위치 제보"
+    ],
+    "ride": "hidden",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-528",
+    "x": 315.625,
+    "y": 380.5,
+    "routeLabels": [
+      "웨이스트랜드 오프로드 인근 트레일러"
+    ],
+    "pics": [
+      [
+        "차량",
+        "https://leonidapedia.wiki/media/renders/vehicle_config/deviant/0/model.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-declasse-akane",
+    "cat": "이동수단",
+    "title": "아카네",
+    "en": "Declasse Akane",
+    "region": "햄릿",
+    "place": "햄릿 치과 옆 편의점 · 키 렌토 주택가",
+    "who": "공통",
+    "steps": [
+      "햄릿 덴털 케어 근처 편의점 앞에 세워 둔 짧은 차체의 아카네를 찾아보세요.",
+      "키 렌토에서는 애니메이션 래핑을 한 차량이 발견된 곳도 있어요. 지붕에 광고판이 있는 카를로의 피자 배달차와 구분하세요.",
+      "차량명과 추적기 유무를 스캔으로 확인한 뒤, 보관하려면 정비소에서 소유 등록하세요."
+    ],
+    "reward": "아카네",
+    "note": "일반형은 소유 등록 가능해요.",
+    "tags": [
+      "아카네",
+      "디클라스",
+      "쿠페",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "areaOnly": true,
+    "mapId": "vehicle-spawn-130",
+    "x": 441.9688,
+    "y": 611.0312,
+    "route": [
+      "standout-vehicle-091"
+    ],
+    "routeLabels": [
+      "햄릿 편의점",
+      "키 렌토 래핑 차량"
+    ],
+    "areas": [
+      "바이스 시티 국제공항",
+      "발세로",
+      "카프리"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_akane/hero-d6ba2b17-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-mer-can-outlaw",
+    "cat": "이동수단",
+    "title": "아웃로",
+    "en": "Mer-Can Outlaw",
+    "region": "카프리",
+    "place": "카프리 북쪽 · 둥근 분홍 집 뒤편",
+    "who": "공통",
+    "steps": [
+      "도로에서 모서리가 둥근 분홍색 집을 찾으세요. 정면에서 보이지 않아도 집 뒤까지 걸어 들어가세요.",
+      "집 안으로 들어갈 필요는 없어요. 뒤쪽에 주차된 보라색 2인승 버기를 확인하세요.",
+      "차량명과 추적기 유무를 스캔으로 확인한 뒤, 보관하려면 정비소에서 소유 등록하세요."
+    ],
+    "reward": "아웃로",
+    "note": "일반형은 소유 등록 가능해요.",
+    "tags": [
+      "아웃로",
+      "머캔",
+      "오프로드",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "areaOnly": true,
+    "mapId": "vehicle-spawn-040",
+    "x": 295.3438,
+    "y": 483.2188,
+    "routeLabels": [
+      "탐색 시작점"
+    ],
+    "areas": [
+      "프로그스워터",
+      "키 렌토",
+      "칼라가산 국립공원"
+    ],
+    "areaType": "시간대별 출현",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/outlaw/hero-c86feead-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-karin-allander",
+    "cat": "이동수단",
+    "title": "앨랜더",
+    "en": "Karin Allander",
+    "region": "동부",
+    "place": "카탈란 키 · 수족관 남서쪽 주차장",
+    "who": "공통",
+    "steps": [
+      "수족관 남서쪽 지상 주차장으로 가서 중앙 잔디 구역 끝의 야자수를 찾으세요.",
+      "야자수를 정면으로 바라보며 주차한 소형 크로스오버를 확인하세요. 진입로에서는 차 뒤쪽이 보일 거예요.",
+      "차량명과 추적기 유무를 스캔으로 확인한 뒤, 보관하려면 정비소에서 소유 등록하세요."
+    ],
+    "reward": "앨랜더",
+    "note": "일반형은 소유 등록 가능해요.",
+    "tags": [
+      "앨랜더",
+      "캐런",
+      "SUV",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "areaOnly": true,
+    "mapId": "landmark-021",
+    "x": 514.5,
+    "y": 566.7,
+    "routeLabels": [
+      "탐색 시작점"
+    ],
+    "areas": [
+      "바이스 시티 국제공항",
+      "햄릿",
+      "카프리"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_allander/hero-f6e6002c-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-albany-buccaneer",
+    "cat": "이동수단",
+    "title": "1965년형 부카니어",
+    "en": "Albany Buccaneer '65",
+    "region": "바이스 시티",
+    "place": "크로스타운 제로 주유소 서쪽 주택가",
+    "who": "공통",
+    "steps": [
+      "제로 주유소에서 서쪽으로 한 블록의 주택가를 살펴보세요. 앞마당 잔디가 인도와 맞닿은 집이 단서예요.",
+      "자갈과 잔디의 경계에 주차된 2도어 차량을 확인하세요. 1965년형인지도 확인하세요.",
+      "차량명과 추적기 유무를 스캔으로 확인한 뒤, 보관하려면 정비소에서 소유 등록하세요."
+    ],
+    "reward": "1965년형 부카니어",
+    "note": "일반형은 소유 등록 가능해요.",
+    "tags": [
+      "1965년형 부카니어",
+      "알바니",
+      "머슬카",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "areaOnly": true,
+    "mapId": "gas-station-006",
+    "x": 490,
+    "y": 476.2,
+    "routeLabels": [
+      "탐색 시작점",
+      "작은 집 옆 잔디밭"
+    ],
+    "route": [
+      "vehicle-spawn-521"
+    ],
+    "areas": [
+      "햄릿",
+      "라 펄",
+      "발세로"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/buccaneer/hero-2146b370-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-benefactor-schafter-s",
+    "cat": "이동수단",
+    "title": "샤프터 S",
+    "en": "Benefactor Schafter S",
+    "region": "바이스 시티",
+    "place": "록리지 병원 서쪽 · 글로리아나 키 남쪽",
+    "who": "공통",
+    "steps": [
+      "록리지 병원 서쪽의 지상 주차장부터 둘러보세요.",
+      "글로리아나 키에 있다면 섬 남쪽 주차장의 철망 울타리 쪽을 확인하세요. 노란 주차선이 그려진 바깥줄에서 발견된 사례가 있어요.",
+      "차량명과 추적기 유무를 스캔으로 확인한 뒤, 보관하려면 정비소에서 소유 등록하세요."
+    ],
+    "reward": "샤프터 S",
+    "note": "일반형은 소유 등록 가능해요.",
+    "tags": [
+      "샤프터 S",
+      "베네팩터",
+      "세단",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "areaOnly": true,
+    "mapId": "hospital-003",
+    "x": 479.3,
+    "y": 483.6,
+    "routeLabels": [
+      "탐색 시작점"
+    ],
+    "areas": [
+      "다운타운",
+      "카프리",
+      "햄릿"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_schafters/hero-75e541fd-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-benefactor-xls",
+    "cat": "이동수단",
+    "title": "XLS",
+    "en": "Benefactor XLS",
+    "region": "왓슨 베이",
+    "place": "왓슨 베이 경찰서 북쪽 벽화 거리",
+    "who": "공통",
+    "steps": [
+      "경찰서 북쪽 상가가 늘어선 길에서 낮고 화려한 벽화를 찾으세요.",
+      "벽에 나란히 세운 SUV를 확인하세요. 뒤에 XL만 붙는 랜드스토커와 헷갈리기 쉬우니 베네팩터 XLS인지 살펴보세요.",
+      "문이 잠겼다면 키 클로너가 필요한지 확인하세요. 차량명과 추적기 유무를 스캔으로 확인한 뒤, 보관하려면 정비소에서 소유 등록하세요."
+    ],
+    "reward": "XLS",
+    "note": "일반형은 소유 등록 가능해요.",
+    "tags": [
+      "XLS",
+      "베네팩터",
+      "SUV",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "areaOnly": true,
+    "mapId": "police-station-010",
+    "x": 356.2,
+    "y": 617.4,
+    "routeLabels": [
+      "탐색 시작점"
+    ],
+    "areas": [
+      "바이스 시티 국제공항",
+      "햄릿",
+      "카프리"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/xls/hero-5d0475f2-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-bf-greta",
+    "cat": "이동수단",
+    "title": "그레타",
+    "en": "BF Greta",
+    "region": "글로리아나 키",
+    "place": "글로리아나 키 · 조정 클럽 동쪽 창고",
+    "who": "공통",
+    "steps": [
+      "바이스 로잉 클럽 바에서 동쪽으로 이동해 옆면이 개방된 철골 창고를 찾으세요.",
+      "짐을 싣는 공간으로 나와 평판 트레일러 근처의 작은 세단을 확인하세요. 일반 주차장 쪽만 살피면 놓치기 쉬워요.",
+      "차량명과 추적기 유무를 스캔으로 확인한 뒤, 보관하려면 정비소에서 소유 등록하세요."
+    ],
+    "reward": "그레타",
+    "note": "일반형은 소유 등록 가능해요.",
+    "tags": [
+      "그레타",
+      "BF",
+      "세단",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "areaOnly": true,
+    "mapId": "bar-097",
+    "x": 534.2,
+    "y": 568,
+    "routeLabels": [
+      "탐색 시작점"
+    ],
+    "areas": [
+      "햄릿",
+      "벨빌",
+      "다운타운"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_greta/hero-d8cee025-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-bravado-buffalo-19",
+    "cat": "이동수단",
+    "title": "2019년형 버팔로",
+    "en": "Bravado Buffalo '19",
+    "region": "카프리",
+    "place": "카프리 클래식 동쪽 주차장",
+    "who": "공통",
+    "steps": [
+      "카프리 클래식 정비소를 기준으로 동쪽 보행교 방향의 지상 주차장을 살펴보세요.",
+      "표지판 옆 파란색 주차 칸이 단서예요. 같은 이름의 2007년형도 있으니 연식까지 스캔해 보세요.",
+      "차량명과 추적기 유무를 스캔으로 확인한 뒤, 보관하려면 정비소에서 소유 등록하세요."
+    ],
+    "reward": "2019년형 버팔로",
+    "note": "일반형은 소유 등록 가능해요.",
+    "tags": [
+      "2019년형 버팔로",
+      "브라바도",
+      "세단",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "areaOnly": true,
+    "mapId": "vehicle-mod-shop-007",
+    "x": 305,
+    "y": 515.9,
+    "routeLabels": [
+      "탐색 시작점"
+    ],
+    "areas": [
+      "오션 비치",
+      "바이스 시티 국제공항",
+      "카프리"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_buffalo19/hero-ad34384c-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-bravado-dorado",
+    "cat": "이동수단",
+    "title": "도라도",
+    "en": "Bravado Dorado",
+    "region": "동부",
+    "place": "카탈란 키 · 테니스 경기장 북쪽 공터",
+    "who": "공통",
+    "steps": [
+      "테니스 경기장에서 북쪽으로 이동해 아스팔트가 끝나고 옅은 자갈이 깔린 공터를 찾으세요.",
+      "나무와 덤불이 보이는 공터 가장자리에서 도라도를 확인하세요. 앰브로시아의 얼리전스 도라도와는 다른 일반형이에요.",
+      "차량명과 추적기 유무를 스캔으로 확인한 뒤, 보관하려면 정비소에서 소유 등록하세요."
+    ],
+    "reward": "도라도",
+    "note": "일반형은 소유 등록 가능해요.",
+    "tags": [
+      "도라도",
+      "브라바도",
+      "SUV",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "areaOnly": true,
+    "mapId": "landmark-065",
+    "x": 509.5312,
+    "y": 578.8125,
+    "routeLabels": [
+      "탐색 시작점",
+      "외장 부품이 빠진 차량 · 운행 미확인"
+    ],
+    "route": [
+      "vehicle-spawn-458"
+    ],
+    "areas": [
+      "바이스 시티 국제공항",
+      "햄릿",
+      "오션 비치"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/dorado/hero-9d485675-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-bravado-gresley-xt",
+    "cat": "이동수단",
+    "title": "그레즐리 XT",
+    "en": "Bravado Gresley XT",
+    "region": "키 렌토",
+    "place": "키 렌토 · 티키 터치다운 남동쪽",
+    "who": "공통",
+    "steps": [
+      "티키 터치다운 남동쪽으로 이동하세요. 중앙분리대가 있는 큰길에서 물가 쪽으로 들어가 지상 주차장을 찾으세요.",
+      "작은 화단 끝 야자수와 바퀴 멈춤턱이 있는 사선 주차 칸을 확인하세요. 웨이닝 샌즈에서는 메이미 서클 연못 동쪽 집 앞에서도 발견됐어요.",
+      "문이 잠겼다면 키 클로너가 필요한지 확인하세요. 차량명과 추적기 유무를 스캔으로 확인한 뒤, 보관하려면 정비소에서 소유 등록하세요."
+    ],
+    "reward": "그레즐리 XT",
+    "note": "일반형은 소유 등록 가능해요.",
+    "tags": [
+      "그레즐리 XT",
+      "브라바도",
+      "SUV",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "areaOnly": true,
+    "mapId": "bar-137",
+    "x": 434.7,
+    "y": 688.8,
+    "routeLabels": [
+      "탐색 시작점"
+    ],
+    "areas": [
+      "바이스 시티 국제공항",
+      "카프리",
+      "오션 비치"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_gresleyxt/hero-8efda831-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-declasse-granger",
+    "cat": "이동수단",
+    "title": "그레인저",
+    "en": "Declasse Granger",
+    "region": "왓슨 베이",
+    "place": "왓슨 베이 · 짐스 미니마트 남서쪽 물가",
+    "who": "공통",
+    "steps": [
+      "편의점 남서쪽 물가로 가세요. 트레일러에 보트를 실어 둔 주차장을 찾으세요.",
+      "길 건너에 박공지붕이 보이는 줄에서 보트 트레일러 바로 옆 SUV를 확인하세요.",
+      "차량명과 추적기 유무를 스캔으로 확인한 뒤, 보관하려면 정비소에서 소유 등록하세요."
+    ],
+    "reward": "그레인저",
+    "note": "일반형은 소유 등록 가능해요.",
+    "tags": [
+      "그레인저",
+      "디클라스",
+      "SUV",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "areaOnly": true,
+    "mapId": "convenience-store-017",
+    "x": 351.4,
+    "y": 611.5,
+    "routeLabels": [
+      "탐색 시작점"
+    ],
+    "areas": [
+      "바이스 시티 국제공항",
+      "햄릿",
+      "오션 비치"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/granger/hero-78e8a091-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-declasse-impaler-20",
+    "cat": "이동수단",
+    "title": "2020년형 임페일러",
+    "en": "Declasse Impaler '20",
+    "region": "글로리아나 키",
+    "place": "글로리아나 키 · 모히토 메이스 동쪽",
+    "who": "공통",
+    "steps": [
+      "모히토 메이스 동쪽의 큰 주차장에서 사선으로 기둥을 세운 건물을 찾으세요.",
+      "건물 앞의 탁 트인 주차 구역에서 생울타리를 마주 보는 줄을 확인하세요. 일반 임페일러 중 2020년형이 대상이에요.",
+      "차량명과 추적기 유무를 스캔으로 확인한 뒤, 보관하려면 정비소에서 소유 등록하세요."
+    ],
+    "reward": "2020년형 임페일러",
+    "note": "일반형은 소유 등록 가능해요.",
+    "tags": [
+      "2020년형 임페일러",
+      "디클라스",
+      "세단",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "areaOnly": true,
+    "mapId": "bar-098",
+    "x": 524.8,
+    "y": 572.6,
+    "routeLabels": [
+      "탐색 시작점"
+    ],
+    "areas": [
+      "다운타운",
+      "카프리",
+      "라 펄"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_impaler20/hero-80e6d872-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-dinka-chavos-xs",
+    "cat": "이동수단",
+    "title": "차보스 XS",
+    "en": "Dinka Chavos XS",
+    "region": "바이스 비치",
+    "place": "오션 비치 남부 · 로미오 콜 해변 바 서쪽",
+    "who": "공통",
+    "steps": [
+      "해변 바에서 내륙 방향인 서쪽으로 걸어가 주차장이 있는 블록을 찾으세요.",
+      "흰 선이 그어진 주차 칸 중 낮은 나무 울타리에 바로 붙은 줄과 건너편을 차례로 확인하세요.",
+      "차량명과 추적기 유무를 스캔으로 확인한 뒤, 보관하려면 정비소에서 소유 등록하세요."
+    ],
+    "reward": "차보스 XS",
+    "note": "일반형은 소유 등록 가능해요.",
+    "tags": [
+      "차보스 XS",
+      "딩카",
+      "세단",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "areaOnly": true,
+    "mapId": "bar-080",
+    "x": 575.3,
+    "y": 513.8,
+    "routeLabels": [
+      "탐색 시작점",
+      "커뮤니티 센터 주차장 · 낙서 도색"
+    ],
+    "route": [
+      "vehicle-spawn-475"
+    ],
+    "areas": [
+      "다운타운",
+      "라 펄",
+      "햄릿"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_chavosxs/hero-3ba8b46e-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-dundreary-landstalker-xl",
+    "cat": "이동수단",
+    "title": "랜드스토커 XL",
+    "en": "Dundreary Landstalker XL",
+    "region": "왓슨 베이",
+    "place": "왓슨 베이 소방서 북서쪽 교차로",
+    "who": "공통",
+    "steps": [
+      "소방서에서 북서쪽으로 이동하세요. 맞은편에 작은 흰색 건물이 있는 교차로를 찾아보세요.",
+      "파란색 주차선과 장애인 주차 표지판 옆 대형 SUV를 확인하세요. 벽화 옆에 나타나는 XLS와 이름이 비슷해요.",
+      "문이 잠겼다면 키 클로너가 필요한지 확인하세요. 차량명과 추적기 유무를 스캔으로 확인한 뒤, 보관하려면 정비소에서 소유 등록하세요."
+    ],
+    "reward": "랜드스토커 XL",
+    "note": "일반형은 소유 등록 가능해요.",
+    "tags": [
+      "랜드스토커 XL",
+      "던드레리",
+      "SUV",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "areaOnly": true,
+    "mapId": "fire-station-015",
+    "x": 355.0938,
+    "y": 618,
+    "routeLabels": [
+      "탐색 시작점"
+    ],
+    "areas": [
+      "바이스 시티 국제공항",
+      "햄릿",
+      "카프리"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/landstalker2/hero-9b6620b4-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-fathom-fr36",
+    "cat": "이동수단",
+    "title": "FR36",
+    "en": "Fathom FR36",
+    "region": "왓슨 베이",
+    "place": "왓슨 베이 정비소 주변 · 사우스사이드 커뮤니티 센터",
+    "who": "공통",
+    "steps": [
+      "① 왓슨 베이 페이 앤 스프레이 인근의 흰색 주차선과 노란 멈춤턱이 있는 주차장을 살펴보세요. 벤치와 건물 바깥 복도가 단서예요.",
+      "② 그래피티가 있는 버전은 사우스사이드 카마 데번 커뮤니티 센터 밖 파란색·노란색 기부함 옆을 확인하세요. 차종은 같아도 외관과 상태가 달라요.",
+      "차량명과 추적기 유무를 스캔으로 확인한 뒤, 보관하려면 정비소에서 소유 등록하세요."
+    ],
+    "reward": "FR36",
+    "note": "일반형은 소유 등록 가능해요.",
+    "tags": [
+      "FR36",
+      "패덤",
+      "쿠페",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "areaOnly": true,
+    "mapId": "pay-n-spray-003",
+    "x": 356.4,
+    "y": 619.6,
+    "route": [
+      "gang-operation-020",
+      "vehicle-spawn-448",
+      "vehicle-spawn-474"
+    ],
+    "routeLabels": [
+      "일반형 탐색",
+      "그래피티 차량 탐색",
+      "FR36 목격 지점",
+      "문 한 짝이 없는 갱단 낙서 차량"
+    ],
+    "areas": [
+      "오션 비치",
+      "햄릿",
+      "라 펄"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/fr36/hero-41134f0a-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-gallivanter-baller",
+    "cat": "이동수단",
+    "title": "발러",
+    "en": "Gallivanter Baller",
+    "region": "글로리아나 키",
+    "place": "글로리아나 키 · 조정 클럽 남동쪽",
+    "who": "공통",
+    "steps": [
+      "바이스 로잉 클럽 바를 기준으로 남동쪽 지상 주차장으로 향하세요.",
+      "노란색 주차선을 따라 키 낮은 관목이 있는 외곽까지 가세요. 여러 대형 SUV 중 일반형 발러를 찾으세요.",
+      "차량명과 추적기 유무를 스캔으로 확인한 뒤, 보관하려면 정비소에서 소유 등록하세요."
+    ],
+    "reward": "발러",
+    "note": "일반형은 소유 등록 가능해요.",
+    "tags": [
+      "발러",
+      "갈리밴터",
+      "SUV",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "areaOnly": true,
+    "mapId": "bar-097",
+    "x": 534.2,
+    "y": 568,
+    "routeLabels": [
+      "탐색 시작점"
+    ],
+    "areas": [
+      "바이스 시티 국제공항",
+      "카프리",
+      "오션 비치"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/baller/hero-a8d07993-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-karin-feroci-98",
+    "cat": "이동수단",
+    "title": "1998년형 페로시",
+    "en": "Karin Feroci '98",
+    "region": "글로리아나 키",
+    "place": "글로리아나 키 · 조정 클럽 남서쪽",
+    "who": "공통",
+    "steps": [
+      "바이스 로잉 클럽 바에서 남서쪽 주차장으로 가세요. 진입로 맞은편에 연한 파란색 지붕이 보이는지 확인하세요.",
+      "노란 사선 주차 칸에서 옆면이 보이게 비스듬히 주차된 세단을 확인하세요.",
+      "차량명과 추적기 유무를 스캔으로 확인한 뒤, 보관하려면 정비소에서 소유 등록하세요."
+    ],
+    "reward": "1998년형 페로시",
+    "note": "일반형은 소유 등록 가능해요.",
+    "tags": [
+      "1998년형 페로시",
+      "캐런",
+      "세단",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "areaOnly": true,
+    "mapId": "bar-097",
+    "x": 534.2,
+    "y": 568,
+    "routeLabels": [
+      "탐색 시작점"
+    ],
+    "areas": [
+      "다운타운",
+      "라 펄",
+      "햄릿"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_feroci98/hero-b87fa0b5-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-obey-tailgater-s",
+    "cat": "이동수단",
+    "title": "테일게이터 S",
+    "en": "Obey Tailgater S",
+    "region": "글로리아나 키",
+    "place": "글로리아나 키 · 더 터널 출발점 인근",
+    "who": "공통",
+    "steps": [
+      "더 터널 레이스 시작 지점 부근의 지상 주차장으로 가세요. 경주를 시작할 필요는 없어요.",
+      "비스듬한 콘크리트 기둥이 있는 건물 앞 노란색 주차 칸을 살펴보세요. 같은 곳에 임페일러도 나오니 테일게이터 뒤에 S가 붙었는지 확인하세요.",
+      "차량명과 추적기 유무를 스캔으로 확인한 뒤, 보관하려면 정비소에서 소유 등록하세요."
+    ],
+    "reward": "테일게이터 S",
+    "note": "일반형은 소유 등록 가능해요.",
+    "tags": [
+      "테일게이터 S",
+      "오베이",
+      "세단",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "areaOnly": true,
+    "mapId": "race-046",
+    "x": 533.3,
+    "y": 569.4,
+    "routeLabels": [
+      "탐색 시작점"
+    ],
+    "areas": [
+      "다운타운",
+      "카프리",
+      "햄릿"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/tailgater2/hero-1be9323a-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-ubermacht-rebla-gts",
+    "cat": "이동수단",
+    "title": "레블라 GTS",
+    "en": "Übermacht Rebla GTS",
+    "region": "글로리아나 키",
+    "place": "글로리아나 키 · 모히토 메이스 북서쪽",
+    "who": "공통",
+    "steps": [
+      "모히토 메이스에서 북서쪽으로 이동해 나무가 심어진 주차장 가장자리까지 가세요.",
+      "입구에서 잘 보이지 않는 그늘진 주차 칸을 따라 걸으며 레블라 GTS를 확인하세요.",
+      "문이 잠겼다면 키 클로너가 필요한지 확인하세요. 차량명과 추적기 유무를 스캔으로 확인한 뒤, 보관하려면 정비소에서 소유 등록하세요."
+    ],
+    "reward": "레블라 GTS",
+    "note": "일반형은 소유 등록 가능해요.",
+    "tags": [
+      "레블라 GTS",
+      "우베르막트",
+      "SUV",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "areaOnly": true,
+    "mapId": "bar-098",
+    "x": 524.8,
+    "y": 572.6,
+    "routeLabels": [
+      "탐색 시작점"
+    ],
+    "areas": [
+      "바이스 시티 국제공항",
+      "카프리",
+      "오션 비치"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/rebla/hero-f7a9e169-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-vapid-lowline",
+    "cat": "이동수단",
+    "title": "로우라인",
+    "en": "Vapid Lowline",
+    "region": "동부",
+    "place": "글로리아나 키 선착장 북쪽 물가",
+    "who": "공통",
+    "steps": [
+      "선착장 북쪽 물가를 따라가며 주차 공간을 찾으세요. 물 건너로 도심 건물들이 보이는 방향이에요.",
+      "물가 생울타리를 마주 보고 주차된 줄을 천천히 살펴보세요. 노상에서 보기 힘들면 차에서 내려 한 대씩 확인하세요.",
+      "차량명과 추적기 유무를 스캔으로 확인한 뒤, 보관하려면 정비소에서 소유 등록하세요."
+    ],
+    "reward": "로우라인",
+    "note": "일반형은 소유 등록 가능해요.",
+    "tags": [
+      "로우라인",
+      "바피드",
+      "세단",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "areaOnly": true,
+    "mapId": "marina-014",
+    "x": 523.0312,
+    "y": 572.9375,
+    "routeLabels": [
+      "탐색 시작점"
+    ],
+    "areas": [
+      "햄릿",
+      "라 펄",
+      "다운타운"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_lowline/hero-8760657e-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-vapid-montagne-pickup",
+    "cat": "이동수단",
+    "title": "몽타뉴 픽업",
+    "en": "Vapid Montagne Pickup",
+    "region": "동부",
+    "place": "카탈란 키 수족관 서쪽 주차장",
+    "who": "공통",
+    "steps": [
+      "수족관 서쪽 주차장에서 작은 잔디 구역 옆의 장애인 주차 칸을 찾아보세요.",
+      "진입 통로 쪽으로 적재함이 보이게 주차한 픽업트럭을 확인하세요. 몽타뉴 XL과 다른 일반형이에요.",
+      "차량명과 추적기 유무를 스캔으로 확인한 뒤, 보관하려면 정비소에서 소유 등록하세요."
+    ],
+    "reward": "몽타뉴 픽업",
+    "note": "일반형은 소유 등록 가능해요.",
+    "tags": [
+      "몽타뉴 픽업",
+      "바피드",
+      "오프로드",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "areaOnly": true,
+    "mapId": "landmark-021",
+    "x": 514.5,
+    "y": 566.7,
+    "routeLabels": [
+      "탐색 시작점"
+    ],
+    "areas": [
+      "바이스 시티 국제공항",
+      "햄릿",
+      "포트 겔혼"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_montagnepickup/hero-6eb47b80-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-vapid-stanier-g2",
+    "cat": "이동수단",
+    "title": "스태니어 G2",
+    "en": "Vapid Stanier G2",
+    "region": "바이스 시티",
+    "place": "크로스타운 · 온리 로 레코즈 인근 주택가",
+    "who": "공통",
+    "steps": [
+      "잭 오브 하츠 근처 온리 로 레코즈를 기준으로 북서쪽의 주택가를 확인하세요.",
+      "집 외벽과 캠핑카 사이로 이어지는 비포장 공간을 보세요. 일반 스태니어와 구분하려면 G2 표기까지 확인하세요.",
+      "차량명과 추적기 유무를 스캔으로 확인한 뒤, 보관하려면 정비소에서 소유 등록하세요."
+    ],
+    "reward": "스태니어 G2",
+    "note": "일반형은 소유 등록 가능해요.",
+    "tags": [
+      "스태니어 G2",
+      "바피드",
+      "세단",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "areaOnly": true,
+    "mapId": "nightclub-003",
+    "x": 491,
+    "y": 474.2,
+    "routeLabels": [
+      "탐색 시작점"
+    ],
+    "areas": [
+      "포트 겔혼",
+      "다운타운",
+      "햄릿"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_stanierg2/hero-917808ba-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-willard-grouse-92",
+    "cat": "이동수단",
+    "title": "1992년형 그라우스",
+    "en": "Willard Grouse '92",
+    "region": "왓슨 베이",
+    "place": "왓슨 베이 · 짐스 미니마트 남쪽",
+    "who": "공통",
+    "steps": [
+      "짐스 미니마트 남쪽으로 이동해 길 건너에 쓰레기통이 나란히 놓인 곳을 찾으세요.",
+      "인도에 가장 가까운 흰색 주차 칸에서 차체가 낮고 긴 1992년형 세단을 확인하세요.",
+      "차량명과 추적기 유무를 스캔으로 확인한 뒤, 보관하려면 정비소에서 소유 등록하세요."
+    ],
+    "reward": "1992년형 그라우스",
+    "note": "일반형은 소유 등록 가능해요.",
+    "tags": [
+      "1992년형 그라우스",
+      "윌라드",
+      "세단",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "areaOnly": true,
+    "mapId": "convenience-store-017",
+    "x": 351.4,
+    "y": 611.5,
+    "routeLabels": [
+      "탐색 시작점"
+    ],
+    "areas": [
+      "포트 겔혼",
+      "햄릿",
+      "다운타운"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_grouse92/hero-e09e9ff0-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-willard-transient",
+    "cat": "이동수단",
+    "title": "트랜지언트",
+    "en": "Willard Transient",
+    "region": "바이스 비치",
+    "place": "오션 비치 서부 · 프레스티지 총포상 북서쪽 도로",
+    "who": "공통",
+    "steps": [
+      "프레스티지 총포상 북서쪽으로 이동해 도로가 잘 보이는 인도에 서세요.",
+      "주차 칸에만 집중하지 말고 도로를 지나가는 세단을 확인하세요. 배달 트럭 옆으로 주행하는 트랜지언트가 목격된 구간이에요.",
+      "차량명과 추적기 유무를 스캔으로 확인한 뒤, 보관하려면 정비소에서 소유 등록하세요."
+    ],
+    "reward": "트랜지언트",
+    "note": "일반형은 소유 등록 가능해요.",
+    "tags": [
+      "트랜지언트",
+      "윌라드",
+      "세단",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "areaOnly": true,
+    "mapId": "ammu-nation-021",
+    "x": 564.6,
+    "y": 468.9,
+    "routeLabels": [
+      "탐색 시작점",
+      "공용 차고 안"
+    ],
+    "route": [
+      "vehicle-spawn-445"
+    ],
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_transient/hero-677ea22c-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-declasse-parkland-71",
+    "cat": "이동수단",
+    "title": "1971년형 파크랜드",
+    "en": "Declasse Parkland '71",
+    "region": "동부",
+    "place": "달턴 섬 선착장 남쪽 주택가",
+    "who": "공통",
+    "steps": [
+      "선착장에서 남쪽의 주택가로 이동하세요. 입구 바닥이 빨간 벽돌로 포장된 집을 찾으세요.",
+      "지붕이 있는 현관 아래 그늘진 진입로를 살펴보세요. 옆에서 봤을 때 지붕이 뒤까지 길게 이어지는 왜건이에요.",
+      "차량명과 추적기 유무를 스캔으로 확인한 뒤, 보관하려면 정비소에서 소유 등록하세요."
+    ],
+    "reward": "1971년형 파크랜드",
+    "note": "일반형은 소유 등록 가능해요.",
+    "tags": [
+      "1971년형 파크랜드",
+      "디클라스",
+      "세단",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "areaOnly": true,
+    "mapId": "marina-013",
+    "x": 560.7188,
+    "y": 550.5312,
+    "routeLabels": [
+      "탐색 시작점",
+      "오프로드 타이어 장착 차량"
+    ],
+    "route": [
+      "vehicle-spawn-459"
+    ],
+    "areas": [
+      "앰브로시아",
+      "스톡야드",
+      "키 렌토"
+    ],
+    "areaType": "주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_parkland71/hero-1a89c044-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-declasse-tulip-m-100",
+    "cat": "이동수단",
+    "title": "1978년형 튤립 M-100",
+    "en": "Declasse Tulip M-100 '78",
+    "region": "북부",
+    "place": "칼라가산 · 레드쇼 잡화점 북동쪽",
+    "who": "공통",
+    "steps": [
+      "레드쇼 잡화점에서 북동쪽으로 이동해 포장도로 옆 방호벽이 있는 길가를 찾으세요.",
+      "방호벽 근처 비포장 지대에 세워진 튤립 M-100을 확인하세요. 짙은 초록색 차량의 목격 사례가 있어요.",
+      "차량명과 추적기 유무를 스캔으로 확인한 뒤, 보관하려면 정비소에서 소유 등록하세요."
+    ],
+    "reward": "1978년형 튤립 M-100",
+    "note": "일반형은 소유 등록 가능해요.",
+    "tags": [
+      "1978년형 튤립 M-100",
+      "디클라스",
+      "머슬카",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "areaOnly": true,
+    "mapId": "convenience-store-070",
+    "x": 413.4,
+    "y": 294,
+    "routeLabels": [
+      "탐색 시작점",
+      "차고 입구 앞"
+    ],
+    "route": [
+      "vehicle-spawn-519"
+    ],
+    "areas": [
+      "드레이퍼 섬",
+      "앰브로시아",
+      "스톡야드"
+    ],
+    "areaType": "주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/tulip2/hero-85a4c446-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-declasse-impaler-sz-95",
+    "cat": "이동수단",
+    "title": "1995년형 임페일러 SZ",
+    "en": "Declasse Impaler SZ '95",
+    "region": "왓슨 베이",
+    "place": "왓슨 베이 · 화이트 클램 남동쪽 보트 야적장",
+    "who": "공통",
+    "steps": [
+      "화이트 클램 수영장에서 남동쪽으로 내려가 트레일러에 보트를 올려 둔 야적장을 찾으세요.",
+      "보트 옆 셔터가 달린 건물에 바짝 붙여 세운 세단을 살펴보세요. 1995년형 임페일러 SZ를 찾아야 해요.",
+      "차량명과 추적기 유무를 스캔으로 확인한 뒤, 보관하려면 정비소에서 소유 등록하세요."
+    ],
+    "reward": "1995년형 임페일러 SZ",
+    "note": "일반형은 소유 등록 가능해요.",
+    "tags": [
+      "1995년형 임페일러 SZ",
+      "디클라스",
+      "세단",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "areaOnly": true,
+    "mapId": "pool-013",
+    "x": 346.6,
+    "y": 604.5,
+    "routeLabels": [
+      "탐색 시작점"
+    ],
+    "areas": [
+      "포트 겔혼",
+      "햄릿",
+      "다운타운"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_impalersz95/hero-f66ffb4c-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-vapid-stanier-98",
+    "cat": "이동수단",
+    "title": "1998년형 스태니어",
+    "en": "Vapid Stanier '98",
+    "region": "포트 겔혼",
+    "place": "포트 겔혼 · 스타렛 모텔 주차장 가장자리",
+    "who": "공통",
+    "steps": [
+      "스타렛 모텔 주변에서 뒤쪽이 진입로와 맞닿은 주차 구역을 찾으세요.",
+      "주차장 끝을 향해 앞면을 대고 세운 구형 세단을 확인하세요. 야간 목격 사진이 있지만 밤에만 나온다는 조건은 확인되지 않았어요.",
+      "차량명과 추적기 유무를 스캔으로 확인한 뒤, 보관하려면 정비소에서 소유 등록하세요."
+    ],
+    "reward": "1998년형 스태니어",
+    "note": "일반형은 소유 등록 가능해요.",
+    "tags": [
+      "1998년형 스태니어",
+      "바피드",
+      "세단",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "areaOnly": true,
+    "mapId": "safehouse-003",
+    "x": 344.7,
+    "y": 403.8,
+    "routeLabels": [
+      "탐색 시작점"
+    ],
+    "areas": [
+      "포트 겔혼",
+      "다운타운",
+      "햄릿"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_stanier98/hero-8cbec952-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-karin-intruder",
+    "cat": "이동수단",
+    "title": "인트루더",
+    "en": "Karin Intruder",
+    "region": "왓슨 베이",
+    "place": "왓슨 베이 페이 앤 스프레이 남동쪽",
+    "who": "공통",
+    "steps": [
+      "정비소 남동쪽으로 이동해 작은 화단 앞에 캠핑카가 있는 주차 줄을 찾으세요.",
+      "캠핑카 바로 옆 끝자리부터 살펴보세요. 빨간색 인트루더가 목격됐지만 차 색상은 달라질 수 있어요.",
+      "차량명과 추적기 유무를 스캔으로 확인한 뒤, 보관하려면 정비소에서 소유 등록하세요."
+    ],
+    "reward": "인트루더",
+    "note": "일반형은 소유 등록 가능해요.",
+    "tags": [
+      "인트루더",
+      "캐런",
+      "세단",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "areaOnly": true,
+    "mapId": "pay-n-spray-003",
+    "x": 356.4,
+    "y": 619.6,
+    "routeLabels": [
+      "탐색 시작점"
+    ],
+    "areas": [
+      "포트 겔혼",
+      "햄릿",
+      "크로스타운"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/intruder/hero-659d90b2-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-obey-8f-drafter",
+    "cat": "이동수단",
+    "title": "8F 드래프터",
+    "en": "Obey 8F Drafter",
+    "region": "카프리",
+    "place": "카프리 클래식 북쪽 주택가",
+    "who": "공통",
+    "steps": [
+      "정비소에서 북쪽 주택가로 이동하세요. 도로와 집 사이 가느다란 화단이 있는 곳을 살펴보세요.",
+      "화단 뒤편 개인 주택의 벽돌 진입로에 주차된 8F 드래프터를 찾으세요.",
+      "차량명과 추적기 유무를 스캔으로 확인한 뒤, 보관하려면 정비소에서 소유 등록하세요."
+    ],
+    "reward": "8F 드래프터",
+    "note": "일반형은 소유 등록 가능해요.",
+    "tags": [
+      "8F 드래프터",
+      "오베이",
+      "스포츠카",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "areaOnly": true,
+    "mapId": "vehicle-mod-shop-007",
+    "x": 305,
+    "y": 515.9,
+    "routeLabels": [
+      "탐색 시작점"
+    ],
+    "areas": [
+      "오션 비치",
+      "바이스 시티 국제공항",
+      "라 펄"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/drafter/hero-7742bce1-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-vapid-aleutian",
+    "cat": "이동수단",
+    "title": "알류샨",
+    "en": "Vapid Aleutian",
+    "region": "동부",
+    "place": "카탈란 키 수족관 서쪽 자갈 공터",
+    "who": "공통",
+    "steps": [
+      "수족관에서 서쪽으로 이동하세요. 주차선이 그어진 곳을 지나 옅은 자갈이 깔린 공터로 가세요.",
+      "공터 가장자리 나무 옆에 주차된 대형 SUV를 살펴보세요. 빨간 차가 발견됐지만 색상보다 차종을 우선 확인하세요.",
+      "차량명과 추적기 유무를 스캔으로 확인한 뒤, 보관하려면 정비소에서 소유 등록하세요."
+    ],
+    "reward": "알류샨",
+    "note": "일반형은 소유 등록 가능해요.",
+    "tags": [
+      "알류샨",
+      "바피드",
+      "SUV",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "areaOnly": true,
+    "mapId": "landmark-021",
+    "x": 514.5,
+    "y": 566.7,
+    "routeLabels": [
+      "탐색 시작점"
+    ],
+    "areas": [
+      "바이스 시티 국제공항",
+      "햄릿",
+      "오션 비치"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/aleutian/hero-3cfb75ad-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-vapid-shifter",
+    "cat": "이동수단",
+    "title": "시프터",
+    "en": "Vapid Shifter",
+    "region": "바이스 시티",
+    "place": "발세로 인근 리오나이다 오토 월드 정비동",
+    "who": "공통",
+    "steps": [
+      "지도 핀은 오토 월드 근처 다리예요. 수로 북서쪽에서 큰 아치형 입구가 있는 전시장과 길가의 높다란 간판을 찾으세요.",
+      "차가 늘어선 구역을 지나 작업장 벽을 따라 셔터까지 이동하세요. 벽에 붙은 사다리 옆 흰색 밴은 문이 열려 있고 추적기가 없었던 사례가 있어요.",
+      "차량명과 추적기 유무를 스캔으로 확인한 뒤, 보관하려면 정비소에서 소유 등록하세요."
+    ],
+    "reward": "시프터",
+    "note": "일반형은 소유 등록 가능해요.",
+    "tags": [
+      "시프터",
+      "바피드",
+      "밴",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "areaOnly": true,
+    "mapId": "under-the-bridge-132",
+    "x": 430.2,
+    "y": 488.9,
+    "routeLabels": [
+      "탐색 시작점"
+    ],
+    "areas": [
+      "바이스 시티 국제공항",
+      "햄릿",
+      "카프리"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_shifter/hero-6fffc6f8-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-nagasaki-carbon-rs",
+    "cat": "이동수단",
+    "title": "카본 RS",
+    "en": "Nagasaki Carbon RS",
+    "region": "바이스 시티",
+    "place": "바이스 시티 · NW 9번가 도로변 바이크 무리",
+    "who": "공통",
+    "steps": [
+      "이 핀은 9번가에 있는 정류장이에요. 큰 도로 서쪽, 길이 휘어지는 구간에서 인도와 차도 사이 잔디를 둘러보세요.",
+      "스포츠 바이크가 여럿 세워진 곳을 찾으세요. 알비노 V1이나 더블 T도 함께 나오는 자리라 카본 RS인지 한 대씩 확인하세요.",
+      "차량명과 추적기 유무를 스캔으로 확인한 뒤, 보관하려면 정비소에서 소유 등록하세요."
+    ],
+    "reward": "카본 RS",
+    "note": "일반형은 소유 등록 가능해요.",
+    "tags": [
+      "카본 RS",
+      "나가사키",
+      "오토바이",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "바이크"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "areaOnly": true,
+    "mapId": "bus-stop-069",
+    "x": 482.8,
+    "y": 474.1,
+    "routeLabels": [
+      "탐색 시작점"
+    ],
+    "areas": [
+      "카프리",
+      "칼라가산 국립공원",
+      "바이스 시티 항구"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/carbonrs/hero-3db852ae-capture.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-declasse-burrito-98",
+    "cat": "이동수단",
+    "title": "웨이닝 샌즈의 1998년형 부리토",
+    "en": "Declasse Burrito '98",
+    "region": "웨이닝 샌즈",
+    "place": "웨이닝 샌즈 · 주택가와 마트 주차장",
+    "who": "공통",
+    "steps": [
+      "웨이닝 샌즈 시내로 들어가 주택가에 세워진 밴부터 확인하세요. 인근 마트의 야외 주차장도 후보예요.",
+      "옆면에 특수 문구가 들어간 트루서나 벅스타 도색을 찾을 필요는 없어요. 스캔해서 드클라스 98 부리토인지 확인하세요.",
+      "이곳에 없다면 바이스 비치와 바이스 시티 시내에서도 찾아볼 수 있어요."
+    ],
+    "reward": "1998년형 부리토",
+    "note": "일반형은 정비소에서 소유 등록할 수 있어요.",
+    "tags": [
+      "1998년형 부리토",
+      "디클라스",
+      "밴",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "areaOnly": true,
+    "mapId": "city-town-010",
+    "x": 503.125,
+    "y": 387.375,
+    "routeLabels": [
+      "탐색 시작점"
+    ],
+    "areas": [
+      "바이스 시티 국제공항",
+      "햄릿",
+      "카프리"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_burrito98/hero-f333b789-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-vapid-shuttle",
+    "cat": "이동수단",
+    "title": "공항 주변에서 찾는 바피드 셔틀",
+    "en": "Vapid Shuttle",
+    "region": "바이스 시티",
+    "place": "바이스 시티 국제공항 일대 · 햄릿 상가",
+    "who": "공통",
+    "steps": [
+      "공항 주변 도로에서 여러 승객을 태우는 미니버스를 살펴보세요. 짐을 나르는 스피도와 구분해 주세요.",
+      "공항에서 찾기 어려우면 구스 키나 사우스사이드, 바이스 비치에서 찾아보세요. 남쪽 햄릿 상점가에서도 목격됐어요.",
+      "타기 전 차량명이 바피드 셔틀로 표시되는지 확인하세요."
+    ],
+    "reward": "셔틀",
+    "note": "개인 차량 등록이 지원되지 않는 차종이에요. 현장에서 운전용으로 이용하세요.",
+    "tags": [
+      "셔틀",
+      "바피드",
+      "밴",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "areaOnly": true,
+    "mapId": "landmark-011",
+    "x": 444.8,
+    "y": 534.8,
+    "route": [
+      "city-town-004"
+    ],
+    "routeLabels": [
+      "국제공항",
+      "햄릿 일대"
+    ],
+    "areas": [
+      "바이스 시티 국제공항",
+      "카프리",
+      "키 렌토"
+    ],
+    "areaType": "도로",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_shuttle/hero-17f368d3-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-bravado-sojourn",
+    "cat": "이동수단",
+    "title": "마트 주차장의 브라바도 소전",
+    "en": "Bravado Sojourn",
+    "region": "키 렌토",
+    "place": "키 렌토 북부 · 왓슨 베이 마트 주차장",
+    "who": "공통",
+    "steps": [
+      "키 렌토 시내 기준점에서 북쪽으로 이동해 대형 마트 주차장을 찾아보세요.",
+      "주차 칸에 세워진 4인승 미니밴을 확인하세요. 승합차가 여럿이면 스캔해서 소전을 구분하세요.",
+      "없을 때는 왓슨 베이의 마트 주차장을 둘러보세요. 앰브로시아와 포트 겔혼에서도 발견돼요."
+    ],
+    "reward": "소전",
+    "note": "일반형은 정비소에서 소유 등록할 수 있어요.",
+    "tags": [
+      "소전",
+      "브라바도",
+      "밴",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "areaOnly": true,
+    "mapId": "city-town-006",
+    "x": 437,
+    "y": 700.4375,
+    "route": [
+      "city-town-007"
+    ],
+    "routeLabels": [
+      "키 렌토 일대",
+      "왓슨 베이 일대"
+    ],
+    "areas": [
+      "바이스 시티 국제공항",
+      "햄릿",
+      "카프리"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_sojourn/hero-f03dfc6d-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-vapid-speedo",
+    "cat": "이동수단",
+    "title": "앰브로시아에서 찾는 배달 밴 스피도",
+    "en": "Vapid Speedo",
+    "region": "앰브로시아",
+    "place": "앰브로시아 시내 · 바이스 시티 국제공항",
+    "who": "공통",
+    "steps": [
+      "앰브로시아 시내를 돌면서 짐을 싣는 배달 밴을 살펴보세요. 바이스 시티 쪽에 있다면 항구나 국제공항 주변도 후보예요.",
+      "스캔 결과가 바피드 스피도라면 먼저 잠금 상태를 확인하세요. 열려 있는 차와 잠긴 차가 모두 있어요.",
+      "일부 차량에는 일반 추적기가 달려 있어요. 등록하러 가기 전에 추적기 표시도 확인하세요."
+    ],
+    "reward": "스피도",
+    "note": "일반형은 정비소에서 소유 등록할 수 있어요.",
+    "tags": [
+      "스피도",
+      "바피드",
+      "밴",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "areaOnly": true,
+    "mapId": "city-town-009",
+    "x": 415.75,
+    "y": 380.75,
+    "route": [
+      "landmark-011"
+    ],
+    "routeLabels": [
+      "앰브로시아 일대",
+      "국제공항"
+    ],
+    "areas": [
+      "바이스 시티 국제공항",
+      "햄릿",
+      "카프리"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/speedo/hero-7f6f3613-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-willard-83-moocher",
+    "cat": "이동수단",
+    "title": "키 렌토 관광 안내소의 1983년형 무처",
+    "en": "Willard Moocher '83",
+    "region": "키 렌토",
+    "place": "키 렌토 관광 안내소 주차장 · 겔혼 국제 경주장",
+    "who": "공통",
+    "steps": [
+      "키 렌토에서 관광 안내소를 찾아 야외 주차장에 세워진 캠핑카를 살펴보세요.",
+      "95 트로터도 이곳에서 발견돼요. 차량명에 83 무처가 표시되는지 확인하세요. 일부 차량에는 추적기가 달렸어요.",
+      "다른 후보지는 겔혼 국제 경주장과 그래스리버스, 카탈란 키예요."
+    ],
+    "reward": "1983년형 무처",
+    "note": "개인 차량 등록이 지원되지 않는 차종이에요. 현장에서 운전용으로 이용하세요.",
+    "tags": [
+      "1983년형 무처",
+      "윌라드",
+      "밴",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "areaOnly": true,
+    "mapId": "city-town-006",
+    "x": 437,
+    "y": 700.4375,
+    "route": [
+      "landmark-004",
+      "vehicle-spawn-466"
+    ],
+    "routeLabels": [
+      "키 렌토 일대",
+      "겔혼 국제 경주장",
+      "주차한 캠핑카"
+    ],
+    "areas": [
+      "왓슨 베이",
+      "바이스 시티 국제공항",
+      "에메랄드 스프링스"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_83moocher/hero-8506e42b-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-willard-trotter-95",
+    "cat": "이동수단",
+    "title": "겔혼 국제 경주장의 1995년형 트로터",
+    "en": "Willard Trotter '95",
+    "region": "포트 겔혼",
+    "place": "겔혼 국제 경주장 · 키 렌토 관광 안내소",
+    "who": "공통",
+    "steps": [
+      "경주장에서 승용차 대신 차체가 높고 긴 고급 캠핑카를 찾으세요. 차량명이 윌라드 95 트로터인지 확인하세요.",
+      "키 클로너 표시가 보이면 장비를 준비해 돌아오세요. 다른 차량의 잠금 상태도 확인해 보세요.",
+      "키 렌토에 있다면 관광 안내소 옆 주차장도 살펴보세요. 이곳에서는 83 무처가 나올 수도 있어요."
+    ],
+    "reward": "1995년형 트로터",
+    "note": "개인 차량 등록이 지원되지 않는 차종이에요. 현장에서 운전용으로 이용하세요.",
+    "tags": [
+      "1995년형 트로터",
+      "윌라드",
+      "밴",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "areaOnly": true,
+    "mapId": "landmark-004",
+    "x": 301,
+    "y": 440.2,
+    "route": [
+      "city-town-006"
+    ],
+    "routeLabels": [
+      "겔혼 국제 경주장",
+      "키 렌토 일대"
+    ],
+    "areas": [
+      "왓슨 베이",
+      "바이스 시티 국제공항",
+      "에메랄드 스프링스"
+    ],
+    "areaType": "도로",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_trotter95/hero-1fc77c1c-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-nagasaki-nimbe",
+    "cat": "이동수단",
+    "title": "포트 겔혼의 나가사키 님베",
+    "en": "Nagasaki Nimbe",
+    "region": "포트 겔혼",
+    "place": "포트 겔혼 시내 · 오션 비치와 리틀 쿠바",
+    "who": "공통",
+    "steps": [
+      "포트 겔혼 시내에서 길가의 스쿠터들을 확인하세요. 제보 지점이 여러 곳에 흩어져 있어 한 블록에서 보이지 않으면 옆길을 둘러보세요.",
+      "차량명에 나가사키 님베가 표시되는지 확인하세요. 바이스 시티 쪽이라면 오션 비치와 리틀 쿠바, 내륙이라면 앰브로시아에도 목격 기록이 있어요."
+    ],
+    "reward": "님베",
+    "note": "일반형은 정비소에서 소유 등록할 수 있어요.",
+    "tags": [
+      "님베",
+      "나가사키",
+      "오토바이",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "바이크"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "areaOnly": true,
+    "mapId": "city-town-008",
+    "x": 305.75,
+    "y": 379.8125,
+    "routeLabels": [
+      "탐색 시작점"
+    ],
+    "areas": [
+      "바이스 시티 국제공항",
+      "오션 비치",
+      "리틀 쿠바"
+    ],
+    "areaType": "도로",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_nimbe/hero-4678b97e-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-principe-esskey",
+    "cat": "이동수단",
+    "title": "오션 비치 차고 주변의 프린시페 에스키",
+    "en": "Principe Esskey",
+    "region": "바이스 비치",
+    "place": "오션 비치 · 쇼어 코트 차고와 도색점 주변",
+    "who": "공통",
+    "steps": [
+      "쇼어 코트 차고와 오션 비치 페이 앤 스프레이 정비소 주변을 둘러보세요. 두 지점을 기준으로 애틀랜틱 코트 차고 방면도 살펴보세요.",
+      "일반 에스키를 찾을 때는 사우스사이드 편의점의 굵은 타이어가 달린 특수형과 구분하세요.",
+      "근처에 없다면 스타피시섬 톰슨 코트 차고 일대에도 목격 사례가 있어요."
+    ],
+    "reward": "에스키",
+    "note": "일반형은 정비소에서 소유 등록할 수 있어요.",
+    "tags": [
+      "에스키",
+      "프린시페",
+      "오토바이",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "바이크"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "areaOnly": true,
+    "mapId": "garage-014",
+    "x": 573.4,
+    "y": 485.1,
+    "route": [
+      "garage-011"
+    ],
+    "routeLabels": [
+      "쇼어 코트 차고 일대",
+      "톰슨 코트 차고 일대"
+    ],
+    "areas": [
+      "오션 비치",
+      "라 펄",
+      "다운타운"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_esskey/hero-c4f4a153-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-karin-asterope-gz",
+    "cat": "이동수단",
+    "title": "록리지 상가 차양 아래의 아스테로프 GZ",
+    "en": "Karin Asterope GZ",
+    "region": "바이스 시티",
+    "place": "록리지 · 호예리아 엠페뇨스 앞 노란 주차선",
+    "who": "공통",
+    "steps": [
+      "핀은 록리지를 찾기 위한 기준점이에요. 이 동네에서 Joyeria Empenos 간판이 보이는 상가를 찾으세요.",
+      "상점 앞을 따라가며 가장자리가 빨간 차양 아래 짧은 주차 줄을 확인하세요. 노란 주차선 쪽에 세워져 있던 세단이 목격됐어요.",
+      "같은 구역 잔디섬 옆의 보건과 헷갈리지 않도록 카린 아스테로프 GZ인지 확인하세요."
+    ],
+    "reward": "아스테로프 GZ",
+    "note": "일반형은 정비소에서 소유 등록할 수 있어요.",
+    "tags": [
+      "아스테로프 GZ",
+      "캐런",
+      "세단",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "areaOnly": true,
+    "mapId": "bank-012",
+    "x": 469.8,
+    "y": 486.9,
+    "routeLabels": [
+      "탐색 시작점"
+    ],
+    "areas": [
+      "포트 겔혼",
+      "다운타운",
+      "햄릿"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/asterope2/hero-aa9507cd-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-bravado-bogan",
+    "cat": "이동수단",
+    "title": "록리지 야자수 옆의 브라바도 보건",
+    "en": "Bravado Bogan",
+    "region": "바이스 시티",
+    "place": "록리지 · 지크의 가젯 앞 잔디섬",
+    "who": "공통",
+    "steps": [
+      "핀은 록리지 동네를 찾는 기준점이에요. Joyeria Empenos와 Zeke’s Gadgets가 있는 상가 구역을 찾으세요.",
+      "Zeke’s Gadgets 앞에서 시내버스가 다니는 큰길을 바라보세요. 주차장에 야자수 한 그루가 심어진 작은 잔디섬을 찾으세요.",
+      "잔디섬 바로 옆 주차 칸에서 세단을 확인하세요. 근처 빨간 차양 아래에서는 아스테로프 GZ도 발견됐어요."
+    ],
+    "reward": "보건",
+    "note": "일반형은 정비소에서 소유 등록할 수 있어요.",
+    "tags": [
+      "보건",
+      "브라바도",
+      "세단",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "areaOnly": true,
+    "mapId": "bank-012",
+    "x": 469.8,
+    "y": 486.9,
+    "routeLabels": [
+      "탐색 시작점"
+    ],
+    "areas": [
+      "포트 겔혼",
+      "다운타운",
+      "햄릿"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_bogan/hero-67c52499-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-shift-e-fan-e",
+    "cat": "이동수단",
+    "title": "발세로에서 찾는 전동 스쿠터 팬 E",
+    "en": "Shift-E Fan-E",
+    "region": "바이스 시티",
+    "place": "발세로 일대 · 전동 스쿠터 목격 구역",
+    "who": "공통",
+    "steps": [
+      "지도에 표시한 론 주유소는 발세로 구역을 찾는 기준점이에요. 주유소부터 주변 도로를 따라 작은 전동 스쿠터를 찾아보세요.",
+      "팬 E는 1인승이에요. 근처에서 탈 수 있는 스쿠터를 찾았다면 탑승할 때 차종이 Shift-E FAN-E로 표시되는지 확인하세요."
+    ],
+    "reward": "팬 E",
+    "note": "개인 차량 등록이 지원되지 않는 차종이에요. 현장에서 운전용으로 이용하세요.",
+    "tags": [
+      "팬 E",
+      "시프트 E",
+      "오토바이",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "바이크"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "areaOnly": true,
+    "mapId": "gas-station-037",
+    "x": 447.8,
+    "y": 476.6,
+    "routeLabels": [
+      "탐색 시작점"
+    ],
+    "areas": [
+      "오션 비치",
+      "카탈란 키",
+      "스톡야드"
+    ],
+    "areaType": "주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_fane/hero-c0e37811-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-principe-lectro",
+    "cat": "이동수단",
+    "title": "포트 겔혼에서 찾는 일반형 렉트로",
+    "en": "Principe Lectro",
+    "region": "포트 겔혼",
+    "place": "포트 겔혼 일대 · 일반형 스포츠 바이크",
+    "who": "공통",
+    "steps": [
+      "포트 겔혼에서 도로를 지나는 오토바이나 길가에 세워진 스포츠 바이크를 살펴보세요. 지도에 표시한 곳은 시내를 찾는 기준점이에요.",
+      "차량명에 프린시페 렉트로가 보이면 일반형이에요. 록리지 정비소에 있는 에밀리오의 렉트로를 찾고 있다면 별도의 특수 차량 공략을 확인하세요."
+    ],
+    "reward": "렉트로",
+    "note": "일반형은 정비소에서 소유 등록할 수 있어요.",
+    "tags": [
+      "렉트로",
+      "프린시페",
+      "오토바이",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "바이크"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "areaOnly": true,
+    "related": [
+      "car-race-bikes-3"
+    ],
+    "mapId": "city-town-008",
+    "x": 305.75,
+    "y": 379.8125,
+    "routeLabels": [
+      "탐색 시작점"
+    ],
+    "areas": [
+      "오션 비치",
+      "라 펄",
+      "다운타운"
+    ],
+    "areaType": "도로",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/lectro/hero-14a655f1-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-maibatsu-97-penumbra-ff",
+    "cat": "이동수단",
+    "title": "오션 비치의 1997년형 페넘브라 FF",
+    "en": "Maibatsu Penumbra FF '97",
+    "region": "바이스 비치",
+    "place": "오션 비치 일대 · 2인승 쿠페",
+    "who": "공통",
+    "steps": [
+      "쇼어 코트 차고는 오션 비치를 찾는 기준점이에요. 차고 주변부터 도로를 천천히 돌며 2인승 쿠페를 확인하세요.",
+      "차량명을 읽고 97 페넘브라 FF인지 확인하세요. 일반 페넘브라와 차종이 다르고 베스푸치 아일랜드의 연두색 특수 도색도 필요 없어요.",
+      "오션 비치에서 보이지 않으면 햄릿이나 라 펄, 바이스 시티 국제공항 일대도 살펴보세요."
+    ],
+    "reward": "1997년형 페넘브라 FF",
+    "note": "일반형은 정비소에서 소유 등록할 수 있어요.",
+    "tags": [
+      "1997년형 페넘브라 FF",
+      "마이바츠",
+      "쿠페",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "areaOnly": true,
+    "mapId": "garage-014",
+    "x": 573.4,
+    "y": 485.1,
+    "routeLabels": [
+      "탐색 시작점"
+    ],
+    "areas": [
+      "오션 비치",
+      "햄릿",
+      "라 펄"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_97penumbraff/hero-5ab7b8a7-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-vapid-sandking-xl",
+    "cat": "이동수단",
+    "title": "선벨트 고속도로를 달리는 샌드킹 XL",
+    "en": "Vapid Sandking XL",
+    "region": "키 렌토",
+    "place": "키 렌토 일대 · 마리아나 카운티 선벨트 고속도로",
+    "who": "공통",
+    "steps": [
+      "키 렌토 일대를 달리는 적재함이 큼직한 픽업을 찾아보세요. 마리아나 카운티의 선벨트 고속도로에서는 오프로드 개조 차량을 도로에서 가져온 목격 사례도 있어요.",
+      "비슷한 샌드킹 XT가 섞여 있으니 차량명 끝이 XL인지 확인하세요. 주차된 차량은 키 클로너가 필요할 수 있어요.",
+      "다른 지역에서는 포트 겔혼과 앰브로시아 일대에서도 목격됐어요."
+    ],
+    "reward": "샌드킹 XL",
+    "note": "일반형은 정비소에서 소유 등록할 수 있어요.",
+    "tags": [
+      "샌드킹 XL",
+      "바피드",
+      "오프로드",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "areaOnly": true,
+    "mapId": "city-town-006",
+    "x": 437,
+    "y": 700.4375,
+    "routeLabels": [
+      "탐색 시작점"
+    ],
+    "areas": [
+      "바이스 시티 국제공항",
+      "햄릿",
+      "포트 겔혼"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/sandking/hero-a7cb291b-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-bravado-bison",
+    "cat": "이동수단",
+    "title": "발세로의 브라바도 바이슨 일반형",
+    "en": "Bravado Bison",
+    "region": "바이스 시티",
+    "place": "발세로 일대 · 앰브로시아 시내",
+    "who": "공통",
+    "steps": [
+      "론 주유소 핀을 기준으로 발세로 구역에서 짐칸이 있는 픽업을 확인하세요. 이 구역은 바이슨 목격 기록이 특히 많아요.",
+      "이름에 1800이나 3800이 붙으면 다른 모델이에요. 일반형은 숫자가 없는 브라바도 바이슨으로 표시돼요.",
+      "발세로에 없다면 앰브로시아 시내도 살펴보세요."
+    ],
+    "reward": "바이슨",
+    "note": "일반형은 정비소에서 소유 등록할 수 있어요.",
+    "tags": [
+      "바이슨",
+      "브라바도",
+      "밴",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "areaOnly": true,
+    "mapId": "gas-station-037",
+    "x": 447.8,
+    "y": 476.6,
+    "route": [
+      "city-town-009",
+      "vehicle-spawn-446"
+    ],
+    "routeLabels": [
+      "발세로 일대",
+      "앰브로시아 일대",
+      "벨빌 총포상 옆 · 하트 무늬"
+    ],
+    "areas": [
+      "바이스 시티 국제공항",
+      "포트 겔혼",
+      "햄릿"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/bison/hero-e0308ac4-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-bravado-bison-3800",
+    "cat": "이동수단",
+    "title": "앰브로시아의 바이슨 3800",
+    "en": "Bravado Bison 3800",
+    "region": "앰브로시아",
+    "place": "앰브로시아 시내 · 포트 겔혼",
+    "who": "공통",
+    "steps": [
+      "앰브로시아 시내에서 픽업트럭을 한 대씩 스캔해 보세요. 숫자가 붙지 않는 일반 바이슨과 바이슨 1800도 있어요.",
+      "숫자까지 3800으로 일치하면 원하는 차종이에요. 마을을 한 바퀴 돌아도 없다면 서쪽의 포트 겔혼 쪽에서도 찾아보세요."
+    ],
+    "reward": "바이슨 3800",
+    "note": "일반형은 정비소에서 소유 등록할 수 있어요.",
+    "tags": [
+      "바이슨 3800",
+      "브라바도",
+      "오프로드",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "areaOnly": true,
+    "mapId": "city-town-009",
+    "x": 415.75,
+    "y": 380.75,
+    "route": [
+      "city-town-008",
+      "vehicle-spawn-422"
+    ],
+    "routeLabels": [
+      "앰브로시아 일대",
+      "포트 겔혼 일대",
+      "커스텀 3800"
+    ],
+    "areas": [
+      "바이스 시티 국제공항",
+      "햄릿",
+      "왓슨 베이"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_bison3800/hero-3113a367-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-declasse-rancher-86",
+    "cat": "이동수단",
+    "title": "포트 겔혼의 1986년형 랜처",
+    "en": "Declasse Rancher '86",
+    "region": "포트 겔혼",
+    "place": "포트 겔혼 일대 · 그래스리버스와 햄릿",
+    "who": "공통",
+    "steps": [
+      "포트 겔혼 시내에서 구형 픽업을 찾으세요. 지도 핀은 탐색할 시내를 가리켜요. 차량을 확인할 때 드클라스 86 랜처가 표시되는지 보세요.",
+      "특수 도색이 없는 일반형을 찾는 경로예요. 남쪽에서 찾는다면 그래스리버스와 햄릿 쪽에도 목격 사례가 있어요."
+    ],
+    "reward": "1986년형 랜처",
+    "note": "일반형은 정비소에서 소유 등록할 수 있어요.",
+    "tags": [
+      "1986년형 랜처",
+      "디클라스",
+      "오프로드",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "areaOnly": true,
+    "mapId": "city-town-008",
+    "x": 305.75,
+    "y": 379.8125,
+    "route": [
+      "city-town-004",
+      "vehicle-spawn-493"
+    ],
+    "routeLabels": [
+      "포트 겔혼 일대",
+      "햄릿 일대",
+      "차체 패널이 일부 없는 차량 · 베루스도 출현"
+    ],
+    "areas": [
+      "햄릿",
+      "바이스 시티 국제공항",
+      "포트 겔혼"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_rancher86/hero-2f3e9e83-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-hauners-p-996-lazer",
+    "cat": "이동수단",
+    "title": "P-996 레이저 전투기",
+    "en": "Hauners P-996 Lazer",
+    "region": "남부",
+    "place": "구스 키 · 마일 제로 기지의 전투기 격납고",
+    "who": "공통",
+    "steps": [
+      "키 렌토에서 남서쪽으로 섬을 따라 사우스윈드까지 이동하세요. 기지에 들어간 뒤 관제탑과 활주로 옆의 큰 격납고를 찾으세요.",
+      "격납고 앞에 줄지어 선 전투기 중 날개가 다른 기체에 걸리지 않을 한 대에 타세요.",
+      "활주로 방향으로 기수를 돌린 뒤 충분히 가속해 이륙하세요. 기지에 오래 머무르면 군의 추격이 이어져요."
+    ],
+    "reward": "P-996 레이저 전투기",
+    "note": "현장 탑승용이에요. 이 기체를 개인 소유로 등록하는 방법은 확인되지 않았어요.",
+    "tags": [
+      "P-996 레이저 전투기",
+      "하우너스",
+      "비행기",
+      "숨은 차량",
+      "숨겨진",
+      "희귀"
+    ],
+    "ride": "hidden",
+    "action": false,
+    "unknown": false,
+    "chapter": 1,
+    "mapId": "vehicle-spawn-002",
+    "x": 298.6,
+    "y": 715.4,
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_p996lazer/hero-34502649-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-hauners-rhino-tank",
+    "cat": "이동수단",
+    "title": "라이노 전차",
+    "en": "Hauners Rhino Tank",
+    "region": "남부",
+    "place": "구스 키 · 마일 제로 기지 전차 주차 구역",
+    "who": "공통",
+    "steps": [
+      "기지 안에서 지도에 표시한 전차 집결지로 가세요. 일반 승용차 주차장 대신 전차가 나란히 선 구역을 찾으세요.",
+      "양쪽이 궤도로 된 전차의 차체에 올라가 탑승하세요. 바퀴가 보이는 장갑차는 별도 모델이에요. 잠긴 전차에는 키 복제기가 필요할 수 있으니 주변의 다른 전차도 확인하세요.",
+      "차량명이 Rhino Tank인지 확인한 다음 도로를 따라 나가세요."
+    ],
+    "reward": "라이노 전차",
+    "note": "개인 차고에 보관할 수 없어요. 다음에 다시 타려면 기지를 재방문하세요.",
+    "tags": [
+      "라이노 전차",
+      "하우너스",
+      "군용 차량",
+      "숨은 차량",
+      "숨겨진",
+      "희귀"
+    ],
+    "ride": "hidden",
+    "action": false,
+    "unknown": false,
+    "chapter": 1,
+    "mapId": "vehicle-spawn-044",
+    "x": 282.7188,
+    "y": 705.8125,
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_rhinotank/hero-0507620a-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-hauners-apc",
+    "cat": "이동수단",
+    "title": "APC 장갑차",
+    "en": "Hauners APC",
+    "region": "남부",
+    "place": "구스 키 · 마일 제로 기지 남서쪽 장갑차 격납고",
+    "who": "공통",
+    "steps": [
+      "지도에 표시된 상자는 격납고를 찾는 기준점이에요. 격납고 차양 아래와 그 앞 도로를 살펴보세요.",
+      "라이노 전차와 달리 차체 양옆에 바퀴가 달린 장갑차를 찾으세요. 탑승한 뒤 표시되는 모델명이 APC인지 확인하세요."
+    ],
+    "reward": "APC 장갑차",
+    "note": "직접 운전해 발견 기록을 남길 수 있어요. 개인 차량으로는 등록할 수 없어요.",
+    "tags": [
+      "APC 장갑차",
+      "하우너스",
+      "군용 차량",
+      "숨은 차량",
+      "숨겨진",
+      "희귀"
+    ],
+    "ride": "hidden",
+    "action": false,
+    "unknown": false,
+    "areaOnly": true,
+    "chapter": 1,
+    "mapId": "yellow-loot-box-901",
+    "x": 284.2812,
+    "y": 728.7188,
+    "routeLabels": [
+      "탐색 시작점"
+    ],
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_apc/hero-73baf23b-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-bottcher-015a",
+    "cat": "이동수단",
+    "title": "015A 여객기",
+    "en": "Bottcher 015A",
+    "region": "바이스 시티",
+    "place": "바이스 시티 국제공항 · 터미널 탑승구",
+    "who": "공통",
+    "steps": [
+      "터미널에서 활주로 쪽으로 나가 탑승구를 따라가세요. 게이트를 옮겨 가며 가까이 접근할 수 있는 여객기를 찾으세요.",
+      "탑승 표시가 있는 기체의 앞문으로 가세요. 모델명이 015A인지 확인한 다음 주변 지상 차량을 피해 활주로로 나가세요."
+    ],
+    "reward": "015A",
+    "note": "현장 탑승용이에요. 이 기체를 개인 소유로 등록하는 방법은 확인되지 않았어요.",
+    "tags": [
+      "015A",
+      "뵈트허",
+      "비행기",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "landmark-011",
+    "x": 444.8,
+    "y": 534.8,
+    "areas": [
+      "바이스 시티 국제공항",
+      "카프리",
+      "구스 키"
+    ],
+    "areaType": "항공",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_015a/hero-7bd494fe-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-bottcher-020",
+    "cat": "이동수단",
+    "title": "020 대형 여객기",
+    "en": "Bottcher 020",
+    "region": "바이스 시티",
+    "place": "바이스 시티 국제공항 · 공항 표기 남동쪽",
+    "who": "공통",
+    "steps": [
+      "지도를 확대해 VCIA 글자가 있는 곳의 오른쪽 아래로 가세요. 소형 여객기보다 동체가 훨씬 큰 기체를 살펴보세요.",
+      "앞문 쪽에서 탑승한 다음 020 표시를 확인하세요. 날개 폭이 넓으니 기체가 주차된 구역을 벗어나 활주로에 정렬한 뒤 가속하세요."
+    ],
+    "reward": "020",
+    "note": "현장 탑승용이에요. 이 기체를 개인 소유로 등록하는 방법은 확인되지 않았어요.",
+    "tags": [
+      "020",
+      "뵈트허",
+      "비행기",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "landmark-011",
+    "x": 444.8,
+    "y": 534.8,
+    "areas": [
+      "바이스 시티 국제공항",
+      "카프리",
+      "오션 비치"
+    ],
+    "areaType": "항공",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_020/hero-0eff7e50-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-lapwing-300-h",
+    "cat": "이동수단",
+    "title": "300-H 농업용 비행기",
+    "en": "Lapwing 300-H",
+    "region": "앰브로시아",
+    "place": "웨이닝 샌즈 서쪽 · 레너드 카운티 비행장",
+    "who": "공통",
+    "steps": [
+      "표시된 활주로로 들어가 문이 열려 있는 격납고를 살펴보세요.",
+      "기체에 올라 300-H인지 확인하고 날개 끝이 출입구에 닿지 않도록 직진해 나오세요. 격납고가 비어 있다면 시간을 두고 재방문하세요."
+    ],
+    "reward": "300-H",
+    "note": "현장 탑승용이에요. 이 기체를 개인 소유로 등록하는 방법은 확인되지 않았어요.",
+    "tags": [
+      "300-H",
+      "랩윙",
+      "비행기",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "public-transport-017",
+    "x": 462.8,
+    "y": 407.7,
+    "areas": [
+      "그레이슨",
+      "밥캣 키",
+      "와일드 호그 포인트"
+    ],
+    "areaType": "항공",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_300h/hero-0d712b06-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-bottcher-duster",
+    "cat": "이동수단",
+    "title": "더스터 복엽기",
+    "en": "Bottcher Duster",
+    "region": "남부",
+    "place": "햄릿 남쪽 · 바운더리 로드 활주로",
+    "who": "공통",
+    "steps": [
+      "햄릿에서 남쪽으로 내려가 작은 활주로에서 위아래 날개가 두 겹인 비행기를 찾으세요.",
+      "주차된 기체에 올라 모델명을 확인하세요. 비어 있다면 켈리 카운티의 스릴빌리 머드 클럽 남북 활주로도 확인해 보세요."
+    ],
+    "reward": "더스터",
+    "note": "현장 탑승용이에요. 이 기체를 개인 소유로 등록하는 방법은 확인되지 않았어요.",
+    "tags": [
+      "더스터",
+      "뵈트허",
+      "비행기",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-224",
+    "x": 425.6875,
+    "y": 645.3438,
+    "areas": [
+      "벨빌",
+      "바이스 시티 국제공항"
+    ],
+    "areaType": "항공",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_duster/hero-401f85af-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-lapwing-mallard",
+    "cat": "이동수단",
+    "title": "말라드 곡예 비행기",
+    "en": "Lapwing Mallard",
+    "region": "왓슨 베이",
+    "place": "왓슨 베이 북서쪽 · 헨리 J. 에드워즈 공항",
+    "who": "공통",
+    "steps": [
+      "지도 핀은 공항 위치예요. 활주로 가장자리와 주기장에서 작은 단발 곡예기를 찾으세요.",
+      "기체를 확인하고 Mallard라고 표시되면 탑승하세요. 카일의 전용기와 일반 말라드는 별도 항목이에요.",
+      "보이지 않으면 포트 겔혼 남서쪽 비행장도 살펴보세요."
+    ],
+    "reward": "말라드",
+    "note": "현장 탑승용이에요. 이 기체를 개인 소유로 등록하는 방법은 확인되지 않았어요.",
+    "tags": [
+      "말라드",
+      "랩윙",
+      "비행기",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "public-transport-015",
+    "x": 327.3,
+    "y": 589.3,
+    "areas": [
+      "그레이슨",
+      "밥캣 키",
+      "와일드 호그 포인트"
+    ],
+    "areaType": "항공",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_mallard/hero-b123baeb-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-buckingham-shamal",
+    "cat": "이동수단",
+    "title": "샤말 비즈니스 제트기",
+    "en": "Buckingham Shamal",
+    "region": "바이스 시티",
+    "place": "바이스 시티 국제공항 · 북쪽 주기장",
+    "who": "공통",
+    "steps": [
+      "공항 북쪽으로 이동해 대형 여객기와 떨어져 있는 소형 전용기를 확인하세요.",
+      "기체 앞쪽에서 탑승하고 Shamal 표시를 확인하세요. 셀레리카 의뢰로 받는 전용기가 아닌 일반 기체예요."
+    ],
+    "reward": "샤말",
+    "note": "현장 탑승용이에요. 이 기체를 개인 소유로 등록하는 방법은 확인되지 않았어요.",
+    "tags": [
+      "샤말",
+      "버킹엄",
+      "비행기",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "landmark-011",
+    "x": 444.8,
+    "y": 534.8,
+    "areas": [
+      "카프리",
+      "오션 비치",
+      "바이스 시티 국제공항"
+    ],
+    "areaType": "항공",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/shamal/hero-3a8e1c74-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-nimbus",
+    "cat": "이동수단",
+    "title": "님버스 비즈니스 제트기",
+    "en": "Lapwing Nimbus",
+    "region": "바이스 시티",
+    "place": "바이스 시티 국제공항 · 전용기 주기장",
+    "who": "공통",
+    "steps": [
+      "공항의 주기장 여러 곳을 돌면서 작은 제트기를 찾으세요. 샤말과 비슷해 보일 수 있어요.",
+      "탑승할 때 Nimbus라고 표시되는지 확인하세요. 전용 도색이 붙은 부티 뱅 님버스와 구별하세요."
+    ],
+    "reward": "님버스",
+    "note": "현장 탑승용이에요. 이 기체를 개인 소유로 등록하는 방법은 확인되지 않았어요.",
+    "tags": [
+      "님버스",
+      "랩윙",
+      "비행기",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "landmark-011",
+    "x": 444.8,
+    "y": 534.8,
+    "areas": [
+      "바이스 시티 국제공항",
+      "카프리",
+      "오션 비치"
+    ],
+    "areaType": "항공",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/nimbus/hero-3a29b086-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-lapwing-streamer-216-c",
+    "cat": "이동수단",
+    "title": "스트리머 216-C 쌍발기",
+    "en": "Lapwing Streamer 216-C",
+    "region": "바이스 시티",
+    "place": "바이스 시티 국제공항 · 남북 양 끝 주기장",
+    "who": "공통",
+    "steps": [
+      "공항 북쪽과 남쪽 끝에서 양 날개에 프로펠러가 하나씩 달린 흰색 경비행기를 찾으세요.",
+      "앞을 가로막는 견인차나 정비 차량이 없는 기체에 올라 활주로로 이동하세요.",
+      "공항 대신 웨이닝 샌즈 서쪽 활주로에서도 목격 사례가 있어요."
+    ],
+    "reward": "스트리머 216-C",
+    "note": "현장 탑승용이에요. 이 기체를 개인 소유로 등록하는 방법은 확인되지 않았어요.",
+    "tags": [
+      "스트리머 216-C",
+      "랩윙",
+      "비행기",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "landmark-011",
+    "x": 444.8,
+    "y": 534.8,
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_streamer216c/hero-2e56c7bb-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-walter-lombike",
+    "cat": "이동수단",
+    "title": "롬바이크 · 주택 앞과 대여소",
+    "en": "Walter Lombike",
+    "region": "앰브로시아",
+    "place": "앰브로시아 · 주택 앞 또는 베이사이드 대여소",
+    "who": "공통",
+    "steps": [
+      "앰브로시아의 표시된 집으로 가서 마당과 정문 앞에 세워진 자전거를 확인하세요. 대여소 밖에서 발견된 사례예요.",
+      "자전거가 없다면 바이스 시티 베이사이드의 다이내믹스 피트니스 앞 LomBike 거치대로 가세요. 이곳의 대여 요금은 5달러로 제보됐어요."
+    ],
+    "reward": "롬바이크",
+    "note": "개인 차고에 등록할 수 없어요.",
+    "tags": [
+      "롬바이크",
+      "월터",
+      "자전거",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-429",
+    "x": 410.6875,
+    "y": 386.71875,
+    "route": [
+      "vehicle-rental-004"
+    ],
+    "routeLabels": [
+      "주택 앞",
+      "대여소"
+    ],
+    "areas": [
+      "오션 비치",
+      "카탈란 키",
+      "올드비 섬"
+    ],
+    "areaType": "자전거",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_lombike/hero-49d011ff-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-hauners-cargobob",
+    "cat": "이동수단",
+    "title": "카고밥 수송 헬기",
+    "en": "Hauners Cargobob",
+    "region": "남부",
+    "place": "마일 제로 기지 남쪽 · 소방서 주변 헬기장 탐색",
+    "who": "공통",
+    "steps": [
+      "지도 핀은 마일 제로 소방서예요. 이곳을 기준으로 남쪽 헬기장과 활주로 옆 주기장을 살펴보세요. 매번 같은 기체가 있는 것은 아니에요.",
+      "버자드보다 훨씬 큰 화물 수송 헬기를 찾으세요. 지도에 제보된 기체 명칭과 게임 안의 표시가 다를 수 있으니 WAiNK로 Cargobob인지 확인하세요.",
+      "기체가 있으면 탑승 표시를 확인하세요. 잠겨 있다면 게임에 표시되는 해제 방법을 따라야 해요."
+    ],
+    "reward": "카고밥",
+    "note": "일시 조종용이에요. 개인 격납고에 등록하는 방법은 확인되지 않았어요.",
+    "tags": [
+      "카고밥",
+      "하우너스",
+      "헬리콥터",
+      "숨은 차량",
+      "숨겨진",
+      "희귀"
+    ],
+    "ride": "hidden",
+    "action": false,
+    "unknown": false,
+    "routeLabels": [
+      "탐색 시작점 · 소방서"
+    ],
+    "areaOnly": true,
+    "chapter": 1,
+    "mapId": "fire-station-018",
+    "x": 287.5938,
+    "y": 728.9375,
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_cargobob/hero-69f2defc-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-hauners-ridgway",
+    "cat": "이동수단",
+    "title": "리지웨이 · 지하 벙커의 장갑차",
+    "en": "Hauners Ridgway",
+    "region": "서부",
+    "place": "빅 파인 서쪽 · IAA 비밀 시설",
+    "who": "공통",
+    "steps": [
+      "연못 북동쪽 숲에서 사각 철제 해치를 찾고 근처 소나무의 키패드에 085355를 입력한 뒤 사다리로 내려가세요.",
+      "첫 큰 방에서 왼쪽 통신실로 들어가 창고와 사무실을 지나세요. 끝방의 고압 경고판 아래 전원 장치를 켜세요.",
+      "첫 방으로 돌아와 가운데 복도 끝으로 가세요. 소방 호스 표시 옆 나무문 안쪽 창고에서 반쯤 열린 셔터 아래로 웅크려 들어가세요.",
+      "제어실의 빨간 버튼 두 개를 눌러 모두 초록색이 되면 옆문으로 나가세요. 흰 별이 그려진 장갑차에 올라 열려 있는 출입구로 운전해 나가세요."
+    ],
+    "reward": "리지웨이",
+    "note": "일반적인 방식으로 차고 등록은 안 돼요. 차량이 필요하면 벙커를 다시 확인하세요.",
+    "tags": [
+      "리지웨이",
+      "하우너스",
+      "군용 차량",
+      "숨은 차량",
+      "숨겨진",
+      "희귀"
+    ],
+    "ride": "hidden",
+    "action": false,
+    "unknown": false,
+    "related": [
+      "g-bunker"
+    ],
+    "mapId": "standout-vehicle-063",
+    "x": 333.8,
+    "y": 562.9,
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_ridgway/hero-562a630a-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-shitzu-squalo",
+    "cat": "이동수단",
+    "title": "스콸로 일반형",
+    "en": "Shitzu Squalo",
+    "region": "바이스 비치",
+    "place": "워싱턴 비치 · 운하 선착장",
+    "who": "공통",
+    "steps": [
+      "얼티밋 에디션이라면 4챕터부터 표시한 선착장의 운하 쪽을 확인하세요. 특수 도색과 일반 스콸로를 구별하세요.",
+      "일반판은 왁스맨 섬 동쪽 부두 주차장이나 앰브로시아 레오니다 호수 남쪽 운하의 보트 야적장에 실린 트레일러를 확인하세요. 트레일러에 있으면 물에 내려야 운항할 수 있어요."
+    ],
+    "reward": "스쿠알로",
+    "note": "항해한 기록은 남길 수 있지만 자동차처럼 개인 차고에 등록할 수 없어요.",
+    "tags": [
+      "스쿠알로",
+      "시츄",
+      "선박",
+      "조건 보상",
+      "임무",
+      "해금"
+    ],
+    "ride": "event",
+    "action": true,
+    "unknown": false,
+    "mapId": "marina-002",
+    "x": 565.3,
+    "y": 453,
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/squalo/hero-d6f19a38-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-seashark-azure",
+    "cat": "이동수단",
+    "title": "애저 제트스키",
+    "en": "Seashark Azure",
+    "region": "중부",
+    "place": "내륙 수로 · 물가 차양 아래와 키 렌토",
+    "who": "공통",
+    "steps": [
+      "해안선을 따라 걸으며 지붕이 있는 보트 계류장 아래를 살펴보세요. 물 위의 작은 제트스키를 타면 모델명을 볼 수 있어요.",
+      "이곳이 비었다면 키 렌토의 티키 터치다운 뒤쪽 선착장도 확인하세요. 같은 부두에 세드나도 있으니 Azure라고 표시되는지 확인하세요."
+    ],
+    "reward": "아주르",
+    "note": "항해한 기록은 남길 수 있지만 자동차처럼 개인 차고에 등록할 수 없어요.",
+    "tags": [
+      "아주르",
+      "시샤크",
+      "선박",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-443",
+    "x": 409.5625,
+    "y": 471.4375,
+    "route": [
+      "bar-137"
+    ],
+    "routeLabels": [
+      "물가 차양",
+      "티키 터치다운"
+    ],
+    "areas": [
+      "키 렌토",
+      "슈리스 키스",
+      "바이스 비치"
+    ],
+    "areaType": "수상",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_azure/hero-fd500b3e-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-calder-cb69",
+    "cat": "이동수단",
+    "title": "CB69 일반형",
+    "en": "Calder CB69",
+    "region": "바이스 시티",
+    "place": "피콕 베이 · 마리나",
+    "who": "공통",
+    "steps": [
+      "피콕 베이 선착장을 출발점으로 큰 요트가 정박한 자리를 확인하세요. 오션 펄 사양과 일반형은 별도예요.",
+      "조타석에 접근해 잠금이 있다면 게임 내 키 복제기 사용 안내를 따르세요. 이곳에서 못 찾으면 다운타운과 리프 링크스도 후보예요."
+    ],
+    "reward": "CB69",
+    "note": "항해한 기록은 남길 수 있지만 자동차처럼 개인 차고에 등록할 수 없어요.",
+    "tags": [
+      "CB69",
+      "칼더",
+      "선박",
+      "조건 보상",
+      "임무",
+      "해금"
+    ],
+    "ride": "event",
+    "action": true,
+    "unknown": false,
+    "mapId": "marina-009",
+    "x": 483.2,
+    "y": 585.7,
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_cb69/hero-f2867f8d-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-clarion",
+    "cat": "이동수단",
+    "title": "클래리언 · 마티아의 경주용 보트",
+    "en": "Clarion",
+    "region": "키 렌토",
+    "place": "키 렌토 · 러스티 앵커 옆 부두",
+    "who": "공통",
+    "steps": [
+      "러스티 앵커 뒤쪽으로 가서 부두에 정박한 길쭉한 경주용 보트를 찾으세요. 잠겨 있었다는 제보가 있으니 현장에서는 먼저 WAiNK로 모델을 확인하세요.",
+      "직접 탑승하는 구간은 1챕터 「연수 휴가」에 있어요. 제이슨과 루시아가 마티아를 만나는 임무를 진행한 뒤 이동수단 목록에서 Clarion 기록을 확인하세요."
+    ],
+    "reward": "클래리온",
+    "note": "임무 중 도감 기록이에요. 같은 보트의 개인 소유 보상은 확인되지 않았어요.",
+    "tags": [
+      "클래리온",
+      "선박",
+      "조건 보상",
+      "임무",
+      "해금",
+      "임무 중"
+    ],
+    "ride": "event",
+    "action": true,
+    "unknown": false,
+    "chapter": 1,
+    "mapId": "vehicle-spawn-441",
+    "x": 440.4375,
+    "y": 675.5625,
+    "routeLabels": [
+      "선착장에 묶인 잠긴 쾌속정"
+    ],
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_clarion/hero-45e4382b-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-dingus-como",
+    "cat": "이동수단",
+    "title": "코모 고무보트",
+    "en": "Dingus Como",
+    "region": "키 렌토",
+    "place": "키 렌토 · 브라이언 보트 정비소",
+    "who": "공통",
+    "steps": [
+      "브라이언의 정비소 건물 밖으로 나가 선착장을 따라 걸으세요.",
+      "부두 바깥 물가의 작은 고무보트를 찾아 탑승하세요. 모델명이 Como인지 확인하면 같은 제조사의 네파와 구분할 수 있어요."
+    ],
+    "reward": "코모",
+    "note": "항해한 기록은 남길 수 있지만 자동차처럼 개인 차고에 등록할 수 없어요.",
+    "tags": [
+      "코모",
+      "딩거스",
+      "선박",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "marina-004",
+    "x": 432.2,
+    "y": 695.1,
+    "areas": [
+      "앰브로시아",
+      "와일드 호그 포인트",
+      "리알토 제도"
+    ],
+    "areaType": "수상",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_como/hero-cdff0b93-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-rugger-cretacean",
+    "cat": "이동수단",
+    "title": "크리테이션 새우잡이배",
+    "en": "Rugger Cretacean",
+    "region": "왓슨 베이",
+    "place": "왓슨 베이 · 어선이 다니는 앞바다",
+    "who": "공통",
+    "steps": [
+      "왓슨 베이를 기준으로 해안에서 어선을 찾으세요. 지도는 마을 중심이고 배는 바다에 있어요.",
+      "소형 보트로 접근해 모델명이 Cretacean인 새우잡이배인지 확인하고, 선체로 오를 수 있는 쪽에서 승선하세요. 밥캣 키와 마룬 키 바다도 후보예요."
+    ],
+    "reward": "크리테이셔스",
+    "note": "항해한 기록은 남길 수 있지만 자동차처럼 개인 차고에 등록할 수 없어요.",
+    "tags": [
+      "크리테이셔스",
+      "러거",
+      "선박",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "city-town-007",
+    "x": 358.875,
+    "y": 619.5,
+    "areas": [
+      "페더스톤 제도",
+      "밥캣 키",
+      "키 렌토"
+    ],
+    "areaType": "수상",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_cretacean/hero-37458c36-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-calder-dibnah",
+    "cat": "이동수단",
+    "title": "딥나 대형 요트",
+    "en": "Calder Dibnah",
+    "region": "서부",
+    "place": "밥캣 키 서쪽 · 잠수 지점 수면",
+    "who": "공통",
+    "steps": [
+      "작은 보트를 타고 표시한 잠수 지점으로 가세요. 이 핀은 해저 보상 위치이고 찾는 요트는 그 위쪽 수면에 있어요.",
+      "정박한 대형 요트의 승선 지점을 찾고 조타석으로 이동하세요. 잠금 안내가 뜨면 키 복제기가 필요할 수 있어요."
+    ],
+    "reward": "디브나",
+    "note": "항해한 기록은 남길 수 있지만 자동차처럼 개인 차고에 등록할 수 없어요.",
+    "tags": [
+      "디브나",
+      "칼더",
+      "선박",
+      "숨은 차량",
+      "숨겨진",
+      "희귀"
+    ],
+    "ride": "hidden",
+    "action": false,
+    "unknown": false,
+    "mapId": "weapon-spawn-069",
+    "x": 287.875,
+    "y": 587.625,
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_dibnah/hero-7a5ee6f8-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-rugger-fortune",
+    "cat": "이동수단",
+    "title": "포춘 낚싯배",
+    "en": "Rugger Fortune",
+    "region": "서부",
+    "place": "왓슨 베이 서쪽 · 롱십 드라이브 부두",
+    "who": "공통",
+    "steps": [
+      "지도 핀은 왓슨 베이 서쪽 선착장 일대를 찾는 기준점이에요. Longship Dr 쪽 부두를 확인하세요.",
+      "어선이 모인 자리를 살피고 Fortune 이름을 확인한 뒤 조타석에 타세요. 배가 없으면 다른 때에 재방문하세요."
+    ],
+    "reward": "포춘",
+    "note": "항해한 기록은 남길 수 있지만 자동차처럼 개인 차고에 등록할 수 없어요.",
+    "tags": [
+      "포춘",
+      "러거",
+      "선박",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "areaOnly": true,
+    "mapId": "marina-012",
+    "x": 350.9062,
+    "y": 617.4688,
+    "routeLabels": [
+      "탐색 시작점"
+    ],
+    "areas": [
+      "마일 제로 공군 기지",
+      "페더스톤 제도",
+      "밥캣 키"
+    ],
+    "areaType": "수상",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_fortune/hero-60c8aaa2-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-rugger-hemming",
+    "cat": "이동수단",
+    "title": "헤밍 어선",
+    "en": "Rugger Hemming",
+    "region": "남부",
+    "place": "사우스윈드 · 푸카 라운지 서쪽 물가",
+    "who": "공통",
+    "steps": [
+      "사우스윈드 마을에서 Puka Lounge를 찾으세요. 그 서쪽 해안가에 여러 척이 함께 묶여 있던 사례가 있어요.",
+      "어선 갑판으로 올라 조타석에서 Hemming을 확인하세요. 토라 베이와 왓슨 베이 앞바다에서도 목격돼요."
+    ],
+    "reward": "헤밍",
+    "note": "항해한 기록은 남길 수 있지만 자동차처럼 개인 차고에 등록할 수 없어요.",
+    "tags": [
+      "헤밍",
+      "러거",
+      "선박",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "city-town-015",
+    "x": 313.0625,
+    "y": 714.1562,
+    "areas": [
+      "마일 제로 공군 기지",
+      "페더스톤 제도",
+      "와일드 호그 포인트"
+    ],
+    "areaType": "수상",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_hemming/hero-8f0191fd-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-dingus-nepa",
+    "cat": "이동수단",
+    "title": "네파 고무보트",
+    "en": "Dingus Nepa",
+    "region": "왓슨 베이",
+    "place": "팔머 수산 창고 · 물가 부두",
+    "who": "공통",
+    "steps": [
+      "창고 건물을 기준으로 물가로 돌아가세요. 안쪽 물품을 찾는 대신 창고에 연결된 선착장을 확인하세요.",
+      "뒤에 선외기가 두 개 달린 고무보트를 찾아 탑승하세요. 모델명이 Nepa인지 확인하세요."
+    ],
+    "reward": "네파",
+    "note": "항해한 기록은 남길 수 있지만 자동차처럼 개인 차고에 등록할 수 없어요.",
+    "tags": [
+      "네파",
+      "딩거스",
+      "선박",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "gang-operation-011",
+    "x": 344.6,
+    "y": 610,
+    "areas": [
+      "키 렌토",
+      "바이스 비치",
+      "아비스모 키"
+    ],
+    "areaType": "수상",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_nepa/hero-cf2cf74f-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-hulls-pontoon",
+    "cat": "이동수단",
+    "title": "폰툰 바지선",
+    "en": "Hulls Pontoon",
+    "region": "남부",
+    "place": "마룬 키 · 북쪽 부두",
+    "who": "공통",
+    "steps": [
+      "지도에 표시한 헬기장은 마룬 키를 찾기 위한 기준점이에요. 섬의 북쪽 해안으로 이동하세요.",
+      "부두에 붙어 있는 갑판이 넓은 배를 찾아 Pontoon 표시를 확인하고 조타석으로 가세요. 플랫덱과는 다른 선박이에요."
+    ],
+    "reward": "폰툰",
+    "note": "항해한 기록은 남길 수 있지만 자동차처럼 개인 차고에 등록할 수 없어요.",
+    "tags": [
+      "폰툰",
+      "헐스",
+      "선박",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "areaOnly": true,
+    "mapId": "helipad-013",
+    "x": 370.9688,
+    "y": 724.4375,
+    "routeLabels": [
+      "탐색 시작점"
+    ],
+    "areas": [
+      "달턴 섬",
+      "바이스 비치",
+      "바이스 시티 항구"
+    ],
+    "areaType": "수상",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_pontoon/hero-0f6bfaac-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-lure-predator-l20s",
+    "cat": "이동수단",
+    "title": "프레데터 L20S 낚싯배",
+    "en": "Lure Predator L20S",
+    "region": "키 렌토",
+    "place": "키 렌토 · 티키 터치다운 뒤 낚싯배",
+    "who": "공통",
+    "steps": [
+      "티키 터치다운 뒤쪽 선착장에 있는 낚싯배를 찾으세요. 옆에 제트스키나 다른 종류의 보트가 있을 수 있어요.",
+      "L20S인지 확인한 뒤 조타석으로 가세요. L35P나 레인보우 리플이라는 이름이 붙은 모델과 달라요."
+    ],
+    "reward": "L20S",
+    "note": "항해한 기록은 남길 수 있지만 자동차처럼 개인 차고에 등록할 수 없어요.",
+    "tags": [
+      "L20S",
+      "루어프레데터",
+      "선박",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "bar-137",
+    "x": 434.7,
+    "y": 688.8,
+    "areas": [
+      "키 렌토",
+      "앰브로시아",
+      "왓슨 베이"
+    ],
+    "areaType": "수상",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_l20s/hero-a334e213-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-rugger-rhode",
+    "cat": "이동수단",
+    "title": "로드 보트 일반형",
+    "en": "Rugger Rhode",
+    "region": "남부",
+    "place": "리오나이다 키스 · 해안경비대 부두",
+    "who": "공통",
+    "steps": [
+      "표시된 해안경비대 건물에서 물가로 가세요. 경비 구역에 들어갈 수 있으니 접근 전에 주변을 확인하세요.",
+      "스콸로와 로드가 함께 보고된 곳이에요. 경찰 사양이 아닌 일반 Rhode 표시가 뜨는 배를 확인하고 조타석에 타세요."
+    ],
+    "reward": "로드",
+    "note": "항해한 기록은 남길 수 있지만 자동차처럼 개인 차고에 등록할 수 없어요.",
+    "tags": [
+      "로드",
+      "러거",
+      "선박",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "police-station-021",
+    "x": 316.8125,
+    "y": 725.2188,
+    "areas": [
+      "왓슨 베이",
+      "앰브로시아",
+      "키 렌토"
+    ],
+    "areaType": "수상",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_rhode/hero-cf3b16ff-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-hulls-sea-enchantress",
+    "cat": "이동수단",
+    "title": "시 인챈트리스 · 켄튼의 잠수선",
+    "en": "Hulls Sea Enchantress",
+    "region": "키 렌토",
+    "place": "키 렌토 · 켄튼의 난파선 탐사",
+    "who": "공통",
+    "steps": [
+      "1챕터에 키 렌토의 켄튼을 만나 「아일랜드 드림즈」를 시작하세요.",
+      "첫 난파선 탐사에 쓰는 배에 승선하세요. 잠수하러 가기 전에 갑판에서 잠수 장비도 챙기세요.",
+      "이동수단 목록에서 Sea Enchantress가 발견 처리됐는지 확인하세요."
+    ],
+    "reward": "시 인챈트리스",
+    "note": "임무 중 도감 등록과 보트 소유권은 별개예요.",
+    "tags": [
+      "시 인챈트리스",
+      "헐스",
+      "선박",
+      "조건 보상",
+      "임무",
+      "해금",
+      "임무 중"
+    ],
+    "ride": "event",
+    "action": true,
+    "unknown": false,
+    "chapter": 1,
+    "mapId": "fence-014",
+    "x": 449.5,
+    "y": 690.5,
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_seaenchantress/hero-fbea8150-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-speeder-700-gt",
+    "cat": "이동수단",
+    "title": "스피더 700 GT",
+    "en": "Speeder 700 GT",
+    "region": "카프리",
+    "place": "카프리 북서쪽 · 저택 전용 부두",
+    "who": "공통",
+    "steps": [
+      "지도 핀은 카프리 북서쪽 저택가를 찾기 위한 기준점이에요. 차도에서 바닷가 쪽으로 걸어가 각 저택의 전용 부두를 살펴보세요.",
+      "대형 요트 사이에 정박한 낮은 고속정을 찾으세요. 탑승해서 Speeder 700 GT가 맞는지 확인하세요."
+    ],
+    "reward": "스피더 700 GT",
+    "note": "항해한 기록은 남길 수 있지만 자동차처럼 개인 차고에 등록할 수 없어요.",
+    "tags": [
+      "스피더 700 GT",
+      "선박",
+      "숨은 차량",
+      "숨겨진",
+      "희귀"
+    ],
+    "ride": "hidden",
+    "action": false,
+    "unknown": false,
+    "areaOnly": true,
+    "mapId": "hidden-package-212",
+    "x": 279.25,
+    "y": 490.9375,
+    "routeLabels": [
+      "카프리 저택가 주변 탐색"
+    ],
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_speeder700gt/hero-e8d16802-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-calder-torlan",
+    "cat": "이동수단",
+    "title": "토를란 일반형",
+    "en": "Calder Torlan",
+    "region": "바이스 시티",
+    "place": "피콕 베이 · 요트 계류장",
+    "who": "공통",
+    "steps": [
+      "피콕 베이 마리나에서 정박한 요트들을 확인하세요. 금색 앰버그리스 사양과는 다른 일반형이에요.",
+      "Torlan 표시를 확인하고 선내 조타석으로 가세요. 시동에 열쇠가 필요할 수 있으니 안내를 살피세요. 카프리 북서쪽 저택 부두도 후보예요."
+    ],
+    "reward": "토를란",
+    "note": "항해한 기록은 남길 수 있지만 자동차처럼 개인 차고에 등록할 수 없어요.",
+    "tags": [
+      "토를란",
+      "칼더",
+      "선박",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "marina-009",
+    "x": 483.2,
+    "y": 585.7,
+    "areas": [
+      "키 렌토",
+      "달턴 섬",
+      "바이스 비치"
+    ],
+    "areaType": "수상",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_torlan/hero-29c7b6b1-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-calder-yakuruna",
+    "cat": "이동수단",
+    "title": "야쿠루나 대형 요트",
+    "en": "Calder Yakuruna",
+    "region": "바이스 시티",
+    "place": "피콕 베이 · 대형 요트 전용 선석",
+    "who": "공통",
+    "steps": [
+      "지도 핀을 기준으로 마리나 안쪽의 대형 선박들을 확인하세요. 비어 있다면 다운타운 관람차 옆 마리나도 찾아보세요.",
+      "Yakuruna라는 이름을 확인한 뒤 승선하세요. 잠금 안내가 뜨면 게임 내 키 복제기를 쓰고 경보와 추적기 표시를 확인하세요."
+    ],
+    "reward": "야쿠루나",
+    "note": "항해한 기록은 남길 수 있지만 자동차처럼 개인 차고에 등록할 수 없어요.",
+    "tags": [
+      "야쿠루나",
+      "칼더",
+      "선박",
+      "조건 보상",
+      "임무",
+      "해금"
+    ],
+    "ride": "event",
+    "action": true,
+    "unknown": false,
+    "mapId": "marina-009",
+    "x": 483.2,
+    "y": 585.7,
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_yakuruna/hero-b9ef0f52-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-hulls-flatdeck",
+    "cat": "이동수단",
+    "title": "플랫덱 · 직접 모는 대형 화물선",
+    "en": "Hulls Flatdeck",
+    "region": "남부",
+    "place": "사우스윈드 부두 북쪽 · 구스 키 앞바다",
+    "who": "공통",
+    "steps": [
+      "표시된 사우스윈드 부두에서 작은 보트를 준비하세요. 기지 북동쪽의 작은 섬들을 지나 북쪽 수면에서 기다란 화물선을 찾으세요.",
+      "배 옆면 사다리 쪽으로 다가간 뒤 물로 내려가 헤엄쳐 사다리를 타세요.",
+      "갑판에 오른 뒤 조타실로 이동해 직접 운전하세요. 선박이 지나가는 구간이라 위치가 매번 달라질 수 있어요."
+    ],
+    "reward": "플랫덱",
+    "note": "항해한 기록은 남길 수 있지만 자동차처럼 개인 차고에 등록할 수 없어요.",
+    "tags": [
+      "플랫덱",
+      "헐스",
+      "선박",
+      "숨은 차량",
+      "숨겨진",
+      "희귀"
+    ],
+    "ride": "hidden",
+    "action": false,
+    "unknown": false,
+    "mapId": "helipad-010",
+    "x": 316.6562,
+    "y": 718.125,
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_flatdeck/hero-442d6fae-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-calder-marquis",
+    "cat": "이동수단",
+    "title": "마르키스 범선",
+    "en": "Calder Marquis",
+    "region": "바이스 시티",
+    "place": "피콕 베이 · 돛대가 높은 범선",
+    "who": "공통",
+    "steps": [
+      "마리나에서 돛대가 높이 솟은 배를 찾아 가까운 부두로 가세요.",
+      "Marquis 표시를 확인하고 배에 올라 조타석으로 가세요. 이곳에 없다면 카프리 북서쪽 저택들의 부두도 확인하세요."
+    ],
+    "reward": "마르퀴스",
+    "note": "항해한 기록은 남길 수 있지만 자동차처럼 개인 차고에 등록할 수 없어요.",
+    "tags": [
+      "마르퀴스",
+      "칼더",
+      "선박",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "marina-009",
+    "x": 483.2,
+    "y": 585.7,
+    "areas": [
+      "달턴 섬",
+      "키 렌토",
+      "카프리"
+    ],
+    "areaType": "수상",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_marquis/hero-f2703790-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-calder-shasa",
+    "cat": "이동수단",
+    "title": "샤사 요트",
+    "en": "Calder Shasa",
+    "region": "키 렌토",
+    "place": "키 렌토 · 브라이언의 선착장",
+    "who": "공통",
+    "steps": [
+      "브라이언 정비소 앞 선착장부터 확인하세요. 가까운 소형 고무보트 대신 정박한 요트를 살펴보세요.",
+      "Shasa라는 이름을 확인하고 승선하세요. 여기에서 찾지 못했다면 카프리 북서부의 저택 부두도 확인하세요."
+    ],
+    "reward": "샤사",
+    "note": "항해한 기록은 남길 수 있지만 자동차처럼 개인 차고에 등록할 수 없어요.",
+    "tags": [
+      "샤사",
+      "칼더",
+      "선박",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "marina-004",
+    "x": 432.2,
+    "y": 695.1,
+    "areas": [
+      "키 렌토",
+      "달턴 섬",
+      "바이스 비치"
+    ],
+    "areaType": "수상",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_shasa/hero-5ac866af-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-hulls-seacab",
+    "cat": "이동수단",
+    "title": "시캡 수상택시",
+    "en": "Hulls Seacab",
+    "region": "중부",
+    "place": "내륙 수로 · 부유식 선착장",
+    "who": "공통",
+    "steps": [
+      "표시된 물가의 부유식 선착장 끝으로 가세요. 승객석 위에 지붕이 있는 수상택시를 찾으세요.",
+      "배에 올라 승객석을 지나 선미 쪽 조타석으로 가세요. Seacab이라고 표시되는지 확인한 뒤 운전하세요."
+    ],
+    "reward": "시캡 수상 택시",
+    "note": "직접 운항할 수 있으나 개인 배로 등록할 수 없어요.",
+    "tags": [
+      "시캡 수상 택시",
+      "헐스",
+      "선박",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-442",
+    "x": 406.21875,
+    "y": 467.09375,
+    "routeLabels": [
+      "부유식 부두 옆"
+    ],
+    "areas": [
+      "왓슨 베이",
+      "테퀘스타 리트리트",
+      "솔턴 메모리얼 섬"
+    ],
+    "areaType": "수상"
+  },
+  {
+    "id": "ride-mtl-pumper",
+    "cat": "이동수단",
+    "title": "펌퍼 소방차",
+    "en": "MTL Pumper",
+    "region": "키 렌토",
+    "place": "키 렌토 · 소방서 도로변 주차장",
+    "who": "공통",
+    "steps": [
+      "소방서 건물의 도로와 맞닿은 쪽 주차 구역으로 가세요. 옥상의 헬기장과 위치가 달라요.",
+      "차고 입구 앞에 큰 소방차가 보이면 운전석으로 가세요. Pumper인지 확인하고 경보나 추적기 안내가 뜨는지 살피세요."
+    ],
+    "reward": "펌퍼 소방차",
+    "note": "직접 운전해 발견 기록을 남길 수 있어요. 개인 차량으로는 등록할 수 없어요.",
+    "tags": [
+      "펌퍼 소방차",
+      "MTL",
+      "긴급 차량",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "fire-station-006",
+    "x": 450.8,
+    "y": 675.8,
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_pumper/hero-a94eadaa-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-declasse-ambulance-90s",
+    "cat": "이동수단",
+    "title": "드클라스 1990년대 구급차",
+    "en": "Declasse Ambulance '90s",
+    "region": "키 렌토",
+    "place": "키 렌토 · 해밀턴 사립 병원",
+    "who": "공통",
+    "steps": [
+      "해밀턴 병원 주차장을 확인하세요. 건물 정면에 구급차가 없다면 뒤쪽 주차장까지 돌아보세요.",
+      "같은 구급차라도 다른 제조사의 차량이 있을 수 있어요. WAiNK로 Declasse 표시를 확인한 뒤 앞쪽 운전석으로 가세요."
+    ],
+    "reward": "90년대 구급차",
+    "note": "직접 운전해 발견 기록을 남길 수 있어요. 개인 차량으로는 등록할 수 없어요.",
+    "tags": [
+      "90년대 구급차",
+      "디클라스",
+      "긴급 차량",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "hospital-008",
+    "x": 449.375,
+    "y": 673.9688,
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_ambulance90s/hero-f2a1336a-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-airport-bus",
+    "cat": "이동수단",
+    "title": "휘플러 공항버스",
+    "en": "Whiffler Airport Bus",
+    "region": "바이스 시티",
+    "place": "바이스 시티 국제공항 · 게이트 안쪽 버스 주차장",
+    "who": "공통",
+    "steps": [
+      "표시된 게이트를 통해 공항 구역으로 들어가 바로 왼쪽을 확인하세요.",
+      "주차된 공항 셔틀이 없다면 주변을 순환하는 버스가 있는지 살펴보세요. 운전석에 올라 Airport Bus가 맞는지 확인하세요."
+    ],
+    "reward": "공항 셔틀버스",
+    "note": "직접 운전해 발견 기록을 남길 수 있어요. 개인 차량으로는 등록할 수 없어요.",
+    "tags": [
+      "공항 셔틀버스",
+      "휘플러",
+      "서비스 차량",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-307",
+    "x": 448.4375,
+    "y": 529.1875,
+    "areas": [
+      "바이스 시티 국제공항"
+    ],
+    "areaType": "시간대별 출현",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/airbus/hero-d4e1f218-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-whiffler-bus",
+    "cat": "이동수단",
+    "title": "휘플러 시내버스",
+    "en": "Whiffler Bus",
+    "region": "바이스 비치",
+    "place": "오션 비치 서쪽 · 롬뱅크 인근 도로",
+    "who": "공통",
+    "steps": [
+      "오션 비치에서 롬뱅크와 마마 시타 카페가 있는 도로로 가세요. 운행 중인 시내버스가 제보된 구간이에요.",
+      "버스가 정차할 때 운전석 쪽으로 가세요. 노선 운행용 Bus와 공항 전용 Airport Bus는 다른 항목이에요."
+    ],
+    "reward": "시내버스",
+    "note": "직접 운전해 발견 기록을 남길 수 있어요. 개인 차량으로는 등록할 수 없어요.",
+    "tags": [
+      "시내버스",
+      "휘플러",
+      "서비스 차량",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-514",
+    "x": 566.09375,
+    "y": 469.65625,
+    "routeLabels": [
+      "운행 중인 시내버스"
+    ],
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_bus/hero-29722da2-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-whiffler-dashound",
+    "cat": "이동수단",
+    "title": "대시하운드 장거리 버스",
+    "en": "Whiffler Dashound",
+    "region": "왓슨 베이",
+    "place": "SND 역 남쪽 · 버스 정류장",
+    "who": "공통",
+    "steps": [
+      "지도에 표시된 보행교를 기준으로 SND 역의 남쪽까지 이동하세요. 정류장에서 도로를 바라보며 고속버스를 기다리세요.",
+      "시내버스보다 짐칸이 큰 장거리 버스가 오면 Dashound 표시를 확인하세요. 포트 바이스 시티와 다운타운에서도 운행 사례가 있어요."
+    ],
+    "reward": "대시하운드",
+    "note": "직접 운전해 발견 기록을 남길 수 있어요. 개인 차량으로는 등록할 수 없어요.",
+    "tags": [
+      "대시하운드",
+      "휘플러",
+      "서비스 차량",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "under-the-bridge-169",
+    "x": 375.3,
+    "y": 572.7,
+    "areas": [
+      "키 렌토",
+      "밥캣 키",
+      "발세로"
+    ],
+    "areaType": "도로",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_dashound/hero-b3e236de-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-lifta",
+    "cat": "이동수단",
+    "title": "리프타 지게차",
+    "en": "Lifta",
+    "region": "바이스 시티",
+    "place": "바이스 시티 국제공항 · 화물 상자 야적장",
+    "who": "공통",
+    "steps": [
+      "표시한 노란 SCOOP 컨테이너 주변을 둘러보세요. 상자를 들어 옮기는 두 개의 긴 포크가 달린 1인용 차량을 찾으세요.",
+      "운전석에 타고 포크를 상자 아래에 맞춰 들어 올려 보세요. 컨테이너 앞을 막은 짐을 치우는 데도 쓸 수 있어요.",
+      "공항 진입이 부담스럽다면 바이스 시티 항구의 물류 창고 주변도 탐색해 보세요."
+    ],
+    "reward": "리프타",
+    "note": "직접 운전해 발견 기록을 남길 수 있어요. 개인 차량으로는 등록할 수 없어요.",
+    "tags": [
+      "리프타",
+      "다목적차",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "scoop-container-072",
+    "x": 453.4062,
+    "y": 559,
+    "areas": [
+      "오션 비치",
+      "달턴 섬"
+    ],
+    "areaType": "시간대별 출현",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_lifta/hero-517e8cd4-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-brute-ripley",
+    "cat": "이동수단",
+    "title": "리플리 항공기 견인차",
+    "en": "Brute Ripley",
+    "region": "바이스 시티",
+    "place": "바이스 시티 국제공항 · 격납고 옆",
+    "who": "공통",
+    "steps": [
+      "주기장에 있는 격납고들을 따라 이동하세요. 스트리머 쌍발기 주변에서 흰색 flyUS 차량이 목격됐어요.",
+      "낮고 넓은 견인 차량의 운전석에 올라 Ripley 표시를 확인하세요. 다른 견인차인 Airtug와 구분해야 해요."
+    ],
+    "reward": "리플리",
+    "note": "직접 운전해 발견 기록을 남길 수 있어요. 개인 차량으로는 등록할 수 없어요.",
+    "tags": [
+      "리플리",
+      "브루트",
+      "다목적차",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "landmark-011",
+    "x": 444.8,
+    "y": 534.8,
+    "areas": [
+      "바이스 시티 국제공항"
+    ],
+    "areaType": "주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_ripley/hero-6f4fa508-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-maibatsu-caddy-82",
+    "cat": "이동수단",
+    "title": "1982년형 캐디 골프 카트",
+    "en": "Maibatsu Caddy '82",
+    "region": "왓슨 베이",
+    "place": "왓슨 베이 · 길가 골프 카트",
+    "who": "공통",
+    "steps": [
+      "왓슨 베이에서 길가나 주차장에 세워 둔 작은 골프 카트를 살펴보세요. 지도는 마을 중심을 가리켜요.",
+      "WAiNK에서 연식이 1982년형인지 먼저 확인하세요. 신형이나 풍선을 장식한 셀러브레이션 캐디와 달라요.",
+      "비어 있다면 달턴 섬과 오션 비치에 주차된 카트도 찾아보세요."
+    ],
+    "reward": "1982년형 캐디",
+    "note": "직접 운전해 발견 기록을 남길 수 있어요. 개인 차량으로는 등록할 수 없어요.",
+    "tags": [
+      "1982년형 캐디",
+      "마이바츠",
+      "다목적차",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "city-town-007",
+    "x": 358.875,
+    "y": 619.5,
+    "areas": [
+      "밀포트",
+      "에메랄드 스프링스",
+      "왓슨 베이"
+    ],
+    "areaType": "도로",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_caddy82/hero-860b4e7a-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-maibatsu-caddy",
+    "cat": "이동수단",
+    "title": "캐디 골프 카트 일반형",
+    "en": "Maibatsu Caddy",
+    "region": "동부",
+    "place": "달턴 섬 · 일반형 골프 카트",
+    "who": "공통",
+    "steps": [
+      "달턴 섬에 도착하면 일반 골프 카트를 찾아보세요. 지도에 표시한 병원은 섬을 찾는 참고 지점이고 병원 출현이 보장되지는 않아요.",
+      "기본형 Caddy인지 확인하고 운전석에 타세요. 연식이 붙은 1982년형은 별도 항목이에요. 다른 탐색 후보는 레오니다 호수 주변이에요."
+    ],
+    "reward": "캐디",
+    "note": "직접 운전해 발견 기록을 남길 수 있어요. 개인 차량으로는 등록할 수 없어요.",
+    "tags": [
+      "캐디",
+      "마이바츠",
+      "다목적차",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "hospital-006",
+    "x": 564.75,
+    "y": 546.9375,
+    "areas": [
+      "밀포트",
+      "오션 비치",
+      "왓슨 베이"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_caddy/hero-72306f99-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-brute-taco-van",
+    "cat": "이동수단",
+    "title": "브루트 타코 밴",
+    "en": "Brute Taco Van",
+    "region": "키 렌토",
+    "place": "키 렌토 · 푸드 트럭",
+    "who": "공통",
+    "steps": [
+      "표시된 지점에서 옆면에 주문 창구가 달린 큰 음식 판매 차량을 찾으세요.",
+      "주문 창구가 아닌 운전석 쪽 문으로 가세요. Taco Van으로 표시되는 차량을 확인하세요. 잠겨 있거나 경보가 울릴 수 있어요."
+    ],
+    "reward": "타코 밴",
+    "note": "직접 운전해 발견 기록을 남길 수 있어요. 개인 차량으로는 등록할 수 없어요.",
+    "tags": [
+      "타코 밴",
+      "브루트",
+      "밴",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-172",
+    "x": 416.375,
+    "y": 718.3438,
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/taco/hero-26204fa1-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-jack-sheepe-fieldmaster-99",
+    "cat": "이동수단",
+    "title": "1999년형 필드마스터 트랙터",
+    "en": "Jack Sheepe Fieldmaster '99",
+    "region": "중부",
+    "place": "터커 감귤 농장 · 상점 뒤 마당",
+    "who": "공통",
+    "steps": [
+      "Tucker’s Citrus Farms 간판이 보이면 상점을 돌아 뒤편 농장 마당으로 가세요.",
+      "앞쪽보다 뒤쪽 바퀴가 훨씬 큰 회색 트랙터를 찾으세요. 운전석에 올랐을 때 Fieldmaster라는 표시를 확인하세요."
+    ],
+    "reward": "1999년형 필드마스터",
+    "note": "직접 운전해 발견 기록을 남길 수 있어요. 개인 차량으로는 등록할 수 없어요.",
+    "tags": [
+      "1999년형 필드마스터",
+      "잭 쉽",
+      "산업 차량",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "convenience-store-068",
+    "x": 394.7,
+    "y": 419.9,
+    "areas": [
+      "프로그스워터",
+      "카프리",
+      "바이스 시티 국제공항"
+    ],
+    "areaType": "주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_fieldmaster99/hero-3cd95e3d-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-mtl-dump",
+    "cat": "이동수단",
+    "title": "MTL 덤프트럭",
+    "en": "MTL Dump",
+    "region": "카프리",
+    "place": "카프리 채석장 · 대형 덤프트럭",
+    "who": "공통",
+    "steps": [
+      "지도에 표시한 채석장의 작업 차량 주차 공간을 확인하세요. 적재함이 크고 바퀴가 높이 올라오는 덤프트럭을 찾으세요.",
+      "운전석에 올라 Dump 표시를 확인하세요. 포트 겔혼의 공사장 인근 가공 공장에도 대형 덤프트럭 제보가 있어요."
+    ],
+    "reward": "덤프 트럭",
+    "note": "직접 운전해 발견 기록을 남길 수 있어요. 개인 차량으로는 등록할 수 없어요.",
+    "tags": [
+      "덤프 트럭",
+      "MTL",
+      "산업 차량",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-417",
+    "x": 332.6562,
+    "y": 530.2188,
+    "route": [
+      "vehicle-spawn-192"
+    ],
+    "routeLabels": [
+      "채석장",
+      "가공 공장"
+    ],
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_dump/hero-521a9083-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-mtl-cr5013",
+    "cat": "이동수단",
+    "title": "CR5013 궤도식 크레인",
+    "en": "MTL CR5013",
+    "region": "카프리",
+    "place": "네를링강 북안 · 이동식 크레인",
+    "who": "공통",
+    "steps": [
+      "지도 핀은 강을 찾을 수 있는 다리예요. 강 북쪽 둑을 따라 이동하며 공사 장비가 모인 곳을 살펴보세요.",
+      "지면에 고정된 타워크레인 대신 아래에 캐터필러가 달린 이동식 크레인을 찾으세요. 운전석에서 CR5013 표시를 확인하세요."
+    ],
+    "reward": "CR5013",
+    "note": "직접 운전해 발견 기록을 남길 수 있어요. 개인 차량으로는 등록할 수 없어요.",
+    "tags": [
+      "CR5013",
+      "MTL",
+      "산업 차량",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "under-the-bridge-152",
+    "x": 312,
+    "y": 525.9,
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_cr5013/hero-d7cee921-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-jobuilt-rubble",
+    "cat": "이동수단",
+    "title": "러블 공사용 트럭",
+    "en": "JoBuilt Rubble",
+    "region": "앰브로시아",
+    "place": "앰브로시아 인근 · 탑 옆 공사 차량",
+    "who": "공통",
+    "steps": [
+      "표시한 탑의 아래쪽으로 가서 주변에 주차된 공사 차량을 확인하세요. JoBuilt의 Rubble이라는 이름을 찾으세요.",
+      "운전석이 잠겨 있으면 게임의 잠금 해제 안내를 확인하세요. 이곳이 비었다면 카프리 남쪽 공사장에도 제보가 있어요."
+    ],
+    "reward": "러블",
+    "note": "직접 운전해 발견 기록을 남길 수 있어요. 개인 차량으로는 등록할 수 없어요.",
+    "tags": [
+      "러블",
+      "조빌트",
+      "산업 차량",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-496",
+    "x": 447.5625,
+    "y": 408.84375,
+    "route": [
+      "scoop-container-082"
+    ],
+    "routeLabels": [
+      "탑 옆",
+      "남쪽 공사장"
+    ],
+    "areas": [
+      "바이스 시티 국제공항",
+      "포트 겔혼",
+      "햄릿"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/rubble/hero-9447af90-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-cartright-biff",
+    "cat": "이동수단",
+    "title": "비프 도로 포장 트럭",
+    "en": "Cartright Biff",
+    "region": "왓슨 베이",
+    "place": "82번 국도 · 도로 공사 구간",
+    "who": "공통",
+    "steps": [
+      "핀은 82번 국도 공사장을 찾는 기준점이에요. 점프할 필요 없이 국도 작업 구간을 따라가세요.",
+      "길가에 있는 도로 공사 트럭 중 Biff를 확인하세요. 운전석 문이 잠겨 있거나 경보가 울릴 수 있어요."
+    ],
+    "reward": "비프",
+    "note": "직접 운전해 발견 기록을 남길 수 있어요. 개인 차량으로는 등록할 수 없어요.",
+    "tags": [
+      "비프",
+      "카트라이트",
+      "상용차",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "areaOnly": true,
+    "mapId": "stunt-jump-115",
+    "x": 374.8,
+    "y": 574.9,
+    "routeLabels": [
+      "탐색 시작점"
+    ],
+    "areas": [
+      "바이스 시티 국제공항",
+      "포트 겔혼",
+      "햄릿"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_cartrightbiff/hero-8147162e-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-declasse-d7700",
+    "cat": "이동수단",
+    "title": "드클라스 D7700",
+    "en": "Declasse D7700",
+    "region": "키 렌토",
+    "place": "오션 사운드 로드 · 변전소 부근",
+    "who": "공통",
+    "steps": [
+      "정류장 핀은 도로를 찾는 기준점이에요. 마리아나 카운티의 오션 사운드 로드를 따라 변전소가 나오는 길가를 살펴보세요.",
+      "D7700 트럭이 주차된 사례가 있어요. WAiNK로 차량명을 확인하고 운전석으로 가세요. 비어 있으면 카프리 서쪽의 공사 중인 저택도 후보예요."
+    ],
+    "reward": "D7700",
+    "note": "직접 운전해 발견 기록을 남길 수 있어요. 개인 차량으로는 등록할 수 없어요.",
+    "tags": [
+      "D7700",
+      "디클라스",
+      "상용차",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "areaOnly": true,
+    "mapId": "bus-stop-273",
+    "x": 450.4,
+    "y": 680.2,
+    "routeLabels": [
+      "탐색 시작점"
+    ],
+    "areas": [
+      "바이스 시티 국제공항",
+      "햄릿",
+      "카프리"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_d7700/hero-24d5d8fd-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-jobuilt-mb2-10",
+    "cat": "이동수단",
+    "title": "조빌트 MB2-10",
+    "en": "JoBuilt MB2-10",
+    "region": "카프리",
+    "place": "카프리 서쪽 · 공사 중인 저택",
+    "who": "공통",
+    "steps": [
+      "핀은 서쪽 저택가를 찾는 기준점이에요. 해변을 따라 공사가 끝나지 않은 저택이 있는지 찾아보세요.",
+      "공사 차량이 바뀔 수 있어요. 드클라스 D7700과 헷갈리지 않도록 JoBuilt MB2-10을 확인하고 운전석 쪽으로 가세요."
+    ],
+    "reward": "MB2-10",
+    "note": "직접 운전해 발견 기록을 남길 수 있어요. 개인 차량으로는 등록할 수 없어요.",
+    "tags": [
+      "MB2-10",
+      "조빌트",
+      "상용차",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "areaOnly": true,
+    "mapId": "hidden-package-212",
+    "x": 279.25,
+    "y": 490.9375,
+    "routeLabels": [
+      "카프리 저택가 주변 탐색"
+    ],
+    "areas": [
+      "바이스 시티 국제공항",
+      "햄릿",
+      "라 펄"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_mb210/hero-6aa1521e-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-maibatsu-mule",
+    "cat": "이동수단",
+    "title": "뮬 화물 트럭",
+    "en": "Maibatsu Mule",
+    "region": "바이스 시티",
+    "place": "록리지 · 배송 트럭 운행 구역",
+    "who": "공통",
+    "steps": [
+      "록리지의 주유소를 출발점으로 주변 도로와 상점 하역 공간을 확인하세요. 핀에 고정된 차량은 아니에요.",
+      "상자 모양 화물칸이 있는 트럭에서 Mule 표시를 확인하세요. 웨이닝 샌즈와 발세로에서도 발견 제보가 있어요."
+    ],
+    "reward": "뮬",
+    "note": "직접 운전해 발견 기록을 남길 수 있어요. 개인 차량으로는 등록할 수 없어요.",
+    "tags": [
+      "뮬",
+      "마이바츠",
+      "상용차",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "gas-station-007",
+    "x": 471.4,
+    "y": 480.9,
+    "areas": [
+      "바이스 시티 국제공항",
+      "햄릿",
+      "카프리"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/mule/hero-475bfcb8-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-mtl-packer",
+    "cat": "이동수단",
+    "title": "패커 대형 트럭",
+    "en": "MTL Packer",
+    "region": "왓슨 베이",
+    "place": "밥캣 키 · 왓슨 베이 북서쪽 비행장",
+    "who": "공통",
+    "steps": [
+      "왓슨 베이 북서쪽 비행장에서 항공기가 세워진 곳 주변의 화물차 주차 공간을 확인하세요.",
+      "밥캣 키 비행장에서 MTL Packer 두 대가 목격됐어요. 운전석 문이 잠겨 있을 수 있으니 탑승 안내를 살펴보세요."
+    ],
+    "reward": "패커",
+    "note": "직접 운전해 발견 기록을 남길 수 있어요. 개인 차량으로는 등록할 수 없어요.",
+    "tags": [
+      "패커",
+      "MTL",
+      "상용차",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "public-transport-015",
+    "x": 327.3,
+    "y": 589.3,
+    "areas": [
+      "제퍼 제도",
+      "바이스 시티 국제공항",
+      "밀포트"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/packer/hero-28fb65cb-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-interstate-benson-97",
+    "cat": "이동수단",
+    "title": "1997년형 벤슨 화물차",
+    "en": "Interstate Benson '97",
+    "region": "동부",
+    "place": "바이스 시티 항만 · 물류 구역",
+    "who": "공통",
+    "steps": [
+      "지도에 표시된 항구를 기준으로 창고와 화물차가 몰린 도로를 확인하세요. 차 한 대가 고정된 위치는 아니에요.",
+      "Interstate의 Benson인지 확인하세요. 웨이닝 샌즈와 레너드 카운티, 키 렌토의 레드 로터스 뒤편에서도 발견 사례가 있어요."
+    ],
+    "reward": "1997년형 벤슨",
+    "note": "직접 운전해 발견 기록을 남길 수 있어요. 개인 차량으로는 등록할 수 없어요.",
+    "tags": [
+      "1997년형 벤슨",
+      "인터스테이트",
+      "상용차",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "landmark-009",
+    "x": 537.9,
+    "y": 525.8,
+    "areas": [
+      "바이스 시티 국제공항",
+      "햄릿",
+      "리틀 쿠바"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_benson97/hero-07dd2c6c-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-interstate-stockade-99",
+    "cat": "이동수단",
+    "title": "1999년형 스토케이드 현금수송차",
+    "en": "Interstate Stockade '99",
+    "region": "중부",
+    "place": "현금 운송 회사 본사 · 차량 주차장",
+    "who": "공통",
+    "steps": [
+      "표시된 회사 부지의 주차장에 가세요. 장갑 수송차 여러 대가 한꺼번에 주차된 제보가 있어요.",
+      "화물칸이 아닌 운전석에 접근해 탑승 표시를 확인하세요. 일반 Stockade와 경찰 사양은 다른 차량이에요.",
+      "주차장이 비어 있다면 바이스 시티 대형 은행 사이를 운행하는 흰색·녹색 그루페 6 차량도 확인하세요."
+    ],
+    "reward": "1999년형 스토케이드 현금 수송차",
+    "note": "직접 운전해 발견 기록을 남길 수 있어요. 개인 차량으로는 등록할 수 없어요.",
+    "tags": [
+      "1999년형 스토케이드 현금 수송차",
+      "인터스테이트",
+      "상용차",
+      "숨은 차량",
+      "숨겨진",
+      "희귀",
+      "자동차"
+    ],
+    "ride": "hidden",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-484",
+    "x": 363.90625,
+    "y": 437.84375,
+    "routeLabels": [
+      "현금 수송 회사 본사 주차장"
+    ],
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/stockade/hero-08efed44-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-cartright-hauler",
+    "cat": "이동수단",
+    "title": "홀러 트레일러 견인 트럭",
+    "en": "Cartright Hauler",
+    "region": "포트 겔혼",
+    "place": "포트 겔혼 남쪽 · 183번 국도 공사 구간",
+    "who": "공통",
+    "steps": [
+      "지도는 포트 겔혼 남쪽으로 이동하는 기준점인 비행장이에요. 비행장을 벗어나 183번 국도의 공사 구간을 따라가세요.",
+      "도로 옆에 건축 자재를 실은 평판 트레일러가 서 있는지 확인하세요. 남색 García Logistics 차량이 제보됐어요.",
+      "트레일러가 아닌 앞쪽 운전석에 올라 Hauler 표시를 확인하세요."
+    ],
+    "reward": "하울러",
+    "note": "직접 운전해 발견 기록을 남길 수 있어요. 개인 차량으로는 등록할 수 없어요.",
+    "tags": [
+      "하울러",
+      "카트라이트",
+      "상용차",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "areaOnly": true,
+    "mapId": "public-transport-013",
+    "x": 282.8,
+    "y": 410.4,
+    "routeLabels": [
+      "탐색 시작점"
+    ],
+    "areas": [
+      "발세로",
+      "밀포트",
+      "바이스 시티 항구"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_cartrighthauler/hero-403f9040-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-ambulance",
+    "cat": "이동수단",
+    "title": "구급차",
+    "en": "Brute Ambulance",
+    "region": "리오나이다",
+    "place": "피콕 베이·리틀 쿠바·햄릿 병원 주변",
+    "who": "공통",
+    "steps": [
+      "병원 응급실 입구와 주차장을 살펴보세요. 1990년대 드클라스 구급차와 구별하려면 WAiNK에서 차량명을 확인하세요.",
+      "일부 도감에서 Brute Ambulance로, 게임 진행 목록 공략에서는 Interstate Ambulance로 표기돼요. 같은 차량인지 불분명하니 게임 안에서 확인한 이름을 우선하세요."
+    ],
+    "reward": "구급차",
+    "note": "개인 차량으로 등록할 수 없어요.",
+    "tags": [
+      "구급차",
+      "브루트",
+      "긴급 차량",
+      "목격 정보",
+      "획득 미확인",
+      "자동차"
+    ],
+    "ride": "sighting",
+    "action": false,
+    "unknown": false,
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/ambulance/hero-9946903d-capture.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-dinka-verus-lifeguard",
+    "cat": "이동수단",
+    "title": "베루스 해변 구조대 사륜차",
+    "en": "Dinka Verus Lifeguard",
+    "region": "리오나이다",
+    "place": "바이스 비치 · 구조대 활동 구역",
+    "who": "공통",
+    "steps": [
+      "해변 구조대 초소 주변에서 빨간 사륜 오토바이를 찾아보세요. OCEAN 또는 LIFEGUARD 표식이 있는 기종이에요.",
+      "구조대의 픽업트럭과는 다른 차량이에요. 실제 플레이 중 이 사양을 직접 운전할 수 있는 위치와 시간은 확인되지 않았어요."
+    ],
+    "reward": "베루스 구조대 사륜 바이크",
+    "note": "개인 차량으로 등록할 수 없어요.",
+    "tags": [
+      "베루스 구조대 사륜 바이크",
+      "딩카",
+      "오프로드",
+      "목격 정보",
+      "획득 미확인",
+      "자동차"
+    ],
+    "ride": "sighting",
+    "action": false,
+    "unknown": false
+  },
+  {
+    "id": "ride-buckingham-air-ambulance-maverick",
+    "cat": "이동수단",
+    "title": "응급 구조 매버릭",
+    "en": "Buckingham Air Ambulance Maverick",
+    "region": "리오나이다",
+    "place": "앰브로시아 경찰서 주변 · 단일 제보",
+    "who": "공통",
+    "steps": [
+      "앰브로시아 경찰서 주변에서 목격됐다는 제보가 있어요. 의료용 도색이 있는지 확인하고 경찰용 매버릭과 구별하세요.",
+      "같은 지역에 있는 의료센터 헬기장에 항상 착륙하는 기체인지, 직접 탑승할 수 있는지는 확인되지 않았어요."
+    ],
+    "reward": "응급 구조 매버릭",
+    "note": "개인 차량으로 등록할 수 없어요.",
+    "tags": [
+      "응급 구조 매버릭",
+      "버킹엄",
+      "헬리콥터",
+      "목격 정보",
+      "획득 미확인"
+    ],
+    "ride": "sighting",
+    "action": false,
+    "unknown": false
+  },
+  {
+    "id": "ride-buckingham-news-maverick",
+    "cat": "이동수단",
+    "title": "뉴스 매버릭",
+    "en": "Buckingham News Maverick",
+    "region": "리오나이다",
+    "place": "방송사 취재 헬기 · 위치 미확인",
+    "who": "공통",
+    "steps": [
+      "기체 옆면에 방송사 표식이 있는 4인승 매버릭이에요. 구조용·경찰용 매버릭과 구별하세요.",
+      "기체 종류는 도감에서 확인했어요. 실제로 착륙하는 장소와 직접 몰 수 있는 조건은 확인되지 않았어요."
+    ],
+    "reward": "뉴스 매버릭",
+    "note": "개인 차량으로 등록할 수 없어요.",
+    "tags": [
+      "뉴스 매버릭",
+      "버킹엄",
+      "헬리콥터",
+      "목격 정보",
+      "획득 미확인"
+    ],
+    "ride": "sighting",
+    "action": false,
+    "unknown": false
+  },
+  {
+    "id": "ride-bravado-bison-1800-police",
+    "cat": "이동수단",
+    "title": "바이슨 1800 경찰차",
+    "en": "Bravado Bison 1800 Police",
+    "region": "서부",
+    "place": "마리아나 카운티 · 보안관 픽업 목격 지점",
+    "who": "공통",
+    "steps": [
+      "핀 주변에 세워진 바이슨의 앞문에서 보안관 표식을 확인하세요. 공사 차량이나 일반형이 같은 자리에 나오기도 해요.",
+      "다른 사양이라면 해당 구역을 벗어났다가 다시 확인하세요. 원하는 차를 찾으면 WAiNK로 1800 경찰 사양인지 확인하고 탑승하세요."
+    ],
+    "reward": "바이슨 1800 경찰차",
+    "note": "이 지점에서 찾은 보안관 사양을 등록했다는 사례가 있어요. 모든 경찰 픽업에 적용되는지는 미확인이에요.",
+    "tags": [
+      "바이슨 1800 경찰차",
+      "브라바도",
+      "긴급 차량",
+      "숨은 차량",
+      "숨겨진",
+      "희귀",
+      "자동차"
+    ],
+    "ride": "hidden",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-326",
+    "x": 335.9688,
+    "y": 552.9062,
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_bison1800police/hero-b195f008-capture.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-bravado-gauntlet-interceptor",
+    "cat": "이동수단",
+    "title": "건틀렛 인터셉터",
+    "en": "Bravado Gauntlet Interceptor",
+    "region": "바이스 비치",
+    "place": "바이스 비치 · 병원 주차장 목격 지점",
+    "who": "공통",
+    "steps": [
+      "병원 건물 옆 주차장에서 건틀렛 헬파이어 기반의 경찰차를 찾으세요. 일반 순찰차와 달리 문이 양쪽에 하나씩인 머슬카예요.",
+      "주차된 차를 스캔하고 잠겨 있다면 게임의 키 클로너 안내를 따르세요. 차량에 접근하거나 타면 수배될 수 있어요."
+    ],
+    "reward": "건틀렛 인터셉터",
+    "note": "이 주차장에서 경찰 사양으로 보고된 차량이에요. 일반형의 등록 조건과는 다를 수 있어요.",
+    "tags": [
+      "건틀렛 인터셉터",
+      "브라바도",
+      "긴급 차량",
+      "숨은 차량",
+      "숨겨진",
+      "희귀",
+      "자동차"
+    ],
+    "ride": "hidden",
+    "action": false,
+    "unknown": false,
+    "chapter": 3,
+    "related": [
+      "g-clone"
+    ],
+    "mapId": "vehicle-spawn-363",
+    "x": 547.6562,
+    "y": 443.4375,
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/polgauntlet/hero-6bdde6d9-capture.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-vapid-taxi",
+    "cat": "이동수단",
+    "title": "스태니어 G2 택시",
+    "en": "Vapid Taxi",
+    "region": "바이스 시티",
+    "place": "발세로 · 파라다이스 택시 차고지",
+    "who": "공통",
+    "steps": [
+      "울타리 안쪽의 노란 택시가 여러 대 서 있는 줄로 가세요. 승합차보다 지붕이 낮고 트렁크가 따로 있는 세단이 스태니어 G2예요.",
+      "승객으로 타면 택시 이동 메뉴가 열려요. 직접 운전하려면 주차 중인 택시의 운전석 쪽에서 탑승 표시를 확인하세요. 두 번째 지점은 건물 뒤 주차장이에요."
+    ],
+    "reward": "스태니어 G2 택시",
+    "note": "택시를 호출해 타는 요금과 개인 차량 등록비는 별개예요.",
+    "tags": [
+      "스태니어 G2 택시",
+      "바피드",
+      "서비스 차량",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-241",
+    "x": 437.4688,
+    "y": 496.125,
+    "route": [
+      "vehicle-spawn-261"
+    ],
+    "routeLabels": [
+      "발세로 차고지",
+      "뒤편 주차장"
+    ]
+  },
+  {
+    "id": "ride-karin-vivanite-taxi",
+    "cat": "이동수단",
+    "title": "비바나이트 택시",
+    "en": "Karin Vivanite Taxi",
+    "region": "바이스 시티",
+    "place": "발세로 · 파라다이스 택시 차고지",
+    "who": "공통",
+    "steps": [
+      "울타리 안 주차장에서 뒷문이 넓고 뒤쪽 지붕까지 높은 노란색 미니밴을 찾아보세요.",
+      "스태니어 세단과 같은 자리에 나올 수 있어요. WAiNK로 비바나이트인지 확인하고 비어 있는 차량의 운전석으로 가세요."
+    ],
+    "reward": "비바나이트 택시",
+    "note": "택시 도색 차량의 별도 등록 여부는 미확인이에요.",
+    "tags": [
+      "비바나이트 택시",
+      "캐런",
+      "서비스 차량",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-241",
+    "x": 437.4688,
+    "y": 496.125,
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_vivanitetaxi/hero-206d58d1-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-karin-allander-taxi",
+    "cat": "이동수단",
+    "title": "앨랜더 택시",
+    "en": "Karin Allander Taxi",
+    "region": "리오나이다",
+    "place": "택시 운행 구역 · 고정 주차 위치 미확인",
+    "who": "공통",
+    "steps": [
+      "도로를 다니는 택시 중 앨랜더 기반의 승용차를 찾아보세요. 게임 속 휴대폰으로 파라다이스 택시를 불러 도착한 차종을 확인할 수도 있어요.",
+      "차종을 선택해 부르는 기능은 확인되지 않았어요. 이 모델이 맞는지 먼저 스캔하고, 직접 몰려면 운전석 탑승 표시를 확인하세요."
+    ],
+    "reward": "앨랜더 택시",
+    "note": "승객 이동과 운전은 달라요. 이 사양의 차고 등록은 미확인이에요.",
+    "tags": [
+      "앨랜더 택시",
+      "캐런",
+      "서비스 차량",
+      "목격 정보",
+      "획득 미확인",
+      "자동차"
+    ],
+    "ride": "sighting",
+    "action": false,
+    "unknown": false
+  },
+  {
+    "id": "ride-declasse-granger-taxi",
+    "cat": "이동수단",
+    "title": "그레인저 택시",
+    "en": "Declasse Granger Taxi",
+    "region": "리오나이다",
+    "place": "택시 운행 구역 · 고정 주차 위치 미확인",
+    "who": "공통",
+    "steps": [
+      "도로를 다니는 택시 중 그레인저 기반의 큰 SUV를 찾아보세요. 게임 속 휴대폰으로 파라다이스 택시를 불러 도착한 차종을 확인할 수도 있어요.",
+      "차종을 선택해 부르는 기능은 확인되지 않았어요. 이 모델이 맞는지 먼저 스캔하고, 직접 몰려면 운전석 탑승 표시를 확인하세요."
+    ],
+    "reward": "그레인저 택시",
+    "note": "승객 이동과 운전은 달라요. 이 사양의 차고 등록은 미확인이에요.",
+    "tags": [
+      "그레인저 택시",
+      "디클라스",
+      "서비스 차량",
+      "목격 정보",
+      "획득 미확인",
+      "자동차"
+    ],
+    "ride": "sighting",
+    "action": false,
+    "unknown": false
+  },
+  {
+    "id": "ride-bravado-sojourn-taxi",
+    "cat": "이동수단",
+    "title": "소저른 택시",
+    "en": "Bravado Sojourn Taxi",
+    "region": "리오나이다",
+    "place": "택시 운행 구역 · 고정 주차 위치 미확인",
+    "who": "공통",
+    "steps": [
+      "도로를 다니는 택시 중 소저른 기반의 미니밴를 찾아보세요. 게임 속 휴대폰으로 파라다이스 택시를 불러 도착한 차종을 확인할 수도 있어요.",
+      "차종을 선택해 부르는 기능은 확인되지 않았어요. 이 모델이 맞는지 먼저 스캔하고, 직접 몰려면 운전석 탑승 표시를 확인하세요."
+    ],
+    "reward": "소저른 택시",
+    "note": "승객 이동과 운전은 달라요. 이 사양의 차고 등록은 미확인이에요.",
+    "tags": [
+      "소저른 택시",
+      "브라바도",
+      "서비스 차량",
+      "목격 정보",
+      "획득 미확인",
+      "자동차"
+    ],
+    "ride": "sighting",
+    "action": false,
+    "unknown": false
+  },
+  {
+    "id": "ride-vapid-stanier-g2-police-cruiser",
+    "cat": "이동수단",
+    "title": "스태니어 G2 순찰차",
+    "en": "Vapid Stanier G2 Police Cruiser",
+    "region": "리오나이다",
+    "place": "바이스 시티 순찰 도로 · 고정 위치 미확인",
+    "who": "공통",
+    "steps": [
+      "바이스 시티에서 자주 보이는 긴 트렁크의 기본 순찰 세단이에요. 택시형과 달리 지붕에 경광등이 있어요.",
+      "정차한 차량을 찾으면 먼저 WAiNK로 차종을 확인하세요. 직접 몰려면 운전석 탑승 표시가 뜨는지 살펴보세요."
+    ],
+    "reward": "스태니어 G2 순찰차",
+    "note": "이 사양을 직접 입수하거나 개인 차량으로 보관하는 방법은 미확인이에요.",
+    "tags": [
+      "스태니어 G2 순찰차",
+      "바피드",
+      "긴급 차량",
+      "목격 정보",
+      "획득 미확인",
+      "자동차"
+    ],
+    "ride": "sighting",
+    "action": false,
+    "unknown": false
+  },
+  {
+    "id": "ride-vapid-lowline-police",
+    "cat": "이동수단",
+    "title": "로우라인 순찰차",
+    "en": "Vapid Lowline Police",
+    "region": "리오나이다",
+    "place": "경찰 순찰·출동 구역 · 고정 위치 미확인",
+    "who": "공통",
+    "steps": [
+      "둥근 차체의 최신형 순찰 세단이에요. 스태니어 G2와 구분하려면 로우라인이라는 이름을 확인하세요.",
+      "정차한 차량을 찾으면 먼저 WAiNK로 차종을 확인하세요. 직접 몰려면 운전석 탑승 표시가 뜨는지 살펴보세요."
+    ],
+    "reward": "로우라인 순찰차",
+    "note": "이 사양을 직접 입수하거나 개인 차량으로 보관하는 방법은 미확인이에요.",
+    "tags": [
+      "로우라인 순찰차",
+      "바피드",
+      "긴급 차량",
+      "목격 정보",
+      "획득 미확인",
+      "자동차"
+    ],
+    "ride": "sighting",
+    "action": false,
+    "unknown": false,
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_lowlinepolice/hero-7dbe5a41-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-bravado-buffalo-police-cruiser",
+    "cat": "이동수단",
+    "title": "버팔로 순찰차",
+    "en": "Bravado Buffalo Police Cruiser",
+    "region": "리오나이다",
+    "place": "경찰 순찰·출동 구역 · 고정 위치 미확인",
+    "who": "공통",
+    "steps": [
+      "버팔로 계열 4도어 경찰차예요. 추격형과 차체가 비슷하니 Police Cruiser 표시를 확인하세요.",
+      "정차한 차량을 찾으면 먼저 WAiNK로 차종을 확인하세요. 직접 몰려면 운전석 탑승 표시가 뜨는지 살펴보세요."
+    ],
+    "reward": "버팔로 순찰차",
+    "note": "이 사양을 직접 입수하거나 개인 차량으로 보관하는 방법은 미확인이에요.",
+    "tags": [
+      "버팔로 순찰차",
+      "브라바도",
+      "긴급 차량",
+      "목격 정보",
+      "획득 미확인",
+      "자동차"
+    ],
+    "ride": "sighting",
+    "action": false,
+    "unknown": false
+  },
+  {
+    "id": "ride-bravado-buffalo-pursuit-19",
+    "cat": "이동수단",
+    "title": "2019년형 버팔로 추격차",
+    "en": "Bravado Buffalo Pursuit '19",
+    "region": "리오나이다",
+    "place": "경찰 순찰·출동 구역 · 고정 위치 미확인",
+    "who": "공통",
+    "steps": [
+      "버팔로 순찰차 중 2019년형 추격 사양이에요. 구형 순찰차와 모델명이 달라요.",
+      "정차한 차량을 찾으면 먼저 WAiNK로 차종을 확인하세요. 직접 몰려면 운전석 탑승 표시가 뜨는지 살펴보세요."
+    ],
+    "reward": "2019년형 버팔로 추격차",
+    "note": "이 사양을 직접 입수하거나 개인 차량으로 보관하는 방법은 미확인이에요.",
+    "tags": [
+      "2019년형 버팔로 추격차",
+      "브라바도",
+      "긴급 차량",
+      "목격 정보",
+      "획득 미확인",
+      "자동차"
+    ],
+    "ride": "sighting",
+    "action": false,
+    "unknown": false,
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_buffalopursuit19/hero-45babf6f-capture.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-invetero-coquette-d10-pursuit",
+    "cat": "이동수단",
+    "title": "코켓 D10 추격차",
+    "en": "Invetero Coquette D10 Pursuit",
+    "region": "리오나이다",
+    "place": "경찰 순찰·출동 구역 · 고정 위치 미확인",
+    "who": "공통",
+    "steps": [
+      "차고가 낮고 엔진이 뒤에 달린 코켓 D10 추격차예요. 카프리 경찰서에 전시된 인포서 코켓과는 다른 모델이에요.",
+      "정차한 차량을 찾으면 먼저 WAiNK로 차종을 확인하세요. 직접 몰려면 운전석 탑승 표시가 뜨는지 살펴보세요."
+    ],
+    "reward": "코켓 D10 추격차",
+    "note": "이 사양을 직접 입수하거나 개인 차량으로 보관하는 방법은 미확인이에요.",
+    "tags": [
+      "코켓 D10 추격차",
+      "인베테로",
+      "긴급 차량",
+      "목격 정보",
+      "획득 미확인",
+      "자동차"
+    ],
+    "ride": "sighting",
+    "action": false,
+    "unknown": false
+  },
+  {
+    "id": "ride-bravado-bison-900-police-95",
+    "cat": "이동수단",
+    "title": "1995년형 바이슨 900 경찰형",
+    "en": "Bravado Bison 900 Police '95",
+    "region": "리오나이다",
+    "place": "경찰 순찰·출동 구역 · 고정 위치 미확인",
+    "who": "공통",
+    "steps": [
+      "적재함이 달린 1995년형 픽업이에요. 마리아나 카운티의 1800 보안관 차량과 연식이 달라요.",
+      "정차한 차량을 찾으면 먼저 WAiNK로 차종을 확인하세요. 직접 몰려면 운전석 탑승 표시가 뜨는지 살펴보세요."
+    ],
+    "reward": "1995년형 바이슨 900 경찰형",
+    "note": "이 사양을 직접 입수하거나 개인 차량으로 보관하는 방법은 미확인이에요.",
+    "tags": [
+      "1995년형 바이슨 900 경찰형",
+      "브라바도",
+      "긴급 차량",
+      "목격 정보",
+      "획득 미확인",
+      "자동차"
+    ],
+    "ride": "sighting",
+    "action": false,
+    "unknown": false
+  },
+  {
+    "id": "ride-interstate-stockade-police-99",
+    "cat": "이동수단",
+    "title": "1999년형 스토케이드 경찰 수송차",
+    "en": "Interstate Stockade Police '99",
+    "region": "리오나이다",
+    "place": "경찰 순찰·출동 구역 · 고정 위치 미확인",
+    "who": "공통",
+    "steps": [
+      "상자처럼 각진 경찰 수송 트럭이에요. 현금 수송 회사 주차장의 민간 스토케이드와 도색을 비교하세요.",
+      "정차한 차량을 찾으면 먼저 WAiNK로 차종을 확인하세요. 직접 몰려면 운전석 탑승 표시가 뜨는지 살펴보세요."
+    ],
+    "reward": "1999년형 스토케이드 경찰 수송차",
+    "note": "이 사양을 직접 입수하거나 개인 차량으로 보관하는 방법은 미확인이에요.",
+    "tags": [
+      "1999년형 스토케이드 경찰 수송차",
+      "인터스테이트",
+      "긴급 차량",
+      "목격 정보",
+      "획득 미확인",
+      "자동차"
+    ],
+    "ride": "sighting",
+    "action": false,
+    "unknown": false
+  },
+  {
+    "id": "ride-police-riot",
+    "cat": "이동수단",
+    "title": "경찰 라이엇 진압차",
+    "en": "Brute Police Riot",
+    "region": "리오나이다",
+    "place": "경찰 순찰·출동 구역 · 고정 위치 미확인",
+    "who": "공통",
+    "steps": [
+      "경찰의 대형 장갑 진압차예요. 군 기지의 APC나 현금 수송 트럭과 달리 경찰 표식이 있어요.",
+      "정차한 차량을 찾으면 먼저 WAiNK로 차종을 확인하세요. 직접 몰려면 운전석 탑승 표시가 뜨는지 살펴보세요."
+    ],
+    "reward": "경찰 라이엇 진압차",
+    "note": "이 사양을 직접 입수하거나 개인 차량으로 보관하는 방법은 미확인이에요.",
+    "tags": [
+      "경찰 라이엇 진압차",
+      "브루트",
+      "긴급 차량",
+      "목격 정보",
+      "획득 미확인",
+      "자동차"
+    ],
+    "ride": "sighting",
+    "action": false,
+    "unknown": false,
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/riot/hero-d9bf579c-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-vapid-police-ghost",
+    "cat": "이동수단",
+    "title": "폴리스 고스트 (스태니어 LE)",
+    "en": "Vapid Police Ghost (Stanier LE)",
+    "region": "리오나이다",
+    "place": "경찰 순찰·출동 구역 · 고정 위치 미확인",
+    "who": "공통",
+    "steps": [
+      "스태니어 LE 기반의 경찰차예요. 스태니어 G2 순찰차와 구분하려면 LE 표기를 확인하세요.",
+      "정차한 차량을 찾으면 먼저 WAiNK로 차종을 확인하세요. 직접 몰려면 운전석 탑승 표시가 뜨는지 살펴보세요."
+    ],
+    "reward": "폴리스 고스트 (스태니어 LE)",
+    "note": "이 사양을 직접 입수하거나 개인 차량으로 보관하는 방법은 미확인이에요.",
+    "tags": [
+      "폴리스 고스트 (스태니어 LE)",
+      "바피드",
+      "긴급 차량",
+      "목격 정보",
+      "획득 미확인",
+      "자동차"
+    ],
+    "ride": "sighting",
+    "action": false,
+    "unknown": false
+  },
+  {
+    "id": "ride-vapid-montagne-police",
+    "cat": "이동수단",
+    "title": "몬태뉴 경찰 SUV",
+    "en": "Vapid Montagne Police",
+    "region": "리오나이다",
+    "place": "경찰 순찰·출동 구역 · 고정 위치 미확인",
+    "who": "공통",
+    "steps": [
+      "흰색 차체의 경찰 SUV예요. 같은 이름의 픽업과 달리 뒷부분이 실내와 이어져 있어요.",
+      "정차한 차량을 찾으면 먼저 WAiNK로 차종을 확인하세요. 직접 몰려면 운전석 탑승 표시가 뜨는지 살펴보세요."
+    ],
+    "reward": "몬태뉴 경찰 SUV",
+    "note": "이 사양을 직접 입수하거나 개인 차량으로 보관하는 방법은 미확인이에요.",
+    "tags": [
+      "몬태뉴 경찰 SUV",
+      "바피드",
+      "긴급 차량",
+      "목격 정보",
+      "획득 미확인",
+      "자동차"
+    ],
+    "ride": "sighting",
+    "action": false,
+    "unknown": false
+  },
+  {
+    "id": "ride-declasse-granger-police",
+    "cat": "이동수단",
+    "title": "그레인저 경찰 SUV",
+    "en": "Declasse Granger Police",
+    "region": "리오나이다",
+    "place": "경찰 순찰·출동 구역 · 고정 위치 미확인",
+    "who": "공통",
+    "steps": [
+      "그레인저 기반의 긴 차체에 경찰 표식이 있는 대형 SUV예요. 택시 도색과 구분하세요.",
+      "정차한 차량을 찾으면 먼저 WAiNK로 차종을 확인하세요. 직접 몰려면 운전석 탑승 표시가 뜨는지 살펴보세요."
+    ],
+    "reward": "그레인저 경찰 SUV",
+    "note": "이 사양을 직접 입수하거나 개인 차량으로 보관하는 방법은 미확인이에요.",
+    "tags": [
+      "그레인저 경찰 SUV",
+      "디클라스",
+      "긴급 차량",
+      "목격 정보",
+      "획득 미확인",
+      "자동차"
+    ],
+    "ride": "sighting",
+    "action": false,
+    "unknown": false
+  },
+  {
+    "id": "ride-dundreary-landstalker-xl-police",
+    "cat": "이동수단",
+    "title": "랜드스토커 XL 경찰 SUV",
+    "en": "Dundreary Landstalker XL Police",
+    "region": "리오나이다",
+    "place": "경찰 순찰·출동 구역 · 고정 위치 미확인",
+    "who": "공통",
+    "steps": [
+      "랜드스토커 XL 기반의 대형 경찰 SUV예요. 민간형과 차체가 비슷하니 경찰 표식을 먼저 확인하세요.",
+      "정차한 차량을 찾으면 먼저 WAiNK로 차종을 확인하세요. 직접 몰려면 운전석 탑승 표시가 뜨는지 살펴보세요."
+    ],
+    "reward": "랜드스토커 XL 경찰 SUV",
+    "note": "이 사양을 직접 입수하거나 개인 차량으로 보관하는 방법은 미확인이에요.",
+    "tags": [
+      "랜드스토커 XL 경찰 SUV",
+      "던드레리",
+      "긴급 차량",
+      "목격 정보",
+      "획득 미확인",
+      "자동차"
+    ],
+    "ride": "sighting",
+    "action": false,
+    "unknown": false
+  },
+  {
+    "id": "ride-western-sovereign-107-police",
+    "cat": "이동수단",
+    "title": "소버린 107 경찰 오토바이",
+    "en": "Western Sovereign 107 Police",
+    "region": "리오나이다",
+    "place": "경찰 순찰·출동 구역 · 고정 위치 미확인",
+    "who": "공통",
+    "steps": [
+      "경찰이 타는 대형 순찰 오토바이예요. 같은 이름의 일반형과 달리 경찰용 장비가 달려 있어요.",
+      "정차한 차량을 찾으면 먼저 WAiNK로 차종을 확인하세요. 직접 몰려면 운전석 탑승 표시가 뜨는지 살펴보세요."
+    ],
+    "reward": "소버린 107 경찰 오토바이",
+    "note": "이 사양을 직접 입수하거나 개인 차량으로 보관하는 방법은 미확인이에요.",
+    "tags": [
+      "소버린 107 경찰 오토바이",
+      "웨스턴",
+      "오토바이",
+      "목격 정보",
+      "획득 미확인",
+      "바이크"
+    ],
+    "ride": "sighting",
+    "action": false,
+    "unknown": false
+  },
+  {
+    "id": "ride-police-maverick",
+    "cat": "이동수단",
+    "title": "경찰 매버릭",
+    "en": "Buckingham Police Maverick",
+    "region": "리오나이다",
+    "place": "경찰 헬기 출동 지역 · 고정 위치 미확인",
+    "who": "공통",
+    "steps": [
+      "바이스 시티 상공을 순찰하는 경찰 매버릭이에요. 뉴스용이나 응급 구조용 매버릭과 경찰 표식을 비교하세요.",
+      "비행 중인 기체는 그대로 탈 수 없어요. 착륙한 동일 기종에 탑승 표시가 뜨는지 확인하세요."
+    ],
+    "reward": "경찰 매버릭",
+    "note": "이 사양을 직접 입수하거나 개인 차량으로 보관하는 방법은 미확인이에요.",
+    "tags": [
+      "경찰 매버릭",
+      "버킹엄",
+      "헬리콥터",
+      "목격 정보",
+      "획득 미확인"
+    ],
+    "ride": "sighting",
+    "action": false,
+    "unknown": false
+  },
+  {
+    "id": "ride-decker-crake-police",
+    "cat": "이동수단",
+    "title": "크레이크 경찰 헬기",
+    "en": "Decker Crake Police",
+    "region": "리오나이다",
+    "place": "경찰 헬기 출동 지역 · 고정 위치 미확인",
+    "who": "공통",
+    "steps": [
+      "경찰 도색이 적용된 크레이크 헬기예요. 해변 옥상에 보이는 민간 크레이크와 구분하세요.",
+      "비행 중인 기체는 그대로 탈 수 없어요. 착륙한 동일 기종에 탑승 표시가 뜨는지 확인하세요."
+    ],
+    "reward": "크레이크 경찰 헬기",
+    "note": "이 사양을 직접 입수하거나 개인 차량으로 보관하는 방법은 미확인이에요.",
+    "tags": [
+      "크레이크 경찰 헬기",
+      "데커",
+      "헬리콥터",
+      "목격 정보",
+      "획득 미확인"
+    ],
+    "ride": "sighting",
+    "action": false,
+    "unknown": false
+  },
+  {
+    "id": "ride-bottcher-police-buzzard",
+    "cat": "이동수단",
+    "title": "경찰 버자드",
+    "en": "Bottcher Police Buzzard",
+    "region": "리오나이다",
+    "place": "경찰 헬기 출동 지역 · 고정 위치 미확인",
+    "who": "공통",
+    "steps": [
+      "경찰 표식이 있는 소형 헬기예요. 군용 버자드와 구분하세요.",
+      "비행 중인 기체는 그대로 탈 수 없어요. 착륙한 동일 기종에 탑승 표시가 뜨는지 확인하세요."
+    ],
+    "reward": "경찰 버자드",
+    "note": "이 사양을 직접 입수하거나 개인 차량으로 보관하는 방법은 미확인이에요.",
+    "tags": [
+      "경찰 버자드",
+      "뵈트허",
+      "헬리콥터",
+      "목격 정보",
+      "획득 미확인"
+    ],
+    "ride": "sighting",
+    "action": false,
+    "unknown": false
+  },
+  {
+    "id": "ride-dingus-garda",
+    "cat": "이동수단",
+    "title": "가르다",
+    "en": "Dingus Garda",
+    "region": "리오나이다",
+    "place": "수상 순찰 구역 · 고정 위치 미확인",
+    "who": "공통",
+    "steps": [
+      "딩거스의 경찰용 보트예요. 코모와 네파 등 일반 보트와 구분하세요.",
+      "수상에서 순찰 중인 보트를 본다면 선체의 이름과 경찰 표식을 확인하세요. 이 사양이 정박하는 부두는 확인되지 않았어요."
+    ],
+    "reward": "가르다",
+    "note": "이 사양을 직접 입수하거나 개인 차량으로 보관하는 방법은 미확인이에요.",
+    "tags": [
+      "가르다",
+      "딩거스",
+      "선박",
+      "목격 정보",
+      "획득 미확인"
+    ],
+    "ride": "sighting",
+    "action": false,
+    "unknown": false,
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_garda/hero-2a3fdf86-capture.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-rugger-rhode-police",
+    "cat": "이동수단",
+    "title": "로드 경찰정",
+    "en": "Rugger Rhode Police",
+    "region": "리오나이다",
+    "place": "수상 순찰 구역 · 고정 위치 미확인",
+    "who": "공통",
+    "steps": [
+      "러거 로드 선체에 경찰 도색이 적용된 모델이에요. 일반형과 경찰 표식을 비교하세요.",
+      "수상에서 순찰 중인 보트를 본다면 선체의 이름과 경찰 표식을 확인하세요. 이 사양이 정박하는 부두는 확인되지 않았어요."
+    ],
+    "reward": "로드 경찰정",
+    "note": "이 사양을 직접 입수하거나 개인 차량으로 보관하는 방법은 미확인이에요.",
+    "tags": [
+      "로드 경찰정",
+      "러거",
+      "선박",
+      "목격 정보",
+      "획득 미확인"
+    ],
+    "ride": "sighting",
+    "action": false,
+    "unknown": false
+  },
+  {
+    "id": "ride-airgator-airboat-09-police",
+    "cat": "이동수단",
+    "title": "에어보트 09 경찰형",
+    "en": "Airgator Airboat 09 Police",
+    "region": "리오나이다",
+    "place": "수상 순찰 구역 · 고정 위치 미확인",
+    "who": "공통",
+    "steps": [
+      "선체 뒤에 커다란 프로펠러가 달린 수상 순찰용 에어보트예요. 일반 에어보트 09와 도색이 달라요.",
+      "수상에서 순찰 중인 보트를 본다면 선체의 이름과 경찰 표식을 확인하세요. 이 사양이 정박하는 부두는 확인되지 않았어요."
+    ],
+    "reward": "에어보트 09 경찰형",
+    "note": "이 사양을 직접 입수하거나 개인 차량으로 보관하는 방법은 미확인이에요.",
+    "tags": [
+      "에어보트 09 경찰형",
+      "에어게이터",
+      "선박",
+      "목격 정보",
+      "획득 미확인"
+    ],
+    "ride": "sighting",
+    "action": false,
+    "unknown": false
+  },
+  {
+    "id": "ride-lure-predator-l35p-police",
+    "cat": "이동수단",
+    "title": "L35P 경찰정",
+    "en": "Lure Predator L35P Police",
+    "region": "리오나이다",
+    "place": "수상 순찰 구역 · 고정 위치 미확인",
+    "who": "공통",
+    "steps": [
+      "경찰용 고속정이에요. 왓슨 베이의 숨겨진 콜드 케이스 L35P는 별도 공략에서 찾을 수 있어요.",
+      "수상에서 순찰 중인 보트를 본다면 선체의 이름과 경찰 표식을 확인하세요. 이 사양이 정박하는 부두는 확인되지 않았어요."
+    ],
+    "reward": "L35P 경찰정",
+    "note": "이 사양을 직접 입수하거나 개인 차량으로 보관하는 방법은 미확인이에요.",
+    "tags": [
+      "L35P 경찰정",
+      "루어프레데터",
+      "선박",
+      "목격 정보",
+      "획득 미확인"
+    ],
+    "ride": "sighting",
+    "action": false,
+    "unknown": false
+  },
+  {
+    "id": "ride-vapid-montagne-pickup-lifeguard",
+    "cat": "이동수단",
+    "title": "몬태뉴 구조대 픽업",
+    "en": "Vapid Montagne Pickup (Lifeguard)",
+    "region": "리오나이다",
+    "place": "해변 구조대 순찰 구역 · 고정 위치 미확인",
+    "who": "공통",
+    "steps": [
+      "해변 구조대가 사용하는 몬태뉴 픽업이에요. 경찰 SUV와 달리 뒤쪽에 짐칸이 있어요.",
+      "정차한 차량을 찾으면 먼저 WAiNK로 차종을 확인하세요. 직접 몰려면 운전석 탑승 표시가 뜨는지 살펴보세요."
+    ],
+    "reward": "몬태뉴 구조대 픽업",
+    "note": "이 사양을 직접 입수하거나 개인 차량으로 보관하는 방법은 미확인이에요.",
+    "tags": [
+      "몬태뉴 구조대 픽업",
+      "바피드",
+      "긴급 차량",
+      "목격 정보",
+      "획득 미확인",
+      "자동차"
+    ],
+    "ride": "sighting",
+    "action": false,
+    "unknown": false
+  },
+  {
+    "id": "ride-western-72-cliffhanger",
+    "cat": "이동수단",
+    "title": "1972년형 클리프행어",
+    "en": "Western Cliffhanger '72",
+    "region": "포트 겔혼",
+    "place": "집 옆",
+    "who": "공통",
+    "steps": [
+      "포트 겔혼의 지도 핀으로 이동하세요. ‘집 옆’가 이 지점에서 차량을 찾을 단서예요.",
+      "가까이 가서 모델명과 도색을 확인하세요. 안장 옆에 서서 탑승 표시가 뜰 때 타세요.",
+      "차가 보이지 않으면 아래 위치 목록에서 다른 지점을 선택하세요. 같은 모델이라도 색상과 잠금 상태가 다를 수 있어요."
+    ],
+    "reward": "1972년형 클리프행어",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "1972년형 클리프행어",
+      "웨스턴",
+      "오토바이",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "바이크"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-481",
+    "x": 312.46875,
+    "y": 380.68125,
+    "route": [
+      "vehicle-spawn-256",
+      "vehicle-spawn-371"
+    ],
+    "routeLabels": [
+      "집 옆",
+      "남부 목격 지점",
+      "햄릿 목격 지점"
+    ],
+    "areas": [
+      "햄릿",
+      "프로그스워터",
+      "포트 겔혼"
+    ],
+    "areaType": "도로",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_72cliffhanger/hero-ed2df888-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-lapwing-mammatus",
+    "cat": "이동수단",
+    "title": "1960년형 매머터스",
+    "en": "Lapwing Mammatus",
+    "region": "앰브로시아",
+    "place": "두 건물 사이",
+    "who": "공통",
+    "steps": [
+      "앰브로시아의 지도 핀으로 이동하세요. ‘두 건물 사이’가 이 지점에서 차량을 찾을 단서예요.",
+      "착륙해 있는 매머터스의 조종석 옆으로 가세요. 탑승 표시가 뜨면 날개나 회전날개가 주변 구조물에 걸리지 않는지 보고 출발하세요.",
+      "차가 보이지 않으면 아래 위치 목록에서 다른 지점을 선택하세요. 같은 모델이라도 색상과 잠금 상태가 다를 수 있어요."
+    ],
+    "reward": "매머터스",
+    "note": "이 차종은 개인 차량으로 등록할 수 없어요.",
+    "tags": [
+      "매머터스",
+      "랩윙",
+      "비행기",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-462",
+    "x": 376.65625,
+    "y": 385.4375,
+    "route": [
+      "vehicle-spawn-001",
+      "vehicle-spawn-291",
+      "vehicle-spawn-376"
+    ],
+    "routeLabels": [
+      "두 건물 사이",
+      "남부 목격 지점",
+      "앰브로시아 목격 지점 1",
+      "앰브로시아 목격 지점 2"
+    ],
+    "areas": [
+      "그레이슨",
+      "밥캣 키",
+      "와일드 호그 포인트"
+    ],
+    "areaType": "항공",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_mammatus/hero-cf491370-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-bravado-bison-1800",
+    "cat": "이동수단",
+    "title": "바이슨 1800",
+    "en": "Bravado Bison 1800",
+    "region": "북부",
+    "place": "모로 고속도로 순찰대 건물 근처",
+    "who": "공통",
+    "steps": [
+      "북부의 지도 핀으로 이동하세요. ‘모로 고속도로 순찰대 건물 근처’가 이 지점에서 차량을 찾을 단서예요.",
+      "WAiNK로 바이슨 1800 모델인지 확인하고 운전석 쪽에서 탑승을 시도하세요. 잠긴 차량이라면 화면에 표시된 도구가 필요할 수 있어요."
+    ],
+    "reward": "바이슨 1800",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "바이슨 1800",
+      "브라바도",
+      "오프로드",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "standout-vehicle-004",
+    "x": 433.8,
+    "y": 264.2,
+    "areas": [
+      "바이스 시티 국제공항",
+      "포트 겔혼",
+      "햄릿"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_bison1800/hero-1ca5539b-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-del-perro-scorcher",
+    "cat": "이동수단",
+    "title": "2011년형 스코처",
+    "en": "Del Perro Scorcher",
+    "region": "앰브로시아",
+    "place": "차고 안쪽",
+    "who": "공통",
+    "steps": [
+      "앰브로시아의 지도 핀으로 이동하세요. ‘차고 안쪽’가 이 지점에서 차량을 찾을 단서예요.",
+      "가까이 가서 모델명과 도색을 확인하세요. 안장 옆에 서서 탑승 표시가 뜰 때 타세요.",
+      "차가 보이지 않으면 아래 위치 목록에서 다른 지점을 선택하세요. 같은 모델이라도 색상과 잠금 상태가 다를 수 있어요."
+    ],
+    "reward": "스코처",
+    "note": "이 차종은 개인 차량으로 등록할 수 없어요.",
+    "tags": [
+      "스코처",
+      "델페로",
+      "자전거",
+      "숨은 차량",
+      "숨겨진",
+      "희귀"
+    ],
+    "ride": "hidden",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-489",
+    "x": 430.58125,
+    "y": 378.115625,
+    "route": [
+      "standout-vehicle-005",
+      "vehicle-spawn-069",
+      "vehicle-spawn-328",
+      "vehicle-spawn-330",
+      "vehicle-spawn-341"
+    ],
+    "routeLabels": [
+      "차고 안쪽",
+      "북부 목격 지점",
+      "키 렌토 목격 지점 1",
+      "키 렌토 목격 지점 2",
+      "키 렌토 목격 지점 3",
+      "서부 목격 지점"
+    ],
+    "areas": [
+      "키 렌토",
+      "슈리스 키스",
+      "밥캣 키"
+    ],
+    "areaType": "자전거",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_scorcher/hero-b8200cb8-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-annis-hellion",
+    "cat": "이동수단",
+    "title": "1995년형 헬리온",
+    "en": "Annis Hellion '95",
+    "region": "북부",
+    "place": "북부 목격 지점",
+    "who": "공통",
+    "steps": [
+      "지도에서 북부의 목격 지점을 열고 주변에서 헬리온 모델을 찾아보세요.",
+      "WAiNK로 헬리온 모델인지 확인하고 운전석 쪽에서 탑승을 시도하세요. 잠긴 차량이라면 화면에 표시된 도구가 필요할 수 있어요."
+    ],
+    "reward": "헬리온",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "헬리온",
+      "아니스",
+      "오프로드",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "standout-vehicle-008",
+    "x": 447.4,
+    "y": 284,
+    "areas": [
+      "바이스 시티 국제공항",
+      "왓슨 베이",
+      "카프리"
+    ],
+    "areaType": "도로",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/hellion/hero-1daeb72c-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-buckingham-volatus",
+    "cat": "이동수단",
+    "title": "2015년형 볼라투스",
+    "en": "Buckingham Volatus",
+    "region": "바이스 시티",
+    "place": "헬기 착륙장",
+    "who": "공통",
+    "steps": [
+      "바이스 시티의 지도 핀으로 이동하세요. ‘헬기 착륙장’가 이 지점에서 차량을 찾을 단서예요.",
+      "착륙해 있는 볼라투스의 조종석 옆으로 가세요. 탑승 표시가 뜨면 날개나 회전날개가 주변 구조물에 걸리지 않는지 보고 출발하세요.",
+      "차가 보이지 않으면 아래 위치 목록에서 다른 지점을 선택하세요. 같은 모델이라도 색상과 잠금 상태가 다를 수 있어요."
+    ],
+    "reward": "볼라투스",
+    "note": "이 차종은 개인 차량으로 등록할 수 없어요.",
+    "tags": [
+      "볼라투스",
+      "버킹엄",
+      "헬리콥터",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-317",
+    "x": 496.7812,
+    "y": 538.6781,
+    "route": [
+      "standout-vehicle-009",
+      "vehicle-spawn-313",
+      "vehicle-spawn-394"
+    ],
+    "routeLabels": [
+      "헬기 착륙장",
+      "북부 목격 지점",
+      "바이스 시티 목격 지점",
+      "서부 목격 지점"
+    ],
+    "areas": [
+      "다운타운",
+      "테퀘스타",
+      "테퀘스타 리트리트"
+    ],
+    "areaType": "항공",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/volatus/hero-3dd2839f-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-dinka-verus",
+    "cat": "이동수단",
+    "title": "2019년형 베루스",
+    "en": "Dinka Verus",
+    "region": "북부",
+    "place": "북부 목격 지점",
+    "who": "공통",
+    "steps": [
+      "지도에서 북부의 목격 지점을 열고 주변에서 베루스 모델을 찾아보세요.",
+      "WAiNK로 베루스 모델인지 확인하고 운전석 쪽에서 탑승을 시도하세요. 잠긴 차량이라면 화면에 표시된 도구가 필요할 수 있어요."
+    ],
+    "reward": "베루스",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "베루스",
+      "딩카",
+      "오프로드",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "standout-vehicle-016",
+    "x": 363.7,
+    "y": 325,
+    "areas": [
+      "프로그스워터",
+      "칼라가산 국립공원",
+      "왓슨 베이"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/verus/hero-6e34e009-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-taci-ragno",
+    "cat": "이동수단",
+    "title": "2019년형 라뇨",
+    "en": "Taci Ragno",
+    "region": "바이스 시티",
+    "place": "스쿠터 목격 지점",
+    "who": "공통",
+    "steps": [
+      "바이스 시티의 지도 핀으로 이동하세요. ‘스쿠터 목격 지점’가 이 지점에서 차량을 찾을 단서예요.",
+      "가까이 가서 모델명과 도색을 확인하세요. 안장 옆에 서서 탑승 표시가 뜰 때 타세요.",
+      "차가 보이지 않으면 아래 위치 목록에서 다른 지점을 선택하세요. 같은 모델이라도 색상과 잠금 상태가 다를 수 있어요."
+    ],
+    "reward": "라뇨",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "라뇨",
+      "타치",
+      "오토바이",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "바이크"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-290",
+    "x": 471.5,
+    "y": 487.25,
+    "route": [
+      "standout-vehicle-023"
+    ],
+    "routeLabels": [
+      "스쿠터 목격 지점",
+      "웨이닝 샌즈 목격 지점"
+    ],
+    "areas": [
+      "오션 비치",
+      "바이스 시티 국제공항",
+      "리틀 쿠바"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_ragno/hero-fda19f43-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-mer-can-blast",
+    "cat": "이동수단",
+    "title": "2020년형 블라스트",
+    "en": "Mer-Can Blast",
+    "region": "카프리",
+    "place": "주택 옆 빈터",
+    "who": "공통",
+    "steps": [
+      "카프리의 지도 핀으로 이동하세요. ‘주택 옆 빈터’가 이 지점에서 차량을 찾을 단서예요.",
+      "WAiNK로 블라스트 모델인지 확인하고 운전석 쪽에서 탑승을 시도하세요. 잠긴 차량이라면 화면에 표시된 도구가 필요할 수 있어요.",
+      "차가 보이지 않으면 아래 위치 목록에서 다른 지점을 선택하세요. 같은 모델이라도 색상과 잠금 상태가 다를 수 있어요."
+    ],
+    "reward": "블라스트",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "블라스트",
+      "머캔",
+      "오프로드",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-430",
+    "x": 237.4375,
+    "y": 496.53125,
+    "route": [
+      "vehicle-spawn-451",
+      "vehicle-spawn-457",
+      "vehicle-spawn-522",
+      "standout-vehicle-057"
+    ],
+    "routeLabels": [
+      "주택 옆 빈터",
+      "목조 주택 옆",
+      "악어를 묶어 놓은 적재함",
+      "흙길 위",
+      "카프리 목격 지점"
+    ],
+    "areas": [
+      "프로그스워터",
+      "왓슨 베이",
+      "바이스 비치"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_blast/hero-2f4b9450-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-vapid-rumpo",
+    "cat": "이동수단",
+    "title": "2003년형 럼포",
+    "en": "Vapid Rumpo",
+    "region": "앰브로시아",
+    "place": "성조기 도색 밴",
+    "who": "공통",
+    "steps": [
+      "앰브로시아의 지도 핀으로 이동하세요. ‘성조기 도색 밴’가 이 지점에서 차량을 찾을 단서예요.",
+      "WAiNK로 럼포 모델인지 확인하고 운전석 쪽에서 탑승을 시도하세요. 잠긴 차량이라면 화면에 표시된 도구가 필요할 수 있어요.",
+      "차가 보이지 않으면 아래 위치 목록에서 다른 지점을 선택하세요. 같은 모델이라도 색상과 잠금 상태가 다를 수 있어요."
+    ],
+    "reward": "럼포",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "럼포",
+      "바피드",
+      "밴",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-314",
+    "x": 427.9062,
+    "y": 380.9688,
+    "route": [
+      "standout-vehicle-069"
+    ],
+    "routeLabels": [
+      "성조기 도색 밴",
+      "바이스 시티 목격 지점"
+    ],
+    "areas": [
+      "바이스 시티 국제공항",
+      "햄릿",
+      "카프리"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_rumpo/hero-4a67887c-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-sirius-sungrazer-61",
+    "cat": "이동수단",
+    "title": "1961년형 선그레이저",
+    "en": "Sirius Sungrazer '61",
+    "region": "왓슨 베이",
+    "place": "주택 정면",
+    "who": "공통",
+    "steps": [
+      "왓슨 베이의 지도 핀으로 이동하세요. ‘주택 정면’가 이 지점에서 차량을 찾을 단서예요.",
+      "WAiNK로 선그레이저 모델인지 확인하고 운전석 쪽에서 탑승을 시도하세요. 잠긴 차량이라면 화면에 표시된 도구가 필요할 수 있어요.",
+      "차가 보이지 않으면 아래 위치 목록에서 다른 지점을 선택하세요. 같은 모델이라도 색상과 잠금 상태가 다를 수 있어요."
+    ],
+    "reward": "선그레이저",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "선그레이저",
+      "시리우스",
+      "세단",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-444",
+    "x": 367.1875,
+    "y": 607.96875,
+    "route": [
+      "vehicle-spawn-467",
+      "vehicle-spawn-490",
+      "standout-vehicle-072"
+    ],
+    "routeLabels": [
+      "주택 정면",
+      "차고 안 · 바이스 바이닐 도색",
+      "정비소 옆 트레일러 위",
+      "왓슨 베이 목격 지점"
+    ],
+    "areas": [
+      "앰브로시아",
+      "스톡야드",
+      "키 렌토"
+    ],
+    "areaType": "주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_sungrazer61/hero-88862535-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-declasse-vamos-74",
+    "cat": "이동수단",
+    "title": "1974년형 바모스",
+    "en": "Declasse Vamos '74",
+    "region": "카프리",
+    "place": "잠긴 차량 · 옆 상자에 지갑과 좀벡스",
+    "who": "공통",
+    "steps": [
+      "카프리의 지도 핀으로 이동하세요. ‘잠긴 차량 · 옆 상자에 지갑과 좀벡스’가 이 지점에서 차량을 찾을 단서예요.",
+      "WAiNK로 바모스 모델인지 확인하고 운전석 쪽에서 탑승을 시도하세요. 잠긴 차량이라면 화면에 표시된 도구가 필요할 수 있어요."
+    ],
+    "reward": "바모스",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "바모스",
+      "디클라스",
+      "머슬카",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-052",
+    "x": 289.6875,
+    "y": 496.9688,
+    "areas": [
+      "카프리",
+      "앰브로시아",
+      "스톡야드"
+    ],
+    "areaType": "주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_vamos74/hero-f091994d-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-pegassi-tempesta",
+    "cat": "이동수단",
+    "title": "2018년형 템페스타",
+    "en": "Pegassi Tempesta",
+    "region": "바이스 시티",
+    "place": "랜디 의뢰 차량 목격 지점",
+    "who": "공통",
+    "steps": [
+      "바이스 시티의 지도 핀으로 이동하세요. ‘랜디 의뢰 차량 목격 지점’가 이 지점에서 차량을 찾을 단서예요.",
+      "WAiNK로 템페스타 모델인지 스캔하세요. 잠긴 차에 키 클로너 표시가 뜨면 3챕터 랜디의 「열쇠도 복사, 돈도 복사」에서 도구를 얻은 뒤 돌아오세요.",
+      "차가 보이지 않으면 아래 위치 목록에서 다른 지점을 선택하세요. 같은 모델이라도 색상과 잠금 상태가 다를 수 있어요."
+    ],
+    "reward": "템페스타",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "템페스타",
+      "페가시",
+      "슈퍼카",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-007",
+    "x": 491.5,
+    "y": 473.6,
+    "route": [
+      "vehicle-spawn-024",
+      "vehicle-spawn-039",
+      "vehicle-spawn-353"
+    ],
+    "routeLabels": [
+      "랜디 의뢰 차량 목격 지점",
+      "바이스 시티 목격 지점",
+      "카프리 목격 지점",
+      "바이스 비치 목격 지점"
+    ],
+    "areas": [
+      "데코 지구",
+      "다운타운",
+      "피콕 베이"
+    ],
+    "areaType": "주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/tempesta/hero-7c082d67-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-canis-82-crawler",
+    "cat": "이동수단",
+    "title": "1982년형 크롤러",
+    "en": "Canis Crawler '82",
+    "region": "남부",
+    "place": "개에게 간식을 주고 따라가면 보이는 빨강·노랑 투톤 차량",
+    "who": "공통",
+    "steps": [
+      "이곳에서 개를 만나면 간식을 주고 따라가세요. 개가 안내한 곳에서 빨강과 노랑이 섞인 크롤러를 찾으세요.",
+      "WAiNK로 크롤러 모델인지 확인하고 운전석 쪽에서 탑승을 시도하세요. 잠긴 차량이라면 화면에 표시된 도구가 필요할 수 있어요."
+    ],
+    "reward": "크롤러",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "크롤러",
+      "캐니스",
+      "SUV",
+      "숨은 차량",
+      "숨겨진",
+      "희귀",
+      "자동차",
+      "간식",
+      "동물 이벤트"
+    ],
+    "ride": "event",
+    "action": true,
+    "unknown": false,
+    "mapId": "vehicle-spawn-406",
+    "x": 394.6562,
+    "y": 673.5312,
+    "areas": [
+      "앰브로시아",
+      "스톡야드",
+      "카프리"
+    ],
+    "areaType": "주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_82crawler/hero-3522da7e-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-western-nightblade",
+    "cat": "이동수단",
+    "title": "2012년형 나이트블레이드",
+    "en": "Western Nightblade",
+    "region": "바이스 시티",
+    "place": "창고 안 드럼통 옆",
+    "who": "공통",
+    "steps": [
+      "바이스 시티의 지도 핀으로 이동하세요. ‘창고 안 드럼통 옆’가 이 지점에서 차량을 찾을 단서예요.",
+      "가까이 가서 모델명과 도색을 확인하세요. 안장 옆에 서서 탑승 표시가 뜰 때 타세요.",
+      "차가 보이지 않으면 아래 위치 목록에서 다른 지점을 선택하세요. 같은 모델이라도 색상과 잠금 상태가 다를 수 있어요."
+    ],
+    "reward": "나이트블레이드",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "나이트블레이드",
+      "웨스턴",
+      "오토바이",
+      "숨은 차량",
+      "숨겨진",
+      "희귀",
+      "바이크"
+    ],
+    "ride": "hidden",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-510",
+    "x": 483.71875,
+    "y": 484.21875,
+    "route": [
+      "vehicle-spawn-296",
+      "vehicle-spawn-343"
+    ],
+    "routeLabels": [
+      "창고 안 드럼통 옆",
+      "동부 목격 지점",
+      "앰브로시아 목격 지점"
+    ],
+    "areas": [
+      "앰브로시아",
+      "스톡야드",
+      "스타피시 섬"
+    ],
+    "areaType": "주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/nightblade/hero-38c83a2c-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-pegassi-vitello",
+    "cat": "이동수단",
+    "title": "2017년형 비텔로",
+    "en": "Pegassi Vitello",
+    "region": "동부",
+    "place": "차고 앞",
+    "who": "공통",
+    "steps": [
+      "동부의 지도 핀으로 이동하세요. ‘차고 앞’가 이 지점에서 차량을 찾을 단서예요.",
+      "WAiNK로 비텔로 모델인지 스캔하세요. 잠긴 차에 키 클로너 표시가 뜨면 3챕터 랜디의 「열쇠도 복사, 돈도 복사」에서 도구를 얻은 뒤 돌아오세요.",
+      "차가 보이지 않으면 아래 위치 목록에서 다른 지점을 선택하세요. 같은 모델이라도 색상과 잠금 상태가 다를 수 있어요."
+    ],
+    "reward": "비텔로",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "비텔로",
+      "페가시",
+      "슈퍼카",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-525",
+    "x": 531.125,
+    "y": 474.15625,
+    "route": [
+      "vehicle-spawn-038",
+      "vehicle-spawn-104",
+      "vehicle-spawn-110",
+      "vehicle-spawn-155",
+      "vehicle-spawn-203"
+    ],
+    "routeLabels": [
+      "차고 앞",
+      "카프리 목격 지점 1",
+      "카프리 목격 지점 2",
+      "바이스 비치 목격 지점",
+      "바이스 시티 목격 지점 1",
+      "바이스 시티 목격 지점 2"
+    ],
+    "areas": [
+      "다운타운",
+      "데코 지구",
+      "피콕 베이"
+    ],
+    "areaType": "주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_vitello/hero-650d4383-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-declasse-yosemite-1500",
+    "cat": "이동수단",
+    "title": "2001년형 요세미티 1500",
+    "en": "Declasse Yosemite 1500",
+    "region": "포트 겔혼",
+    "place": "모제스 의뢰 차량 · 3챕터 목격",
+    "who": "공통",
+    "steps": [
+      "포트 겔혼의 지도 핀으로 이동하세요. ‘모제스 의뢰 차량 · 3챕터 목격’가 이 지점에서 차량을 찾을 단서예요.",
+      "WAiNK로 요세미티 1500 모델인지 확인하고 운전석 쪽에서 탑승을 시도하세요. 잠긴 차량이라면 화면에 표시된 도구가 필요할 수 있어요."
+    ],
+    "reward": "요세미티 1500",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "요세미티 1500",
+      "디클라스",
+      "오프로드",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-453",
+    "x": 316.46875,
+    "y": 412.6875,
+    "areas": [
+      "햄릿",
+      "바이스 시티 국제공항",
+      "포트 겔혼"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/yosemite1500/hero-158ac00f-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-ascot-paragon",
+    "cat": "이동수단",
+    "title": "2018년형 파라곤",
+    "en": "Ascot Paragon",
+    "region": "카프리",
+    "place": "GILF 윈저 옆 진입로 · 보닛의 9번",
+    "who": "공통",
+    "steps": [
+      "카프리의 지도 핀으로 이동하세요. ‘GILF 윈저 옆 진입로 · 보닛의 9번’가 이 지점에서 차량을 찾을 단서예요.",
+      "WAiNK로 파라곤 모델인지 스캔하세요. 잠긴 차에 키 클로너 표시가 뜨면 3챕터 랜디의 「열쇠도 복사, 돈도 복사」에서 도구를 얻은 뒤 돌아오세요.",
+      "차가 보이지 않으면 아래 위치 목록에서 다른 지점을 선택하세요. 같은 모델이라도 색상과 잠금 상태가 다를 수 있어요."
+    ],
+    "reward": "파라곤",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "파라곤",
+      "애스콧",
+      "쿠페",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-449",
+    "x": 280.46875,
+    "y": 494.59375,
+    "route": [
+      "vehicle-spawn-137",
+      "vehicle-spawn-179",
+      "vehicle-spawn-226",
+      "vehicle-spawn-319",
+      "vehicle-spawn-359"
+    ],
+    "routeLabels": [
+      "GILF 윈저 옆 진입로 · 보닛의 9번",
+      "동부 목격 지점 1",
+      "카프리 목격 지점 1",
+      "바이스 비치 목격 지점",
+      "동부 목격 지점 2",
+      "카프리 목격 지점 2"
+    ],
+    "areas": [
+      "오션 비치",
+      "스타피시 섬",
+      "카프리"
+    ],
+    "areaType": "시간대별 출현",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_paragon/hero-415d4b01-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-pegassi-infernus-96",
+    "cat": "이동수단",
+    "title": "1996년형 인퍼너스",
+    "en": "Pegassi Infernus '96",
+    "region": "카프리",
+    "place": "1990년대 인페르누스",
+    "who": "공통",
+    "steps": [
+      "카프리의 지도 핀으로 이동하세요. ‘1990년대 인페르누스’가 이 지점에서 차량을 찾을 단서예요.",
+      "WAiNK로 인퍼너스 모델인지 스캔하세요. 잠긴 차에 키 클로너 표시가 뜨면 3챕터 랜디의 「열쇠도 복사, 돈도 복사」에서 도구를 얻은 뒤 돌아오세요.",
+      "차가 보이지 않으면 아래 위치 목록에서 다른 지점을 선택하세요. 같은 모델이라도 색상과 잠금 상태가 다를 수 있어요."
+    ],
+    "reward": "인퍼너스",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "인퍼너스",
+      "페가시",
+      "슈퍼카",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-178",
+    "x": 279.6875,
+    "y": 491.2812,
+    "route": [
+      "vehicle-spawn-197",
+      "vehicle-spawn-349"
+    ],
+    "routeLabels": [
+      "1990년대 인페르누스",
+      "동부 목격 지점",
+      "카프리 목격 지점"
+    ],
+    "areas": [
+      "테퀘스타",
+      "카프리",
+      "오션 비치"
+    ],
+    "areaType": "주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_infernus96/hero-2f8b80d6-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-invetero-coquette-d10",
+    "cat": "이동수단",
+    "title": "2020년형 코켓 D10",
+    "en": "Invetero Coquette D10",
+    "region": "바이스 시티",
+    "place": "차양 아래 분홍색과 청록색 그래피티 도색",
+    "who": "공통",
+    "steps": [
+      "바이스 시티의 지도 핀으로 이동하세요. ‘차양 아래 분홍색과 청록색 그래피티 도색’가 이 지점에서 차량을 찾을 단서예요.",
+      "WAiNK로 코켓 D10 모델인지 확인하고 운전석 쪽에서 탑승을 시도하세요. 잠긴 차량이라면 화면에 표시된 도구가 필요할 수 있어요."
+    ],
+    "reward": "코켓 D10",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "코켓 D10",
+      "인베테로",
+      "스포츠카",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "standout-vehicle-125",
+    "x": 502.0938,
+    "y": 465.0312,
+    "areas": [
+      "카프리",
+      "오션 비치",
+      "바이스 시티 국제공항"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/coquette4/hero-10f6ec85-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-granforma-zorrusso",
+    "cat": "이동수단",
+    "title": "2017년형 조루쏘",
+    "en": "Granforma Zorrusso",
+    "region": "카프리",
+    "place": "차고 안 슈퍼카",
+    "who": "공통",
+    "steps": [
+      "카프리의 지도 핀으로 이동하세요. ‘차고 안 슈퍼카’가 이 지점에서 차량을 찾을 단서예요.",
+      "WAiNK로 조루쏘 모델인지 스캔하세요. 잠긴 차에 키 클로너 표시가 뜨면 3챕터 랜디의 「열쇠도 복사, 돈도 복사」에서 도구를 얻은 뒤 돌아오세요.",
+      "차가 보이지 않으면 아래 위치 목록에서 다른 지점을 선택하세요. 같은 모델이라도 색상과 잠금 상태가 다를 수 있어요."
+    ],
+    "reward": "조루쏘",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "조루쏘",
+      "그란포르마",
+      "슈퍼카",
+      "숨은 차량",
+      "숨겨진",
+      "희귀",
+      "자동차"
+    ],
+    "ride": "hidden",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-055",
+    "x": 299,
+    "y": 520.25,
+    "route": [
+      "vehicle-spawn-310",
+      "vehicle-spawn-344"
+    ],
+    "routeLabels": [
+      "차고 안 슈퍼카",
+      "바이스 시티 목격 지점",
+      "카프리 목격 지점"
+    ],
+    "areas": [
+      "다운타운",
+      "데코 지구",
+      "피콕 베이"
+    ],
+    "areaType": "주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_zorrusso/hero-d5cd2c6c-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-bravado-banshee",
+    "cat": "이동수단",
+    "title": "2002년형 밴시",
+    "en": "Bravado Banshee",
+    "region": "포트 겔혼",
+    "place": "포트 겔혼 레이스웨이 관중석 사이",
+    "who": "공통",
+    "steps": [
+      "포트 겔혼의 지도 핀으로 이동하세요. ‘포트 겔혼 레이스웨이 관중석 사이’가 이 지점에서 차량을 찾을 단서예요.",
+      "WAiNK로 밴시 모델인지 스캔하세요. 잠긴 차에 키 클로너 표시가 뜨면 3챕터 랜디의 「열쇠도 복사, 돈도 복사」에서 도구를 얻은 뒤 돌아오세요.",
+      "차가 보이지 않으면 아래 위치 목록에서 다른 지점을 선택하세요. 같은 모델이라도 색상과 잠금 상태가 다를 수 있어요."
+    ],
+    "reward": "밴시",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "밴시",
+      "브라바도",
+      "스포츠카",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-017",
+    "x": 303.4688,
+    "y": 423.7812,
+    "route": [
+      "standout-vehicle-138",
+      "vehicle-spawn-076",
+      "vehicle-spawn-212",
+      "vehicle-spawn-283"
+    ],
+    "routeLabels": [
+      "포트 겔혼 레이스웨이 관중석 사이",
+      "카프리 목격 지점 1",
+      "중부 목격 지점",
+      "햄릿 목격 지점",
+      "카프리 목격 지점 2"
+    ],
+    "areas": [
+      "오션 비치",
+      "피콕 베이",
+      "카프리"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/banshee/hero-66895457-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-piccia-furia",
+    "cat": "이동수단",
+    "title": "2022년형 퓨리아",
+    "en": "Piccia Furia",
+    "region": "바이스 시티",
+    "place": "저택 정문 안쪽",
+    "who": "공통",
+    "steps": [
+      "바이스 시티의 지도 핀으로 이동하세요. ‘저택 정문 안쪽’가 이 지점에서 차량을 찾을 단서예요.",
+      "WAiNK로 퓨리아 모델인지 확인하고 운전석 쪽에서 탑승을 시도하세요. 잠긴 차량이라면 화면에 표시된 도구가 필요할 수 있어요.",
+      "차가 보이지 않으면 아래 위치 목록에서 다른 지점을 선택하세요. 같은 모델이라도 색상과 잠금 상태가 다를 수 있어요."
+    ],
+    "reward": "퓨리아",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "퓨리아",
+      "피치아",
+      "슈퍼카",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-427",
+    "x": 471.625,
+    "y": 582.53125,
+    "route": [
+      "vehicle-spawn-472",
+      "vehicle-spawn-492",
+      "vehicle-spawn-092",
+      "vehicle-spawn-204"
+    ],
+    "routeLabels": [
+      "저택 정문 안쪽",
+      "컨트리클럽 주차장",
+      "겔혼 레이스웨이 지붕 있는 주차장",
+      "동부 목격 지점",
+      "바이스 시티 목격 지점"
+    ],
+    "areas": [
+      "오션 비치",
+      "크로스타운",
+      "다운타운"
+    ],
+    "areaType": "주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/furia/hero-386d6cf8-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-gauntlet-hellfire",
+    "cat": "이동수단",
+    "title": "2017년형 건틀렛 헬파이어",
+    "en": "Bravado Gauntlet Hellfire",
+    "region": "키 렌토",
+    "place": "머슬카 목격 지점",
+    "who": "공통",
+    "steps": [
+      "키 렌토의 지도 핀으로 이동하세요. ‘머슬카 목격 지점’가 이 지점에서 차량을 찾을 단서예요.",
+      "WAiNK로 건틀렛 헬파이어 모델인지 확인하고 운전석 쪽에서 탑승을 시도하세요. 잠긴 차량이라면 화면에 표시된 도구가 필요할 수 있어요.",
+      "차가 보이지 않으면 아래 위치 목록에서 다른 지점을 선택하세요. 같은 모델이라도 색상과 잠금 상태가 다를 수 있어요."
+    ],
+    "reward": "건틀렛 헬파이어",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "건틀렛 헬파이어",
+      "브라바도",
+      "머슬카",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-118",
+    "x": 441.3438,
+    "y": 682.4375,
+    "route": [
+      "vehicle-spawn-102",
+      "vehicle-spawn-278",
+      "vehicle-spawn-303",
+      "vehicle-spawn-323"
+    ],
+    "routeLabels": [
+      "머슬카 목격 지점",
+      "키 렌토 목격 지점 1",
+      "키 렌토 목격 지점 2",
+      "바이스 시티 목격 지점 1",
+      "바이스 시티 목격 지점 2"
+    ],
+    "areas": [
+      "카프리",
+      "바이스 시티 국제공항",
+      "오션 비치"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gauntlet4/hero-536a81a1-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-invetero-coquette-64",
+    "cat": "이동수단",
+    "title": "1964년형 코켓",
+    "en": "Invetero Coquette '64",
+    "region": "동부",
+    "place": "빨간색 클래식 코켓",
+    "who": "공통",
+    "steps": [
+      "동부의 지도 핀으로 이동하세요. ‘빨간색 클래식 코켓’가 이 지점에서 차량을 찾을 단서예요.",
+      "WAiNK로 코켓 모델인지 확인하고 운전석 쪽에서 탑승을 시도하세요. 잠긴 차량이라면 화면에 표시된 도구가 필요할 수 있어요.",
+      "차가 보이지 않으면 아래 위치 목록에서 다른 지점을 선택하세요. 같은 모델이라도 색상과 잠금 상태가 다를 수 있어요."
+    ],
+    "reward": "코켓",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "코켓",
+      "인베테로",
+      "머슬카",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "standout-vehicle-087",
+    "x": 516,
+    "y": 355.6,
+    "route": [
+      "vehicle-spawn-105",
+      "vehicle-spawn-138",
+      "vehicle-spawn-189",
+      "vehicle-spawn-356"
+    ],
+    "routeLabels": [
+      "빨간색 클래식 코켓",
+      "카프리 목격 지점 1",
+      "바이스 비치 목격 지점",
+      "카프리 목격 지점 2",
+      "동부 목격 지점"
+    ],
+    "areas": [
+      "카프리",
+      "리프 링크스",
+      "키 렌토"
+    ],
+    "areaType": "시간대별 출현",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_coquette64/hero-fb43a942-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-karin-futo",
+    "cat": "이동수단",
+    "title": "1985년형 후토",
+    "en": "Karin Futo '85",
+    "region": "키 렌토",
+    "place": "보존 상태가 좋은 후토",
+    "who": "공통",
+    "steps": [
+      "키 렌토의 지도 핀으로 이동하세요. ‘보존 상태가 좋은 후토’가 이 지점에서 차량을 찾을 단서예요.",
+      "WAiNK로 후토 모델인지 확인하고 운전석 쪽에서 탑승을 시도하세요. 잠긴 차량이라면 화면에 표시된 도구가 필요할 수 있어요."
+    ],
+    "reward": "후토",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "후토",
+      "캐런",
+      "스포츠카",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "standout-vehicle-092",
+    "x": 433.1,
+    "y": 700.8,
+    "areas": [
+      "라 펄",
+      "크로스타운",
+      "오션 비치"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/futo/hero-bfae08f5-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-vapid-marshall",
+    "cat": "이동수단",
+    "title": "2021년형 마샬",
+    "en": "Vapid Marshall",
+    "region": "포트 겔혼",
+    "place": "포트 겔혼 목격 지점",
+    "who": "공통",
+    "steps": [
+      "지도에서 포트 겔혼의 목격 지점을 열고 주변에서 마샬 모델을 찾아보세요.",
+      "WAiNK로 마샬 모델인지 스캔하세요. 잠긴 차에 키 클로너 표시가 뜨면 3챕터 랜디의 「열쇠도 복사, 돈도 복사」에서 도구를 얻은 뒤 돌아오세요."
+    ],
+    "reward": "마샬",
+    "note": "이 차종은 개인 차량으로 등록할 수 없어요.",
+    "tags": [
+      "마샬",
+      "바피드",
+      "오프로드",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-008",
+    "x": 297.3,
+    "y": 390.9,
+    "areas": [
+      "프로그스워터"
+    ],
+    "areaType": "주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_marshall/hero-fbe87021-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-western-sovereign-107",
+    "cat": "이동수단",
+    "title": "2010년형 소버린 107",
+    "en": "Western Sovereign 107",
+    "region": "키 렌토",
+    "place": "카누·카약 대여점 잠긴 문 뒤",
+    "who": "공통",
+    "steps": [
+      "카누와 카약을 빌려 주는 건물로 가세요. 대여소 뒤쪽 잠긴 문 너머에 바이크가 있는지 먼저 살펴보세요.",
+      "가까이 가서 모델명과 도색을 확인하세요. 안장 옆에 서서 탑승 표시가 뜰 때 타세요."
+    ],
+    "reward": "소버린 107",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "소버린 107",
+      "웨스턴",
+      "오토바이",
+      "숨은 차량",
+      "숨겨진",
+      "희귀",
+      "바이크"
+    ],
+    "ride": "hidden",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-009",
+    "x": 439.7,
+    "y": 691,
+    "areas": [
+      "앰브로시아",
+      "바이스 시티 국제공항",
+      "카프리"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_sovereign107/hero-fe84b4dc-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-imponte-77-phoenix",
+    "cat": "이동수단",
+    "title": "1977년형 피닉스",
+    "en": "Imponte Phoenix '77",
+    "region": "바이스 시티",
+    "place": "델 리오 대로 남서쪽으로 달리는 녹슨 차",
+    "who": "공통",
+    "steps": [
+      "바이스 시티의 지도 핀으로 이동하세요. ‘델 리오 대로 남서쪽으로 달리는 녹슨 차’가 이 지점에서 차량을 찾을 단서예요.",
+      "WAiNK로 피닉스 모델인지 확인하고 운전석 쪽에서 탑승을 시도하세요. 잠긴 차량이라면 화면에 표시된 도구가 필요할 수 있어요.",
+      "차가 보이지 않으면 아래 위치 목록에서 다른 지점을 선택하세요. 같은 모델이라도 색상과 잠금 상태가 다를 수 있어요."
+    ],
+    "reward": "피닉스",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "피닉스",
+      "임폰테",
+      "머슬카",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-483",
+    "x": 485.834375,
+    "y": 456.890625,
+    "route": [
+      "standout-vehicle-099",
+      "vehicle-spawn-161",
+      "vehicle-spawn-339"
+    ],
+    "routeLabels": [
+      "델 리오 대로 남서쪽으로 달리는 녹슨 차",
+      "포트 겔혼 목격 지점",
+      "중부 목격 지점",
+      "바이스 시티 목격 지점"
+    ],
+    "areas": [
+      "햄릿",
+      "카프리",
+      "발세로"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_77phoenix/hero-1a0d3da9-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-pfister-neon",
+    "cat": "이동수단",
+    "title": "2020년형 네온",
+    "en": "Pfister Neon",
+    "region": "동부",
+    "place": "각도에 따라 색이 변하는 개조 차량",
+    "who": "공통",
+    "steps": [
+      "동부의 지도 핀으로 이동하세요. ‘각도에 따라 색이 변하는 개조 차량’가 이 지점에서 차량을 찾을 단서예요.",
+      "WAiNK로 네온 모델인지 스캔하세요. 잠긴 차에 키 클로너 표시가 뜨면 3챕터 랜디의 「열쇠도 복사, 돈도 복사」에서 도구를 얻은 뒤 돌아오세요.",
+      "차가 보이지 않으면 아래 위치 목록에서 다른 지점을 선택하세요. 같은 모델이라도 색상과 잠금 상태가 다를 수 있어요."
+    ],
+    "reward": "네온",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "네온",
+      "피스터",
+      "스포츠카",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-454",
+    "x": 516,
+    "y": 473.375,
+    "route": [
+      "vehicle-spawn-516",
+      "vehicle-spawn-010",
+      "vehicle-spawn-263"
+    ],
+    "routeLabels": [
+      "각도에 따라 색이 변하는 개조 차량",
+      "주택 앞 진입로 · 차종 변동",
+      "카프리 목격 지점",
+      "바이스 비치 목격 지점"
+    ],
+    "areas": [
+      "카프리",
+      "오션 비치",
+      "바이스 시티 국제공항"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/neon/hero-6cd16d07-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-hvy-wastelander",
+    "cat": "이동수단",
+    "title": "2010년형 웨이스트랜더",
+    "en": "HVY Wastelander",
+    "region": "남부",
+    "place": "나무 사이",
+    "who": "공통",
+    "steps": [
+      "남부의 지도 핀으로 이동하세요. ‘나무 사이’가 이 지점에서 차량을 찾을 단서예요.",
+      "WAiNK로 웨이스트랜더 모델인지 확인하고 운전석 쪽에서 탑승을 시도하세요. 잠긴 차량이라면 화면에 표시된 도구가 필요할 수 있어요.",
+      "차가 보이지 않으면 아래 위치 목록에서 다른 지점을 선택하세요. 같은 모델이라도 색상과 잠금 상태가 다를 수 있어요."
+    ],
+    "reward": "웨이스트랜더",
+    "note": "이 차종은 개인 차량으로 등록할 수 없어요.",
+    "tags": [
+      "웨이스트랜더",
+      "HVY",
+      "오프로드",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-509",
+    "x": 409,
+    "y": 671.196875,
+    "route": [
+      "vehicle-spawn-011",
+      "vehicle-spawn-059",
+      "vehicle-spawn-198",
+      "vehicle-spawn-368"
+    ],
+    "routeLabels": [
+      "나무 사이",
+      "남부 목격 지점",
+      "중부 목격 지점 1",
+      "햄릿 목격 지점",
+      "중부 목격 지점 2"
+    ],
+    "areas": [
+      "프로그스워터",
+      "키 렌토"
+    ],
+    "areaType": "시간대별 출현",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_wastelander/hero-d5d26fbe-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-vapid-dominator-65",
+    "cat": "이동수단",
+    "title": "1965년형 도미네이터",
+    "en": "Vapid Dominator '65",
+    "region": "바이스 시티",
+    "place": "차고 안",
+    "who": "공통",
+    "steps": [
+      "바이스 시티의 지도 핀으로 이동하세요. ‘차고 안’가 이 지점에서 차량을 찾을 단서예요.",
+      "WAiNK로 도미네이터 모델인지 확인하고 운전석 쪽에서 탑승을 시도하세요. 잠긴 차량이라면 화면에 표시된 도구가 필요할 수 있어요.",
+      "차가 보이지 않으면 아래 위치 목록에서 다른 지점을 선택하세요. 같은 모델이라도 색상과 잠금 상태가 다를 수 있어요."
+    ],
+    "reward": "도미네이터",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "도미네이터",
+      "바피드",
+      "머슬카",
+      "숨은 차량",
+      "숨겨진",
+      "희귀",
+      "자동차"
+    ],
+    "ride": "hidden",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-488",
+    "x": 474.303125,
+    "y": 513.5,
+    "route": [
+      "vehicle-spawn-526",
+      "vehicle-spawn-013",
+      "vehicle-spawn-338",
+      "vehicle-spawn-355"
+    ],
+    "routeLabels": [
+      "차고 안",
+      "집 앞 진입로",
+      "포트 겔혼 목격 지점",
+      "남부 목격 지점",
+      "동부 목격 지점"
+    ],
+    "areas": [
+      "앰브로시아",
+      "스톡야드",
+      "카프리"
+    ],
+    "areaType": "주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_dominator65/hero-a21fdae3-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-buckingham-maverick",
+    "cat": "이동수단",
+    "title": "2017년형 매버릭",
+    "en": "Buckingham Maverick",
+    "region": "바이스 비치",
+    "place": "병원 옥상",
+    "who": "공통",
+    "steps": [
+      "병원 앞 주차장에서 보이지 않으면 옥상으로 이동하세요. 착륙 표시 안쪽에 헬기가 서 있는지 보세요.",
+      "착륙해 있는 매버릭의 조종석 옆으로 가세요. 탑승 표시가 뜨면 날개나 회전날개가 주변 구조물에 걸리지 않는지 보고 출발하세요.",
+      "차가 보이지 않으면 아래 위치 목록에서 다른 지점을 선택하세요. 같은 모델이라도 색상과 잠금 상태가 다를 수 있어요."
+    ],
+    "reward": "매버릭",
+    "note": "이 차종은 개인 차량으로 등록할 수 없어요.",
+    "tags": [
+      "매버릭",
+      "버킹엄",
+      "헬리콥터",
+      "숨은 차량",
+      "숨겨진",
+      "희귀"
+    ],
+    "ride": "hidden",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-014",
+    "x": 544.375,
+    "y": 445.8125,
+    "route": [
+      "vehicle-spawn-073",
+      "vehicle-spawn-174",
+      "vehicle-spawn-217",
+      "vehicle-spawn-348"
+    ],
+    "routeLabels": [
+      "병원 옥상",
+      "남부 목격 지점 1",
+      "바이스 시티 목격 지점",
+      "남부 목격 지점 2",
+      "앰브로시아 목격 지점"
+    ],
+    "areas": [
+      "테퀘스타",
+      "다운타운",
+      "스타피시 섬"
+    ],
+    "areaType": "항공",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/maverick/hero-ff2044b9-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-bottcher-buzzard",
+    "cat": "이동수단",
+    "title": "1980년형 버자드",
+    "en": "Bottcher Buzzard",
+    "region": "포트 겔혼",
+    "place": "포트 겔혼 목격 지점",
+    "who": "공통",
+    "steps": [
+      "지도에서 포트 겔혼의 목격 지점을 열고 주변에서 버자드 모델을 찾아보세요.",
+      "착륙해 있는 버자드의 조종석 옆으로 가세요. 탑승 표시가 뜨면 날개나 회전날개가 주변 구조물에 걸리지 않는지 보고 출발하세요."
+    ],
+    "reward": "버자드",
+    "note": "이 차종은 개인 차량으로 등록할 수 없어요.",
+    "tags": [
+      "버자드",
+      "뵈트허",
+      "헬리콥터",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-015",
+    "x": 283.2188,
+    "y": 411.3438,
+    "areas": [
+      "리오나이다 주립 교도소",
+      "오션 비치",
+      "왓슨 베이"
+    ],
+    "areaType": "항공",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_buzzard/hero-6b298277-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-sea-sparrow",
+    "cat": "이동수단",
+    "title": "1995년형 씨 스패로우",
+    "en": "Nagasaki Sea Sparrow",
+    "region": "왓슨 베이",
+    "place": "왓슨 베이 목격 지점",
+    "who": "공통",
+    "steps": [
+      "지도에서 왓슨 베이의 목격 지점을 열고 주변에서 씨 스패로우 모델을 찾아보세요.",
+      "착륙해 있는 씨 스패로우의 조종석 옆으로 가세요. 탑승 표시가 뜨면 날개나 회전날개가 주변 구조물에 걸리지 않는지 보고 출발하세요.",
+      "차가 보이지 않으면 아래 위치 목록에서 다른 지점을 선택하세요. 같은 모델이라도 색상과 잠금 상태가 다를 수 있어요."
+    ],
+    "reward": "씨 스패로우",
+    "note": "이 차종은 개인 차량으로 등록할 수 없어요.",
+    "tags": [
+      "씨 스패로우",
+      "나가사키",
+      "헬리콥터",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-016",
+    "x": 379.9375,
+    "y": 605.5625,
+    "route": [
+      "vehicle-spawn-026",
+      "vehicle-spawn-048",
+      "vehicle-spawn-056",
+      "vehicle-spawn-063"
+    ],
+    "routeLabels": [
+      "왓슨 베이 목격 지점",
+      "남부 목격 지점 1",
+      "중부 목격 지점 1",
+      "남부 목격 지점 2",
+      "중부 목격 지점 2"
+    ],
+    "areas": [
+      "바이스 비치",
+      "플라밍고 섬",
+      "벅스킨 습지"
+    ],
+    "areaType": "항공",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/seasparrow/hero-5bfe578e-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-bravado-bison-900-95",
+    "cat": "이동수단",
+    "title": "1995년형 바이슨 900",
+    "en": "Bravado Bison 900 '95",
+    "region": "남부",
+    "place": "차체를 높인 픽업",
+    "who": "공통",
+    "steps": [
+      "남부의 지도 핀으로 이동하세요. ‘차체를 높인 픽업’가 이 지점에서 차량을 찾을 단서예요.",
+      "WAiNK로 바이슨 900 모델인지 확인하고 운전석 쪽에서 탑승을 시도하세요. 잠긴 차량이라면 화면에 표시된 도구가 필요할 수 있어요.",
+      "차가 보이지 않으면 아래 위치 목록에서 다른 지점을 선택하세요. 같은 모델이라도 색상과 잠금 상태가 다를 수 있어요."
+    ],
+    "reward": "바이슨 900",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "바이슨 900",
+      "브라바도",
+      "오프로드",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-480",
+    "x": 392.4375,
+    "y": 667.25,
+    "route": [
+      "standout-vehicle-118",
+      "vehicle-spawn-254"
+    ],
+    "routeLabels": [
+      "차체를 높인 픽업",
+      "포트 겔혼 목격 지점 1",
+      "포트 겔혼 목격 지점 2"
+    ],
+    "areas": [
+      "햄릿",
+      "바이스 시티 국제공항",
+      "포트 겔혼"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_bison90095/hero-42e88904-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-pfister-comet-88",
+    "cat": "이동수단",
+    "title": "1988년형 코메트",
+    "en": "Pfister Comet '88",
+    "region": "바이스 비치",
+    "place": "골목 안쪽 차고",
+    "who": "공통",
+    "steps": [
+      "바이스 비치의 지도 핀으로 이동하세요. ‘골목 안쪽 차고’가 이 지점에서 차량을 찾을 단서예요.",
+      "WAiNK로 코메트 모델인지 확인하고 운전석 쪽에서 탑승을 시도하세요. 잠긴 차량이라면 화면에 표시된 도구가 필요할 수 있어요.",
+      "차가 보이지 않으면 아래 위치 목록에서 다른 지점을 선택하세요. 같은 모델이라도 색상과 잠금 상태가 다를 수 있어요."
+    ],
+    "reward": "코메트",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "코메트",
+      "피스터",
+      "스포츠카",
+      "숨은 차량",
+      "숨겨진",
+      "희귀",
+      "자동차"
+    ],
+    "ride": "hidden",
+    "action": false,
+    "unknown": false,
+    "mapId": "standout-vehicle-123",
+    "x": 571.8125,
+    "y": 494.3438,
+    "route": [
+      "standout-vehicle-135",
+      "vehicle-spawn-175"
+    ],
+    "routeLabels": [
+      "골목 안쪽 차고",
+      "카프리 목격 지점",
+      "동부 목격 지점"
+    ],
+    "areas": [
+      "카프리",
+      "리프 링크스",
+      "키 렌토"
+    ],
+    "areaType": "시간대별 출현",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_comet88/hero-95c752ee-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-benefactor-schafter-v12",
+    "cat": "이동수단",
+    "title": "2008년형 샤프터 V12",
+    "en": "Benefactor Schafter V12",
+    "region": "포트 겔혼",
+    "place": "길가 주차 지점",
+    "who": "공통",
+    "steps": [
+      "포트 겔혼의 지도 핀으로 이동하세요. ‘길가 주차 지점’가 이 지점에서 차량을 찾을 단서예요.",
+      "WAiNK로 샤프터 V12 모델인지 스캔하세요. 잠긴 차에 키 클로너 표시가 뜨면 3챕터 랜디의 「열쇠도 복사, 돈도 복사」에서 도구를 얻은 뒤 돌아오세요."
+    ],
+    "reward": "샤프터 V12",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "샤프터 V12",
+      "베네팩터",
+      "스포츠카",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "standout-vehicle-124",
+    "x": 313.6562,
+    "y": 396.0312,
+    "areas": [
+      "햄릿",
+      "다운타운",
+      "라 펄"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/schafter3/hero-2003457f-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-buckingham-supervolito",
+    "cat": "이동수단",
+    "title": "2006년형 슈퍼볼리토",
+    "en": "Buckingham Supervolito",
+    "region": "햄릿",
+    "place": "헬기장 · 기체가 없을 수 있음",
+    "who": "공통",
+    "steps": [
+      "햄릿의 지도 핀으로 이동하세요. ‘헬기장 · 기체가 없을 수 있음’가 이 지점에서 차량을 찾을 단서예요.",
+      "착륙해 있는 슈퍼볼리토의 조종석 옆으로 가세요. 탑승 표시가 뜨면 날개나 회전날개가 주변 구조물에 걸리지 않는지 보고 출발하세요.",
+      "차가 보이지 않으면 아래 위치 목록에서 다른 지점을 선택하세요. 같은 모델이라도 색상과 잠금 상태가 다를 수 있어요."
+    ],
+    "reward": "슈퍼볼리토",
+    "note": "이 차종은 개인 차량으로 등록할 수 없어요.",
+    "tags": [
+      "슈퍼볼리토",
+      "버킹엄",
+      "헬리콥터",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-025",
+    "x": 450.4062,
+    "y": 623.1562,
+    "route": [
+      "vehicle-spawn-147"
+    ],
+    "routeLabels": [
+      "헬기장 · 기체가 없을 수 있음",
+      "바이스 시티 목격 지점"
+    ],
+    "areas": [
+      "다운타운",
+      "테퀘스타",
+      "테퀘스타 리트리트"
+    ],
+    "areaType": "항공",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/supervolito/hero-59353e90-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-vapid-slamvan",
+    "cat": "이동수단",
+    "title": "1956년형 슬램밴",
+    "en": "Vapid Slamvan '56",
+    "region": "웨이닝 샌즈",
+    "place": "웨이닝 샌즈 목격 지점",
+    "who": "공통",
+    "steps": [
+      "지도에서 웨이닝 샌즈의 목격 지점을 열고 주변에서 슬램밴 모델을 찾아보세요.",
+      "WAiNK로 슬램밴 모델인지 확인하고 운전석 쪽에서 탑승을 시도하세요. 잠긴 차량이라면 화면에 표시된 도구가 필요할 수 있어요.",
+      "차가 보이지 않으면 아래 위치 목록에서 다른 지점을 선택하세요. 같은 모델이라도 색상과 잠금 상태가 다를 수 있어요."
+    ],
+    "reward": "슬램밴",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "슬램밴",
+      "바피드",
+      "머슬카",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "standout-vehicle-142",
+    "x": 532.125,
+    "y": 393.6875,
+    "route": [
+      "vehicle-spawn-053"
+    ],
+    "routeLabels": [
+      "웨이닝 샌즈 목격 지점",
+      "서부 목격 지점"
+    ],
+    "areas": [
+      "카프리"
+    ],
+    "areaType": "주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/slamvan/hero-91dcfb44-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-ubermacht-fcr-1000",
+    "cat": "이동수단",
+    "title": "2014년형 FCR 1000",
+    "en": "Übermacht FCR 1000",
+    "region": "바이스 시티",
+    "place": "주황색 벽화 건물 · 경보기 달린 셔터 안",
+    "who": "공통",
+    "steps": [
+      "건물 옆면에서 주황색 벽화를 찾으세요. 셔터와 그 안쪽 문을 통과해야 해요. 경보가 울릴 수 있어요.",
+      "가까이 가서 모델명과 도색을 확인하세요. 안장 옆에 서서 탑승 표시가 뜰 때 타세요."
+    ],
+    "reward": "FCR 1000",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "FCR 1000",
+      "우베르막트",
+      "오토바이",
+      "숨은 차량",
+      "숨겨진",
+      "희귀",
+      "바이크"
+    ],
+    "ride": "hidden",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-035",
+    "x": 504.6875,
+    "y": 448.4375,
+    "areas": [
+      "오션 비치",
+      "햄릿",
+      "라 펄"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_fcr1000/hero-e4744121-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-buckingham-swift",
+    "cat": "이동수단",
+    "title": "2005년형 스위프트",
+    "en": "Buckingham Swift",
+    "region": "서부",
+    "place": "헬기 착륙장",
+    "who": "공통",
+    "steps": [
+      "서부의 지도 핀으로 이동하세요. ‘헬기 착륙장’가 이 지점에서 차량을 찾을 단서예요.",
+      "착륙해 있는 스위프트의 조종석 옆으로 가세요. 탑승 표시가 뜨면 날개나 회전날개가 주변 구조물에 걸리지 않는지 보고 출발하세요.",
+      "차가 보이지 않으면 아래 위치 목록에서 다른 지점을 선택하세요. 같은 모델이라도 색상과 잠금 상태가 다를 수 있어요."
+    ],
+    "reward": "스위프트",
+    "note": "이 차종은 개인 차량으로 등록할 수 없어요.",
+    "tags": [
+      "스위프트",
+      "버킹엄",
+      "헬리콥터",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "standout-vehicle-147",
+    "x": 246.1875,
+    "y": 448.875,
+    "route": [
+      "vehicle-spawn-125",
+      "vehicle-spawn-320"
+    ],
+    "routeLabels": [
+      "헬기 착륙장",
+      "바이스 비치 목격 지점",
+      "바이스 시티 목격 지점"
+    ],
+    "areas": [
+      "테퀘스타",
+      "다운타운",
+      "테퀘스타 리트리트"
+    ],
+    "areaType": "항공",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/swift/hero-44e66269-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-mammoth-dodo",
+    "cat": "이동수단",
+    "title": "1947년형 도도",
+    "en": "Mammoth Dodo",
+    "region": "바이스 비치",
+    "place": "수상 비행기와 헬기가 함께 있는 곳",
+    "who": "공통",
+    "steps": [
+      "바이스 비치의 지도 핀으로 이동하세요. ‘수상 비행기와 헬기가 함께 있는 곳’가 이 지점에서 차량을 찾을 단서예요.",
+      "착륙해 있는 도도의 조종석 옆으로 가세요. 탑승 표시가 뜨면 날개나 회전날개가 주변 구조물에 걸리지 않는지 보고 출발하세요.",
+      "차가 보이지 않으면 아래 위치 목록에서 다른 지점을 선택하세요. 같은 모델이라도 색상과 잠금 상태가 다를 수 있어요."
+    ],
+    "reward": "도도",
+    "note": "이 차종은 개인 차량으로 등록할 수 없어요.",
+    "tags": [
+      "도도",
+      "매머드",
+      "비행기",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-468",
+    "x": 547.53125,
+    "y": 412.21875,
+    "route": [
+      "vehicle-spawn-046",
+      "vehicle-spawn-077",
+      "vehicle-spawn-117",
+      "vehicle-spawn-242"
+    ],
+    "routeLabels": [
+      "수상 비행기와 헬기가 함께 있는 곳",
+      "카프리 목격 지점",
+      "북부 목격 지점",
+      "중부 목격 지점",
+      "남부 목격 지점"
+    ],
+    "areas": [
+      "햄릿",
+      "카프리",
+      "왁스먼 섬"
+    ],
+    "areaType": "항공",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/dodo/hero-e163b7d7-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-schyster-woodland-85",
+    "cat": "이동수단",
+    "title": "1985년형 우드랜드",
+    "en": "Schyster Woodland '85",
+    "region": "중부",
+    "place": "표지판 앞",
+    "who": "공통",
+    "steps": [
+      "중부의 지도 핀으로 이동하세요. ‘표지판 앞’가 이 지점에서 차량을 찾을 단서예요.",
+      "WAiNK로 우드랜드 모델인지 확인하고 운전석 쪽에서 탑승을 시도하세요. 잠긴 차량이라면 화면에 표시된 도구가 필요할 수 있어요."
+    ],
+    "reward": "우드랜드",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "우드랜드",
+      "슈이스터",
+      "세단",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-054",
+    "x": 383.5312,
+    "y": 483.6875,
+    "areas": [
+      "앰브로시아",
+      "스톡야드",
+      "키 렌토"
+    ],
+    "areaType": "주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_woodland85/hero-294df1cd-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-annis-90-elegy",
+    "cat": "이동수단",
+    "title": "1990년형 엘레지",
+    "en": "Annis Elegy '90",
+    "region": "키 렌토",
+    "place": "원더 웨일 뒤편",
+    "who": "공통",
+    "steps": [
+      "키 렌토의 지도 핀으로 이동하세요. ‘원더 웨일 뒤편’가 이 지점에서 차량을 찾을 단서예요.",
+      "WAiNK로 엘레지 모델인지 확인하고 운전석 쪽에서 탑승을 시도하세요. 잠긴 차량이라면 화면에 표시된 도구가 필요할 수 있어요.",
+      "차가 보이지 않으면 아래 위치 목록에서 다른 지점을 선택하세요. 같은 모델이라도 색상과 잠금 상태가 다를 수 있어요."
+    ],
+    "reward": "엘레지",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "엘레지",
+      "아니스",
+      "쿠페",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-432",
+    "x": 420.3125,
+    "y": 710.34375,
+    "route": [
+      "vehicle-spawn-440",
+      "vehicle-spawn-447",
+      "vehicle-spawn-057",
+      "vehicle-spawn-159",
+      "vehicle-spawn-211"
+    ],
+    "routeLabels": [
+      "원더 웨일 뒤편",
+      "집 마당 · 잠금 및 경보 장치 주의",
+      "울타리 옆",
+      "바이스 시티 목격 지점 1",
+      "바이스 시티 목격 지점 2",
+      "바이스 시티 목격 지점 3"
+    ],
+    "areas": [
+      "오션 비치",
+      "햄릿",
+      "라 펄"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_90elegy/hero-0e54fe22-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-airtug",
+    "cat": "이동수단",
+    "title": "1992년형 에어터그",
+    "en": "HVY Airtug",
+    "region": "앰브로시아",
+    "place": "카일의 말라드 격납고 바깥",
+    "who": "공통",
+    "steps": [
+      "앰브로시아의 지도 핀으로 이동하세요. ‘카일의 말라드 격납고 바깥’가 이 지점에서 차량을 찾을 단서예요.",
+      "WAiNK로 에어터그 모델인지 확인하고 운전석 쪽에서 탑승을 시도하세요. 잠긴 차량이라면 화면에 표시된 도구가 필요할 수 있어요."
+    ],
+    "reward": "에어터그",
+    "note": "이 차종은 개인 차량으로 등록할 수 없어요.",
+    "tags": [
+      "에어터그",
+      "HVY",
+      "다목적차",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-065",
+    "x": 385.3125,
+    "y": 384.7812,
+    "areas": [
+      "바이스 시티 국제공항"
+    ],
+    "areaType": "주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/airtug/hero-82ddd1de-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-vapid-sandking-xt",
+    "cat": "이동수단",
+    "title": "2021년형 샌드킹 XT",
+    "en": "Vapid Sandking XT",
+    "region": "북부",
+    "place": "숲 위장 도색 · 게임 시각 18시 20분 목격",
+    "who": "공통",
+    "steps": [
+      "북부의 지도 핀으로 이동하세요. ‘숲 위장 도색 · 게임 시각 18시 20분 목격’가 이 지점에서 차량을 찾을 단서예요.",
+      "WAiNK로 샌드킹 XT 모델인지 스캔하세요. 잠긴 차에 키 클로너 표시가 뜨면 3챕터 랜디의 「열쇠도 복사, 돈도 복사」에서 도구를 얻은 뒤 돌아오세요.",
+      "차가 보이지 않으면 아래 위치 목록에서 다른 지점을 선택하세요. 같은 모델이라도 색상과 잠금 상태가 다를 수 있어요."
+    ],
+    "reward": "샌드킹 XT",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "샌드킹 XT",
+      "바피드",
+      "오프로드",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-487",
+    "x": 432.53125,
+    "y": 277.28125,
+    "route": [
+      "vehicle-spawn-066",
+      "vehicle-spawn-238",
+      "vehicle-spawn-380"
+    ],
+    "routeLabels": [
+      "숲 위장 도색 · 게임 시각 18시 20분 목격",
+      "중부 목격 지점",
+      "포트 겔혼 목격 지점",
+      "서부 목격 지점"
+    ],
+    "areas": [
+      "바이스 시티 국제공항",
+      "햄릿",
+      "키 렌토"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_sandkingxt/hero-7626b791-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-canis-mesa",
+    "cat": "이동수단",
+    "title": "2023년형 메사",
+    "en": "Canis Mesa",
+    "region": "바이스 시티",
+    "place": "추적기가 없었던 차량",
+    "who": "공통",
+    "steps": [
+      "바이스 시티의 지도 핀으로 이동하세요. ‘추적기가 없었던 차량’가 이 지점에서 차량을 찾을 단서예요.",
+      "WAiNK로 메사 모델인지 확인하고 운전석 쪽에서 탑승을 시도하세요. 잠긴 차량이라면 화면에 표시된 도구가 필요할 수 있어요.",
+      "차가 보이지 않으면 아래 위치 목록에서 다른 지점을 선택하세요. 같은 모델이라도 색상과 잠금 상태가 다를 수 있어요."
+    ],
+    "reward": "메사",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "메사",
+      "캐니스",
+      "SUV",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-067",
+    "x": 517.9688,
+    "y": 437.9688,
+    "route": [
+      "vehicle-spawn-154"
+    ],
+    "routeLabels": [
+      "추적기가 없었던 차량",
+      "남부 목격 지점"
+    ],
+    "areas": [
+      "바이스 시티 국제공항",
+      "왓슨 베이",
+      "카프리"
+    ],
+    "areaType": "도로",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/mesa/hero-63522eb2-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-crest-kayak",
+    "cat": "이동수단",
+    "title": "2022년형 카약",
+    "en": "Crest Kayak",
+    "region": "키 렌토",
+    "place": "집 옆 보트 경사로 아래 물가",
+    "who": "공통",
+    "steps": [
+      "키 렌토의 지도 핀으로 이동하세요. ‘집 옆 보트 경사로 아래 물가’가 이 지점에서 차량을 찾을 단서예요.",
+      "선착장과 물가 양쪽에서 카약 선체를 확인하세요. 육지에 올려 둔 경우에는 바로 출항할 수 없으니 탑승 표시와 물에 닿아 있는지부터 보세요.",
+      "차가 보이지 않으면 아래 위치 목록에서 다른 지점을 선택하세요. 같은 모델이라도 색상과 잠금 상태가 다를 수 있어요."
+    ],
+    "reward": "카약",
+    "note": "이 차종은 개인 차량으로 등록할 수 없어요.",
+    "tags": [
+      "카약",
+      "크레스트",
+      "선박",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-070",
+    "x": 438.875,
+    "y": 684.3438,
+    "route": [
+      "vehicle-spawn-370"
+    ],
+    "routeLabels": [
+      "집 옆 보트 경사로 아래 물가",
+      "중부 목격 지점"
+    ],
+    "areas": [
+      "키 렌토"
+    ],
+    "areaType": "수상",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_kayak/hero-6f71dd02-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-emperor-sultan",
+    "cat": "이동수단",
+    "title": "2004년형 술탄",
+    "en": "Emperor Sultan",
+    "region": "바이스 시티",
+    "place": "번호판 SPD DMN",
+    "who": "공통",
+    "steps": [
+      "바이스 시티의 지도 핀으로 이동하세요. ‘번호판 SPD DMN’가 이 지점에서 차량을 찾을 단서예요.",
+      "WAiNK로 술탄 모델인지 확인하고 운전석 쪽에서 탑승을 시도하세요. 잠긴 차량이라면 화면에 표시된 도구가 필요할 수 있어요.",
+      "차가 보이지 않으면 아래 위치 목록에서 다른 지점을 선택하세요. 같은 모델이라도 색상과 잠금 상태가 다를 수 있어요."
+    ],
+    "reward": "술탄",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "술탄",
+      "엠페러",
+      "스포츠카",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-074",
+    "x": 490.2188,
+    "y": 468.2812,
+    "route": [
+      "vehicle-spawn-250"
+    ],
+    "routeLabels": [
+      "번호판 SPD DMN",
+      "키 렌토 목격 지점"
+    ],
+    "areas": [
+      "포트 겔혼",
+      "다운타운",
+      "햄릿"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/sultan/hero-f3ad3b06-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-albany-manana",
+    "cat": "이동수단",
+    "title": "1977년형 마냐나",
+    "en": "Albany Manana '77",
+    "region": "바이스 시티",
+    "place": "바이스 시티 목격 지점",
+    "who": "공통",
+    "steps": [
+      "지도에서 바이스 시티의 목격 지점을 열고 주변에서 마냐나 모델을 찾아보세요.",
+      "WAiNK로 마냐나 모델인지 확인하고 운전석 쪽에서 탑승을 시도하세요. 잠긴 차량이라면 화면에 표시된 도구가 필요할 수 있어요.",
+      "차가 보이지 않으면 아래 위치 목록에서 다른 지점을 선택하세요. 같은 모델이라도 색상과 잠금 상태가 다를 수 있어요."
+    ],
+    "reward": "마냐나",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "마냐나",
+      "알바니",
+      "클래식 스포츠카",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-075",
+    "x": 497.9062,
+    "y": 457.5,
+    "route": [
+      "vehicle-spawn-135",
+      "vehicle-spawn-158",
+      "vehicle-spawn-275"
+    ],
+    "routeLabels": [
+      "바이스 시티 목격 지점",
+      "포트 겔혼 목격 지점",
+      "동부 목격 지점",
+      "웨이닝 샌즈 목격 지점"
+    ],
+    "areas": [
+      "앰브로시아",
+      "스톡야드",
+      "카프리"
+    ],
+    "areaType": "주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/manana/hero-ada86afd-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-albany-devanity-59",
+    "cat": "이동수단",
+    "title": "1959년형 데버니티",
+    "en": "Albany Devanity '59",
+    "region": "바이스 시티",
+    "place": "은신처 옆",
+    "who": "공통",
+    "steps": [
+      "바이스 시티의 지도 핀으로 이동하세요. ‘은신처 옆’가 이 지점에서 차량을 찾을 단서예요.",
+      "WAiNK로 데버니티 모델인지 확인하고 운전석 쪽에서 탑승을 시도하세요. 잠긴 차량이라면 화면에 표시된 도구가 필요할 수 있어요.",
+      "차가 보이지 않으면 아래 위치 목록에서 다른 지점을 선택하세요. 같은 모델이라도 색상과 잠금 상태가 다를 수 있어요."
+    ],
+    "reward": "데버니티",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "데버니티",
+      "알바니",
+      "머슬카",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-455",
+    "x": 477.15625,
+    "y": 500.625,
+    "route": [
+      "vehicle-spawn-086",
+      "vehicle-spawn-157",
+      "vehicle-spawn-375"
+    ],
+    "routeLabels": [
+      "은신처 옆",
+      "키 렌토 목격 지점",
+      "웨이닝 샌즈 목격 지점",
+      "바이스 시티 목격 지점"
+    ],
+    "areas": [
+      "앰브로시아",
+      "스톡야드",
+      "카프리"
+    ],
+    "areaType": "주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_devanity59/hero-dcf26594-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-buckingham-windsor-drop",
+    "cat": "이동수단",
+    "title": "2014년형 윈저 드롭",
+    "en": "Buckingham Windsor Drop",
+    "region": "앰브로시아",
+    "place": "랜디 의뢰 차량 목격 지점",
+    "who": "공통",
+    "steps": [
+      "앰브로시아의 지도 핀으로 이동하세요. ‘랜디 의뢰 차량 목격 지점’가 이 지점에서 차량을 찾을 단서예요.",
+      "WAiNK로 윈저 드롭 모델인지 스캔하세요. 잠긴 차에 키 클로너 표시가 뜨면 3챕터 랜디의 「열쇠도 복사, 돈도 복사」에서 도구를 얻은 뒤 돌아오세요.",
+      "차가 보이지 않으면 아래 위치 목록에서 다른 지점을 선택하세요. 같은 모델이라도 색상과 잠금 상태가 다를 수 있어요."
+    ],
+    "reward": "윈저 드롭",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "윈저 드롭",
+      "버킹엄",
+      "쿠페",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-476",
+    "x": 459.25,
+    "y": 410.9375,
+    "route": [
+      "vehicle-spawn-523",
+      "vehicle-spawn-090"
+    ],
+    "routeLabels": [
+      "랜디 의뢰 차량 목격 지점",
+      "차고 앞 진입로",
+      "바이스 시티 목격 지점"
+    ],
+    "areas": [
+      "크로스타운",
+      "스타피시 섬",
+      "카프리"
+    ],
+    "areaType": "시간대별 출현",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_windsordrop/hero-5a4fc67d-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-emperor-vectre",
+    "cat": "이동수단",
+    "title": "2020년형 벡터",
+    "en": "Emperor Vectre",
+    "region": "웨이닝 샌즈",
+    "place": "차고 옆문을 막은 종이 더미 뒤",
+    "who": "공통",
+    "steps": [
+      "차고 정면에서 문이 열리지 않으면 옆으로 돌아가세요. 옆문을 막은 종이 더미를 치우고 안으로 들어가세요.",
+      "WAiNK로 벡터 모델인지 스캔하세요. 잠긴 차에 키 클로너 표시가 뜨면 3챕터 랜디의 「열쇠도 복사, 돈도 복사」에서 도구를 얻은 뒤 돌아오세요."
+    ],
+    "reward": "벡터",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "벡터",
+      "엠페러",
+      "스포츠카",
+      "숨은 차량",
+      "숨겨진",
+      "희귀",
+      "자동차"
+    ],
+    "ride": "hidden",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-093",
+    "x": 514,
+    "y": 395.7188,
+    "areas": [
+      "오션 비치",
+      "바이스 시티 국제공항",
+      "라 펄"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/vectre/hero-6744acce-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-kamacho",
+    "cat": "이동수단",
+    "title": "2016년형 카마초",
+    "en": "Canis Kamacho",
+    "region": "서부",
+    "place": "비포장 구역",
+    "who": "공통",
+    "steps": [
+      "서부의 지도 핀으로 이동하세요. ‘비포장 구역’가 이 지점에서 차량을 찾을 단서예요.",
+      "WAiNK로 카마초 모델인지 스캔하세요. 잠긴 차에 키 클로너 표시가 뜨면 3챕터 랜디의 「열쇠도 복사, 돈도 복사」에서 도구를 얻은 뒤 돌아오세요.",
+      "차가 보이지 않으면 아래 위치 목록에서 다른 지점을 선택하세요. 같은 모델이라도 색상과 잠금 상태가 다를 수 있어요."
+    ],
+    "reward": "카마초",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "카마초",
+      "캐니스",
+      "오프로드",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-508",
+    "x": 350.71875,
+    "y": 424.59375,
+    "route": [
+      "vehicle-spawn-106",
+      "vehicle-spawn-262",
+      "vehicle-spawn-287"
+    ],
+    "routeLabels": [
+      "비포장 구역",
+      "포트 겔혼 목격 지점",
+      "북부 목격 지점",
+      "남부 목격 지점"
+    ],
+    "areas": [
+      "바이스 시티 국제공항",
+      "왓슨 베이",
+      "카프리"
+    ],
+    "areaType": "도로",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/kamacho/hero-990c9020-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-itali-rsx",
+    "cat": "이동수단",
+    "title": "2020년형 이탈리 RSX",
+    "en": "Grotti Itali RSX",
+    "region": "바이스 비치",
+    "place": "바이스 비치 목격 지점",
+    "who": "공통",
+    "steps": [
+      "지도에서 바이스 비치의 목격 지점을 열고 주변에서 이탈리 RSX 모델을 찾아보세요.",
+      "WAiNK로 이탈리 RSX 모델인지 확인하고 운전석 쪽에서 탑승을 시도하세요. 잠긴 차량이라면 화면에 표시된 도구가 필요할 수 있어요.",
+      "차가 보이지 않으면 아래 위치 목록에서 다른 지점을 선택하세요. 같은 모델이라도 색상과 잠금 상태가 다를 수 있어요."
+    ],
+    "reward": "이탈리 RSX",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "이탈리 RSX",
+      "그로티",
+      "스포츠카",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-111",
+    "x": 541.0625,
+    "y": 492.2188,
+    "route": [
+      "vehicle-spawn-258",
+      "vehicle-spawn-345",
+      "vehicle-spawn-352",
+      "vehicle-spawn-354"
+    ],
+    "routeLabels": [
+      "바이스 비치 목격 지점 1",
+      "카프리 목격 지점 1",
+      "카프리 목격 지점 2",
+      "바이스 비치 목격 지점 2",
+      "바이스 시티 목격 지점"
+    ],
+    "areas": [
+      "다운타운",
+      "데코 지구",
+      "피콕 베이"
+    ],
+    "areaType": "주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/italirsx/hero-8d4d5ab2-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-vapid-riata",
+    "cat": "이동수단",
+    "title": "2017년형 리아타",
+    "en": "Vapid Riata",
+    "region": "북부",
+    "place": "북부 목격 지점",
+    "who": "공통",
+    "steps": [
+      "지도에서 북부의 목격 지점을 열고 주변에서 리아타 모델을 찾아보세요.",
+      "WAiNK로 리아타 모델인지 스캔하세요. 잠긴 차에 키 클로너 표시가 뜨면 3챕터 랜디의 「열쇠도 복사, 돈도 복사」에서 도구를 얻은 뒤 돌아오세요.",
+      "차가 보이지 않으면 아래 위치 목록에서 다른 지점을 선택하세요. 같은 모델이라도 색상과 잠금 상태가 다를 수 있어요."
+    ],
+    "reward": "리아타",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "리아타",
+      "바피드",
+      "오프로드",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-113",
+    "x": 441.9375,
+    "y": 276.8438,
+    "route": [
+      "vehicle-spawn-288",
+      "vehicle-spawn-295"
+    ],
+    "routeLabels": [
+      "북부 목격 지점",
+      "포트 겔혼 목격 지점",
+      "중부 목격 지점"
+    ],
+    "areas": [
+      "바이스 시티 국제공항",
+      "왓슨 베이",
+      "카프리"
+    ],
+    "areaType": "도로",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/riata/hero-b1ab5b37-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-benefactor-spritz",
+    "cat": "이동수단",
+    "title": "2016년형 스프리츠",
+    "en": "Benefactor Spritz",
+    "region": "웨이닝 샌즈",
+    "place": "웨이닝 샌즈 목격 지점",
+    "who": "공통",
+    "steps": [
+      "지도에서 웨이닝 샌즈의 목격 지점을 열고 주변에서 스프리츠 모델을 찾아보세요.",
+      "WAiNK로 스프리츠 모델인지 스캔하세요. 잠긴 차에 키 클로너 표시가 뜨면 3챕터 랜디의 「열쇠도 복사, 돈도 복사」에서 도구를 얻은 뒤 돌아오세요.",
+      "차가 보이지 않으면 아래 위치 목록에서 다른 지점을 선택하세요. 같은 모델이라도 색상과 잠금 상태가 다를 수 있어요."
+    ],
+    "reward": "스프리츠",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "스프리츠",
+      "베네팩터",
+      "밴",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-120",
+    "x": 530.375,
+    "y": 388.5312,
+    "route": [
+      "vehicle-spawn-333"
+    ],
+    "routeLabels": [
+      "웨이닝 샌즈 목격 지점",
+      "왓슨 베이 목격 지점"
+    ],
+    "areas": [
+      "리프 링크스",
+      "키 렌토",
+      "솔턴"
+    ],
+    "areaType": "시간대별 출현",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_spritz/hero-8cbf6baf-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-bravado-youga-74",
+    "cat": "이동수단",
+    "title": "1974년형 유가",
+    "en": "Bravado Youga '74",
+    "region": "포트 겔혼",
+    "place": "차고 안",
+    "who": "공통",
+    "steps": [
+      "포트 겔혼의 지도 핀으로 이동하세요. ‘차고 안’가 이 지점에서 차량을 찾을 단서예요.",
+      "WAiNK로 유가 모델인지 확인하고 운전석 쪽에서 탑승을 시도하세요. 잠긴 차량이라면 화면에 표시된 도구가 필요할 수 있어요."
+    ],
+    "reward": "유가",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "유가",
+      "브라바도",
+      "밴",
+      "숨은 차량",
+      "숨겨진",
+      "희귀",
+      "자동차"
+    ],
+    "ride": "hidden",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-123",
+    "x": 309.375,
+    "y": 415.0625,
+    "areas": [
+      "앰브로시아",
+      "스톡야드",
+      "키 렌토"
+    ],
+    "areaType": "주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_youga74/hero-b9565092-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-classique-stallion-68",
+    "cat": "이동수단",
+    "title": "1968년형 스탤리언",
+    "en": "Classique Stallion '68",
+    "region": "카프리",
+    "place": "카프리 목격 지점",
+    "who": "공통",
+    "steps": [
+      "지도에서 카프리의 목격 지점을 열고 주변에서 스탤리언 모델을 찾아보세요.",
+      "WAiNK로 스탤리언 모델인지 확인하고 운전석 쪽에서 탑승을 시도하세요. 잠긴 차량이라면 화면에 표시된 도구가 필요할 수 있어요.",
+      "차가 보이지 않으면 아래 위치 목록에서 다른 지점을 선택하세요. 같은 모델이라도 색상과 잠금 상태가 다를 수 있어요."
+    ],
+    "reward": "스탤리언",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "스탤리언",
+      "클래시크",
+      "머슬카",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-126",
+    "x": 305.6875,
+    "y": 521.75,
+    "route": [
+      "vehicle-spawn-257"
+    ],
+    "routeLabels": [
+      "카프리 목격 지점",
+      "남부 목격 지점"
+    ],
+    "areas": [
+      "카프리",
+      "앰브로시아",
+      "스톡야드"
+    ],
+    "areaType": "주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_stallion68/hero-95fa6a83-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-obey-animus",
+    "cat": "이동수단",
+    "title": "2020년형 아니무스",
+    "en": "Obey Animus",
+    "region": "키 렌토",
+    "place": "경찰 압류장 근처",
+    "who": "공통",
+    "steps": [
+      "키 렌토의 지도 핀으로 이동하세요. ‘경찰 압류장 근처’가 이 지점에서 차량을 찾을 단서예요.",
+      "WAiNK로 아니무스 모델인지 확인하고 운전석 쪽에서 탑승을 시도하세요. 잠긴 차량이라면 화면에 표시된 도구가 필요할 수 있어요.",
+      "차가 보이지 않으면 아래 위치 목록에서 다른 지점을 선택하세요. 같은 모델이라도 색상과 잠금 상태가 다를 수 있어요."
+    ],
+    "reward": "아니무스",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "아니무스",
+      "오베이",
+      "세단",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-465",
+    "x": 425.15625,
+    "y": 706.1875,
+    "route": [
+      "vehicle-spawn-099"
+    ],
+    "routeLabels": [
+      "경찰 압류장 근처",
+      "중부 목격 지점"
+    ],
+    "areas": [
+      "다운타운",
+      "카프리",
+      "햄릿"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_animus/hero-2104ad21-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-dinka-blista-85",
+    "cat": "이동수단",
+    "title": "1985년형 블리스타",
+    "en": "Dinka Blista '85",
+    "region": "키 렌토",
+    "place": "키 렌토 목격 지점",
+    "who": "공통",
+    "steps": [
+      "지도에서 키 렌토의 목격 지점을 열고 주변에서 블리스타 모델을 찾아보세요.",
+      "WAiNK로 블리스타 모델인지 확인하고 운전석 쪽에서 탑승을 시도하세요. 잠긴 차량이라면 화면에 표시된 도구가 필요할 수 있어요."
+    ],
+    "reward": "블리스타",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "블리스타",
+      "딩카",
+      "쿠페",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-131",
+    "x": 417.8438,
+    "y": 717.8125,
+    "areas": [
+      "바이스 시티 국제공항",
+      "포트 겔혼",
+      "밀포트"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_blista85/hero-391cd6aa-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-brute-rental-bus",
+    "cat": "이동수단",
+    "title": "2003년형 대여 버스",
+    "en": "Brute Rental Bus",
+    "region": "포트 겔혼",
+    "place": "교회 옆 버스",
+    "who": "공통",
+    "steps": [
+      "포트 겔혼의 지도 핀으로 이동하세요. ‘교회 옆 버스’가 이 지점에서 차량을 찾을 단서예요.",
+      "WAiNK로 대여 버스 모델인지 확인하고 운전석 쪽에서 탑승을 시도하세요. 잠긴 차량이라면 화면에 표시된 도구가 필요할 수 있어요."
+    ],
+    "reward": "대여 버스",
+    "note": "이 차종은 개인 차량으로 등록할 수 없어요.",
+    "tags": [
+      "대여 버스",
+      "브루트",
+      "서비스 차량",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-134",
+    "x": 314.5938,
+    "y": 384.4688,
+    "areas": [
+      "리프 링크스",
+      "사우스사이드",
+      "피콕 베이"
+    ],
+    "areaType": "시간대별 출현",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_rentalbus/hero-09ce772c-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-albany-emperor-85",
+    "cat": "이동수단",
+    "title": "1985년형 엠페러",
+    "en": "Albany Emperor '85",
+    "region": "포트 겔혼",
+    "place": "엠퍼러 세단 목격 지점",
+    "who": "공통",
+    "steps": [
+      "포트 겔혼의 지도 핀으로 이동하세요. ‘엠퍼러 세단 목격 지점’가 이 지점에서 차량을 찾을 단서예요.",
+      "WAiNK로 엠페러 모델인지 확인하고 운전석 쪽에서 탑승을 시도하세요. 잠긴 차량이라면 화면에 표시된 도구가 필요할 수 있어요.",
+      "차가 보이지 않으면 아래 위치 목록에서 다른 지점을 선택하세요. 같은 모델이라도 색상과 잠금 상태가 다를 수 있어요."
+    ],
+    "reward": "엠페러",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "엠페러",
+      "알바니",
+      "세단",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-133",
+    "x": 310.8438,
+    "y": 408.4375,
+    "route": [
+      "vehicle-spawn-318"
+    ],
+    "routeLabels": [
+      "엠퍼러 세단 목격 지점",
+      "바이스 시티 목격 지점"
+    ],
+    "areas": [
+      "포트 겔혼",
+      "다운타운",
+      "햄릿"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_emperor85/hero-3bf76b5e-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-vapid-dominator-gt",
+    "cat": "이동수단",
+    "title": "2022년형 도미네이터 GT",
+    "en": "Vapid Dominator GT",
+    "region": "동부",
+    "place": "차고 안 커스텀 차량",
+    "who": "공통",
+    "steps": [
+      "동부의 지도 핀으로 이동하세요. ‘차고 안 커스텀 차량’가 이 지점에서 차량을 찾을 단서예요.",
+      "WAiNK로 도미네이터 GT 모델인지 확인하고 운전석 쪽에서 탑승을 시도하세요. 잠긴 차량이라면 화면에 표시된 도구가 필요할 수 있어요."
+    ],
+    "reward": "도미네이터 GT",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "도미네이터 GT",
+      "바피드",
+      "머슬카",
+      "숨은 차량",
+      "숨겨진",
+      "희귀",
+      "자동차"
+    ],
+    "ride": "hidden",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-101",
+    "x": 504.0938,
+    "y": 591.0625,
+    "areas": [
+      "바이스 시티 국제공항",
+      "카프리",
+      "오션 비치"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/dominator9/hero-32616cc8-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-grotti-carbonizzare",
+    "cat": "이동수단",
+    "title": "2010년형 카보니자르",
+    "en": "Grotti Carbonizzare",
+    "region": "왓슨 베이",
+    "place": "키 클로너가 필요한 주차 차량",
+    "who": "공통",
+    "steps": [
+      "왓슨 베이의 지도 핀으로 이동하세요. ‘키 클로너가 필요한 주차 차량’가 이 지점에서 차량을 찾을 단서예요.",
+      "WAiNK로 카보니자르 모델인지 스캔하세요. 잠긴 차에 키 클로너 표시가 뜨면 3챕터 랜디의 「열쇠도 복사, 돈도 복사」에서 도구를 얻은 뒤 돌아오세요.",
+      "차가 보이지 않으면 아래 위치 목록에서 다른 지점을 선택하세요. 같은 모델이라도 색상과 잠금 상태가 다를 수 있어요."
+    ],
+    "reward": "카보니자르",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "카보니자르",
+      "그로티",
+      "스포츠카",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-494",
+    "x": 362.53125,
+    "y": 616.25,
+    "route": [
+      "vehicle-spawn-498",
+      "vehicle-spawn-506",
+      "vehicle-spawn-128"
+    ],
+    "routeLabels": [
+      "키 클로너가 필요한 주차 차량",
+      "주택 정면의 빨간 차량",
+      "히트 앤 런 VC 인근 주택 옆 · 빨간색",
+      "키 렌토 목격 지점"
+    ],
+    "areas": [
+      "오션 비치",
+      "카프리",
+      "다운타운"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/carbonizzare/hero-1739c9d2-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-vapid-dominator-asp",
+    "cat": "이동수단",
+    "title": "2000년형 도미네이터 ASP",
+    "en": "Vapid Dominator ASP",
+    "region": "포트 겔혼",
+    "place": "오프로드 개조 차량",
+    "who": "공통",
+    "steps": [
+      "포트 겔혼의 지도 핀으로 이동하세요. ‘오프로드 개조 차량’가 이 지점에서 차량을 찾을 단서예요.",
+      "WAiNK로 도미네이터 ASP 모델인지 확인하고 운전석 쪽에서 탑승을 시도하세요. 잠긴 차량이라면 화면에 표시된 도구가 필요할 수 있어요.",
+      "차가 보이지 않으면 아래 위치 목록에서 다른 지점을 선택하세요. 같은 모델이라도 색상과 잠금 상태가 다를 수 있어요."
+    ],
+    "reward": "도미네이터 ASP",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "도미네이터 ASP",
+      "바피드",
+      "머슬카",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-145",
+    "x": 300.1875,
+    "y": 390.2188,
+    "route": [
+      "vehicle-spawn-383"
+    ],
+    "routeLabels": [
+      "오프로드 개조 차량",
+      "포트 겔혼 목격 지점"
+    ],
+    "areas": [
+      "햄릿",
+      "발세로",
+      "앰브로시아"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/dominator7/hero-d7ce6e6e-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-nagasaki-tao",
+    "cat": "이동수단",
+    "title": "2020년형 타오",
+    "en": "Nagasaki Tao",
+    "region": "남부",
+    "place": "남부 목격 지점",
+    "who": "공통",
+    "steps": [
+      "지도에서 남부의 목격 지점을 열고 주변에서 타오 모델을 찾아보세요.",
+      "선착장과 물가 양쪽에서 타오 선체를 확인하세요. 육지에 올려 둔 경우에는 바로 출항할 수 없으니 탑승 표시와 물에 닿아 있는지부터 보세요."
+    ],
+    "reward": "타오",
+    "note": "이 차종은 개인 차량으로 등록할 수 없어요.",
+    "tags": [
+      "타오",
+      "나가사키",
+      "선박",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-150",
+    "x": 435.2188,
+    "y": 686.6562,
+    "areas": [
+      "앰브로시아",
+      "와일드 호그 포인트",
+      "리알토 제도"
+    ],
+    "areaType": "수상",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_tao/hero-8e9b0ced-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-bravado-aphid",
+    "cat": "이동수단",
+    "title": "2015년형 에이피드",
+    "en": "Bravado Aphid",
+    "region": "바이스 시티",
+    "place": "퀵스코프 총포상 정면",
+    "who": "공통",
+    "steps": [
+      "바이스 시티의 지도 핀으로 이동하세요. ‘퀵스코프 총포상 정면’가 이 지점에서 차량을 찾을 단서예요.",
+      "가까이 가서 모델명과 도색을 확인하세요. 안장 옆에 서서 탑승 표시가 뜰 때 타세요.",
+      "차가 보이지 않으면 아래 위치 목록에서 다른 지점을 선택하세요. 같은 모델이라도 색상과 잠금 상태가 다를 수 있어요."
+    ],
+    "reward": "에이피드",
+    "note": "개인 차량으로 등록하거나 판매할 수 있는지는 확인되지 않았어요.",
+    "tags": [
+      "에이피드",
+      "브라바도",
+      "오토바이",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "바이크"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-486",
+    "x": 491.25,
+    "y": 505.46875,
+    "route": [
+      "vehicle-spawn-156",
+      "vehicle-spawn-390"
+    ],
+    "routeLabels": [
+      "퀵스코프 총포상 정면",
+      "바이스 시티 목격 지점 1",
+      "바이스 시티 목격 지점 2"
+    ],
+    "areas": [
+      "라 펄",
+      "오션 비치",
+      "포트 겔혼"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_aphid/hero-9c14ab37-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-pfister-growler",
+    "cat": "이동수단",
+    "title": "2020년형 그라울러",
+    "en": "Pfister Growler",
+    "region": "왓슨 베이",
+    "place": "왓슨 베이의 작은 헛간 · 초록색 전조등",
+    "who": "공통",
+    "steps": [
+      "왓슨 베이의 지도 핀으로 이동하세요. ‘왓슨 베이의 작은 헛간 · 초록색 전조등’가 이 지점에서 차량을 찾을 단서예요.",
+      "WAiNK로 그라울러 모델인지 확인하고 운전석 쪽에서 탑승을 시도하세요. 잠긴 차량이라면 화면에 표시된 도구가 필요할 수 있어요.",
+      "차가 보이지 않으면 아래 위치 목록에서 다른 지점을 선택하세요. 같은 모델이라도 색상과 잠금 상태가 다를 수 있어요."
+    ],
+    "reward": "그라울러",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "그라울러",
+      "피스터",
+      "스포츠카",
+      "숨은 차량",
+      "숨겨진",
+      "희귀",
+      "자동차"
+    ],
+    "ride": "hidden",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-428",
+    "x": 355,
+    "y": 606.8125,
+    "route": [
+      "vehicle-spawn-495",
+      "vehicle-spawn-181",
+      "vehicle-spawn-311"
+    ],
+    "routeLabels": [
+      "왓슨 베이의 작은 헛간 · 초록색 전조등",
+      "길가 주차 차량",
+      "바이스 시티 목격 지점",
+      "바이스 비치 목격 지점"
+    ],
+    "areas": [
+      "카프리",
+      "오션 비치",
+      "바이스 시티 국제공항"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/growler/hero-71cfc585-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-ubermacht-cypher",
+    "cat": "이동수단",
+    "title": "2020년형 사이퍼",
+    "en": "Übermacht Cypher",
+    "region": "포트 겔혼",
+    "place": "포트 겔혼 목격 지점",
+    "who": "공통",
+    "steps": [
+      "지도에서 포트 겔혼의 목격 지점을 열고 주변에서 사이퍼 모델을 찾아보세요.",
+      "WAiNK로 사이퍼 모델인지 확인하고 운전석 쪽에서 탑승을 시도하세요. 잠긴 차량이라면 화면에 표시된 도구가 필요할 수 있어요.",
+      "차가 보이지 않으면 아래 위치 목록에서 다른 지점을 선택하세요. 같은 모델이라도 색상과 잠금 상태가 다를 수 있어요."
+    ],
+    "reward": "사이퍼",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "사이퍼",
+      "우베르막트",
+      "스포츠카",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-193",
+    "x": 312.6562,
+    "y": 419.0312,
+    "route": [
+      "vehicle-spawn-372"
+    ],
+    "routeLabels": [
+      "포트 겔혼 목격 지점",
+      "바이스 시티 목격 지점"
+    ],
+    "areas": [
+      "오션 비치",
+      "바이스 시티 국제공항",
+      "라 펄"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/cypher/hero-d5ad7b68-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-dundreary-chino-65",
+    "cat": "이동수단",
+    "title": "1965년형 치노",
+    "en": "Dundreary Chino '65",
+    "region": "글로리아나 키",
+    "place": "아쿠아 스타디움 오른쪽 주차장",
+    "who": "공통",
+    "steps": [
+      "글로리아나 키의 지도 핀으로 이동하세요. ‘아쿠아 스타디움 오른쪽 주차장’가 이 지점에서 차량을 찾을 단서예요.",
+      "WAiNK로 치노 모델인지 확인하고 운전석 쪽에서 탑승을 시도하세요. 잠긴 차량이라면 화면에 표시된 도구가 필요할 수 있어요.",
+      "차가 보이지 않으면 아래 위치 목록에서 다른 지점을 선택하세요. 같은 모델이라도 색상과 잠금 상태가 다를 수 있어요."
+    ],
+    "reward": "치노",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "치노",
+      "던드레리",
+      "머슬카",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-518",
+    "x": 532.25,
+    "y": 568.9375,
+    "route": [
+      "vehicle-spawn-196",
+      "vehicle-spawn-253",
+      "vehicle-spawn-276",
+      "vehicle-spawn-284"
+    ],
+    "routeLabels": [
+      "아쿠아 스타디움 오른쪽 주차장",
+      "바이스 시티 목격 지점 1",
+      "바이스 시티 목격 지점 2",
+      "앰브로시아 목격 지점",
+      "바이스 비치 목격 지점"
+    ],
+    "areas": [
+      "앰브로시아",
+      "스톡야드",
+      "리틀 쿠바"
+    ],
+    "areaType": "주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/chino/hero-17a633a8-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-endurex-aerobike",
+    "cat": "이동수단",
+    "title": "2010년형 에어로바이크",
+    "en": "Endurex Aerobike",
+    "region": "북부",
+    "place": "사우스윈드 자전거 코스 인근",
+    "who": "공통",
+    "steps": [
+      "북부의 지도 핀으로 이동하세요. ‘사우스윈드 자전거 코스 인근’가 이 지점에서 차량을 찾을 단서예요.",
+      "가까이 가서 모델명과 도색을 확인하세요. 안장 옆에 서서 탑승 표시가 뜰 때 타세요.",
+      "차가 보이지 않으면 아래 위치 목록에서 다른 지점을 선택하세요. 같은 모델이라도 색상과 잠금 상태가 다를 수 있어요."
+    ],
+    "reward": "에어로바이크",
+    "note": "이 차종은 개인 차량으로 등록할 수 없어요.",
+    "tags": [
+      "에어로바이크",
+      "엔듀렉스",
+      "자전거",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-199",
+    "x": 343.9688,
+    "y": 293.7188,
+    "route": [
+      "vehicle-spawn-300",
+      "vehicle-spawn-305"
+    ],
+    "routeLabels": [
+      "사우스윈드 자전거 코스 인근",
+      "북부 목격 지점",
+      "바이스 시티 목격 지점"
+    ],
+    "areas": [
+      "오션 비치",
+      "글로리아나 키",
+      "카탈란 키"
+    ],
+    "areaType": "자전거",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_aerobike/hero-be21e13d-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-declasse-walton-81",
+    "cat": "이동수단",
+    "title": "1981년형 월튼",
+    "en": "Declasse Walton '81",
+    "region": "키 렌토",
+    "place": "모퉁이 차고 안 낡은 흰색 픽업",
+    "who": "공통",
+    "steps": [
+      "키 렌토의 지도 핀으로 이동하세요. ‘모퉁이 차고 안 낡은 흰색 픽업’가 이 지점에서 차량을 찾을 단서예요.",
+      "WAiNK로 월튼 모델인지 확인하고 운전석 쪽에서 탑승을 시도하세요. 잠긴 차량이라면 화면에 표시된 도구가 필요할 수 있어요."
+    ],
+    "reward": "월튼",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "월튼",
+      "디클라스",
+      "오프로드",
+      "숨은 차량",
+      "숨겨진",
+      "희귀",
+      "자동차"
+    ],
+    "ride": "hidden",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-200",
+    "x": 441.5938,
+    "y": 686.9375,
+    "areas": [
+      "햄릿",
+      "바이스 시티 국제공항",
+      "포트 겔혼"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_walton81/hero-efdc50c9-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-declasse-bobcat-500-55",
+    "cat": "이동수단",
+    "title": "1955년형 밥캣 500",
+    "en": "Declasse Bobcat 500 '55",
+    "region": "북부",
+    "place": "적갈색 1955년형 픽업",
+    "who": "공통",
+    "steps": [
+      "북부의 지도 핀으로 이동하세요. ‘적갈색 1955년형 픽업’가 이 지점에서 차량을 찾을 단서예요.",
+      "WAiNK로 밥캣 500 모델인지 확인하고 운전석 쪽에서 탑승을 시도하세요. 잠긴 차량이라면 화면에 표시된 도구가 필요할 수 있어요."
+    ],
+    "reward": "밥캣 500",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "밥캣 500",
+      "디클라스",
+      "머슬카",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-227",
+    "x": 347.9062,
+    "y": 290.375,
+    "areas": [
+      "앰브로시아",
+      "스톡야드",
+      "키 렌토"
+    ],
+    "areaType": "주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_bobcat50055/hero-3632ea7a-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-tuff-bmx",
+    "cat": "이동수단",
+    "title": "2013년형 BMX",
+    "en": "Tuff BMX",
+    "region": "바이스 시티",
+    "place": "옥상 자전거 연습 코스",
+    "who": "공통",
+    "steps": [
+      "바이스 시티의 지도 핀으로 이동하세요. ‘옥상 자전거 연습 코스’가 이 지점에서 차량을 찾을 단서예요.",
+      "가까이 가서 모델명과 도색을 확인하세요. 안장 옆에 서서 탑승 표시가 뜰 때 타세요.",
+      "차가 보이지 않으면 아래 위치 목록에서 다른 지점을 선택하세요. 같은 모델이라도 색상과 잠금 상태가 다를 수 있어요."
+    ],
+    "reward": "BMX",
+    "note": "이 차종은 개인 차량으로 등록할 수 없어요.",
+    "tags": [
+      "BMX",
+      "터프",
+      "자전거",
+      "숨은 차량",
+      "숨겨진",
+      "희귀"
+    ],
+    "ride": "hidden",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-434",
+    "x": 454.90625,
+    "y": 497.75,
+    "route": [
+      "vehicle-spawn-435",
+      "vehicle-spawn-229",
+      "vehicle-spawn-273",
+      "vehicle-spawn-329"
+    ],
+    "routeLabels": [
+      "옥상 자전거 연습 코스",
+      "건물 옥상",
+      "포트 겔혼 목격 지점 1",
+      "포트 겔혼 목격 지점 2",
+      "키 렌토 목격 지점"
+    ],
+    "areas": [
+      "라 펄",
+      "햄릿",
+      "록리지"
+    ],
+    "areaType": "자전거",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_bmx/hero-f7aae517-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-nagasaki-street-blazer",
+    "cat": "이동수단",
+    "title": "2017년형 스트리트 블레이저",
+    "en": "Nagasaki Street Blazer",
+    "region": "앰브로시아",
+    "place": "다리 아래 사륜 바이크",
+    "who": "공통",
+    "steps": [
+      "앰브로시아의 지도 핀으로 이동하세요. ‘다리 아래 사륜 바이크’가 이 지점에서 차량을 찾을 단서예요.",
+      "WAiNK로 스트리트 블레이저 모델인지 확인하고 운전석 쪽에서 탑승을 시도하세요. 잠긴 차량이라면 화면에 표시된 도구가 필요할 수 있어요.",
+      "차가 보이지 않으면 아래 위치 목록에서 다른 지점을 선택하세요. 같은 모델이라도 색상과 잠금 상태가 다를 수 있어요."
+    ],
+    "reward": "스트리트 블레이저",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "스트리트 블레이저",
+      "나가사키",
+      "오프로드",
+      "숨은 차량",
+      "숨겨진",
+      "희귀",
+      "자동차"
+    ],
+    "ride": "hidden",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-230",
+    "x": 433.75,
+    "y": 346.8125,
+    "route": [
+      "vehicle-spawn-301"
+    ],
+    "routeLabels": [
+      "다리 아래 사륜 바이크",
+      "북부 목격 지점"
+    ],
+    "areas": [
+      "베이사이드",
+      "라 펄",
+      "사우스사이드"
+    ],
+    "areaType": "주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/blazer4/hero-acc748f7-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-vapid-reclaimer-70",
+    "cat": "이동수단",
+    "title": "1970년형 리클레이머",
+    "en": "Vapid Reclaimer '70",
+    "region": "중부",
+    "place": "낡은 건물 옆 차양 아래 · 뒷유리 장식",
+    "who": "공통",
+    "steps": [
+      "중부의 지도 핀으로 이동하세요. ‘낡은 건물 옆 차양 아래 · 뒷유리 장식’가 이 지점에서 차량을 찾을 단서예요.",
+      "WAiNK로 리클레이머 모델인지 확인하고 운전석 쪽에서 탑승을 시도하세요. 잠긴 차량이라면 화면에 표시된 도구가 필요할 수 있어요.",
+      "차가 보이지 않으면 아래 위치 목록에서 다른 지점을 선택하세요. 같은 모델이라도 색상과 잠금 상태가 다를 수 있어요."
+    ],
+    "reward": "리클레이머",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "리클레이머",
+      "바피드",
+      "오프로드",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-437",
+    "x": 361.165625,
+    "y": 478.46875,
+    "route": [
+      "vehicle-spawn-439",
+      "vehicle-spawn-255",
+      "vehicle-spawn-236",
+      "vehicle-spawn-346"
+    ],
+    "routeLabels": [
+      "낡은 건물 옆 차양 아래 · 뒷유리 장식",
+      "노숙인 야영지 · 추적기 없는 차량 제보",
+      "1970년형 목격 제보",
+      "앰브로시아 목격 지점",
+      "중부 목격 지점"
+    ],
+    "areas": [
+      "햄릿",
+      "바이스 시티 국제공항",
+      "포트 겔혼"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_reclaimer70/hero-43999634-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-western-zombie-bobber",
+    "cat": "이동수단",
+    "title": "2007년형 좀비 바버",
+    "en": "Western Zombie Bobber",
+    "region": "햄릿",
+    "place": "햄릿 목격 지점",
+    "who": "공통",
+    "steps": [
+      "지도에서 햄릿의 목격 지점을 열고 주변에서 좀비 바버 모델을 찾아보세요.",
+      "가까이 가서 모델명과 도색을 확인하세요. 안장 옆에 서서 탑승 표시가 뜰 때 타세요."
+    ],
+    "reward": "좀비 바버",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "좀비 바버",
+      "웨스턴",
+      "오토바이",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "바이크"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-240",
+    "x": 430.6875,
+    "y": 632.25,
+    "areas": [
+      "앰브로시아",
+      "바이스 시티 국제공항",
+      "카프리"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/zombiea/hero-cab9f0e7-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-declasse-tulip",
+    "cat": "이동수단",
+    "title": "1972년형 튤립",
+    "en": "Declasse Tulip '72",
+    "region": "중부",
+    "place": "1972년형과 M-100이 함께 목격된 거리",
+    "who": "공통",
+    "steps": [
+      "중부의 지도 핀으로 이동하세요. ‘1972년형과 M-100이 함께 목격된 거리’가 이 지점에서 차량을 찾을 단서예요.",
+      "WAiNK로 튤립 모델인지 확인하고 운전석 쪽에서 탑승을 시도하세요. 잠긴 차량이라면 화면에 표시된 도구가 필요할 수 있어요.",
+      "차가 보이지 않으면 아래 위치 목록에서 다른 지점을 선택하세요. 같은 모델이라도 색상과 잠금 상태가 다를 수 있어요."
+    ],
+    "reward": "튤립",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "튤립",
+      "디클라스",
+      "머슬카",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-243",
+    "x": 357,
+    "y": 522.75,
+    "route": [
+      "vehicle-spawn-246"
+    ],
+    "routeLabels": [
+      "1972년형과 M-100이 함께 목격된 거리",
+      "바이스 시티 목격 지점"
+    ],
+    "areas": [
+      "오션 비치",
+      "카프리",
+      "앰브로시아"
+    ],
+    "areaType": "주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/tulip/hero-8ca4f824-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-willard-lasso-90",
+    "cat": "이동수단",
+    "title": "1990년형 라소",
+    "en": "Willard Lasso '90",
+    "region": "바이스 시티",
+    "place": "바이스 시티 목격 지점",
+    "who": "공통",
+    "steps": [
+      "지도에서 바이스 시티의 목격 지점을 열고 주변에서 라소 모델을 찾아보세요.",
+      "WAiNK로 라소 모델인지 확인하고 운전석 쪽에서 탑승을 시도하세요. 잠긴 차량이라면 화면에 표시된 도구가 필요할 수 있어요.",
+      "차가 보이지 않으면 아래 위치 목록에서 다른 지점을 선택하세요. 같은 모델이라도 색상과 잠금 상태가 다를 수 있어요."
+    ],
+    "reward": "라소",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "라소",
+      "윌라드",
+      "쿠페",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-244",
+    "x": 468.1562,
+    "y": 584.5,
+    "route": [
+      "vehicle-spawn-403"
+    ],
+    "routeLabels": [
+      "바이스 시티 목격 지점",
+      "왓슨 베이 목격 지점"
+    ],
+    "areas": [
+      "카프리",
+      "리프 링크스",
+      "키 렌토"
+    ],
+    "areaType": "시간대별 출현",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_lasso90/hero-8544e367-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-maibatsu-sanchez",
+    "cat": "이동수단",
+    "title": "2007년형 산체스",
+    "en": "Maibatsu Sanchez",
+    "region": "바이스 시티",
+    "place": "파란 집 옆",
+    "who": "공통",
+    "steps": [
+      "바이스 시티의 지도 핀으로 이동하세요. ‘파란 집 옆’가 이 지점에서 차량을 찾을 단서예요.",
+      "가까이 가서 모델명과 도색을 확인하세요. 안장 옆에 서서 탑승 표시가 뜰 때 타세요.",
+      "차가 보이지 않으면 아래 위치 목록에서 다른 지점을 선택하세요. 같은 모델이라도 색상과 잠금 상태가 다를 수 있어요."
+    ],
+    "reward": "산체스",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "산체스",
+      "마이바츠",
+      "오토바이",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "바이크"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-452",
+    "x": 453.71875,
+    "y": 576.96875,
+    "route": [
+      "vehicle-spawn-464",
+      "vehicle-spawn-478",
+      "vehicle-spawn-245"
+    ],
+    "routeLabels": [
+      "파란 집 옆",
+      "차고 세 곳 중 동쪽",
+      "집 옆",
+      "북부 목격 지점"
+    ],
+    "areas": [
+      "포트 겔혼",
+      "햄릿",
+      "사우스사이드"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/sanchez2/hero-4e8ff274-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-pfister-astron",
+    "cat": "이동수단",
+    "title": "2020년형 아스트론",
+    "en": "Pfister Astron",
+    "region": "웨이닝 샌즈",
+    "place": "주택가 끝 차고 안 · 분홍색 차량",
+    "who": "공통",
+    "steps": [
+      "웨이닝 샌즈의 지도 핀으로 이동하세요. ‘주택가 끝 차고 안 · 분홍색 차량’가 이 지점에서 차량을 찾을 단서예요.",
+      "WAiNK로 아스트론 모델인지 스캔하세요. 잠긴 차에 키 클로너 표시가 뜨면 3챕터 랜디의 「열쇠도 복사, 돈도 복사」에서 도구를 얻은 뒤 돌아오세요."
+    ],
+    "reward": "아스트론",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "아스트론",
+      "피스터",
+      "SUV",
+      "숨은 차량",
+      "숨겨진",
+      "희귀",
+      "자동차"
+    ],
+    "ride": "hidden",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-247",
+    "x": 513.1562,
+    "y": 412.8125,
+    "areas": [
+      "바이스 시티 국제공항",
+      "카프리",
+      "오션 비치"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/astron/hero-03b9a6a8-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-ocelot-jugular",
+    "cat": "이동수단",
+    "title": "2019년형 저귤러",
+    "en": "Ocelot Jugular",
+    "region": "바이스 시티",
+    "place": "흰색 아파트 앞 남색 차량",
+    "who": "공통",
+    "steps": [
+      "바이스 시티의 지도 핀으로 이동하세요. ‘흰색 아파트 앞 남색 차량’가 이 지점에서 차량을 찾을 단서예요.",
+      "WAiNK로 저귤러 모델인지 스캔하세요. 잠긴 차에 키 클로너 표시가 뜨면 3챕터 랜디의 「열쇠도 복사, 돈도 복사」에서 도구를 얻은 뒤 돌아오세요.",
+      "차가 보이지 않으면 아래 위치 목록에서 다른 지점을 선택하세요. 같은 모델이라도 색상과 잠금 상태가 다를 수 있어요."
+    ],
+    "reward": "저귤러",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "저귤러",
+      "오셀럿",
+      "스포츠카",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-499",
+    "x": 478.96875,
+    "y": 509.5,
+    "route": [
+      "vehicle-spawn-500",
+      "vehicle-spawn-501",
+      "vehicle-spawn-504",
+      "vehicle-spawn-505",
+      "vehicle-spawn-507",
+      "vehicle-spawn-517",
+      "vehicle-spawn-252",
+      "vehicle-spawn-316",
+      "vehicle-spawn-360",
+      "vehicle-spawn-366",
+      "vehicle-spawn-367"
+    ],
+    "routeLabels": [
+      "흰색 아파트 앞 남색 차량",
+      "론 주유소 뒷주차장 · 진회색",
+      "리코 편의점 근처 주차장 · 회색",
+      "제로 푸드 마트 인근 주차장 · 은색",
+      "프랭크 오토케어 건물 뒤 · 검은색",
+      "바이스 시티 메가마트 앞 · 흰색",
+      "조이 정비소 뒤쪽 길",
+      "중부 목격 지점",
+      "햄릿 목격 지점",
+      "바이스 시티 목격 지점 1",
+      "바이스 시티 목격 지점 2",
+      "바이스 시티 목격 지점 3"
+    ],
+    "areas": [
+      "다운타운",
+      "라 펄",
+      "햄릿"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/jugular/hero-f44c56fa-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-vapid-reclaimer",
+    "cat": "이동수단",
+    "title": "2019년형 리클레이머",
+    "en": "Vapid Reclaimer",
+    "region": "바이스 시티 국제공항",
+    "place": "바이스 시티 국제공항 · 햄릿 · 슈리스 키스",
+    "who": "공통",
+    "steps": [
+      "바이스 시티 국제공항 · 햄릿 · 슈리스 키스 일대가 탐색 범위예요. 한자리에 고정된 차량은 아니니 주변 도로부터 한 바퀴 돌아보세요.",
+      "WAiNK로 리클레이머 모델인지 스캔하세요. 잠긴 차에 키 클로너 표시가 뜨면 3챕터 랜디의 「열쇠도 복사, 돈도 복사」에서 도구를 얻은 뒤 돌아오세요.",
+      "한 지역에서 보이지 않으면 다음 지역으로 이동해 보세요. 주차 중인 차량뿐 아니라 지나가는 차량도 확인하세요."
+    ],
+    "reward": "리클레이머",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "리클레이머",
+      "바피드",
+      "오프로드",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "areas": [
+      "바이스 시티 국제공항",
+      "햄릿",
+      "슈리스 키스"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_reclaimer/hero-bbc3117e-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-lcc-avarus",
+    "cat": "이동수단",
+    "title": "2007년형 아바루스",
+    "en": "LCC Avarus",
+    "region": "햄릿",
+    "place": "차고 옆 특수 도색 바이크",
+    "who": "공통",
+    "steps": [
+      "햄릿의 지도 핀으로 이동하세요. ‘차고 옆 특수 도색 바이크’가 이 지점에서 차량을 찾을 단서예요.",
+      "가까이 가서 모델명과 도색을 확인하세요. 안장 옆에 서서 탑승 표시가 뜰 때 타세요."
+    ],
+    "reward": "아바루스",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "아바루스",
+      "LCC",
+      "오토바이",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "바이크"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-266",
+    "x": 423.9219,
+    "y": 616,
+    "areas": [
+      "앰브로시아",
+      "코르세어 키",
+      "퍼밋 키스"
+    ],
+    "areaType": "주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/avarus/hero-f8ce5fbb-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-nagasaki-sfb-1000",
+    "cat": "이동수단",
+    "title": "2020년형 SFB 1000",
+    "en": "Nagasaki SFB 1000",
+    "region": "포트 겔혼",
+    "place": "하그로브 서비스 내부",
+    "who": "공통",
+    "steps": [
+      "포트 겔혼의 지도 핀으로 이동하세요. ‘하그로브 서비스 내부’가 이 지점에서 차량을 찾을 단서예요.",
+      "가까이 가서 모델명과 도색을 확인하세요. 안장 옆에 서서 탑승 표시가 뜰 때 타세요.",
+      "차가 보이지 않으면 아래 위치 목록에서 다른 지점을 선택하세요. 같은 모델이라도 색상과 잠금 상태가 다를 수 있어요."
+    ],
+    "reward": "SFB 1000",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "SFB 1000",
+      "나가사키",
+      "오토바이",
+      "숨은 차량",
+      "숨겨진",
+      "희귀",
+      "바이크"
+    ],
+    "ride": "hidden",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-269",
+    "x": 304.4375,
+    "y": 417.5938,
+    "route": [
+      "vehicle-spawn-334"
+    ],
+    "routeLabels": [
+      "하그로브 서비스 내부",
+      "포트 겔혼 목격 지점"
+    ],
+    "areas": [
+      "카프리",
+      "바이스 시티 항구",
+      "오션 비치"
+    ],
+    "areaType": "도로",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_sfb1000/hero-607c05ea-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-albany-primo",
+    "cat": "이동수단",
+    "title": "2002년형 프리모",
+    "en": "Albany Primo",
+    "region": "중부",
+    "place": "주차장 안",
+    "who": "공통",
+    "steps": [
+      "중부의 지도 핀으로 이동하세요. ‘주차장 안’가 이 지점에서 차량을 찾을 단서예요.",
+      "WAiNK로 프리모 모델인지 확인하고 운전석 쪽에서 탑승을 시도하세요. 잠긴 차량이라면 화면에 표시된 도구가 필요할 수 있어요."
+    ],
+    "reward": "프리모",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "프리모",
+      "알바니",
+      "세단",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-272",
+    "x": 411.9375,
+    "y": 468.75,
+    "areas": [
+      "포트 겔혼",
+      "다운타운",
+      "햄릿"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/primo/hero-9096b632-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-declasse-picador-72",
+    "cat": "이동수단",
+    "title": "1972년형 피카도르",
+    "en": "Declasse Picador '72",
+    "region": "앰브로시아",
+    "place": "리키스 타이어 앞 복원 차량",
+    "who": "공통",
+    "steps": [
+      "앰브로시아의 지도 핀으로 이동하세요. ‘리키스 타이어 앞 복원 차량’가 이 지점에서 차량을 찾을 단서예요.",
+      "WAiNK로 피카도르 모델인지 확인하고 운전석 쪽에서 탑승을 시도하세요. 잠긴 차량이라면 화면에 표시된 도구가 필요할 수 있어요."
+    ],
+    "reward": "피카도르",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "피카도르",
+      "디클라스",
+      "머슬카",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-282",
+    "x": 427.0312,
+    "y": 375.875,
+    "areas": [
+      "햄릿",
+      "앰브로시아",
+      "스톡야드"
+    ],
+    "areaType": "주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_picador72/hero-8c713545-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-gallivanter-baller-st-d",
+    "cat": "이동수단",
+    "title": "2022년형 발러 ST-D",
+    "en": "Gallivanter Baller ST-D",
+    "region": "웨이닝 샌즈",
+    "place": "지붕에 짐받이가 달린 차량",
+    "who": "공통",
+    "steps": [
+      "웨이닝 샌즈의 지도 핀으로 이동하세요. ‘지붕에 짐받이가 달린 차량’가 이 지점에서 차량을 찾을 단서예요.",
+      "WAiNK로 발러 ST-D 모델인지 확인하고 운전석 쪽에서 탑승을 시도하세요. 잠긴 차량이라면 화면에 표시된 도구가 필요할 수 있어요.",
+      "차가 보이지 않으면 아래 위치 목록에서 다른 지점을 선택하세요. 같은 모델이라도 색상과 잠금 상태가 다를 수 있어요."
+    ],
+    "reward": "발러 ST-D",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "발러 ST-D",
+      "갈리밴터",
+      "SUV",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-292",
+    "x": 513.7188,
+    "y": 406.5312,
+    "route": [
+      "vehicle-spawn-365"
+    ],
+    "routeLabels": [
+      "지붕에 짐받이가 달린 차량",
+      "바이스 시티 목격 지점"
+    ],
+    "areas": [
+      "바이스 시티 국제공항",
+      "카프리",
+      "오션 비치"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/baller8/hero-3fc1d03f-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-karin-contender",
+    "cat": "이동수단",
+    "title": "2014년형 컨텐더",
+    "en": "Karin Contender",
+    "region": "바이스 시티",
+    "place": "차고 안",
+    "who": "공통",
+    "steps": [
+      "바이스 시티의 지도 핀으로 이동하세요. ‘차고 안’가 이 지점에서 차량을 찾을 단서예요.",
+      "WAiNK로 컨텐더 모델인지 확인하고 운전석 쪽에서 탑승을 시도하세요. 잠긴 차량이라면 화면에 표시된 도구가 필요할 수 있어요.",
+      "차가 보이지 않으면 아래 위치 목록에서 다른 지점을 선택하세요. 같은 모델이라도 색상과 잠금 상태가 다를 수 있어요."
+    ],
+    "reward": "컨텐더",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "컨텐더",
+      "캐런",
+      "오프로드",
+      "숨은 차량",
+      "숨겨진",
+      "희귀",
+      "자동차"
+    ],
+    "ride": "hidden",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-511",
+    "x": 481.125,
+    "y": 532.3125,
+    "route": [
+      "vehicle-spawn-294"
+    ],
+    "routeLabels": [
+      "차고 안",
+      "글로리아나 키 목격 지점"
+    ],
+    "areas": [
+      "바이스 시티 국제공항",
+      "포트 겔혼",
+      "햄릿"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_contender/hero-55d3c496-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-stanley-furrow-tc-2350",
+    "cat": "이동수단",
+    "title": "2011년형 퍼로우 TC 2350",
+    "en": "Stanley Furrow TC 2350",
+    "region": "북부",
+    "place": "열린 헛간의 초록색 조명 아래",
+    "who": "공통",
+    "steps": [
+      "북부의 지도 핀으로 이동하세요. ‘열린 헛간의 초록색 조명 아래’가 이 지점에서 차량을 찾을 단서예요.",
+      "WAiNK로 퍼로우 TC 2350 모델인지 확인하고 운전석 쪽에서 탑승을 시도하세요. 잠긴 차량이라면 화면에 표시된 도구가 필요할 수 있어요."
+    ],
+    "reward": "퍼로우 TC 2350",
+    "note": "이 차종은 개인 차량으로 등록할 수 없어요.",
+    "tags": [
+      "퍼로우 TC 2350",
+      "스탠리",
+      "산업 차량",
+      "숨은 차량",
+      "숨겨진",
+      "희귀"
+    ],
+    "ride": "hidden",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-298",
+    "x": 344.9375,
+    "y": 296.0938,
+    "areas": [
+      "에메랄드 스프링스",
+      "벨빌",
+      "프로그스워터"
+    ],
+    "areaType": "주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_furrowtc2350/hero-ce7e314d-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-albany-cavalcade-xl",
+    "cat": "이동수단",
+    "title": "2024년형 캐벌케이드 XL",
+    "en": "Albany Cavalcade XL",
+    "region": "바이스 시티",
+    "place": "파란색과 회색 투톤 차량",
+    "who": "공통",
+    "steps": [
+      "바이스 시티의 지도 핀으로 이동하세요. ‘파란색과 회색 투톤 차량’가 이 지점에서 차량을 찾을 단서예요.",
+      "WAiNK로 캐벌케이드 XL 모델인지 스캔하세요. 잠긴 차에 키 클로너 표시가 뜨면 3챕터 랜디의 「열쇠도 복사, 돈도 복사」에서 도구를 얻은 뒤 돌아오세요.",
+      "차가 보이지 않으면 아래 위치 목록에서 다른 지점을 선택하세요. 같은 모델이라도 색상과 잠금 상태가 다를 수 있어요."
+    ],
+    "reward": "캐벌케이드 XL",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "캐벌케이드 XL",
+      "알바니",
+      "SUV",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-431",
+    "x": 468.21875,
+    "y": 486.21875,
+    "route": [
+      "vehicle-spawn-302"
+    ],
+    "routeLabels": [
+      "파란색과 회색 투톤 차량",
+      "중부 목격 지점"
+    ],
+    "areas": [
+      "바이스 시티 국제공항",
+      "카프리",
+      "오션 비치"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/cavalcade3/hero-6c97b36b-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-declasse-impaler-80",
+    "cat": "이동수단",
+    "title": "1980년형 임페일러",
+    "en": "Declasse Impaler '80",
+    "region": "바이스 시티",
+    "place": "집 앞 진입로",
+    "who": "공통",
+    "steps": [
+      "바이스 시티의 지도 핀으로 이동하세요. ‘집 앞 진입로’가 이 지점에서 차량을 찾을 단서예요.",
+      "WAiNK로 임페일러 모델인지 확인하고 운전석 쪽에서 탑승을 시도하세요. 잠긴 차량이라면 화면에 표시된 도구가 필요할 수 있어요."
+    ],
+    "reward": "임페일러",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "임페일러",
+      "디클라스",
+      "세단",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-306",
+    "x": 476.4375,
+    "y": 502.4688,
+    "areas": [
+      "앰브로시아",
+      "스톡야드",
+      "햄릿"
+    ],
+    "areaType": "주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_impaler80/hero-e9014aa0-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-hvy-bulldozer",
+    "cat": "이동수단",
+    "title": "2013년형 불도저",
+    "en": "HVY Bulldozer",
+    "region": "바이스 시티",
+    "place": "타투숍 앞 도로 공사장",
+    "who": "공통",
+    "steps": [
+      "바이스 시티의 지도 핀으로 이동하세요. ‘타투숍 앞 도로 공사장’가 이 지점에서 차량을 찾을 단서예요.",
+      "WAiNK로 불도저 모델인지 확인하고 운전석 쪽에서 탑승을 시도하세요. 잠긴 차량이라면 화면에 표시된 도구가 필요할 수 있어요."
+    ],
+    "reward": "불도저",
+    "note": "이 차종은 개인 차량으로 등록할 수 없어요.",
+    "tags": [
+      "불도저",
+      "HVY",
+      "산업 차량",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-309",
+    "x": 488.0938,
+    "y": 482.2812,
+    "areas": [
+      "오션 비치",
+      "달턴 섬"
+    ],
+    "areaType": "시간대별 출현",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_bulldozer/hero-8ab6c024-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-bravado-youga-xl-79",
+    "cat": "이동수단",
+    "title": "1979년형 유가 XL",
+    "en": "Bravado Youga XL '79",
+    "region": "남부",
+    "place": "주차된 밴",
+    "who": "공통",
+    "steps": [
+      "남부의 지도 핀으로 이동하세요. ‘주차된 밴’가 이 지점에서 차량을 찾을 단서예요.",
+      "WAiNK로 유가 XL 모델인지 확인하고 운전석 쪽에서 탑승을 시도하세요. 잠긴 차량이라면 화면에 표시된 도구가 필요할 수 있어요.",
+      "차가 보이지 않으면 아래 위치 목록에서 다른 지점을 선택하세요. 같은 모델이라도 색상과 잠금 상태가 다를 수 있어요."
+    ],
+    "reward": "유가 XL",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "유가 XL",
+      "브라바도",
+      "밴",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-315",
+    "x": 374.8438,
+    "y": 728.9688,
+    "route": [
+      "vehicle-spawn-395"
+    ],
+    "routeLabels": [
+      "주차된 밴",
+      "바이스 비치 목격 지점"
+    ],
+    "areas": [
+      "리틀 쿠바",
+      "퍼밋 키스",
+      "사우스사이드"
+    ],
+    "areaType": "시간대별 출현",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_yougaxl79/hero-9f3af221-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-osprey-journey-78",
+    "cat": "이동수단",
+    "title": "1978년형 저니",
+    "en": "Osprey Journey '78",
+    "region": "포트 겔혼",
+    "place": "해변에 주차된 캠핑카",
+    "who": "공통",
+    "steps": [
+      "포트 겔혼의 지도 핀으로 이동하세요. ‘해변에 주차된 캠핑카’가 이 지점에서 차량을 찾을 단서예요.",
+      "WAiNK로 저니 모델인지 확인하고 운전석 쪽에서 탑승을 시도하세요. 잠긴 차량이라면 화면에 표시된 도구가 필요할 수 있어요."
+    ],
+    "reward": "저니",
+    "note": "개인 차량으로 등록하거나 판매할 수 있는지는 확인되지 않았어요.",
+    "tags": [
+      "저니",
+      "오스프리",
+      "밴",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-321",
+    "x": 280.8125,
+    "y": 398.8438,
+    "areas": [
+      "왓슨 베이",
+      "바이스 시티 국제공항",
+      "에메랄드 스프링스"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_journey78/hero-1bebb1b1-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-interstate-yankee-80",
+    "cat": "이동수단",
+    "title": "1980년형 양키",
+    "en": "Interstate Yankee '80",
+    "region": "포트 겔혼",
+    "place": "주차된 견인차",
+    "who": "공통",
+    "steps": [
+      "포트 겔혼의 지도 핀으로 이동하세요. ‘주차된 견인차’가 이 지점에서 차량을 찾을 단서예요.",
+      "WAiNK로 양키 모델인지 확인하고 운전석 쪽에서 탑승을 시도하세요. 잠긴 차량이라면 화면에 표시된 도구가 필요할 수 있어요."
+    ],
+    "reward": "양키",
+    "note": "이 차종은 개인 차량으로 등록할 수 없어요.",
+    "tags": [
+      "양키",
+      "인터스테이트",
+      "다목적차",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-324",
+    "x": 316.5,
+    "y": 412.25,
+    "areas": [
+      "바이스 시티 국제공항",
+      "햄릿",
+      "카프리"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_yankee80/hero-52b6d615-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-walter-cruiser",
+    "cat": "이동수단",
+    "title": "1979년형 크루저",
+    "en": "Walter Cruiser",
+    "region": "키 렌토",
+    "place": "복고풍 크루저 자전거",
+    "who": "공통",
+    "steps": [
+      "키 렌토의 지도 핀으로 이동하세요. ‘복고풍 크루저 자전거’가 이 지점에서 차량을 찾을 단서예요.",
+      "가까이 가서 모델명과 도색을 확인하세요. 안장 옆에 서서 탑승 표시가 뜰 때 타세요."
+    ],
+    "reward": "크루저",
+    "note": "이 차종은 개인 차량으로 등록할 수 없어요.",
+    "tags": [
+      "크루저",
+      "월터",
+      "자전거",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-327",
+    "x": 444.5312,
+    "y": 681.3125,
+    "areas": [
+      "카탈란 키",
+      "키 렌토",
+      "오션 비치"
+    ],
+    "areaType": "자전거",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_cruiser/hero-ba2a6b7e-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-buckingham-jubilee",
+    "cat": "이동수단",
+    "title": "2020년형 주빌리",
+    "en": "Buckingham Jubilee",
+    "region": "바이스 시티",
+    "place": "주택 차고 안",
+    "who": "공통",
+    "steps": [
+      "바이스 시티의 지도 핀으로 이동하세요. ‘주택 차고 안’가 이 지점에서 차량을 찾을 단서예요.",
+      "WAiNK로 주빌리 모델인지 스캔하세요. 잠긴 차에 키 클로너 표시가 뜨면 3챕터 랜디의 「열쇠도 복사, 돈도 복사」에서 도구를 얻은 뒤 돌아오세요.",
+      "차가 보이지 않으면 아래 위치 목록에서 다른 지점을 선택하세요. 같은 모델이라도 색상과 잠금 상태가 다를 수 있어요."
+    ],
+    "reward": "주빌리",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "주빌리",
+      "버킹엄",
+      "SUV",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-426",
+    "x": 538.40625,
+    "y": 498.5,
+    "route": [
+      "vehicle-spawn-461",
+      "vehicle-spawn-331"
+    ],
+    "routeLabels": [
+      "주택 차고 안",
+      "주택 옆",
+      "동부 목격 지점"
+    ],
+    "areas": [
+      "데코 지구",
+      "오션 비치",
+      "스타피시 섬"
+    ],
+    "areaType": "주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_jubilee/hero-905f95c6-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-seashark-sedna",
+    "cat": "이동수단",
+    "title": "2019년형 세드나",
+    "en": "Seashark Sedna",
+    "region": "웨이닝 샌즈",
+    "place": "차고 안",
+    "who": "공통",
+    "steps": [
+      "웨이닝 샌즈의 지도 핀으로 이동하세요. ‘차고 안’가 이 지점에서 차량을 찾을 단서예요.",
+      "선착장과 물가 양쪽에서 세드나 선체를 확인하세요. 육지에 올려 둔 경우에는 바로 출항할 수 없으니 탑승 표시와 물에 닿아 있는지부터 보세요."
+    ],
+    "reward": "세드나",
+    "note": "이 차종은 개인 차량으로 등록할 수 없어요.",
+    "tags": [
+      "세드나",
+      "시샤크",
+      "선박",
+      "숨은 차량",
+      "숨겨진",
+      "희귀"
+    ],
+    "ride": "hidden",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-336",
+    "x": 507.5938,
+    "y": 407.625,
+    "areas": [
+      "키 렌토",
+      "슈리스 키스",
+      "바이스 비치"
+    ],
+    "areaType": "수상",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_sedna/hero-bf43b460-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-bravado-gauntlet-custom-69",
+    "cat": "이동수단",
+    "title": "1969년형 건틀렛 커스텀",
+    "en": "Bravado Gauntlet Custom '69",
+    "region": "북부",
+    "place": "지붕이 있는 주차 공간",
+    "who": "공통",
+    "steps": [
+      "북부의 지도 핀으로 이동하세요. ‘지붕이 있는 주차 공간’가 이 지점에서 차량을 찾을 단서예요.",
+      "WAiNK로 건틀렛 커스텀 모델인지 확인하고 운전석 쪽에서 탑승을 시도하세요. 잠긴 차량이라면 화면에 표시된 도구가 필요할 수 있어요.",
+      "차가 보이지 않으면 아래 위치 목록에서 다른 지점을 선택하세요. 같은 모델이라도 색상과 잠금 상태가 다를 수 있어요."
+    ],
+    "reward": "건틀렛 커스텀",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "건틀렛 커스텀",
+      "브라바도",
+      "머슬카",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-337",
+    "x": 338.0312,
+    "y": 300.4375,
+    "route": [
+      "vehicle-spawn-342",
+      "vehicle-spawn-405"
+    ],
+    "routeLabels": [
+      "지붕이 있는 주차 공간",
+      "키 렌토 목격 지점",
+      "바이스 시티 목격 지점"
+    ],
+    "areas": [
+      "카프리",
+      "앰브로시아",
+      "스톡야드"
+    ],
+    "areaType": "주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_gauntletcustom69/hero-0075997b-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-declasse-yosemite-67",
+    "cat": "이동수단",
+    "title": "1967년형 요세미티",
+    "en": "Declasse Yosemite '67",
+    "region": "바이스 시티",
+    "place": "사우스사이드 검정 대문 안 야적장",
+    "who": "공통",
+    "steps": [
+      "바이스 시티의 지도 핀으로 이동하세요. ‘사우스사이드 검정 대문 안 야적장’가 이 지점에서 차량을 찾을 단서예요.",
+      "WAiNK로 요세미티 모델인지 확인하고 운전석 쪽에서 탑승을 시도하세요. 잠긴 차량이라면 화면에 표시된 도구가 필요할 수 있어요."
+    ],
+    "reward": "요세미티",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "요세미티",
+      "디클라스",
+      "머슬카",
+      "숨은 차량",
+      "숨겨진",
+      "희귀",
+      "자동차"
+    ],
+    "ride": "hidden",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-350",
+    "x": 467.5625,
+    "y": 552.9688,
+    "areas": [
+      "앰브로시아",
+      "스톡야드",
+      "키 렌토"
+    ],
+    "areaType": "주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_yosemite67/hero-e7c307d5-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-jobuilt-phantom-custom-81",
+    "cat": "이동수단",
+    "title": "1981년형 팬텀 커스텀",
+    "en": "JoBuilt Phantom Custom '81",
+    "region": "왓슨 베이",
+    "place": "왓슨 베이 목격 지점",
+    "who": "공통",
+    "steps": [
+      "지도에서 왓슨 베이의 목격 지점을 열고 주변에서 팬텀 커스텀 모델을 찾아보세요.",
+      "WAiNK로 팬텀 커스텀 모델인지 확인하고 운전석 쪽에서 탑승을 시도하세요. 잠긴 차량이라면 화면에 표시된 도구가 필요할 수 있어요."
+    ],
+    "reward": "팬텀 커스텀",
+    "note": "이 차종은 개인 차량으로 등록할 수 없어요.",
+    "tags": [
+      "팬텀 커스텀",
+      "조빌트",
+      "상용차",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-358",
+    "x": 371.7188,
+    "y": 624.7812,
+    "areas": [
+      "밀포트",
+      "바이스 시티 항구",
+      "바이스 시티 국제공항"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_phantomcustom81/hero-3cdfe4d3-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-schyster-pmp-700",
+    "cat": "이동수단",
+    "title": "2019년형 PMP 700",
+    "en": "Schyster PMP 700",
+    "region": "바이스 시티",
+    "place": "아파트 앞 커스텀 차량",
+    "who": "공통",
+    "steps": [
+      "바이스 시티의 지도 핀으로 이동하세요. ‘아파트 앞 커스텀 차량’가 이 지점에서 차량을 찾을 단서예요.",
+      "WAiNK로 PMP 700 모델인지 확인하고 운전석 쪽에서 탑승을 시도하세요. 잠긴 차량이라면 화면에 표시된 도구가 필요할 수 있어요.",
+      "차가 보이지 않으면 아래 위치 목록에서 다른 지점을 선택하세요. 같은 모델이라도 색상과 잠금 상태가 다를 수 있어요."
+    ],
+    "reward": "PMP 700",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "PMP 700",
+      "슈이스터",
+      "세단",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-469",
+    "x": 481.03125,
+    "y": 465.125,
+    "route": [
+      "vehicle-spawn-362"
+    ],
+    "routeLabels": [
+      "아파트 앞 커스텀 차량",
+      "바이스 시티 목격 지점"
+    ],
+    "areas": [
+      "다운타운",
+      "라 펄",
+      "햄릿"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_pmp700/hero-37e712d6-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-dinka-double-t",
+    "cat": "이동수단",
+    "title": "2003년형 더블 T",
+    "en": "Dinka Double-T",
+    "region": "바이스 비치",
+    "place": "실내에 보관된 금색 바이크",
+    "who": "공통",
+    "steps": [
+      "바이스 비치의 지도 핀으로 이동하세요. ‘실내에 보관된 금색 바이크’가 이 지점에서 차량을 찾을 단서예요.",
+      "가까이 가서 모델명과 도색을 확인하세요. 안장 옆에 서서 탑승 표시가 뜰 때 타세요.",
+      "차가 보이지 않으면 아래 위치 목록에서 다른 지점을 선택하세요. 같은 모델이라도 색상과 잠금 상태가 다를 수 있어요."
+    ],
+    "reward": "더블 T",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "더블 T",
+      "딩카",
+      "오토바이",
+      "숨은 차량",
+      "숨겨진",
+      "희귀",
+      "바이크"
+    ],
+    "ride": "hidden",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-436",
+    "x": 535.696875,
+    "y": 469.028125,
+    "route": [
+      "vehicle-spawn-364"
+    ],
+    "routeLabels": [
+      "실내에 보관된 금색 바이크",
+      "바이스 시티 목격 지점"
+    ],
+    "areas": [
+      "카프리",
+      "바이스 시티 항구",
+      "데코 지구"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/double/hero-4ba51397-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-dundreary-arcturus-93",
+    "cat": "이동수단",
+    "title": "1993년형 아크투루스",
+    "en": "Dundreary Arcturus '93",
+    "region": "왓슨 베이",
+    "place": "왓슨 베이 목격 지점",
+    "who": "공통",
+    "steps": [
+      "지도에서 왓슨 베이의 목격 지점을 열고 주변에서 아크투루스 모델을 찾아보세요.",
+      "WAiNK로 아크투루스 모델인지 확인하고 운전석 쪽에서 탑승을 시도하세요. 잠긴 차량이라면 화면에 표시된 도구가 필요할 수 있어요."
+    ],
+    "reward": "아크투루스",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "아크투루스",
+      "던드레리",
+      "쿠페",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-381",
+    "x": 358.1875,
+    "y": 620.5938,
+    "areas": [
+      "오션 비치",
+      "햄릿",
+      "라 펄"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_arcturus93/hero-6dc865ac-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-maibatsu-iota",
+    "cat": "이동수단",
+    "title": "2005년형 이오타",
+    "en": "Maibatsu Iota",
+    "region": "앰브로시아",
+    "place": "잔디 위",
+    "who": "공통",
+    "steps": [
+      "앰브로시아의 지도 핀으로 이동하세요. ‘잔디 위’가 이 지점에서 차량을 찾을 단서예요.",
+      "WAiNK로 이오타 모델인지 확인하고 운전석 쪽에서 탑승을 시도하세요. 잠긴 차량이라면 화면에 표시된 도구가 필요할 수 있어요."
+    ],
+    "reward": "이오타",
+    "note": "개인 차량으로 등록하거나 판매할 수 있는지는 확인되지 않았어요.",
+    "tags": [
+      "이오타",
+      "마이바츠",
+      "상용차",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-386",
+    "x": 443.7812,
+    "y": 387.875,
+    "areas": [
+      "바이스 시티 국제공항",
+      "햄릿",
+      "카프리"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_iota/hero-128435b8-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-buckingham-valkyrie",
+    "cat": "이동수단",
+    "title": "1959년형 발키리",
+    "en": "Buckingham Valkyrie",
+    "region": "남부",
+    "place": "마일 제로 소방서 옆 헬기장",
+    "who": "공통",
+    "steps": [
+      "군 기지 남쪽 마일 제로 소방서 옆 헬기장으로 가세요. 기지 안에서 발각되면 수배를 받을 수 있어요.",
+      "착륙해 있는 발키리의 조종석 옆으로 가세요. 탑승 표시가 뜨면 날개나 회전날개가 주변 구조물에 걸리지 않는지 보고 출발하세요."
+    ],
+    "reward": "발키리",
+    "note": "이 차종은 개인 차량으로 등록할 수 없어요.",
+    "tags": [
+      "발키리",
+      "버킹엄",
+      "헬리콥터",
+      "숨은 차량",
+      "숨겨진",
+      "희귀"
+    ],
+    "ride": "hidden",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-389",
+    "x": 298.7188,
+    "y": 710.9062,
+    "areas": [
+      "오션 비치",
+      "사우스윈드",
+      "앰브로시아"
+    ],
+    "areaType": "항공",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/valkyrie/hero-197d224b-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-karin-rebel",
+    "cat": "이동수단",
+    "title": "1984년형 레블",
+    "en": "Karin Rebel '84",
+    "region": "남부",
+    "place": "물가 도로변",
+    "who": "공통",
+    "steps": [
+      "남부의 지도 핀으로 이동하세요. ‘물가 도로변’가 이 지점에서 차량을 찾을 단서예요.",
+      "WAiNK로 레블 모델인지 확인하고 운전석 쪽에서 탑승을 시도하세요. 잠긴 차량이라면 화면에 표시된 도구가 필요할 수 있어요."
+    ],
+    "reward": "레블",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "레블",
+      "캐런",
+      "오프로드",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-396",
+    "x": 409.4688,
+    "y": 646.6875,
+    "areas": [
+      "햄릿",
+      "바이스 시티 국제공항",
+      "포트 겔혼"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/rebel2/hero-0b7711f5-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-del-perro-erode",
+    "cat": "이동수단",
+    "title": "2018년형 이로드",
+    "en": "Del Perro Erode",
+    "region": "서부",
+    "place": "언덕 위 광고판 뒤",
+    "who": "공통",
+    "steps": [
+      "서부의 지도 핀으로 이동하세요. ‘언덕 위 광고판 뒤’가 이 지점에서 차량을 찾을 단서예요.",
+      "가까이 가서 모델명과 도색을 확인하세요. 안장 옆에 서서 탑승 표시가 뜰 때 타세요."
+    ],
+    "reward": "이로드",
+    "note": "이 차종은 개인 차량으로 등록할 수 없어요.",
+    "tags": [
+      "이로드",
+      "델페로",
+      "자전거",
+      "숨은 차량",
+      "숨겨진",
+      "희귀"
+    ],
+    "ride": "hidden",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-399",
+    "x": 304.6687,
+    "y": 458.2125,
+    "areas": [
+      "칼라가산 국립공원",
+      "카탈란 키",
+      "키 렌토"
+    ],
+    "areaType": "자전거",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_erode/hero-5d553d0e-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-vapid-dominator",
+    "cat": "이동수단",
+    "title": "2005년형 도미네이터",
+    "en": "Vapid Dominator",
+    "region": "바이스 시티",
+    "place": "경비견 두 마리가 있는 차고",
+    "who": "공통",
+    "steps": [
+      "차고 문을 열기 전에 경비견 두 마리가 있는지 먼저 살피세요. 차량은 차고 안에 있어요.",
+      "WAiNK로 도미네이터 모델인지 확인하고 운전석 쪽에서 탑승을 시도하세요. 잠긴 차량이라면 화면에 표시된 도구가 필요할 수 있어요.",
+      "차가 보이지 않으면 아래 위치 목록에서 다른 지점을 선택하세요. 같은 모델이라도 색상과 잠금 상태가 다를 수 있어요."
+    ],
+    "reward": "도미네이터",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "도미네이터",
+      "바피드",
+      "머슬카",
+      "숨은 차량",
+      "숨겨진",
+      "희귀",
+      "자동차"
+    ],
+    "ride": "hidden",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-456",
+    "x": 374.59375,
+    "y": 519.75,
+    "route": [
+      "vehicle-spawn-400"
+    ],
+    "routeLabels": [
+      "경비견 두 마리가 있는 차고",
+      "바이스 시티 목격 지점"
+    ],
+    "areas": [
+      "햄릿",
+      "카프리",
+      "발세로"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/dominator/hero-ecf99107-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-declasse-granger-3600lx",
+    "cat": "이동수단",
+    "title": "2019년형 그레인저 3600LX",
+    "en": "Declasse Granger 3600LX",
+    "region": "앰브로시아",
+    "place": "주차장 안쪽",
+    "who": "공통",
+    "steps": [
+      "앰브로시아의 지도 핀으로 이동하세요. ‘주차장 안쪽’가 이 지점에서 차량을 찾을 단서예요.",
+      "WAiNK로 그레인저 3600LX 모델인지 확인하고 운전석 쪽에서 탑승을 시도하세요. 잠긴 차량이라면 화면에 표시된 도구가 필요할 수 있어요."
+    ],
+    "reward": "그레인저 3600LX",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "그레인저 3600LX",
+      "디클라스",
+      "SUV",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-401",
+    "x": 427.0625,
+    "y": 379.4062,
+    "areas": [
+      "바이스 시티 국제공항",
+      "햄릿",
+      "카프리"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/granger2/hero-a2346475-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-vapid-montagne",
+    "cat": "이동수단",
+    "title": "2019년형 몽타뉴",
+    "en": "Vapid Montagne",
+    "region": "왓슨 베이",
+    "place": "차고 안 분홍색 픽업",
+    "who": "공통",
+    "steps": [
+      "왓슨 베이의 지도 핀으로 이동하세요. ‘차고 안 분홍색 픽업’가 이 지점에서 차량을 찾을 단서예요.",
+      "WAiNK로 몽타뉴 모델인지 확인하고 운전석 쪽에서 탑승을 시도하세요. 잠긴 차량이라면 화면에 표시된 도구가 필요할 수 있어요."
+    ],
+    "reward": "몽타뉴",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "몽타뉴",
+      "바피드",
+      "SUV",
+      "숨은 차량",
+      "숨겨진",
+      "희귀",
+      "자동차"
+    ],
+    "ride": "hidden",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-408",
+    "x": 370.9062,
+    "y": 608.4062,
+    "areas": [
+      "바이스 시티 국제공항",
+      "리틀 쿠바",
+      "햄릿"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_montagne/hero-1486257a-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-declasse-bobcat-xl-84",
+    "cat": "이동수단",
+    "title": "1984년형 밥캣 XL",
+    "en": "Declasse Bobcat XL '84",
+    "region": "북부",
+    "place": "특수 도색 픽업",
+    "who": "공통",
+    "steps": [
+      "북부의 지도 핀으로 이동하세요. ‘특수 도색 픽업’가 이 지점에서 차량을 찾을 단서예요.",
+      "WAiNK로 밥캣 XL 모델인지 확인하고 운전석 쪽에서 탑승을 시도하세요. 잠긴 차량이라면 화면에 표시된 도구가 필요할 수 있어요."
+    ],
+    "reward": "밥캣 XL",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "밥캣 XL",
+      "디클라스",
+      "오프로드",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-411",
+    "x": 445.4688,
+    "y": 279.7188,
+    "areas": [
+      "햄릿",
+      "바이스 시티 국제공항",
+      "포트 겔혼"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_bobcatxl84/hero-a095df6d-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-blade-500",
+    "cat": "이동수단",
+    "title": "2016년형 블레이드 500",
+    "en": "Blade 500",
+    "region": "동부",
+    "place": "바이스 비치 마리나 부두",
+    "who": "공통",
+    "steps": [
+      "동부의 지도 핀으로 이동하세요. ‘바이스 비치 마리나 부두’가 이 지점에서 차량을 찾을 단서예요.",
+      "선착장과 물가 양쪽에서 블레이드 500 선체를 확인하세요. 육지에 올려 둔 경우에는 바로 출항할 수 없으니 탑승 표시와 물에 닿아 있는지부터 보세요."
+    ],
+    "reward": "블레이드 500",
+    "note": "이 차종은 개인 차량으로 등록할 수 없어요.",
+    "tags": [
+      "블레이드 500",
+      "선박",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-420",
+    "x": 555.7188,
+    "y": 516.6562,
+    "areas": [
+      "솔턴 메모리얼 섬",
+      "달턴 섬",
+      "키 렌토"
+    ],
+    "areaType": "수상",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_blade500/hero-3b041d9a-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-imponte-ruiner-82",
+    "cat": "이동수단",
+    "title": "1982년형 루이너",
+    "en": "Imponte Ruiner '82",
+    "region": "키 렌토",
+    "place": "주택 진입로",
+    "who": "공통",
+    "steps": [
+      "키 렌토의 지도 핀으로 이동하세요. ‘주택 진입로’가 이 지점에서 차량을 찾을 단서예요.",
+      "WAiNK로 루이너 모델인지 확인하고 운전석 쪽에서 탑승을 시도하세요. 잠긴 차량이라면 화면에 표시된 도구가 필요할 수 있어요."
+    ],
+    "reward": "루이너",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "루이너",
+      "임폰테",
+      "쿠페",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "mapId": "vehicle-spawn-421",
+    "x": 417.4375,
+    "y": 711.7812,
+    "areas": [
+      "드레이퍼 섬",
+      "햄릿",
+      "발세로"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/gta6_ruiner82/hero-cfd291cd-render.webp"
+      ]
+    ]
+  },
+  {
+    "id": "ride-karin-vivanite",
+    "cat": "이동수단",
+    "title": "비바나이트",
+    "en": "Karin Vivanite",
+    "region": "바이스 시티 국제공항",
+    "place": "바이스 시티 국제공항 · 카프리 · 오션 비치",
+    "who": "공통",
+    "steps": [
+      "바이스 시티 국제공항 · 카프리 · 오션 비치 일대가 탐색 범위예요. 한자리에 고정된 차량은 아니니 주변 도로부터 한 바퀴 돌아보세요.",
+      "WAiNK로 비바나이트 모델인지 확인하고 운전석 쪽에서 탑승을 시도하세요. 잠긴 차량이라면 화면에 표시된 도구가 필요할 수 있어요.",
+      "한 지역에서 보이지 않으면 다음 지역으로 이동해 보세요. 주차 중인 차량뿐 아니라 지나가는 차량도 확인하세요."
+    ],
+    "reward": "비바나이트",
+    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "tags": [
+      "비바나이트",
+      "캐런",
+      "SUV",
+      "거리",
+      "주차",
+      "필드",
+      "길거리",
+      "길바닥",
+      "자동차"
+    ],
+    "ride": "street",
+    "action": false,
+    "unknown": false,
+    "areas": [
+      "바이스 시티 국제공항",
+      "카프리",
+      "오션 비치"
+    ],
+    "areaType": "도로·주차",
+    "pics": [
+      [
+        "차량",
+        "https://img.gtaboss.gg/vehicles/gta-6/vivanite/hero-5efa117e-render.webp"
+      ]
+    ]
   }
 ];

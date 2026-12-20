@@ -546,5 +546,57 @@ D.videos = {
   "npc-wash-specs": [
     "rWhVXQs0iH4",
     0
+  ],
+  "ride-invetero-rauls-coquette-classic": [
+    "sNOm5IHrvl4",
+    0
+  ],
+  "ride-ubermacht-sentinel-85": [
+    "SekOXRXlLsE",
+    0
+  ],
+  "ride-vapid-stanier-55": [
+    "JNLBqvWuuvo",
+    0
+  ],
+  "ride-albany-v-str": [
+    "DNHhpEwkYvA",
+    0
+  ],
+  "ride-vapid-ganado": [
+    "i6_wQZnubZE",
+    0
+  ],
+  "ride-maibatsu-penumbra-paul-walker-tribute": [
+    "CEeEyotUiiE",
+    0
+  ],
+  "ride-vapid-hustler-32": [
+    "2l2rYaH-L3o",
+    0
+  ],
+  "ride-dinka-enduro": [
+    "O8CS3FQ5zp8",
+    0
+  ],
+  "ride-dinka-sugoi": [
+    "sp2_L06LUE4",
+    0
+  ],
+  "ride-grotti-cheetah-95": [
+    "bUi0ZT59bnA",
+    0
+  ],
+  "ride-hauners-p-996-lazer": [
+    "sPP74XI5mAs",
+    0
+  ],
+  "ride-hauners-rhino-tank": [
+    "czS1q74rIAc",
+    0
+  ],
+  "ride-hulls-flatdeck": [
+    "WEeQBAiCGRM",
+    0
   ]
 };

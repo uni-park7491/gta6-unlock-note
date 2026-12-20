@@ -103,7 +103,33 @@ const vehicleSet=new Set([...items,...atlas.filter(r=>r[1]==='vehicle').map(r=>'
 for(const [id,n] of Object.entries(vehicles.index)){
  assert(vehicleSet.has(id)&&Number.isInteger(n)&&vehicles.models[n],id)
 }
-for(const g of guides.filter(x=>x.cat==='이동수단'))assert(vehicles.index[g.id]!=null,g.id)
+const ridePins=new Map(atlas.map(row=>[row[0],row]))
+const coveredModels=new Set()
+for(const g of guides.filter(x=>x.cat==='이동수단'||x.ride)){
+ const model=vehicles.index[g.id]
+ assert(model!=null,g.id)
+ coveredModels.add(model)
+ if(!g.ride)continue
+ assert(['hidden','event','street','sighting'].includes(g.ride),g.id)
+ assert(timing[g.id]?.hint,g.id)
+ if(g.ride==='sighting')assert(!g.mapId&&!g.route&&!g.action,g.id)
+ else assert(g.mapId||g.areas?.length,g.id)
+ if(g.areas)assert(g.areaType&&g.areas.every(place=>typeof place==='string'&&place.trim()),g.id)
+ if(g.mapId){
+  const [,kind,x,y]=ridePins.get(g.mapId)
+  assert(g.x===x&&g.y===y,g.id)
+  if(kind==='vehicle'&&vehicles.index['map-'+g.mapId]!=null)assert.equal(vehicles.index['map-'+g.mapId],model,g.id)
+ }
+ if(g.route||g.routeLabels){
+  const stops=[g.mapId,...g.route||[]]
+  assert.equal(stops.length,new Set(stops).size,g.id)
+  assert.equal(stops.length,g.routeLabels?.length,g.id)
+  assert(g.routeLabels.every(label=>label.trim()),g.id)
+ }
+ for(const id of g.related||[])assert(items.has(id)&&id!==g.id,g.id)
+}
+assert.equal(coveredModels.size,vehicles.models.length,'차량 도감 공략 연결 누락')
+console.log('차종별 안내',coveredModels.size,'목격 정보',guides.filter(g=>g.ride==='sighting').length)
 for(const m of vehicles.models){
  const check=(k,v)=>assert(Number.isFinite(v)&&v>=0&&(k.endsWith('Rating')||v<=10),m.en+' '+k)
  assert(m.model&&m.en&&m.type&&!m.sources,m.en)

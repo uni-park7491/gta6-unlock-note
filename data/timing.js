@@ -1117,7 +1117,7 @@ D.timing = {
     "during": [
       "story-twist-wrist-smash-grab"
     ],
-    "hint": "2챕터 빌리의 두 번째 의뢰에서 타는 바이크예요."
+    "hint": "지도는 빌리 의뢰 차량의 목격 지점이에요. 일부 제보는 첫 의뢰 직후를 가리켜요. 바로 받지 못했다면 두 번째 의뢰에서 탑승 여부를 확인하세요."
   },
   "car-race-bikes-5": {
     "need": [
@@ -3758,5 +3758,1050 @@ D.timing = {
   },
   "outfit-pollo-cap": {
     "hint": "치즈 주문으로 벌어지는 돌발 사건이 필요해요. 직원에게 직접 받는 보상이에요."
+  },
+  "ride-pfister-gentrifier-comet": {
+    "hint": "새 둥지에서 알을 던지는 이벤트부터 진행하세요."
+  },
+  "ride-bravado-circles-of-hell-youga": {
+    "hint": "2챕터 「커피 브레이크」 이후 「지옥의 원」을 완료하세요.",
+    "need": [
+      "story-coffee-break"
+    ]
+  },
+  "ride-western-malibu-zombie-bobber": {
+    "hint": "옛 바이스 시티로 가는 포털 이벤트를 완료하세요."
+  },
+  "ride-albany-cereza-manana": {
+    "hint": "제이슨 또는 루시아 한 명으로 게임 속 정오부터 오후 1시 사이에 방문하세요."
+  },
+  "ride-invetero-rauls-coquette-classic": {
+    "hint": "후반부 목격 사례가 있어요. 첫 등장 챕터는 자료가 엇갈려요."
+  },
+  "ride-classique-rampant-stallion": {
+    "hint": "차고 문을 열 수 있는 도구를 준비하세요."
+  },
+  "ride-dinka-shes-all-that-blista": {
+    "hint": "오전 9시부터 오후 4시 사이 목격 사례가 있어요."
+  },
+  "ride-maibatsu-pink-champagne-caddy": {
+    "hint": "주차 공간이 비어 있으면 다른 시간대에 다시 확인하세요."
+  },
+  "ride-albany-cotton-candy-devanity": {
+    "hint": "스냅 건을 준비하세요."
+  },
+  "ride-ubermacht-glitterbomb-apoc": {
+    "hint": "차고 문을 열 도구와 슬림 짐을 준비하세요."
+  },
+  "ride-vapid-vickis-65-dominator": {
+    "hint": "2챕터 루시아의 「여자들의 여행」 진행 중에 탈 수 있어요.",
+    "during": [
+      "story-girls-trip"
+    ]
+  },
+  "ride-willard-dr-bills-transient": {
+    "hint": "2챕터 루시아의 「슬램 덩크」에서 운전해요.",
+    "during": [
+      "story-slam-dunk"
+    ]
+  },
+  "ride-ubermacht-dogfight-fcr": {
+    "hint": "특정 선행 임무는 확인되지 않았어요."
+  },
+  "ride-buckingham-lacewing-maverick": {
+    "hint": "옥상까지 이동할 수 있는 다른 헬기를 준비하세요."
+  },
+  "ride-vapid-montagne-xl": {
+    "hint": "특정 선행 임무는 확인되지 않았어요."
+  },
+  "ride-vapid-montagne-xl-street": {
+    "hint": "목격 사례를 바탕으로 한 탐색 위치예요. 방문할 때마다 같은 차가 있지는 않아요."
+  },
+  "ride-ubermacht-sentinel-85": {
+    "hint": "슬림 짐을 준비하세요."
+  },
+  "ride-maibatsu-tropical-manchez": {
+    "hint": "얼티밋 에디션의 갱단 창고 보상이에요."
+  },
+  "ride-grotti-preziosa-cheetah": {
+    "hint": "얼티밋 에디션에서 5챕터 「정직한 에이브」를 마치세요.",
+    "need": [
+      "story-honest-abe"
+    ]
+  },
+  "ride-annis-venturas-blvd-elegy-90": {
+    "hint": "GTA+ 구독자 보상이에요. 3챕터 「자동차 서비스」를 마친 뒤 알림을 확인하세요.",
+    "need": [
+      "story-car-service"
+    ]
+  },
+  "ride-shitzu-typhoon-squalo": {
+    "hint": "얼티밋 에디션의 4챕터 보상이에요."
+  },
+  "ride-buckingham-avalanche-supervolito": {
+    "hint": "건물 안의 엘리베이터로 갈 수 있어요."
+  },
+  "ride-brute-boxville": {
+    "hint": "커뮤니티 지도에 보고된 위치예요."
+  },
+  "ride-brute-boxville-street": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-vapid-riata-classic": {
+    "hint": "제이슨이 혼자 차에 있을 때 벌어진 돌발 사건 제보예요. 3챕터 중반 이후 목격 사례가 있지만 정확한 선행 임무는 확인되지 않았어요."
+  },
+  "ride-bf-injection-73": {
+    "hint": "이동 중 차를 바꾸면 동승 요청이 실패할 수 있어요. 이벤트까지 완료하고 싶다면 먼저 따로 저장하세요."
+  },
+  "ride-bf-injection-73-street": {
+    "hint": "목격 사례를 바탕으로 한 탐색 위치예요. 방문할 때마다 같은 차가 있지는 않아요."
+  },
+  "ride-maibatsu-boomazoom": {
+    "hint": "고정 주차 위치는 확인되지 않았어요. 세 지점은 지역 탐색 기준점이에요."
+  },
+  "ride-vapid-golfer-32": {
+    "hint": "출현 범위만 알려져 있어요. 지도 핀은 카운티를 찾을 때 쓰는 법원 기준점으로 실제 주차 위치가 아니에요."
+  },
+  "ride-benefactor-dubsta": {
+    "hint": "3챕터 빌리의 「쇼핑중독」에서 목격된 차량이에요. 임무 전에 차고 한 칸을 비우고 별도 저장하세요.",
+    "during": [
+      "story-mall-rats"
+    ]
+  },
+  "ride-vapid-stanier-55": {
+    "hint": "빈티지 바이스 시티 팩 보유자에게 열려요. 3챕터에 바이스 시티로 이동한 뒤 진행하세요.",
+    "need": [
+      "story-welcome-to-vice-city"
+    ]
+  },
+  "ride-pfister-comet-s2-cabrio": {
+    "hint": "3챕터 「열쇠도 복사, 돈도 복사」로 키 복제기를 먼저 확보하세요.",
+    "need": [
+      "story-steal-the-zorrusso-for-randy"
+    ]
+  },
+  "ride-pfister-comet-s2-cabrio-street": {
+    "hint": "목격 사례를 바탕으로 한 탐색 위치예요. 방문할 때마다 같은 차가 있지는 않아요."
+  },
+  "ride-albany-v-str": {
+    "hint": "경주장 차량과 거리의 일반형은 보안 상태가 달라요. 잠긴 일반형은 랜디의 「열쇠도 복사, 돈도 복사」를 통해 키 클로너를 먼저 준비하세요."
+  },
+  "ride-pegassi-toros": {
+    "hint": "곰 습격 돌발 사건에 연관된 목격 제보예요. 사건과 차량 모두 고정 출현하지 않아요."
+  },
+  "ride-vapid-guardian-tx2": {
+    "hint": "정비소 앞에 주차된 차량 제보예요."
+  },
+  "ride-vapid-ganado": {
+    "hint": "메인 스토리 엔딩 이후 자유 이동"
+  },
+  "ride-maibatsu-penumbra-paul-walker-tribute": {
+    "hint": "차량 등록은 2챕터 「모제스」에서 열려요. 차고 진입과 소유 등록은 별개예요."
+  },
+  "ride-maibatsu-penumbra": {
+    "hint": "1챕터 「관광 사기」 시작 전까지 두 심부름을 끝내세요. 「추스르기」에 들어가기 전에 진행하는 걸 권해요.",
+    "need": [
+      "story-gear-up",
+      "story-lab-fees",
+      "story-just-a-scratch",
+      "story-unwanted-attention"
+    ],
+    "before": [
+      "story-tourist-trap"
+    ]
+  },
+  "ride-vapid-hustler-32": {
+    "hint": "3챕터 「딜러의 선택」 이후 「수상한 계보」에서 핼리팩스에게 조각상을 맡기세요. 「카르텔 습격」을 시작하기 전에 후속 연락까지 마치세요.",
+    "need": [
+      "story-dealers-choice",
+      "story-dubious-provenance"
+    ],
+    "before": [
+      "story-the-cartel-heist"
+    ]
+  },
+  "ride-dinka-enduro": {
+    "hint": "얼티밋 에디션 전용 배치예요. 1챕터 첫 임무 후 키 렌토 집으로 돌아갈 수 있을 때 확인하세요."
+  },
+  "ride-coil-raiden": {
+    "hint": "잠긴 차라면 키 클로너를 준비하세요. 핀은 주차장을 찾는 기준점이에요."
+  },
+  "ride-bravado-buffalo": {
+    "hint": "목격 사례를 바탕으로 한 탐색 위치예요. 방문할 때마다 같은 차가 있지는 않아요."
+  },
+  "ride-declasse-vigero-zx-convertible": {
+    "hint": "목격 사례를 바탕으로 한 탐색 위치예요. 방문할 때마다 같은 차가 있지는 않아요."
+  },
+  "ride-dinka-sugoi": {
+    "hint": "목격 사례를 바탕으로 한 탐색 위치예요. 방문할 때마다 같은 차가 있지는 않아요."
+  },
+  "ride-invetero-coquette": {
+    "hint": "목격 사례를 바탕으로 한 탐색 위치예요. 방문할 때마다 같은 차가 있지는 않아요."
+  },
+  "ride-ubermacht-apoc": {
+    "hint": "목격 사례를 바탕으로 한 탐색 위치예요. 방문할 때마다 같은 차가 있지는 않아요."
+  },
+  "ride-vapid-dominator-buggy-67": {
+    "hint": "목격 사례를 바탕으로 한 탐색 위치예요. 방문할 때마다 같은 차가 있지는 않아요."
+  },
+  "ride-grotti-cheetah-95": {
+    "hint": "4챕터 「잘 좀 보시계」 도중 제이슨으로 진행해요. 옥상을 떠나기 전에 고르세요.",
+    "during": [
+      "story-watch-it"
+    ]
+  },
+  "ride-principe-alvino-v1": {
+    "hint": "카프리 주택은 지도 제보 지점이에요. 일반형과 스타피시섬의 버니시드 알비노는 다르게 분류돼요."
+  },
+  "ride-maibatsu-manchez": {
+    "hint": "커뮤니티 지도에 올라온 지점이에요. 별도 선행 임무는 확인되지 않았어요."
+  },
+  "ride-airgator-airboat-09": {
+    "hint": "제보된 목격 위치예요. 방문 시점에 따라 차량이 다를 수 있어요."
+  },
+  "ride-albany-hermes-50": {
+    "hint": "제보된 목격 위치예요. 방문 시점에 따라 차량이 다를 수 있어요."
+  },
+  "ride-b3000-excavator": {
+    "hint": "이 지점에 항상 세워져 있는지는 확인되지 않았어요."
+  },
+  "ride-benefactor-schutzen": {
+    "hint": "제보된 목격 위치예요. 방문 시점에 따라 차량이 다를 수 있어요."
+  },
+  "ride-bf-77-bandito": {
+    "hint": "2챕터는 모제스의 의뢰 조건이에요. 동굴 옆 차량의 등장 시점은 확인되지 않았어요."
+  },
+  "ride-bombora-s23-ccs": {
+    "hint": "제보된 목격 위치예요. 방문 시점에 따라 차량이 다를 수 있어요."
+  },
+  "ride-bravado-swamp-blaster": {
+    "hint": "제보된 목격 위치예요. 방문 시점에 따라 차량이 다를 수 있어요."
+  },
+  "ride-caracara-4x4": {
+    "hint": "제보된 목격 위치예요. 방문 시점에 따라 차량이 다를 수 있어요."
+  },
+  "ride-decker-crake": {
+    "hint": "제보된 목격 위치예요. 방문 시점에 따라 차량이 다를 수 있어요."
+  },
+  "ride-declasse-mamba-gt": {
+    "hint": "일반판 자유 이동 중 발견했다는 제보가 있어요. 랜디 의뢰 완료가 필수인지는 확인되지 않았어요."
+  },
+  "ride-hauners-brigade": {
+    "hint": "저녁 또는 밤에 목격된 차량이에요. 군용 추적기가 달렸다는 제보가 있어요."
+  },
+  "ride-lure-predator-l35p": {
+    "hint": "제보된 목격 위치예요. 방문 시점에 따라 차량이 다를 수 있어요."
+  },
+  "ride-mammoth-patriot-92": {
+    "hint": "제보된 목격 위치예요. 방문 시점에 따라 차량이 다를 수 있어요."
+  },
+  "ride-progen-emerus": {
+    "hint": "제보된 목격 위치예요. 방문 시점에 따라 차량이 다를 수 있어요."
+  },
+  "ride-seashark-hydroblast": {
+    "hint": "제보된 목격 위치예요. 방문 시점에 따라 차량이 다를 수 있어요."
+  },
+  "ride-th42-telehandler": {
+    "hint": "제보된 목격 위치예요. 방문 시점에 따라 차량이 다를 수 있어요."
+  },
+  "ride-truffade-thrax": {
+    "hint": "제보된 목격 위치예요. 방문 시점에 따라 차량이 다를 수 있어요."
+  },
+  "ride-walter-crusher": {
+    "hint": "제보된 목격 위치예요. 방문 시점에 따라 차량이 다를 수 있어요."
+  },
+  "ride-sirius-transgressor-67": {
+    "hint": "일반판에서 와이먼의 폐차 복원 없이 등록했다는 제보가 여러 건 있어요."
+  },
+  "ride-schyster-deviant": {
+    "hint": "일반판에서도 찾을 수 있어요. 와이먼의 최종 보상인 본 프리 데비언트와 다른 기본형이에요."
+  },
+  "ride-declasse-akane": {
+    "hint": "목격 사례를 바탕으로 한 탐색 위치예요. 방문할 때마다 같은 차가 있지는 않아요."
+  },
+  "ride-mer-can-outlaw": {
+    "hint": "목격 사례를 바탕으로 한 탐색 위치예요. 방문할 때마다 같은 차가 있지는 않아요."
+  },
+  "ride-karin-allander": {
+    "hint": "목격 사례를 바탕으로 한 탐색 위치예요. 방문할 때마다 같은 차가 있지는 않아요."
+  },
+  "ride-albany-buccaneer": {
+    "hint": "목격 사례를 바탕으로 한 탐색 위치예요. 방문할 때마다 같은 차가 있지는 않아요."
+  },
+  "ride-benefactor-schafter-s": {
+    "hint": "목격 사례를 바탕으로 한 탐색 위치예요. 방문할 때마다 같은 차가 있지는 않아요."
+  },
+  "ride-benefactor-xls": {
+    "hint": "목격 사례를 바탕으로 한 탐색 위치예요. 방문할 때마다 같은 차가 있지는 않아요."
+  },
+  "ride-bf-greta": {
+    "hint": "목격 사례를 바탕으로 한 탐색 위치예요. 방문할 때마다 같은 차가 있지는 않아요."
+  },
+  "ride-bravado-buffalo-19": {
+    "hint": "목격 사례를 바탕으로 한 탐색 위치예요. 방문할 때마다 같은 차가 있지는 않아요."
+  },
+  "ride-bravado-dorado": {
+    "hint": "목격 사례를 바탕으로 한 탐색 위치예요. 방문할 때마다 같은 차가 있지는 않아요."
+  },
+  "ride-bravado-gresley-xt": {
+    "hint": "목격 사례를 바탕으로 한 탐색 위치예요. 방문할 때마다 같은 차가 있지는 않아요."
+  },
+  "ride-declasse-granger": {
+    "hint": "목격 사례를 바탕으로 한 탐색 위치예요. 방문할 때마다 같은 차가 있지는 않아요."
+  },
+  "ride-declasse-impaler-20": {
+    "hint": "목격 사례를 바탕으로 한 탐색 위치예요. 방문할 때마다 같은 차가 있지는 않아요."
+  },
+  "ride-dinka-chavos-xs": {
+    "hint": "목격 사례를 바탕으로 한 탐색 위치예요. 방문할 때마다 같은 차가 있지는 않아요."
+  },
+  "ride-dundreary-landstalker-xl": {
+    "hint": "목격 사례를 바탕으로 한 탐색 위치예요. 방문할 때마다 같은 차가 있지는 않아요."
+  },
+  "ride-fathom-fr36": {
+    "hint": "목격 사례를 바탕으로 한 탐색 위치예요. 방문할 때마다 같은 차가 있지는 않아요."
+  },
+  "ride-gallivanter-baller": {
+    "hint": "목격 사례를 바탕으로 한 탐색 위치예요. 방문할 때마다 같은 차가 있지는 않아요."
+  },
+  "ride-karin-feroci-98": {
+    "hint": "목격 사례를 바탕으로 한 탐색 위치예요. 방문할 때마다 같은 차가 있지는 않아요."
+  },
+  "ride-obey-tailgater-s": {
+    "hint": "목격 사례를 바탕으로 한 탐색 위치예요. 방문할 때마다 같은 차가 있지는 않아요."
+  },
+  "ride-ubermacht-rebla-gts": {
+    "hint": "목격 사례를 바탕으로 한 탐색 위치예요. 방문할 때마다 같은 차가 있지는 않아요."
+  },
+  "ride-vapid-lowline": {
+    "hint": "목격 사례를 바탕으로 한 탐색 위치예요. 방문할 때마다 같은 차가 있지는 않아요."
+  },
+  "ride-vapid-montagne-pickup": {
+    "hint": "목격 사례를 바탕으로 한 탐색 위치예요. 방문할 때마다 같은 차가 있지는 않아요."
+  },
+  "ride-vapid-stanier-g2": {
+    "hint": "목격 사례를 바탕으로 한 탐색 위치예요. 방문할 때마다 같은 차가 있지는 않아요."
+  },
+  "ride-willard-grouse-92": {
+    "hint": "목격 사례를 바탕으로 한 탐색 위치예요. 방문할 때마다 같은 차가 있지는 않아요."
+  },
+  "ride-willard-transient": {
+    "hint": "목격 사례를 바탕으로 한 탐색 위치예요. 방문할 때마다 같은 차가 있지는 않아요."
+  },
+  "ride-declasse-parkland-71": {
+    "hint": "목격 사례를 바탕으로 한 탐색 위치예요. 방문할 때마다 같은 차가 있지는 않아요."
+  },
+  "ride-declasse-tulip-m-100": {
+    "hint": "목격 사례를 바탕으로 한 탐색 위치예요. 방문할 때마다 같은 차가 있지는 않아요."
+  },
+  "ride-declasse-impaler-sz-95": {
+    "hint": "목격 사례를 바탕으로 한 탐색 위치예요. 방문할 때마다 같은 차가 있지는 않아요."
+  },
+  "ride-vapid-stanier-98": {
+    "hint": "목격 사례를 바탕으로 한 탐색 위치예요. 방문할 때마다 같은 차가 있지는 않아요."
+  },
+  "ride-karin-intruder": {
+    "hint": "목격 사례를 바탕으로 한 탐색 위치예요. 방문할 때마다 같은 차가 있지는 않아요."
+  },
+  "ride-obey-8f-drafter": {
+    "hint": "목격 사례를 바탕으로 한 탐색 위치예요. 방문할 때마다 같은 차가 있지는 않아요."
+  },
+  "ride-vapid-aleutian": {
+    "hint": "목격 사례를 바탕으로 한 탐색 위치예요. 방문할 때마다 같은 차가 있지는 않아요."
+  },
+  "ride-vapid-shifter": {
+    "hint": "목격 사례를 바탕으로 한 탐색 위치예요. 방문할 때마다 같은 차가 있지는 않아요."
+  },
+  "ride-nagasaki-carbon-rs": {
+    "hint": "목격 사례를 바탕으로 한 탐색 위치예요. 방문할 때마다 같은 차가 있지는 않아요."
+  },
+  "ride-declasse-burrito-98": {
+    "hint": "지도는 탐색할 지역을 표시해요. 항상 같은 자리에 나타나지는 않아요."
+  },
+  "ride-vapid-shuttle": {
+    "hint": "지도는 탐색할 지역을 표시해요. 항상 같은 자리에 나타나지는 않아요."
+  },
+  "ride-bravado-sojourn": {
+    "hint": "지도는 탐색할 지역을 표시해요. 항상 같은 자리에 나타나지는 않아요."
+  },
+  "ride-vapid-speedo": {
+    "hint": "지도는 탐색할 지역을 표시해요. 항상 같은 자리에 나타나지는 않아요."
+  },
+  "ride-willard-83-moocher": {
+    "hint": "지도는 탐색할 지역을 표시해요. 항상 같은 자리에 나타나지는 않아요."
+  },
+  "ride-willard-trotter-95": {
+    "hint": "지도는 탐색할 지역을 표시해요. 항상 같은 자리에 나타나지는 않아요."
+  },
+  "ride-nagasaki-nimbe": {
+    "hint": "지도는 탐색할 지역을 표시해요. 항상 같은 자리에 나타나지는 않아요."
+  },
+  "ride-principe-esskey": {
+    "hint": "지도는 탐색할 지역을 표시해요. 항상 같은 자리에 나타나지는 않아요."
+  },
+  "ride-karin-asterope-gz": {
+    "hint": "지도는 탐색할 지역을 표시해요. 항상 같은 자리에 나타나지는 않아요."
+  },
+  "ride-bravado-bogan": {
+    "hint": "지도는 탐색할 지역을 표시해요. 항상 같은 자리에 나타나지는 않아요."
+  },
+  "ride-shift-e-fan-e": {
+    "hint": "지도는 탐색할 지역을 표시해요. 항상 같은 자리에 나타나지는 않아요."
+  },
+  "ride-principe-lectro": {
+    "hint": "지도는 탐색할 지역을 표시해요. 항상 같은 자리에 나타나지는 않아요."
+  },
+  "ride-maibatsu-97-penumbra-ff": {
+    "hint": "지도는 탐색할 지역을 표시해요. 항상 같은 자리에 나타나지는 않아요."
+  },
+  "ride-vapid-sandking-xl": {
+    "hint": "지도는 탐색할 지역을 표시해요. 항상 같은 자리에 나타나지는 않아요."
+  },
+  "ride-bravado-bison": {
+    "hint": "지도는 탐색할 지역을 표시해요. 항상 같은 자리에 나타나지는 않아요."
+  },
+  "ride-bravado-bison-3800": {
+    "hint": "지도는 탐색할 지역을 표시해요. 항상 같은 자리에 나타나지는 않아요."
+  },
+  "ride-declasse-rancher-86": {
+    "hint": "지도는 탐색할 지역을 표시해요. 항상 같은 자리에 나타나지는 않아요."
+  },
+  "ride-hauners-p-996-lazer": {
+    "hint": "1챕터 「낚으러 가기」를 마치고 자유 이동이 가능해지면 찾을 수 있어요. 군사 기지 안에서 수배가 걸릴 수 있으니 진입 전에 따로 저장하세요.",
+    "need": [
+      "story-gone-fishing"
+    ]
+  },
+  "ride-hauners-rhino-tank": {
+    "hint": "1챕터 「낚으러 가기」를 마치고 자유 이동이 가능해지면 찾을 수 있어요. 군사 기지 안에서 수배가 걸릴 수 있으니 진입 전에 따로 저장하세요.",
+    "need": [
+      "story-gone-fishing"
+    ]
+  },
+  "ride-hauners-apc": {
+    "hint": "1챕터 「낚으러 가기」를 마치고 자유 이동이 가능해지면 찾을 수 있어요. 군사 기지 안에서 수배가 걸릴 수 있으니 진입 전에 따로 저장하세요.",
+    "need": [
+      "story-gone-fishing"
+    ]
+  },
+  "ride-bottcher-015a": {
+    "hint": "바이스 시티 국제공항의 제한 구역에서 발각되면 수배가 걸려요. 지도 핀은 공항의 기준점이에요."
+  },
+  "ride-bottcher-020": {
+    "hint": "바이스 시티 국제공항의 제한 구역에서 발각되면 수배가 걸려요. 지도 핀은 공항의 기준점이에요."
+  },
+  "ride-lapwing-300-h": {
+    "hint": "특정 선행 임무는 확인되지 않았어요. 방문 시점에 따라 차량이 없을 수 있어요."
+  },
+  "ride-bottcher-duster": {
+    "hint": "특정 선행 임무는 확인되지 않았어요. 방문 시점에 따라 차량이 없을 수 있어요."
+  },
+  "ride-lapwing-mallard": {
+    "hint": "특정 선행 임무는 확인되지 않았어요. 방문 시점에 따라 차량이 없을 수 있어요."
+  },
+  "ride-buckingham-shamal": {
+    "hint": "바이스 시티 국제공항의 제한 구역에서 발각되면 수배가 걸려요. 지도 핀은 공항의 기준점이에요."
+  },
+  "ride-nimbus": {
+    "hint": "바이스 시티 국제공항의 제한 구역에서 발각되면 수배가 걸려요. 지도 핀은 공항의 기준점이에요."
+  },
+  "ride-lapwing-streamer-216-c": {
+    "hint": "바이스 시티 국제공항의 제한 구역에서 발각되면 수배가 걸려요. 지도 핀은 공항의 기준점이에요."
+  },
+  "ride-walter-lombike": {
+    "hint": "특정 선행 임무는 확인되지 않았어요. 방문 시점에 따라 차량이 없을 수 있어요."
+  },
+  "ride-hauners-cargobob": {
+    "hint": "1챕터 「낚으러 가기」를 마치고 자유 이동이 가능해지면 찾을 수 있어요. 군사 기지 안에서 수배가 걸릴 수 있으니 진입 전에 따로 저장하세요.",
+    "need": [
+      "story-gone-fishing"
+    ]
+  },
+  "ride-hauners-ridgway": {
+    "hint": "대통령 벙커의 사진 뒷면이 암호 단서예요. 암호를 알면 사진을 먼저 챙기지 않고도 진입한 사례가 있어요."
+  },
+  "ride-shitzu-squalo": {
+    "hint": "워싱턴 비치 정박 보상은 얼티밋 에디션 4챕터부터예요. 다른 장소는 일반 스콸로 목격 제보예요."
+  },
+  "ride-seashark-azure": {
+    "hint": "특정 선행 임무는 확인되지 않았어요. 방문 시점에 따라 차량이 없을 수 있어요."
+  },
+  "ride-calder-cb69": {
+    "hint": "잠금 해제에 키 복제기가 필요하다는 제보가 있어요."
+  },
+  "ride-clarion": {
+    "hint": "임무에서 탑승하는 시점은 1챕터 「연수 휴가」예요. 부두의 배가 항상 나타나는지는 확인되지 않았어요.",
+    "during": [
+      "story-day-release"
+    ]
+  },
+  "ride-dingus-como": {
+    "hint": "특정 선행 임무는 확인되지 않았어요. 방문 시점에 따라 차량이 없을 수 있어요."
+  },
+  "ride-rugger-cretacean": {
+    "hint": "특정 선행 임무는 확인되지 않았어요. 방문 시점에 따라 차량이 없을 수 있어요."
+  },
+  "ride-calder-dibnah": {
+    "hint": "키 복제기를 준비해 두세요. 일반형과 모자이크·도트 매트릭스 사양은 서로 달라요."
+  },
+  "ride-rugger-fortune": {
+    "hint": "특정 선행 임무는 확인되지 않았어요. 방문 시점에 따라 차량이 없을 수 있어요."
+  },
+  "ride-rugger-hemming": {
+    "hint": "특정 선행 임무는 확인되지 않았어요. 방문 시점에 따라 차량이 없을 수 있어요."
+  },
+  "ride-dingus-nepa": {
+    "hint": "갱단이 활동하는 곳이에요. 창고 공략 완료가 필수인지는 확인되지 않았어요."
+  },
+  "ride-hulls-pontoon": {
+    "hint": "특정 선행 임무는 확인되지 않았어요. 방문 시점에 따라 차량이 없을 수 있어요."
+  },
+  "ride-lure-predator-l20s": {
+    "hint": "특정 선행 임무는 확인되지 않았어요. 방문 시점에 따라 차량이 없을 수 있어요."
+  },
+  "ride-rugger-rhode": {
+    "hint": "특정 선행 임무는 확인되지 않았어요. 방문 시점에 따라 차량이 없을 수 있어요."
+  },
+  "ride-hulls-sea-enchantress": {
+    "hint": "1챕터 「아일랜드 드림즈」에서 처음 이용하는 배예요.",
+    "during": [
+      "story-island-dreams"
+    ]
+  },
+  "ride-speeder-700-gt": {
+    "hint": "현장에서 정박한 배를 찾는 경로예요. 엔딩 이후 치트 해금과 별개예요."
+  },
+  "ride-calder-torlan": {
+    "hint": "잠금장치가 작동한다면 키 복제기가 필요할 수 있어요. 장비를 갖춘 뒤 시도하세요."
+  },
+  "ride-calder-yakuruna": {
+    "hint": "키 복제기가 필요한 사례가 있어요. 정박 위치는 방문 시점에 따라 달라져요."
+  },
+  "ride-hulls-flatdeck": {
+    "hint": "화물선까지 접근할 다른 배가 있으면 편해요."
+  },
+  "ride-calder-marquis": {
+    "hint": "특정 선행 임무는 확인되지 않았어요. 방문 시점에 따라 차량이 없을 수 있어요."
+  },
+  "ride-calder-shasa": {
+    "hint": "잠금장치가 작동한다면 키 복제기가 필요할 수 있어요. 장비를 갖춘 뒤 시도하세요."
+  },
+  "ride-hulls-seacab": {
+    "hint": "선착장에 배가 없으면 시간을 두고 다시 살펴보세요."
+  },
+  "ride-mtl-pumper": {
+    "hint": "특정 선행 임무는 확인되지 않았어요. 방문 시점에 따라 차량이 없을 수 있어요."
+  },
+  "ride-declasse-ambulance-90s": {
+    "hint": "특정 선행 임무는 확인되지 않았어요. 방문 시점에 따라 차량이 없을 수 있어요."
+  },
+  "ride-airport-bus": {
+    "hint": "바이스 시티 국제공항의 제한 구역에서 발각되면 수배가 걸려요. 지도 핀은 공항의 기준점이에요."
+  },
+  "ride-whiffler-bus": {
+    "hint": "특정 선행 임무는 확인되지 않았어요. 방문 시점에 따라 차량이 없을 수 있어요."
+  },
+  "ride-whiffler-dashound": {
+    "hint": "특정 선행 임무는 확인되지 않았어요. 방문 시점에 따라 차량이 없을 수 있어요."
+  },
+  "ride-lifta": {
+    "hint": "공항 제한 구역 안에서는 수배가 걸릴 수 있어요."
+  },
+  "ride-brute-ripley": {
+    "hint": "바이스 시티 국제공항의 제한 구역에서 발각되면 수배가 걸려요. 지도 핀은 공항의 기준점이에요."
+  },
+  "ride-maibatsu-caddy-82": {
+    "hint": "특정 선행 임무는 확인되지 않았어요. 방문 시점에 따라 차량이 없을 수 있어요."
+  },
+  "ride-maibatsu-caddy": {
+    "hint": "특정 선행 임무는 확인되지 않았어요. 방문 시점에 따라 차량이 없을 수 있어요."
+  },
+  "ride-brute-taco-van": {
+    "hint": "특정 선행 임무는 확인되지 않았어요. 방문 시점에 따라 차량이 없을 수 있어요."
+  },
+  "ride-jack-sheepe-fieldmaster-99": {
+    "hint": "특정 선행 임무는 확인되지 않았어요. 방문 시점에 따라 차량이 없을 수 있어요."
+  },
+  "ride-mtl-dump": {
+    "hint": "특정 선행 임무는 확인되지 않았어요. 방문 시점에 따라 차량이 없을 수 있어요."
+  },
+  "ride-mtl-cr5013": {
+    "hint": "특정 선행 임무는 확인되지 않았어요. 방문 시점에 따라 차량이 없을 수 있어요."
+  },
+  "ride-jobuilt-rubble": {
+    "hint": "특정 선행 임무는 확인되지 않았어요. 방문 시점에 따라 차량이 없을 수 있어요."
+  },
+  "ride-cartright-biff": {
+    "hint": "특정 선행 임무는 확인되지 않았어요. 방문 시점에 따라 차량이 없을 수 있어요."
+  },
+  "ride-declasse-d7700": {
+    "hint": "특정 선행 임무는 확인되지 않았어요. 방문 시점에 따라 차량이 없을 수 있어요."
+  },
+  "ride-jobuilt-mb2-10": {
+    "hint": "특정 선행 임무는 확인되지 않았어요. 방문 시점에 따라 차량이 없을 수 있어요."
+  },
+  "ride-maibatsu-mule": {
+    "hint": "특정 선행 임무는 확인되지 않았어요. 방문 시점에 따라 차량이 없을 수 있어요."
+  },
+  "ride-mtl-packer": {
+    "hint": "특정 선행 임무는 확인되지 않았어요. 방문 시점에 따라 차량이 없을 수 있어요."
+  },
+  "ride-interstate-benson-97": {
+    "hint": "특정 선행 임무는 확인되지 않았어요. 방문 시점에 따라 차량이 없을 수 있어요."
+  },
+  "ride-interstate-stockade-99": {
+    "hint": "이동수단을 찾는 경로예요. 은행 금고 관련 임무를 완료해야만 이 주차장에 갈 수 있는지는 확인되지 않았어요."
+  },
+  "ride-cartright-hauler": {
+    "hint": "특정 선행 임무는 확인되지 않았어요. 방문 시점에 따라 차량이 없을 수 있어요."
+  },
+  "ride-ambulance": {
+    "hint": "병원 주변에서 제보된 구급차예요. 제조사별 고정 출현 위치는 미확인이에요."
+  },
+  "ride-dinka-verus-lifeguard": {
+    "hint": "공개 영상에 등장한 구조대 사양이에요. 특정 초소에서 항상 등장한다는 근거는 없어요."
+  },
+  "ride-buckingham-air-ambulance-maverick": {
+    "hint": "목격 제보 한 건이에요. 고정 출현으로 보기 어려워요."
+  },
+  "ride-buckingham-news-maverick": {
+    "hint": "차량 식별용 정보예요. 발견 또는 탑승을 보장하는 위치는 알려지지 않았어요."
+  },
+  "ride-bravado-bison-1800-police": {
+    "hint": "보안관 도색 차량이 나와야 해요. 일반형과 구분하세요."
+  },
+  "ride-bravado-gauntlet-interceptor": {
+    "hint": "주차 차량 제보에는 3챕터 랜디 의뢰에서 받는 키 클로너가 필요했어요."
+  },
+  "ride-vapid-taxi": {
+    "hint": "차고지에 서 있는 택시의 종류는 달라질 수 있어요."
+  },
+  "ride-karin-vivanite-taxi": {
+    "hint": "같은 장소에서 두 종류의 택시가 보고됐어요."
+  },
+  "ride-karin-allander-taxi": {
+    "hint": "택시 사양은 확인됐지만 특정 지점에 항상 등장하지는 않아요."
+  },
+  "ride-declasse-granger-taxi": {
+    "hint": "택시 사양은 확인됐지만 특정 지점에 항상 등장하지는 않아요."
+  },
+  "ride-bravado-sojourn-taxi": {
+    "hint": "택시 사양은 확인됐지만 특정 지점에 항상 등장하지는 않아요."
+  },
+  "ride-vapid-stanier-g2-police-cruiser": {
+    "hint": "차량 식별용 정보예요. 고정 출현 지점과 확실한 획득 경로는 확인되지 않았어요."
+  },
+  "ride-vapid-lowline-police": {
+    "hint": "차량 식별용 정보예요. 고정 출현 지점과 확실한 획득 경로는 확인되지 않았어요."
+  },
+  "ride-bravado-buffalo-police-cruiser": {
+    "hint": "차량 식별용 정보예요. 고정 출현 지점과 확실한 획득 경로는 확인되지 않았어요."
+  },
+  "ride-bravado-buffalo-pursuit-19": {
+    "hint": "차량 식별용 정보예요. 고정 출현 지점과 확실한 획득 경로는 확인되지 않았어요."
+  },
+  "ride-invetero-coquette-d10-pursuit": {
+    "hint": "차량 식별용 정보예요. 고정 출현 지점과 확실한 획득 경로는 확인되지 않았어요."
+  },
+  "ride-bravado-bison-900-police-95": {
+    "hint": "차량 식별용 정보예요. 고정 출현 지점과 확실한 획득 경로는 확인되지 않았어요."
+  },
+  "ride-interstate-stockade-police-99": {
+    "hint": "차량 식별용 정보예요. 고정 출현 지점과 확실한 획득 경로는 확인되지 않았어요."
+  },
+  "ride-police-riot": {
+    "hint": "차량 식별용 정보예요. 고정 출현 지점과 확실한 획득 경로는 확인되지 않았어요."
+  },
+  "ride-vapid-police-ghost": {
+    "hint": "차량 식별용 정보예요. 고정 출현 지점과 확실한 획득 경로는 확인되지 않았어요."
+  },
+  "ride-vapid-montagne-police": {
+    "hint": "차량 식별용 정보예요. 고정 출현 지점과 확실한 획득 경로는 확인되지 않았어요."
+  },
+  "ride-declasse-granger-police": {
+    "hint": "차량 식별용 정보예요. 고정 출현 지점과 확실한 획득 경로는 확인되지 않았어요."
+  },
+  "ride-dundreary-landstalker-xl-police": {
+    "hint": "차량 식별용 정보예요. 고정 출현 지점과 확실한 획득 경로는 확인되지 않았어요."
+  },
+  "ride-western-sovereign-107-police": {
+    "hint": "차량 식별용 정보예요. 고정 출현 지점과 확실한 획득 경로는 확인되지 않았어요."
+  },
+  "ride-police-maverick": {
+    "hint": "차량 식별용 정보예요. 고정 출현 지점과 확실한 획득 경로는 확인되지 않았어요."
+  },
+  "ride-decker-crake-police": {
+    "hint": "차량 식별용 정보예요. 고정 출현 지점과 확실한 획득 경로는 확인되지 않았어요."
+  },
+  "ride-bottcher-police-buzzard": {
+    "hint": "차량 식별용 정보예요. 고정 출현 지점과 확실한 획득 경로는 확인되지 않았어요."
+  },
+  "ride-dingus-garda": {
+    "hint": "차량 식별용 정보예요. 고정 출현 지점과 확실한 획득 경로는 확인되지 않았어요."
+  },
+  "ride-rugger-rhode-police": {
+    "hint": "차량 식별용 정보예요. 고정 출현 지점과 확실한 획득 경로는 확인되지 않았어요."
+  },
+  "ride-airgator-airboat-09-police": {
+    "hint": "차량 식별용 정보예요. 고정 출현 지점과 확실한 획득 경로는 확인되지 않았어요."
+  },
+  "ride-lure-predator-l35p-police": {
+    "hint": "차량 식별용 정보예요. 고정 출현 지점과 확실한 획득 경로는 확인되지 않았어요."
+  },
+  "ride-vapid-montagne-pickup-lifeguard": {
+    "hint": "차량 식별용 정보예요. 고정 출현 지점과 확실한 획득 경로는 확인되지 않았어요."
+  },
+  "ride-western-72-cliffhanger": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-lapwing-mammatus": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-bravado-bison-1800": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-del-perro-scorcher": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-annis-hellion": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-buckingham-volatus": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-dinka-verus": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-taci-ragno": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-mer-can-blast": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-vapid-rumpo": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-sirius-sungrazer-61": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-declasse-vamos-74": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-pegassi-tempesta": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-canis-82-crawler": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-western-nightblade": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-pegassi-vitello": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-declasse-yosemite-1500": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-ascot-paragon": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-pegassi-infernus-96": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-invetero-coquette-d10": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-granforma-zorrusso": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-bravado-banshee": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-piccia-furia": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-gauntlet-hellfire": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-invetero-coquette-64": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-karin-futo": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-vapid-marshall": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-western-sovereign-107": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-imponte-77-phoenix": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-pfister-neon": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-hvy-wastelander": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-vapid-dominator-65": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-buckingham-maverick": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-bottcher-buzzard": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-sea-sparrow": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-bravado-bison-900-95": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-pfister-comet-88": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-benefactor-schafter-v12": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-buckingham-supervolito": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-vapid-slamvan": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-ubermacht-fcr-1000": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-buckingham-swift": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-mammoth-dodo": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-schyster-woodland-85": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-annis-90-elegy": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-airtug": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-vapid-sandking-xt": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-canis-mesa": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-crest-kayak": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-emperor-sultan": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-albany-manana": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-albany-devanity-59": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-buckingham-windsor-drop": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-emperor-vectre": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-kamacho": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-itali-rsx": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-vapid-riata": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-benefactor-spritz": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-bravado-youga-74": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-classique-stallion-68": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-obey-animus": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-dinka-blista-85": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-brute-rental-bus": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-albany-emperor-85": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-vapid-dominator-gt": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-grotti-carbonizzare": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-vapid-dominator-asp": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-nagasaki-tao": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-bravado-aphid": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-pfister-growler": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-ubermacht-cypher": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-dundreary-chino-65": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-endurex-aerobike": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-declasse-walton-81": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-declasse-bobcat-500-55": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-tuff-bmx": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-nagasaki-street-blazer": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-vapid-reclaimer-70": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-western-zombie-bobber": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-declasse-tulip": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-willard-lasso-90": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-maibatsu-sanchez": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-pfister-astron": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-ocelot-jugular": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-vapid-reclaimer": {
+    "hint": "고정 위치가 확인되지 않아 지역 단위로 안내해요."
+  },
+  "ride-lcc-avarus": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-nagasaki-sfb-1000": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-albany-primo": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-declasse-picador-72": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-gallivanter-baller-st-d": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-karin-contender": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-stanley-furrow-tc-2350": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-albany-cavalcade-xl": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-declasse-impaler-80": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-hvy-bulldozer": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-bravado-youga-xl-79": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-osprey-journey-78": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-interstate-yankee-80": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-walter-cruiser": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-buckingham-jubilee": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-seashark-sedna": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-bravado-gauntlet-custom-69": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-declasse-yosemite-67": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-jobuilt-phantom-custom-81": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-schyster-pmp-700": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-dinka-double-t": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-dundreary-arcturus-93": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-maibatsu-iota": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-buckingham-valkyrie": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-karin-rebel": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-del-perro-erode": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-vapid-dominator": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-declasse-granger-3600lx": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-vapid-montagne": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-declasse-bobcat-xl-84": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-blade-500": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-imponte-ruiner-82": {
+    "hint": "자유 이동 중 찾는 목격 지점이에요. 방문할 때마다 같은 차가 나온다는 보장은 없어요."
+  },
+  "ride-karin-vivanite": {
+    "hint": "고정 위치가 확인되지 않아 지역 단위로 안내해요."
   }
 };
