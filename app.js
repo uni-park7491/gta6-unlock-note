@@ -207,7 +207,7 @@ const cats=Object.keys(sty).slice(0,8),short=['전체','능력치','이동수단
 const mapCat=k=>({vehicle:'이동수단',weapon:'아이템',clothing:'의상',scoop:'컨테이너',loot:'컨테이너',safe:'컨테이너',magazine:'헤어·잡지',event:'능력치',easteregg:'능력치',shop:'장소',food:'장소',transport:'장소',building:'장소',safehouse:'장소',civic:'장소',store:'장소',bank:'장소',fence:'장소'})[k]||'수집·기타'
 const pinType=k=>({vehicle:'CarFront',easteregg:'Puzzle',event:'Sparkles',scoop:'Box',weapon:'Backpack',magazine:'BookOpen',loot:'PackageOpen',safe:'LockKeyhole',store:'ShoppingBag',transport:'Navigation',food:'Utensils',safehouse:'House',meditation:'Heart',underwater:'Anchor',card:'Ticket',treasure:'Gem',clothing:'Shirt'})[k]||sty[mapCat(k)][0]
 const asString=o=>[o.title,o.en,o.localName,o.region,o.place,o.who,o.cat,o.wear,o.areas?.join(' '),o.routeLabels?.join(' '),o.reward,o.note,o.tags?.join(' '),o.steps?.join(' '),o.type,o.giver,o.kind,o.mission,o.id,o.chapter?o.chapter+'챕터 '+o.chapter+'장 챕터'+o.chapter:''].join(' ')
-const aliases={'트랙스':'스랙스','레오니다':'리오나이다','레오니더':'리오나이다','루목스':'루먹스','럼목스':'루먹스','모세스':'모제스','모지스':'모제스','겔호른':'겔혼','바이스시티':'vicecity','vicecity':'vicecity','스탈릿':'스타렛','스탈렛':'스타렛','차량':'자동차','바이크':'오토바이','이륜차':'오토바이','피스톨':'권총','머리스타일':'헤어','헤어스타일':'헤어','스태미나':'기력','스테미나':'기력','소총':'라이플','무기들':'무기','체력증가':'체력','오브젝트':'아이템','스쿱':'scoop','이동수단':'자동차','특수차':'자동차','탈것':'자동차','문신':'타투','캘':'칼','커피타임':'커피브레이크','히든':'숨겨진','유에프오':'ufo','바이스비치':'vicebeach','헤어컷':'헤어','권총류':'권총','퍼즐':'퍼즐'}
+const aliases={'악세사리':'액세서리','헤드셋':'헤드폰','헤드세트':'헤드폰','이어버드':'이어폰','썬글라스':'선글라스','트랙스':'스랙스','레오니다':'리오나이다','레오니더':'리오나이다','루목스':'루먹스','럼목스':'루먹스','모세스':'모제스','모지스':'모제스','겔호른':'겔혼','바이스시티':'vicecity','vicecity':'vicecity','스탈릿':'스타렛','스탈렛':'스타렛','차량':'자동차','바이크':'오토바이','이륜차':'오토바이','피스톨':'권총','머리스타일':'헤어','헤어스타일':'헤어','스태미나':'기력','스테미나':'기력','소총':'라이플','무기들':'무기','체력증가':'체력','오브젝트':'아이템','스쿱':'scoop','이동수단':'자동차','특수차':'자동차','탈것':'자동차','문신':'타투','캘':'칼','커피타임':'커피브레이크','히든':'숨겨진','유에프오':'ufo','바이스비치':'vicebeach','헤어컷':'헤어','권총류':'권총','퍼즐':'퍼즐'}
 const norm=v=>String(v).toLowerCase().normalize('NFC').replace(/[^가-힣ㄱ-ㅎa-z0-9]/g,'').replace(new RegExp(Object.keys(aliases).join('|'),'g'),s=>aliases[s])
 const moreNames={'loot':'상자 노랑 보관함','card':'수집품','scoop':'스쿱 상자','weapon':'아이템 장비','easteregg':'이스터에그 비밀 숨겨진','flamingo':'플라밍고','vehicle':'자동차 차량','basejump':'점프','package':'숨겨진 보물','magazine':'헤어스타일 문신','treasure':'켄턴 보물','safe':'보관함 암호'}
 const areaNames=Object.fromEntries(D.districts.map(i=>[i.ko,i.name]))
@@ -516,22 +516,49 @@ function displayCats(){
 const outfitTags=['세트','상의','모자','안경','마스크','액세서리']
 const outfitView=()=>page==='guide'&&S.cat==='의상'
 const npcTypes={'npc-hats':'모자','npc-sunglasses':'선글라스','npc-glasses':'안경'}
-const outfitRoutes={masks:'마스크','npc-wear':'NPC 착용품',...npcTypes}
-const matchesOutfit=(g,key)=>key==='masks'?g.tags.includes('마스크'):key==='npc-wear'?!!g.npc:g.npc===npcTypes[key]
+const outfitTabs={masks:'마스크','npc-wear':'NPC 착용품',watches:'시계',hats:'모자·헬멧',accessories:'액세서리'}
+const outfitKinds={
+ masks:{'masks-found':'발견·보상','masks-shops':'매장 구매'},
+ 'npc-wear':npcTypes,
+ accessories:{headsets:'헤드셋·이어폰',eyewear:'안경',extras:'기타'}
+}
+const outfitRoutes={...outfitTabs,...outfitKinds.masks,...npcTypes,...outfitKinds.accessories,headsets:'헤드셋'}
+const parentOutfit=key=>Object.keys(outfitKinds).find(k=>Object.hasOwn(outfitKinds[k],key))||key
+function matchesOutfit(g,key){
+ const has=tag=>g.tags.includes(tag)
+ switch(key){
+  case 'masks':return has('마스크')
+  case 'masks-found':return has('마스크')&&g.wear!=='매장 구매'
+  case 'masks-shops':return has('마스크')&&g.wear==='매장 구매'
+  case 'npc-wear':return !!g.npc
+  case 'hats':return has('모자')||has('헬멧')
+  case 'watches':return has('시계')
+  case 'headsets':return has('오디오')
+  case 'eyewear':return has('안경')||has('선글라스')
+  case 'extras':return has('액세서리')&&!['hats','watches','headsets','eyewear','masks'].some(k=>matchesOutfit(g,k))
+  case 'accessories':return Object.keys(outfitKinds.accessories).some(k=>matchesOutfit(g,k))
+  default:return !!g.npc&&g.npc===npcTypes[key]
+ }
+}
+const outfitGroupFor=g=>g.wear?['npc-wear','masks','watches','headsets','hats','accessories'].find(k=>matchesOutfit(g,k))||'':''
 function outfitNav(){
  const base=(S.group||S.tags.some(t=>outfitTags.includes(t)))?filtered(selectedPerson(),S.tags.filter(t=>!outfitTags.includes(t)),''):rows
  const tab=(k,label,selected,items)=>btn('wear:'+k,label+' <b>'+f(items.length)+'</b>','','','aria-pressed="'+(selected===k)+'"')
- const isNpc=S.group.startsWith('npc-')
- const npc=base.filter(g=>g.npc)
- const top=isNpc?'npc-wear':S.group
+ const top=parentOutfit(S.group)
+ const subset=key=>base.filter(g=>matchesOutfit(g,key))
  let html='<div class="wear-tabs" role="group" aria-label="의상 분류">'+tab('','전체',top,base)+
-  tab('masks','마스크',top,base.filter(g=>matchesOutfit(g,'masks')))+tab('npc-wear','NPC 착용품',top,npc)+'</div>'
- if(isNpc){
-  html+='<div class="wear-kinds" role="group" aria-label="NPC 착용품 종류">'+tab('npc-wear','전체',S.group,npc)+
-   Object.entries(npcTypes).map(([key,label])=>tab(key,label,S.group,npc.filter(g=>g.npc===label))).join('')+'</div>'
+  Object.entries(outfitTabs).map(([k,label])=>tab(k,label,top,subset(k))).join('')+'</div>'
+ if(outfitKinds[top]){
+  html+='<div class="wear-kinds" data-group="'+top+'" role="group" aria-label="'+outfitTabs[top]+' 종류">'+tab(top,'전체',S.group,subset(top))+
+   Object.entries(outfitKinds[top]).map(([k,label])=>tab(k,label,S.group,subset(k))).join('')+'</div>'
+ }
+ const jump=(id,title)=>btn('guideItem:'+id,title+I('ChevronRight',14),'wear-jump')
+ if(top==='npc-wear'){
   return html+'<details class="wear-help"><summary>'+I('Info',15)+'주운 모자와 안경을 옷장에 저장하는 법'+I('ChevronDown',15)+'</summary><p>핀은 탐색을 시작할 곳이에요. NPC의 옷차림은 방문할 때마다 다를 수 있어요.</p><p>원하는 물건이 바닥에 떨어지면 가까이 가서 모자나 안경 표시가 뜰 때 PS5 △ 또는 Xbox Y를 짧게 누르세요.</p><p>다른 옷으로 갈아입기 전에 은신처 옷장이나 의류점 탈의실에서 저장을 선택하세요. 주운 물건은 인물별로 따로 저장돼요.</p></details>'
  }
- if(top==='masks')return html+Preview.entry('마스크')
+ if(top==='masks')return html+Preview.entry('마스크')+(S.group==='masks'&&!S.q?jump('box-treasure-026','황금 가면은 판매용 보물이에요'):'')
+ if(top==='accessories'&&!S.q&&(S.group==='accessories'||S.group==='extras'))html+=jump('style-l03','루시아의 마이마이 헤어핀과 하이 번')
+ if(S.group==='headsets'||top==='watches')return html
  return html+Preview.entry('의상')
 }
 const rideTypes={hidden:'숨은 차량',event:'조건·보상',street:'거리·주차',sighting:'목격 정보'}
@@ -570,7 +597,7 @@ function switchOutfit(key){
   S.tags=S.tags.filter(t=>!outfitTags.includes(t))
   S.limit=40
   refresh()
-  const parent=Object.hasOwn(npcTypes,key)?'.wear-kinds':'.wear-tabs'
+  const parent=parentOutfit(key)!==key?'.wear-kinds':'.wear-tabs'
   $('list').querySelector(parent+' [aria-pressed="true"]')?.focus({preventScroll:true})
  })
 }
@@ -582,7 +609,7 @@ function pickupSteps(g){
  return [pick+' '+prompt+' 표시가 뜨면 PS5 △ 또는 Xbox Y를 짧게 눌러 착용하세요.',
   '수배가 걸렸다면 먼저 풀어 주세요. 옷을 갈아입기 전에 '+(g.saveAt||'은신처 옷장이나 옷걸이 표시가 있는 탈의실')+'로 가세요. 다른 '+(hat?'모자를':'안경을')+' 먼저 쓰면 방금 주운 물건을 잃을 수 있어요.',
   'Save '+collection+'? 안내가 뜨면 예(PS5 × / Xbox A)를 선택하세요. 액세서리 → '+slot+' → '+collection+' 목록에서 확인하세요.'+
-   (g.saveUnconfirmed?' 이 모자는 저장 안내가 뜨지 않으면 임시 착용으로만 생각하세요.':' 줍고 저장한 인물의 옷장에서 다시 꺼내 쓸 수 있어요.')]
+   (g.saveUnconfirmed?' 저장 안내가 뜨지 않으면 임시 착용으로만 생각하세요.':' 줍고 저장한 인물의 옷장에서 다시 꺼내 쓸 수 있어요.')]
 }
 const productImage=url=>url?.startsWith('https://gta6help.com/images/clothing/items/')
 const match=(g,q)=>q==='검'?/단검|나이프|근접|마체테|knife|blade|machete/i.test(g.search):!q||norm(q)&&g.search.includes(norm(q))||q.trim().split(/\s+/).every(w=>g.search.includes(norm(w)))
@@ -644,7 +671,11 @@ function filtered(who=selectedPerson(),tags=S.tags,group=S.group,ride=S.ride){
  else if(!qn&&isHair&&who)r.sort((a,b)=>+b.tags.includes('헤어스타일')-+a.tags.includes('헤어스타일'))
  else if(!qn&&rideView()&&ride)r.sort((a,b)=>Number(!!b.ride)-Number(!!a.ride))
  else if(!qn&&S.cat==='의상'){
-  const rank=g=>S.group==='masks'&&g.wear==='돌발 이벤트'?0:g.cat==='의상'?1:2
+  const rank=g=>{
+   if(S.group==='masks'&&g.wear==='돌발 이벤트')return 0
+   if(S.group==='accessories'&&matchesOutfit(g,'headsets'))return 0
+   return g.cat==='의상'?1:2
+  }
   r.sort((a,b)=>rank(a)-rank(b))
  }
  else if(qn)r.sort((a,b)=>+b.mainName.includes(qn)-a.mainName.includes(qn))
@@ -1458,7 +1489,7 @@ function startRoute(){
  if(item){
   if(item.atlas)showPage('atlas',item.activity?{activity:item.activity.theme,target:item.activity.group}:{kind:item.key})
   else if(isStory(item))showPage('story',{chapter:String(item.chapter)})
-  else showPage('guide',{cat:item.wear?'의상':item.cat,group:item.npc?'npc-wear':item.wear&&item.tags.includes('마스크')?'masks':''})
+  else showPage('guide',{cat:item.wear?'의상':item.cat,group:outfitGroupFor(item)})
   showItem(item.id)
  }else if(hash==='preview-masks'){
   showPage('guide',{cat:'의상',group:'masks'})

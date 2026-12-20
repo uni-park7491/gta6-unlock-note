@@ -25,7 +25,8 @@
 - [꿀팁 모음](https://gta6kr.com/#tips)에서 주제별 요령과 관련 공략을 확인하세요. [이스터에그](https://gta6kr.com/#easter-eggs)는 추천 공략과 [지역별 지도 지점](https://gta6kr.com/#easter-eggs-map)으로 나눴습니다. 같은 공략이나 지점은 기존 목록과 보관·완료 기록을 공유합니다.
 - [차량 순위](https://gta6kr.com/#rankings)에서 자동차와 [오토바이](https://gta6kr.com/#rankings-bike-speed)를 나눠 최고 속도, 강도, 선호도를 비교하세요. 검색해도 전체 순위가 유지됩니다. 차량을 누르면 기본 성능과 확인된 가격을 볼 수 있습니다.
 - [이동수단](https://gta6kr.com/#vehicles)은 차종으로, [컨테이너](https://gta6kr.com/#containers)는 지역으로 좁힐 수 있습니다. 위치가 넓은 권역으로만 알려진 항목은 ‘리오나이다 (기타)’로 분류했습니다.
-- 의상에서 [마스크](https://gta6kr.com/#masks)를 누르면 숨겨진 가면과 의뢰 보상을 볼 수 있습니다. [매장 마스크 디자인·가격 보기](https://gta6kr.com/#preview-masks)에서 일반 판매 상품만 따로 비교할 수 있습니다.
+- [마스크](https://gta6kr.com/#masks)는 [발견·보상](https://gta6kr.com/#masks-found)과 [매장 구매](https://gta6kr.com/#masks-shops)로 나뉩니다. [매장 미리보기](https://gta6kr.com/#preview-masks)에서 인물별 가격과 무늬를 비교하세요. [황금 가면](https://gta6kr.com/#box-treasure-026)은 켄턴에게 파는 보물입니다.
+- [모자·헬멧](https://gta6kr.com/#hats)과 [시계](https://gta6kr.com/#watches)에서 지도와 획득 순서를 볼 수 있습니다. [액세서리](https://gta6kr.com/#accessories)에서는 [헤드셋·이어폰](https://gta6kr.com/#headsets), [안경](https://gta6kr.com/#eyewear), [장갑과 휴대폰 케이스](https://gta6kr.com/#extras)를 골라 보세요. 임무 복장 저장 제보는 게임 버전에 따라 결과가 다를 수 있습니다.
 - [NPC 착용품](https://gta6kr.com/#npc-wear)은 [모자](https://gta6kr.com/#npc-hats), [선글라스](https://gta6kr.com/#npc-sunglasses), [안경](https://gta6kr.com/#npc-glasses)으로 나뉩니다. 지도 핀은 탐색을 시작할 곳입니다. NPC의 등장과 옷차림은 달라질 수 있으며 게임에서 주운 물건은 옷장에 저장해야 다시 착용할 수 있습니다.
 - [의상](https://gta6kr.com/#outfits)에서 자동 지급, 선택 보상, 직접 획득, 장터 구매를 구분하고 임무 중 놓치기 쉬운 시점을 확인할 수 있습니다. 다른 분류에 함께 나오는 보상은 책갈피와 완료 기록을 공유합니다.
 - [헤어·잡지](https://gta6kr.com/#hair)에서 루시아와 제이슨의 전용 스타일을 나눠 봅니다. ‘헤어만 보기’를 켜면 수염과 메이크업을 제외합니다. 두 사람의 타투는 ‘공통’에 모았습니다.

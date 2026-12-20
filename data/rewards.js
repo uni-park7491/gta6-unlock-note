@@ -4346,5 +4346,161 @@ D.rewards = {
       "label": "비바나이트 · 차종 참고",
       "url": "https://img.gtaboss.gg/vehicles/gta-6/vivanite/hero-5efa117e-render.webp"
     }
+  ],
+  "outfit-shop-suburban": [
+    {
+      "url": "https://gta6help.com/images/clothing/items/bigness-mask/black-white-wires.webp",
+      "label": "루시아 · 비그니스 마스크 · 블랙 · 화이트 철사"
+    },
+    {
+      "url": "https://gta6help.com/images/clothing/items/bigness-mask/white-red-wires.webp",
+      "label": "루시아 · 비그니스 마스크 · 화이트 · 레드 철사"
+    },
+    {
+      "url": "https://gta6help.com/images/clothing/items/bigness-ski-mask/navy-and-green-tiger-camo.webp",
+      "label": "공통 · 비그니스 스키 마스크 · 네이비 · 그린 호랑이 카모"
+    }
+  ],
+  "outfit-shop-stock-305": [
+    {
+      "url": "https://gta6help.com/images/clothing/items/tatiana-suarez-bandana/pink-lashes.webp",
+      "label": "루시아 · Tatiana Suarez 반다나 · 핑크 Lashes"
+    },
+    {
+      "url": "https://gta6help.com/images/clothing/items/zkee-bandana/multicolor-skull.webp",
+      "label": "루시아 · Zkee 반다나 · 멀티컬러 해골"
+    },
+    {
+      "url": "https://gta6help.com/images/clothing/items/marcus-blake-ski-mask/blue-purple-geometric.webp",
+      "label": "공통 · Marcus Blake 스키 마스크 · 블루 · 퍼플 기하학"
+    },
+    {
+      "url": "https://gta6help.com/images/clothing/items/marcus-blake-ski-mask/white-black-geometric.webp",
+      "label": "공통 · Marcus Blake 스키 마스크 · 화이트 · 블랙 기하학"
+    }
+  ],
+  "outfit-shop-alines": [
+    {
+      "url": "https://gta6help.com/images/clothing/items/1-hole-ski-mask/blood-red-skull-stack.webp",
+      "label": "제이슨 · 1 홀 스키 마스크 · 블러드 레드 해골 Stack"
+    },
+    {
+      "url": "https://gta6help.com/images/clothing/items/1-hole-ski-mask/lmao-graffiti.webp",
+      "label": "제이슨 · 1 홀 스키 마스크 · LMAO 그래피티"
+    },
+    {
+      "url": "https://gta6help.com/images/clothing/items/1-hole-ski-mask/navy-barbed-wire.webp",
+      "label": "제이슨 · 1 홀 스키 마스크 · 네이비 가시 철망"
+    },
+    {
+      "url": "https://gta6help.com/images/clothing/items/1-hole-ski-mask/dollar-bills-print.webp",
+      "label": "루시아 · 1 홀 스키 마스크 · 달러 지폐 프린트"
+    },
+    {
+      "url": "https://gta6help.com/images/clothing/items/1-hole-ski-mask/white-pierced-skull.webp",
+      "label": "루시아 · 1 홀 스키 마스크 · 화이트 Pierced 해골"
+    },
+    {
+      "url": "https://gta6help.com/images/clothing/items/1-hole-ski-mask/yellow-smile.webp",
+      "label": "루시아 · 1 홀 스키 마스크 · 옐로 스마일"
+    }
+  ],
+  "outfit-shop-quickscope": [
+    {
+      "url": "https://gta6help.com/images/clothing/items/3-hole-ski-mask/green-gun-pattern.webp",
+      "label": "공통 · 3 홀 스키 마스크 · 그린 건 패턴"
+    },
+    {
+      "url": "https://gta6help.com/images/clothing/items/3-hole-ski-mask/navy-gun-pattern.webp",
+      "label": "공통 · 3 홀 스키 마스크 · 네이비 건 패턴"
+    },
+    {
+      "url": "https://gta6help.com/images/clothing/items/3-hole-ski-mask/red-gun-pattern.webp",
+      "label": "공통 · 3 홀 스키 마스크 · 레드 건 패턴"
+    }
+  ],
+  "outfit-shop-chucks": [
+    {
+      "url": "https://gta6help.com/images/clothing/items/reel-neck-gaiter/blue-abstract-scales.webp",
+      "label": "공통 · Reel 넥 게이터 · 블루 추상무늬 비늘"
+    },
+    {
+      "url": "https://gta6help.com/images/clothing/items/reel-neck-gaiter/gray-moss-abstract-scales.webp",
+      "label": "제이슨 · Reel 넥 게이터 · 그레이 모스 추상무늬 비늘"
+    },
+    {
+      "url": "https://gta6help.com/images/clothing/items/reel-neck-gaiter/pale-blue-tie-dye.webp",
+      "label": "루시아 · Reel 넥 게이터 · 페일 블루 타이 다이"
+    }
+  ],
+  "watch-belpoint": [
+    {
+      "label": "제이슨의 아크 로열 어쇼어 시계 · 착용 모습",
+      "url": "https://static.beebom.com/wp-content/uploads/2026/12/gta-6-ark-royal-ashore-steel-blue.jpeg"
+    }
+  ],
+  "watch-catalan": [
+    {
+      "label": "제이슨의 노박 로랑 아르고노트 시계 · 착용 모습",
+      "url": "https://static.beebom.com/wp-content/uploads/2026/12/gta-6-novak-laurent-platinum-and-sapphire.jpeg"
+    }
+  ],
+  "watch-robot": [
+    {
+      "label": "루시아의 크로웩스 서브머지 시계 · 착용 모습",
+      "url": "https://static.beebom.com/wp-content/uploads/2026/12/gta-6-crowex-submerge-yellow-gold-and-green.jpeg"
+    }
+  ],
+  "watch-rainbow": [
+    {
+      "label": "제이슨의 크로웩스 옥테인 칼레이도스코프 시계 · 착용 모습",
+      "url": "https://static.beebom.com/wp-content/uploads/2026/12/gta-6-crowex-octane-kaleidoscope.jpeg"
+    }
+  ],
+  "watch-marbel": [
+    {
+      "label": "루시아의 크로웩스 앰배서더 브렉퍼스트 시계 · 착용 모습",
+      "url": "https://static.beebom.com/wp-content/uploads/2026/12/gta-6-crowex-ambassador-breakfast.jpeg"
+    }
+  ],
+  "watch-ratface": [
+    {
+      "label": "제이슨의 크로웩스 서브머지 랫페이스 시계 · 착용 모습",
+      "url": "https://static.beebom.com/wp-content/uploads/2026/12/gta-6-crowex-submerge-ratface.jpeg"
+    }
+  ],
+  "watch-airport": [
+    {
+      "label": "제이슨의 아크 로열 어쇼어 블랙 세라믹 시계 · 착용 모습",
+      "url": "https://static.beebom.com/wp-content/uploads/2026/12/gta-6-b-and-g-ark-royal-ashore-black-ceramic.jpeg"
+    }
+  ],
+  "watch-dog": [
+    {
+      "label": "루시아의 아크 로열 어쇼어 크로노 시계 · 착용 모습",
+      "url": "https://static.beebom.com/wp-content/uploads/2026/12/gta-6-ark-royal-ashore-chrono-platinum-and-white.jpeg"
+    }
+  ],
+  "outfit-clef-headphones": [
+    {
+      "label": "제이슨 · 보라색 클레프 헤드폰",
+      "url": "https://howtovideogame.com/wp-content/uploads/2026/11/gta-6-headphones-capture-3.webp"
+    }
+  ],
+  "outfit-clef-earbuds": [
+    {
+      "label": "제이슨 · 검정 클레프 이어버드",
+      "url": "https://howtovideogame.com/wp-content/uploads/2026/11/gta-6-headphones-capture-2.webp"
+    }
+  ],
+  "outfit-phone-cases": [
+    {
+      "label": "단색 · 라이트 아쿠아",
+      "url": "https://howtovideogame.com/wp-content/uploads/2026/11/gta-6-phone-case-capture-3.webp"
+    },
+    {
+      "label": "브랜드 · 브루스키",
+      "url": "https://howtovideogame.com/wp-content/uploads/2026/11/gta-6-phone-case-capture-4.webp"
+    }
   ]
 };

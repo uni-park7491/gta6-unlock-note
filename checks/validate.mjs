@@ -187,6 +187,12 @@ const hosts=new Set(['gta6pocket.com','assets.gta6guides.cc','howtovideogame.com
 for(const i of stock){
  assert(i.name&&i.en&&i.shops.length&&!items.has(i.id),i.id)
  assert(['루시아','제이슨','공통'].includes(i.who),i.id)
+ if(i.prices){
+  assert(i.type==='outfit'&&i.who==='공통',i.id)
+  assert(['루시아','제이슨'].every(who=>amount(i.prices[who])),i.id)
+  assert.equal(i.price,Math.min(...Object.values(i.prices)),i.id)
+ }
+ if(i.alsoPart)assert(i.part!==i.alsoPart&&wear.items.some(row=>row.part===i.alsoPart),i.id)
  assert(i.shops.every(id=>places.some(s=>s.id===id&&s.type===i.type)),i.id)
  if(i.angles)assert(i.angles.length===i.angleLabels.length&&i.angles[0]===i.image,i.id)
  if(i.type==='tattoo')assert(i.icon,i.id)

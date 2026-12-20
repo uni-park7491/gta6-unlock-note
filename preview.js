@@ -51,7 +51,7 @@ function loadFile(file,property){
  if(!downloads.has(file)){
   const script=document.createElement('script')
   const promise=new Promise((resolve,reject)=>{
-   script.src=`data/${file}.js?v=10`
+   script.src=`data/${file}.js?v=${file==='wardrobe'?26:10}`
    script.onload=()=>window[property]?resolve(window[property]):reject(new Error(file))
    script.onerror=()=>reject(new Error(file))
    document.head.append(script)
@@ -131,7 +131,7 @@ function open(spec){
 }
 function results(v){
  const {items}=panels.get(v.kind),q=norm(v.q)
- return items.filter(i=>(!v.tryOn||canTry(i,v))&&(!v.who||i.who===v.who||i.who==='공통')&&(!v.part||i.part===v.part)&&(!v.store||i.shops.includes(v.store))&&(!q||i.search.includes(q)))
+ return items.filter(i=>(!v.tryOn||canTry(i,v))&&(!v.who||i.who===v.who||i.who==='공통')&&(!v.part||i.part===v.part||i.alsoPart===v.part)&&(!v.store||i.shops.includes(v.store))&&(!q||i.search.includes(q)))
 }
 function shopInfo(s){
  if(!s)return ''
@@ -141,12 +141,17 @@ function shopInfo(s){
   <small>${e([s.region,s.location].filter(Boolean).join(' · '))}</small></div>
   ${pins.length>1?`<details><summary>지점 ${pins.length}곳</summary>${pins.map(site).join('')}</details>`:pins.map(site).join('')}</div>`
 }
+function displayPrice(i,v,variant){
+ if(!i.prices)return dollars(variant?variant.price:i.price)
+ if(v.who)return dollars(i.prices[v.who])
+ return Object.entries(i.prices).map(([who,price])=>who+' '+dollars(price)).join(' · ')
+}
 function itemCard(i,v){
  const label=i.angles?.length>1?I('Images',13)+i.angles.length+'컷':i.variants?.length>1?'옵션 '+i.variants.length:''
  const store=panels.get(v.kind).byId.get(i.shops[0])
  const hint=v.store?i.part:i.shops.length>1?i.part+' · '+i.shops.length+'곳':store?.name||'판매처 미확인'
  return buttons('item',i.id,`<div class="look-thumb">${media(i.type==='tattoo'?i.icon||i.image:i.image,'')}${label?`<small>${label}</small>`:''}</div>
-  <div class="look-text"><small>${e(i.who)} · ${e(hint)}</small><strong>${e(i.name)}</strong><b>${dollars(i.price)}</b></div>`,'look-card')
+  <div class="look-text"><small>${e(i.who)} · ${e(hint)}</small><strong>${e(i.name)}</strong><b>${e(displayPrice(i,v))}</b></div>`,'look-card')
 }
 function tabs(v){
  return `<div class="look-cats" role="group" aria-label="상품 분류">
@@ -230,7 +235,7 @@ function renderItem(v){
 }
 function paint(v){
  const i=getItem(v),variant=options(i)[v.variant],angle=i.angleLabels?.[v.angle]
- $('look-price').textContent=dollars(variant?variant.price:i.price)
+ $('look-price').textContent=displayPrice(i,v,variant)
  $('look-stage').innerHTML=media(variant?.image||i.angles?.[v.angle]||i.image,[i.name,variant?.name||angle].filter(Boolean).join(' · '),'eager')
  $('look-stage').classList.toggle('diagram',variant&&i.type!=='outfit'||i.type==='tattoo'&&i.icon===i.image)
  if($('angle-label'))$('angle-label').textContent=variant?'적용 사진으로 전환':`${angle||'사진'}　${v.angle+1} / ${i.angles.length}`

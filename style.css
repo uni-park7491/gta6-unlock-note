@@ -1044,6 +1044,10 @@ button.entry-open:focus-visible:after{outline:2px solid var(--pink);border-radiu
 .wear-tabs button[aria-pressed=false]:hover,.wear-kinds button[aria-pressed=false]:hover{background:#91adff1a}
 .wear-tabs [aria-pressed=true]{background:#a2bcff;color:#131d34}
 .wear-kinds{grid-template-columns:1fr 1fr 1.45fr 1fr;margin:-2px 0 5px}
+.wear-kinds[data-group=masks]{grid-template-columns:.8fr 1.15fr 1.15fr}
+.wear-kinds[data-group=accessories]{grid-template-columns:1fr 1.95fr 1fr 1fr}
+.wear-jump{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;min-height:36px;color:#b1c6ff;font-size:13px;margin:-4px 0 5px}
+.wear-jump:hover{text-decoration:underline}
 .wear-kinds button{font-size:13px;min-height:36px;border:1px solid #ffffff1a}
 .wear-kinds [aria-pressed=true]{background:#91adff1a;color:#b2c8ff;border-color:#91adff80}
 .wear-tabs button:focus-visible,.wear-kinds button:focus-visible,.wear-help summary:focus-visible{outline:2px solid #fff;outline-offset:1px}
