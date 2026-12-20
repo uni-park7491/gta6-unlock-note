@@ -218,6 +218,12 @@ const atlas=[...D.atlas,...D.fishing.extra,...Activities.extra].map(([id,key,x,y
 })
 const point=Object.fromEntries(atlas.map(i=>[i.mid,i])),byMid={}
 const guide=D.guides,story=D.story,all=[...guide,...story,...atlas],index=new Map(all.map(i=>[i.id,i]))
+const companyMission=index.get('story-company-cars')
+const companyPhotos=companyMission?.pics||[]
+// 전시 기록은 ’88 코메트와 실제 전시장에만 붙인다. 길거리 위치 사진과 구분한다.
+for(const item of [index.get(companyMission?.photoGuide),point['car-dealership-001']]){
+ if(item&&companyPhotos.length)item.pics=[...(item.pics||[]),...companyPhotos]
+}
 // 'screenshots'에도 차량 도감 렌더와 아이템 메뉴가 섞여 있어 지점과 현장 사진을 함께 대조한다.
 // 새 사진은 실제 플레이 장면을 확인한 뒤 해당 파일 번호만 추가한다.
 function prepareFieldPhotos(){
@@ -283,7 +289,6 @@ const hasPhotos=g=>g.pics?.some(([,url])=>!!url)
 // 게임 내 수치와 의뢰 연결은 항목 ID로 대조한다.
 const specOf=g=>D.vehicles?.models[D.vehicles.index[g.id]]
 // 같은 차종을 가리키는 지도·도감·순위에서는 같은 전시 기록을 보여 준다.
-const companyMission=index.get('story-company-cars')
 const companyByModel=new Map((companyMission?.showroom||[]).map(car=>[specOf(index.get(car.guide)),car]))
 function companySearch(model){
  const car=companyByModel.get(model)
@@ -312,6 +317,12 @@ function compareValues(original,pick,one,company=false){
  const headings=company?'<th>일반형</th><th>전시차</th><th>차이</th>':'<th>기본</th>'+(pick?`<th>${pick.estimated?'예상':'적용 후'}</th><th>변화</th>`:'')
  return `<table class="values" aria-label="${pick?'차량 성능 비교':'차량 기본 성능'}"><thead><tr><th>성능</th>${headings}</tr></thead><tbody>${rows}</tbody></table>`
 }
+function companyThumbnails(car){
+ if(car.guide!==companyMission.photoGuide||!companyPhotos.length)return ''
+ return `<div class="company-photos" role="group" aria-label="전시차 현장 사진">${companyPhotos.map(([label,url],i)=>
+  btn('companyPhoto:'+i,`<img src="${e(url)}" alt="" width="1280" height="720"><span>${e(label)}${I('Expand',14)}</span>`,'',label+' 사진 확대','aria-haspopup="dialog"')
+ ).join('')}</div>`
+}
 function showSpecs(g,summary='',model=specOf(g),initial='stock'){
  const car=companyByModel.get(model)
  const views=car?`<div class="spec-tabs spec-origin" role="group" aria-label="차량 구분">
@@ -330,14 +341,18 @@ function showSpecs(g,summary='',model=specOf(g),initial='stock'){
   const note=!different.length?'일반형과 7개 수치가 모두 같아요.':different.length===1?different[0]+'만 일반형과 달라요.':`일반형과 ${different.length}개 수치가 달라요.`
   body.innerHTML=`<p class="showroom-note"><strong>전시장 기준</strong> ${note}</p>
    ${compareValues(model.stock,car.stats,false,true)}
+   ${companyThumbnails(car)}
    <p class="spec-help">차이는 전시차에서 일반형을 뺀 값이에요. ${ratingHelp}</p>
    <p>임무에서 선택한 차량은 무료로 등록돼요. 수령 후에도 전시 수치가 유지되는지는 확인되지 않았어요.</p>
    ${current===companyMission?'':btn('guideItem:'+companyMission.id,'법인 차량 5대 비교 '+I('ChevronRight',15),'chip on')}`
  }
  buttons.forEach(b=>b.onclick=()=>{
-  if(b.getAttribute('aria-pressed')!=='true')choose(b.dataset.specView)
+  if(b.getAttribute('aria-pressed')==='true')return
+  choose(b.dataset.specView)
+  if(overlay){overlay.specView=b.dataset.specView;overlay.specScroll=0;checkpoint()}
  })
- choose(initial)
+ choose(overlay?.specView||initial)
+ if(overlay?.specScroll)$('modal').scrollTop=overlay.specScroll
 }
 function showStock(body,g,model,summary){
  const c=model||{},drive=({RWD:'후륜',FWD:'전륜',AWD:'사륜'})[c.drive]
@@ -1007,8 +1022,12 @@ const fieldPending='<div class="picture field-pending" role="img" aria-label="�
 function gallery(g){
  if(!g.pics?.length)return ''
  const [name,u]=g.pics[pagePhoto]
+ const isExhibit=companyPhotos.some(([,url])=>url===u)
  const photo=name==='현장'&&!u?fieldPending:'<button class="picture'+(productImage(u)?' item-cutout':'')+'" data-act="light" aria-label="'+e(name)+' 사진 확대"><img alt="'+e(name)+'" src="'+e(smallPhoto(u))+'" onload="this.style.maxWidth=this.naturalWidth+\'px\'" onerror="recoverPhoto(this)"><span class="big">'+I('Expand',17)+'</span><span class="cap">'+e(name)+'</span></button>'
- return photo+(g.pics.length>1?'<div class="strip">'+g.pics.map((p,i)=>btn('pic:'+i,e(p[0]),i===pagePhoto?'on':'','','aria-pressed="'+(i===pagePhoto)+'"')).join('')+'</div>':'')
+ const tabs=g.pics.length>1?'<div class="strip">'+g.pics.map((p,i)=>btn('pic:'+i,e(p[0]),i===pagePhoto?'on':'','','aria-pressed="'+(i===pagePhoto)+'"')).join('')+'</div>':''
+ if(!isExhibit)return photo+tabs
+ const caption=g===companyMission?'':'<p class="subtle">4챕터 ‘법인 차량’ 임무 중 전시된 피스터 ’88 코메트예요.</p>'
+ return '<div class="company-capture">'+photo+'</div>'+tabs+caption
 }
 function recoverPhoto(image){
  if(!image.isConnected)return
@@ -1026,13 +1045,13 @@ function recoverPhoto(image){
  image.insertAdjacentText('afterend','사진을 불러오지 못했습니다.')
 }
 let shots=[],shotNo=0,mode='',touch=null,zoomed=false
-function showLight(url,reward=false){
- const g=current
+function showLight(url,reward=false,companyPhoto=null){
+ const g=companyPhoto===null?current:companyMission
  if(!g)return
- mode=reward?'reward':url?'map':'gallery'
+ mode=companyPhoto!==null?'company':reward?'reward':url?'map':'gallery'
  shots=reward?rewardPhotos(g).filter(p=>!p.external):url?[{label:'위치 사진',url}]:g.pics.map(([label,url])=>({label,url}))
  if(!shots.length)return
- shotNo=mode==='gallery'?pagePhoto:0
+ shotNo=mode==='gallery'?pagePhoto:companyPhoto??0
  const l=$('light')
  l.setAttribute('aria-label',reward?'보상 사진':'사진 확대')
  l.innerHTML='<div class="lightbar"><strong id="shot-title"></strong><span id="shot-no"></span>'+btn('closeLight',I('X',21),'icon','사진 닫기')+'</div><div id="photo-stage"></div><div class="photo-foot"><span id="pixels" aria-live="polite"></span><button type="button" id="actual" data-act="actual" hidden></button></div>'+(shots.length>1?'<div class="shot-controls">'+btn('prev',I('ChevronLeft',20)+'이전','','이전 사진')+'<div id="shot-dots"></div>'+btn('next','다음'+I('ChevronRight',20),'','다음 사진')+'</div>':'')
@@ -1043,8 +1062,10 @@ function setZoom(on,point){
  const stage=$('photo-stage'),img=stage?.querySelector('img')
  if(!img?.naturalWidth)return
  const box=img.getBoundingClientRect()
- const x=point&&box.width?(point.clientX-box.x)/box.width:.5
- const y=point&&box.height?(point.clientY-box.y)/box.height:.5
+ // 원본 크기 버튼은 우측 하단 성능표로, 사진을 직접 누르면 누른 지점으로 확대한다.
+ const stats=shots[shotNo]?.url===companyPhotos[1]?.[1]
+ const x=point&&box.width?(point.clientX-box.x)/box.width:(stats?0.875:0.5)
+ const y=point&&box.height?(point.clientY-box.y)/box.height:(stats?0.78:0.5)
  zoomed=on
  stage.classList.toggle('zoom',on)
  $('actual').setAttribute('aria-pressed',String(on))
@@ -1302,6 +1323,7 @@ function runAction(raw){
  case 'more':S.limit+=60;renderList(false);break
  case 'pic':pagePhoto=+value;$('gallery').innerHTML=gallery(current);break
  case 'light':showLight();break
+ case 'companyPhoto':showLight(null,false,+value);break
  case 'zoompic':showLight(currentImageURL);break
  case 'actual':setZoom(!zoomed);break
 
@@ -1440,9 +1462,9 @@ function dismiss(){
  if($('modal').open)$('modal').close()
  overlay=null
 }
-function travel(fn){
+function travel(fn,stack=false){
  if(writing||restoring){fn();return}
- const replace=!!overlay
+ const replace=!!overlay&&!stack
  if(!replace)checkpoint()
  writing=true
  try{
@@ -1491,6 +1513,12 @@ function action(raw){
  if(cmd==='navRanks')return navigate('guide',{cat:'차량 순위'})
  if(cmd==='navVehicles')return navigate('guide',{cat:'이동수단'})
  if(cmd==='guideItem')return openLinkedGuide(value)
+ if(cmd==='companyPhoto'&&overlay&&companyPhotos[+value]){
+  // 사진을 닫거나 뒤로 갔을 때 열어 둔 전시차 탭과 스크롤을 복원한다.
+  overlay.specView='company'
+  overlay.specScroll=$('modal').scrollTop
+  return travel(()=>displayPopup({raw}),true)
+ }
  if(cmd==='issueMission')return navigate('bugs',{mission:value})
  if(cmd==='bugView')return navigate('bugs',{section:value})
  if(cmd==='issueReset')return navigate('bugs')

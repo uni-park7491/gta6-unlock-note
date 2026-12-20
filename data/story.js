@@ -1471,6 +1471,11 @@ D.story = [
     "y": 462.812,
     "cat": "스토리",
     "mission": "산티노와 대화한 뒤 Status Auto Imports 전시장으로 가세요. 제이슨과 루시아가 한 대씩 고르면 두 대 모두 무료로 등록되고 톰슨 코트의 두 칸짜리 차고가 열려요.",
+    "photoGuide": "ride-pfister-comet-88",
+    "pics": [
+      ["4챕터 전시장", "photos/company-comet-88.jpg"],
+      ["’88 코메트 성능표", "photos/company-comet-88-stats.jpg"]
+    ],
     "showroom": [
       {
         "guide": "ride-pfister-comet-88",

@@ -71,9 +71,15 @@ for(const g of guides.filter(g=>g.npc)){
 for(const g of guides.filter(g=>g.wear&&g.tags.includes('가면')))assert(g.tags.includes('마스크'),g.id)
 const allIds=new Set([...items,...missions])
 const chapters=new Map(story.map(g=>[g.id,g.chapter]))
+// Only the two approved in-game captures belong in the public build.
+export const showroomPhotos=['photos/company-comet-88.jpg','photos/company-comet-88-stats.jpg']
 for(const m of story){
  assert(timing[m.id]&&m.mission,m.id)
- for(const [,u] of m.pics||[])photo(u)
+ if(m.id==='story-company-cars'){
+  assert.equal(m.photoGuide,'ride-pfister-comet-88')
+  assert(m.showroom.some(car=>car.guide===m.photoGuide))
+  assert.deepEqual(m.pics.map(([,u])=>u),showroomPhotos)
+ }else for(const [,u] of m.pics||[])photo(u)
 }
 for(const [id,gate] of Object.entries(timing)){
  assert(allIds.has(id),id)

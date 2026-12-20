@@ -1,5 +1,5 @@
 // Publish only public website assets. Keep metadata, tooling and credentials out of dist.
-import './validate.mjs'
+import {showroomPhotos} from './validate.mjs'
 import { execFileSync } from 'node:child_process'
 import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync, lstatSync } from 'node:fs'
 import { dirname, join } from 'node:path'
@@ -12,6 +12,10 @@ const commit = git('rev-parse', 'HEAD')
 assert.match(commit, /^[0-9a-f]{40}$/)
 const files = git('ls-files', '-z').split('\0').filter(name =>
   /^(?:[\w.-]+\.(?:html|js|css|webmanifest|webp|png|svg|ico)|(?:data|ocr)\/[\w.-]+\.(?:js|json|traineddata|txt|wasm))$/.test(name) && !name.startsWith('.'))
+for (const path of showroomPhotos) {
+  assert(git('ls-files','--',path)===path,'전시장 사진 누락 '+path)
+  files.push(path)
+}
 for (const filepath of files) {
   assert(lstatSync(filepath).isFile(), filepath)
   if (filepath.endsWith('.js') && !filepath.startsWith('ocr/')) {
