@@ -71,15 +71,11 @@ for(const g of guides.filter(g=>g.npc)){
 for(const g of guides.filter(g=>g.wear&&g.tags.includes('가면')))assert(g.tags.includes('마스크'),g.id)
 const allIds=new Set([...items,...missions])
 const chapters=new Map(story.map(g=>[g.id,g.chapter]))
-// Only the two approved in-game captures belong in the public build.
+// Only these two local captures are bundled. Other showroom images are remote.
 export const showroomPhotos=['photos/company-comet-88.jpg','photos/company-comet-88-stats.jpg']
 for(const m of story){
  assert(timing[m.id]&&m.mission,m.id)
- if(m.id==='story-company-cars'){
-  assert.equal(m.photoGuide,'ride-pfister-comet-88')
-  assert(m.showroom.some(car=>car.guide===m.photoGuide))
-  assert.deepEqual(m.pics.map(([,u])=>u),showroomPhotos)
- }else for(const [,u] of m.pics||[])photo(u)
+ for(const [,u] of m.pics||[])photo(u)
 }
 for(const [id,gate] of Object.entries(timing)){
  assert(allIds.has(id),id)
@@ -149,12 +145,28 @@ const showroomStats=new Map([
 ])
 const fields=['speed','accel','road','offroad','strength','offroadRating','roadRating']
 assert.equal(company.showroom.length,showroomStats.size)
+assert.equal(new Set(company.showroom.flatMap(c=>c.pics.map(([,u])=>u))).size,2*showroomStats.size)
 assert.equal(new Set(company.showroom.map(c=>vehicles.index[c.guide])).size,showroomStats.size)
 for(const car of company.showroom){
  const model=vehicles.models[vehicles.index[car.guide]]
  const [name,stats]=showroomStats.get(car.guide)
  assert(items.has(car.guide)&&car.model&&model.stock,car.guide)
  assert.equal(model.en,name)
+ assert.deepEqual(car.pics.map(([label])=>label),['전시차 외관','성능표'])
+ const urls=car.pics.map(([,u])=>u)
+ if(car.guide==='ride-pfister-comet-88')assert.deepEqual(urls,showroomPhotos)
+ else {
+  const [front,hud]=urls
+  photo(front)
+  const slug=name.toLowerCase().replaceAll(' ','_')
+  assert(front.endsWith('_'+slug+'.jpg'),name+' 전시차 외관')
+  if(car.guide==='ride-grotti-carbonizzare'){
+   assert.equal(hud,'https://cdn.shopify.com/s/files/1/1010/1365/1777/files/step-04_6ea9d7a9-2dbf-4504-bf2b-92d770250189.jpg?v=1795324011')
+  }else{
+   photo(hud)
+   assert(hud.endsWith('-inspect-'+slug.split('_').slice(1).join('-')+'.png'),name+' 성능표')
+  }
+ }
  assert.deepEqual(fields.map(k=>car.stats[k]),stats,name)
  const stock=car.guide==='ride-pfister-comet-88'?[6.1,6.4,6.5,4,3.7,279,640]:
   car.guide==='ride-kamacho'?[3.7,4.7,3.4,6.7,3,580,409]:stats

@@ -1471,15 +1471,14 @@ D.story = [
     "y": 462.812,
     "cat": "스토리",
     "mission": "산티노와 대화한 뒤 Status Auto Imports 전시장으로 가세요. 제이슨과 루시아가 한 대씩 고르면 두 대 모두 무료로 등록되고 톰슨 코트의 두 칸짜리 차고가 열려요.",
-    "photoGuide": "ride-pfister-comet-88",
-    "pics": [
-      ["4챕터 전시장", "photos/company-comet-88.jpg"],
-      ["’88 코메트 성능표", "photos/company-comet-88-stats.jpg"]
-    ],
     "showroom": [
       {
         "guide": "ride-pfister-comet-88",
         "model": "’88 코메트",
+        "pics": [
+          ["전시차 외관", "photos/company-comet-88.jpg"],
+          ["성능표", "photos/company-comet-88-stats.jpg"]
+        ],
         "stats": {
           "speed": 6.2,
           "accel": 6.4,
@@ -1493,6 +1492,10 @@ D.story = [
       {
         "guide": "ride-kamacho",
         "model": "카마초",
+        "pics": [
+          ["전시차 외관", "https://media.gta6explained.com/images/walkthrough/steps/0_01_8.gta_6_company_cars_canis_kamacho.jpg"],
+          ["성능표", "https://rarethief.com/wp-content/uploads/2026/11/grand-theft-auto-vi-company-cars-inspect-kamacho.png"]
+        ],
         "stats": {
           "speed": 3.7,
           "accel": 4.7,
@@ -1506,6 +1509,10 @@ D.story = [
       {
         "guide": "ride-pfister-comet-s2-cabrio",
         "model": "코메트 S2",
+        "pics": [
+          ["전시차 외관", "https://media.gta6explained.com/images/walkthrough/steps/5_5d_6.gta_6_company_cars_pfister_comet_s2.jpg"],
+          ["성능표", "https://rarethief.com/wp-content/uploads/2026/11/grand-theft-auto-vi-company-cars-inspect-comet-s2.png"]
+        ],
         "stats": {
           "speed": 7.8,
           "accel": 8,
@@ -1519,6 +1526,10 @@ D.story = [
       {
         "guide": "ride-grotti-carbonizzare",
         "model": "카보니자르",
+        "pics": [
+          ["전시차 외관", "https://media.gta6explained.com/images/walkthrough/steps/0_06_10.gta_6_company_cars_grotti_carbonizzare.jpg"],
+          ["성능표", "https://cdn.shopify.com/s/files/1/1010/1365/1777/files/step-04_6ea9d7a9-2dbf-4504-bf2b-92d770250189.jpg?v=1795324011"]
+        ],
         "stats": {
           "speed": 6.3,
           "accel": 7.1,
@@ -1532,6 +1543,10 @@ D.story = [
       {
         "guide": "ride-gallivanter-baller-st-d",
         "model": "발러 ST-D",
+        "pics": [
+          ["전시차 외관", "https://media.gta6explained.com/images/walkthrough/steps/9_9d_9.gta_6_company_cars_gallivanter_baller_st-d.jpg"],
+          ["성능표", "https://rarethief.com/wp-content/uploads/2026/11/grand-theft-auto-vi-company-cars-inspect-baller-st-d.png"]
+        ],
         "stats": {
           "speed": 5.3,
           "accel": 6.4,

@@ -47,7 +47,7 @@ function fragment(){
 function contents(){
  if(isRank())return tables[family()][metric()].map(rank=>{
   const v=rank.v,g=index.get(v.guide)
-  return {...g,rank,search:norm([v.model,v.en,v.type,v.make,types[family()],g?.title].join(' '))}
+  return {...g,rank,search:norm([v.model,v.en,v.type,v.make,types[family()],g?.title,vehicleAliases(g)].join(' '))}
  })
  if(eggMap())return atlas.filter(g=>g.key==='easteregg')
  return (isEgg()?window.GUIDE_NOTES.eggs:window.GUIDE_NOTES.tips).map(note=>{

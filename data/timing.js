@@ -1099,6 +1099,12 @@ D.timing = {
   "car-fine-art-1": {
     "hint": "아홀의 거리 예술 작품 112개를 모두 스캔한 뒤에 보상 차고를 확인하세요."
   },
+  "car-street-racer-14": {
+    "suggest": [
+      "story-steal-the-zorrusso-for-randy"
+    ],
+    "hint": "발견 기록만 남기려면 스캔하면 돼요. 차를 가져오려면 3챕터에서 랜디의 의뢰를 마치고 키 클로너를 먼저 확보하세요. 등록과 판매는 고급 추적기를 해제할 수 있어야 가능해요."
+  },
   "car-street-racer-16": {
     "need": [
       "story-dealers-choice",

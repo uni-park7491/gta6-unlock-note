@@ -31,7 +31,7 @@ function entry(v,guide,rank){
   v,guide,pricing:pricing||{},stock:guide?v.stock:rank,scope:guide&&guide.ride!=='sighting'?'linked':'profile',
   action:guide?'specs:'+guide.id:'rankSpec:'+rank.slug,
   image:rank?.image||(photo&&smallPhoto(photo,true)),
-  search:norm([v.make,v.model,v.en,v.type,v.year&&v.year+'년',guide?.title,companySearch(v),rank?.category==='car'?'자동차':''].join(' '))
+  search:norm([v.make,v.model,v.en,v.type,v.year&&v.year+'년',guide?.title,vehicleAliases(guide),companySearch(v),rank?.category==='car'?'자동차':''].join(' '))
  }
 }
 
