@@ -535,11 +535,12 @@ function openRoute(id){
  if(!id||id==='guide')return goHome()
  travel(()=>applyRoute(id))
 }
+function openGuideMap(id){openLinkedGuide(id);if(isMobile())travel(()=>mobile(true))}
 function library(){
  const root=$('library')
  root.hidden=false
  root.replaceChildren()
- const api={D,index,state,I,picFor,route,S,checkpoint,navigate,action,openRoute,openMap:id=>{openLinkedGuide(id);if(isMobile())travel(()=>mobile(true))}}
+ const api={D,index,state,I,picFor,route,S,checkpoint,navigate,action,openRoute,openMap:openGuideMap}
  if(page==='next')NextUp.mount(root,api)
  else{
   root.innerHTML=libraryPages.get(page).html
@@ -678,7 +679,7 @@ function rideNav(){
  }[S.ride]
  return '<div role="group" aria-label="차량 획득 방식" class="ride-tabs">'+tabs+'</div>'+
   (hint?'<p class="ride-hint">'+hint+'</p>':'')+
-  '<div class="ride-links">'+btn('nav:garage',I('CarFront',15)+'차량 도감')+btn('read:screen-cars',I('Star',15)+'유명 차량')+btn('cat:차량 순위',I('Trophy',15)+'차량 순위')+btn('open:g-moses',I('KeyRound',15)+'등록·차고')+'</div>'
+  '<div class="ride-links">'+btn('nav:garage',I('CarFront',15)+'차량 도감')+btn('read:screen-cars',I('Star',15)+'유명 차량')+btn('cat:차량 순위',I('Trophy',15)+'차량 순위')+btn('open:g-moses',I('KeyRound',15)+'등록·차고')+btn('bugView:vehicles',I('Bug',15)+'카 미트')+'</div>'
 }
 function switchRide(key){
  if(!rideView()||key===S.ride||key&&!Object.hasOwn(rideTypes,key))return
@@ -1630,6 +1631,7 @@ function action(raw){
  if(cmd==='navRanks')return navigate('guide',{cat:'차량 순위'})
  if(cmd==='navVehicles')return navigate('guide',{cat:'이동수단'})
  if(cmd==='guideItem')return openLinkedGuide(value)
+ if(cmd==='guideMap')return openGuideMap(value)
  if(cmd==='companyPhoto'&&overlay){
   const carId=$('spec-body')?.querySelector('.company-photos')?.dataset.exhibit
   if(!displayCars.find(car=>car.guide===carId)?.pics[+value])return

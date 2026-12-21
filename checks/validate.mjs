@@ -312,9 +312,13 @@ assert(isDate(news.checked))
 const releases=ids(news.patches.map(p=>p.date))
 ids([...news.issues,...news.glitches].map(i=>i.id))
 const platforms=['PS5','Xbox','PS5 · Xbox','기종 미상']
+const glitchTopics=['돈 복사','차량 획득','이동·물리']
 for(const g of news.glitches){
- assert(['돈 복사','이동·물리'].includes(g.topic)&&platforms.includes(g.platform),g.id)
+ assert(glitchTopics.includes(g.topic)&&platforms.includes(g.platform),g.id)
  assert(['제보','실패','중단','미확인','재현'].includes(g.status)&&!g.date&&!g.mission,g.id)
+ if(g.clip)assert(/^[a-zA-Z0-9_.]{1,30}$/.test(g.clip.account)&&/^[a-zA-Z0-9_-]{11}$/.test(g.clip.reel),g.id)
+ if(g.steps)assert(g.steps.length&&g.steps.every(([name,text])=>name.trim()&&text.trim()),g.id)
+ if(g.guide)assert(allIds.has(g.guide)&&g.guideLabel?.trim(),g.id)
  for(const [id,label] of g.nearby||[])assert(pins.has(id)&&label?.trim(),g.id)
  for(const k of ['title','text','detail','terms','when'])assert(g[k]?.trim(),g.id)
 }
@@ -340,7 +344,7 @@ const profiles=rankData.vehicles.filter(v=>!v.guide)
 assert.equal(new Set(Object.values(vehicles.index)).size,vehicles.models.length)
 console.log('차량 도감',vehicles.models.length+profiles.length,'제원만',profiles.length)
 console.log('업데이트',releases.size,...['수정','개선','제보'].map(s=>s+' '+news.issues.filter(i=>i.status===s).length))
-console.log('글리치',...['돈 복사','이동·물리'].map(t=>t+' '+news.glitches.filter(g=>g.topic===t).length))
+console.log('글리치',...glitchTopics.map(t=>t+' '+news.glitches.filter(g=>g.topic===t).length))
 
 // Activity filters reuse atlas IDs so existing bookmarks stay attached to the same location.
 const fishing=data('fishing'),robberies=data('robberies')

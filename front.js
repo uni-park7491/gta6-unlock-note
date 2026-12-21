@@ -214,11 +214,14 @@ function createFront(){
     return
    }
    const morePages=[...Learn.pages,{id:'next',title:'지금 뭐 하지?',description:'추천 남은 시간 목표'}].filter(p=>words.every(w=>norm(p.title+' '+p.description+' '+(p.keywords||'')+' '+(extras.find(x=>x[0]===p.id)?.[1]||'')).includes(w)))
+   const carMeet=window.GTA_UPDATES.glitches.find(i=>i.id==='car-meet')
+   if(carMeet&&words.every(w=>norm([carMeet.title,carMeet.text,carMeet.topic,carMeet.terms,carMeet.clip?.account,carMeet.nearby?.map(i=>i[1])].join(' ')).includes(w)))
+    morePages.push({id:'bugs-vehicles',title:carMeet.title,section:'버그·글리치 · 재현 미확인'})
    const matches=all.filter(g=>words.every(w=>g.search.includes(w)))
    const score=g=>Number(g.atlas)+(!words.every(w=>g.mainName.includes(w))?2:0)
    matches.sort((a,b)=>score(a)-score(b))
    const part=matches.slice(0,12)
-   results.innerHTML='<h3 role="status">'+(matches.length+morePages.length?'검색 결과 '+f(matches.length+morePages.length)+'건'+(matches.length>12?' · 상위 12건':''):'일치하는 공략이 없습니다')+'</h3>'+morePages.map(p=>a('read:'+p.id,'<span><small>플레이 길잡이</small>'+e(p.title)+'</span>'+icon('ArrowUpRight',16))).join('')+part.map(g=>a('guideItem:'+g.id,`<span><small>${e(g.cat)}</small>${e(name(g))}</span>${icon('ChevronRight',16)}`)).join('')
+   results.innerHTML='<h3 role="status">'+(matches.length+morePages.length?'검색 결과 '+f(matches.length+morePages.length)+'건'+(matches.length>12?' · 상위 12건':''):'일치하는 공략이 없습니다')+'</h3>'+morePages.map(p=>a('read:'+p.id,'<span><small>'+e(p.section||'플레이 길잡이')+'</small>'+e(p.title)+'</span>'+icon('ArrowUpRight',16))).join('')+part.map(g=>a('guideItem:'+g.id,`<span><small>${e(g.cat)}</small>${e(name(g))}</span>${icon('ChevronRight',16)}`)).join('')
    if(matches.length>12)results.insertAdjacentHTML('beforeend',['guide','story','atlas'].map((section,i)=>a('fullSearch:'+section,['공략','스토리','지도'][i]+'에서 더 찾기'+I('ArrowRight',15))).join(''))
   }
   results.onclick=ev=>{

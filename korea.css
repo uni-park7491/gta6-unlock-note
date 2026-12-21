@@ -124,6 +124,21 @@ body[data-page=updates] #bulletins{background:radial-gradient(ellipse at 82% -25
 .issue-links button{gap:4px;border-radius:8px;min-height:36px;font-size:13px;padding-inline:8px;color:#ced2e3}
 .issue-links button:not(.issue-guide){margin-left:auto}
 .issue-links .issue-guide,.discuss-link.issue-link{background:#ff749d10;color:#ffa6c4;border-color:#ff749d30}
+.issue-wrap:has(.issue-tabs [data-act="bugView:vehicles"][aria-pressed=true]){max-width:900px}
+.issue-card:only-child:has(.issue-steps){grid-column:1/-1}
+.issue-steps{list-style:none;counter-reset:stage;padding:0;margin:20px 0 4px}
+.issue-steps li{position:relative;counter-increment:stage;padding:0 0 19px 37px}
+.issue-steps li:last-child{padding-bottom:0}
+.issue-steps li:before{content:counter(stage,decimal-leading-zero);position:absolute;left:0;top:0;color:#ff94b4;font-size:15px;font-weight:750;line-height:1.55}
+.issue-steps h3,.issue-sub{font-size:16px;margin:0 0 6px;font-weight:730;line-height:1.45}
+.issue-sub{border-top:1px solid #ffffff1a;margin-top:20px;padding-top:17px}
+.issue-video .dr-reel{gap:5px;margin-top:10px}
+.issue-video strong{font-size:clamp(14px,4vw,17px)}
+.issue-video a{font-size:14px;padding:8px 10px}
+@media(max-width:370px){
+ .issue-wrap .issue-tabs button{font-size:12px;padding:0;letter-spacing:-.035em}
+ .issue-steps li{padding-left:28px}
+}
 .issue-empty{grid-column:1/-1;text-align:center;padding:55px 0}
 .patch-block{display:grid;grid-template-columns:161px minmax(0,1fr);gap:22px;padding:25px 27px;margin-top:16px}
 .patch-block h2{margin-top:0;font-size:21px}
@@ -143,7 +158,7 @@ body[data-page=updates] #bulletins{background:radial-gradient(ellipse at 82% -25
  .issue-action button{flex:1;font-size:13px;padding:0 8px}
  .issue-filters{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
  .issue-filters.compact{grid-template-columns:repeat(2,minmax(0,1fr))}
- .issue-tabs{display:grid;grid-template-columns:.75fr 1fr 1.12fr 1.12fr;gap:5px;margin-bottom:10px}
+ .issue-tabs{display:grid;grid-template-columns:.67fr .95fr 1.15fr 1.12fr 1.12fr;gap:4px;margin-bottom:10px}
  .issue-tabs button,.patch-follow button{padding:0 3px;font-size:13px;min-height:44px;flex:1}
  .patch-follow{padding:16px}
  .patch-follow p{font-size:14px}
