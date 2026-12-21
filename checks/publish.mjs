@@ -14,16 +14,19 @@ const cats={vehicles:'이동수단',stats:'능력치',items:'아이템',containe
 const gateNames={need:'먼저 완료',part:'1부까지 완료',during:'진행 중',before:'시작 전 마감',suggest:'시작 전 권장',after:'치트 사용 조건'}
 export function publish(shell){
  const ctx=createContext({window:{},D:{}})
- for(const file of ['routes',...['guides','story','timing','rewards','field','updates','rankings','notes','prices'].map(k=>'data/'+k),'weapons','trophies','cheats','playbook','screen-cars','drift','learn']){
+ for(const file of ['routes',...['guides','story','timing','rewards','field','updates','rankings','notes','prices'].map(k=>'data/'+k),'weapons','trophies','cheats','playbook','screen-cars','drift','aim','learn']){
   runInContext(readFileSync(file+'.js','utf8'),ctx,{filename:file+'.js'})
  }
  const {D,window:{Learn,GTA_UPDATES:news,RANK_DATA,GUIDE_NOTES,VEHICLE_PRICES}}=ctx
  const paths=ctx.publicRoutes(D,Learn.pages)
  assert.equal(paths.size,new Set(paths.values()).size,'URL 중복')
- for(const [key,route] of Object.entries({pc:'/pc',weapons:'/weapons',trophies:'/trophies',cheats:'/cheats','mission-help':'/story/help','screen-cars':'/vehicles/screen-cars',drift:'/tips/drift'})){
+ for(const [key,route] of Object.entries({pc:'/pc',weapons:'/weapons',trophies:'/trophies',cheats:'/cheats','mission-help':'/story/help','screen-cars':'/vehicles/screen-cars',drift:'/tips/drift',aim:'/tips/aim'})){
   assert.equal(paths.get(key),route,'공략 주소 확인 '+key)
  }
  const items=new Map([...D.guides,...D.story].map(g=>[g.id,g]))
+ const practice=ctx.window.AimGuide.html
+ assert.equal((practice.match(/data-ag-frame=/g)||[]).length,4,'조준 연습 단계')
+ assert(practice.includes('href="#weapons"')&&ctx.window.WeaponBook.html.includes('href="#aim"'),'무기 도감과 조준 연습 연결')
  const films=ctx.window.ScreenCars.entries
  assert.equal(films.size,(ctx.window.ScreenCars.html.match(/data-sc-id=/g)||[]).length,'작품 차량 중복')
  for(const [id,c] of films){

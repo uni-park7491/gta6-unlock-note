@@ -1,6 +1,13 @@
 window.GUIDE_NOTES = {
   "tips": [
     {
+      "title": "총 조준이 빨라지는 패드 연습",
+      "text": "조준점이 자꾸 표적을 지나친다면 시점과 조준 감도를 따로 맞춰 보세요. PS5와 Xbox 스틱 연습부터 듀크 1922 개조 전후까지 확인할 수 있어요.",
+      "guide": "map-shooting-range-015",
+      "article": "aim",
+      "tag": "무기"
+    },
+    {
       "title": "후토로 드리프트 잘하는 법",
       "text": "뒤가 흐르면 처음 꺾은 쪽과 반대로 조향하세요. 차가 빙글 돌거나 금방 똑바로 설 때 가속을 어떻게 조절하는지 PS5와 Xbox 버튼으로 확인해 보세요.",
       "guide": "ride-karin-futo",

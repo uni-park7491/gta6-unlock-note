@@ -274,7 +274,7 @@ for(const list of [guideNotes.tips,guideNotes.eggs]){
  assert(list.length)
  ids(list.map(n=>n.guide))
  for(const n of list){
-  assert(items.has(n.guide)||n.guide.startsWith('map-')&&Object.hasOwn(eggNames,n.guide.slice(4)),n.guide)
+  assert(items.has(n.guide)||n.guide.startsWith('map-')&&(Object.hasOwn(eggNames,n.guide.slice(4))||list===guideNotes.tips&&n.article&&pins.has(n.guide.slice(4))),n.guide)
   assert(n.title&&n.text&&n.tag,n.guide)
  }
 }

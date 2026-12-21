@@ -23,15 +23,34 @@
   ['g-cave','나이프','탐험가의 나이프','잠수 · 동굴','셀키 홀 오두막에서 잠수 장비와 손전등을 챙기세요. 수중 경고판 옆 노란 안내선을 따라 끝까지 가세요.'],
   ['g-shark','나이프','샤크 나이프','잠수 · 해저 협곡','세인트 애터웨이 제도 북쪽 협곡에서 상어 관찰용 철창을 찾아요. 철창 주변 바닥을 확인하세요.']
  ].map(([id,kind,name,tag,hint,stats])=>({id,kind,name,tag,hint,stats,g:guides.get(id)}))
- const guns=variants.filter(w=>w.stats)
  const presets=[
   ['듀크 1922',1050,'권총 · 비용 절약','15발 탄창과 야광 조준기를 고르면 250달러로 기본 8발에서 15발로 늘고, 기본 가늠쇠보다 조준하기 편해져요.',[
-   ['15발 탄창',155],['야광 조준기 (Night Glow)',95],['애프터매스 소음기',1050],['모던 슬라이드 · 외형',140]]],
+   ['15발 탄창',155],['야광 조준기 (Night Glow)',95],['애프터매스 소음기',1050],['모던 슬라이드 · 외형',140],
+   ['전술 프레임',250],['컨버트 컴팩트 조명',150],['플레어드 탄창 삽입구',85],['플렉서 마이크로',165],['경기용 방아쇠',175]]],
   ['듀크 556',1450,'라이플 · 범용','재장전이 잦으면 40발 탄창부터 고르세요. 잠입 위주라면 소음기를 먼저 사고 조준경은 기본 조작에 익숙해진 뒤 결정해도 돼요.',[
-   ['40발 금속 탄창',235],['애프터매스 소음기',900],['스티프 팁 레드 도트',260]]],
-  ['장 우 타입 9',1100,'기관단총 · 소형','일반형은 그리핀 사격장 매장에서 개조할 수 있어요. 외형을 중시하면 근처 파란 트레일러에서 고유형을 먼저 찾아보세요.',[
-   ['20발 탄창',130],['브라이트아워 마이크로',180],['애프터매스 소음기',1050]]]
+   ['40발 금속 탄창',235],['애프터매스 소음기',900],['스티프 팁 레드 도트',260],['7인치 피스톨 총열',800]]],
+  ['장 우 타입 9',1100,'기관단총 · 소형','가볍게 조준하려면 기본형부터 써 보세요. 자주 탄이 떨어지면 20발 탄창을 먼저 고르고, 그리핀 사격장에서 개조 전후의 조작감을 비교해 보세요.',[
+   ['20발 탄창',130],['브라이트아워 마이크로',180],['애프터매스 소음기',1050],
+   ['3인치 쇼트 총열',375],['전술 볼트',125],['경량 개머리판',175]]]
  ]
+ // Each row is a separate shop observation. Part indexes are zero-based within
+ // that model's calculator. An unreported reading stays null, including capacity.
+ const models=[
+  {base:[5.5,4.8,8.0,4.6,8],samples:[
+   ['야광 조준기',[1],[null,5.1,null,null,null],'무기점 미리보기','조준경을 달지 않아도 조준할 때 화면이 조금 확대돼요. 정확도는 0.3 올라요.'],
+   ['15발 탄창',[0],[null,null,null,null,15],'무기점 미리보기','기본 탄창보다 7발 더 들어가요. 이 화면에서 휴대 탄약은 100발로 같았어요.'],
+   ['소음기 조합',[4,1,5,0,6,2,7,3,8],[5.5,5.5,6.9,4.3,15],'장착 후 기록 · 포트 겔혼','정확도가 오르지만 조작성과 사거리는 낮아져요. 조명은 전술 프레임이 필요해요. 이 수치는 아홉 부품을 함께 장착한 결과예요.']
+  ]},
+  {base:[5,6,5.8,6.2,30],samples:[
+   ['7인치 총열',[3],[5,6,6.6,5.4,null],'무기점 미리보기','기본 16.5인치에서 바꾸면 조작성과 사거리가 반대로 움직여요. 먼 표적을 노릴 때는 기본 총열을 유지해 보세요. 매장에서 할인을 받아 $720에 판매된 사례도 있어요.'],
+   ['40발 탄창',[0],[null,null,null,null,40],'무기점 미리보기','금속 탄창으로 바꾸면 재장전하기 전까지 10발 더 쓸 수 있어요. 40발 폴리머도 용량은 같고 정가는 $25 더 비싸요.']
+  ]},
+  {base:[4.2,3.8,7.8,3.5,10],samples:[
+   ['20발 탄창',[0],[null,null,null,null,20],'탄창 규격 비교','기본 탄창의 두 배예요. 여러 표적으로 전환하는 연습을 할 때 재장전 횟수를 줄일 수 있어요.'],
+   ['근거리 조합',[3,4,0,1,5,2],[4.2,5.1,6.6,2.6,20],'장착 후 기록 · 그리핀 사격장','정확도는 오르고 조작성과 사거리는 낮아져요. 3인치 총열과 호환되지 않는 앞손잡이($175)는 부품 합계에서 뺐어요.']
+  ]}
+ ]
+ const guns=variants.filter(w=>w.stats).concat(models.map((m,i)=>({model:i,name:presets[i][0]+' 일반형',stats:m.base.slice(0,4)})))
  const dollars=n=>'$'+n.toLocaleString('en-US')
  const option=(s,i)=>'<option value="'+esc(i)+'">'+esc(s)+'</option>'
  const button=(group,id,title)=>'<button type="button" data-wb-'+group+'="'+esc(id)+'">'+esc(title)+'</button>'
@@ -49,34 +68,63 @@
    '<span class="wb-done" hidden>공략 완료</span><button type="button" data-wb-map="'+id+'" hidden>'+(id==='g-bunker'?'시작 위치':'지도 보기')+'</button></div></div>'
  }
  const names=guns.map((w,i)=>option(w.name,i)).join('')
+ const modelLink=w=>w.id?link(w.id,w.name):'<button type="button" data-wb-open="'+w.model+'">'+w.name+' 개조</button>'
+ function sampleView(p,sample){
+  const [name,cost,,,list]=presets[p]
+  const {base}=models[p]
+  const [,indexes,after,source,tip]=sample||['기본',[],null,'일반형 · 기본 장비','개조 사례를 선택하면 확인된 수치만 비교해요.']
+  const price=indexes.reduce((sum,i)=>sum+list[i][1],0)
+  const format=(n,i)=>n==null?'—':i===4?n+'발':n.toFixed(1)
+  const rows=[...metrics,'탄창'].map((label,i)=>{
+   const n=base[i],value=after?.[i],diff=value==null?null:Math.round((value-n)*10)/10
+   const dir=diff>0?'up':diff<0?'down':''
+   const change=diff==null?'—':diff===0?'같음':(diff>0?'+':'−')+format(Math.abs(diff),i)
+   return '<tr><th scope="row">'+label+'</th><td>'+format(n,i)+'</td>'+
+    (after?'<td>'+format(value,i)+'</td><td class="'+dir+'">'+change+'</td>':
+     '<td aria-hidden="true">'+(i===4?'':'<i style="--level:'+n*10+'%"></i>')+'</td>')+'</tr>'
+  }).join('')
+  return '<div class="wb-observation"><strong>'+source+'</strong><span>'+(after?'부품 '+dollars(price)+' · 본체 포함 ':'본체 ')+dollars(cost+price)+'</span></div>'+
+   '<table class="wb-readings" aria-label="'+name+' '+(sample?.[0]||'기본')+' 성능"><thead><tr><th>항목</th><th>기본</th>'+
+   (after?'<th>개조</th><th>변화</th>':'<th>10점 기준</th>')+'</tr></thead><tbody>'+rows+'</tbody></table>'+
+   (after?.includes(null)?'<p class="wb-missing">‘—’는 개조 후 수치가 확인되지 않은 항목이에요.</p>':'')+
+   '<p>'+tip+'</p>'+
+   (indexes.length>1?'<details><summary>장착 부품 '+indexes.length+'개와 가격</summary><dl>'+indexes.map(i=>'<div><dt>'+list[i][0]+'</dt><dd>'+dollars(list[i][1])+'</dd></div>').join('')+'</dl></details>':'')
+ }
  const parts=presets.map(([name,cost,style,tip,list],p)=>'<div class="wb-build"><h3>'+name+' <small>'+style+'</small></h3><p>'+tip+'</p>'+
+  '<div class="wb-preview"><div class="wb-samples" hidden role="group" aria-label="'+name+' 개조 사례 선택">'+
+  ['기본',...models[p].samples.map(row=>row[0])].map((label,i)=>button('sample',i,label)).join('')+'</div>'+
+  '<div class="wb-view" aria-live="polite">'+sampleView(p)+'</div></div>'+
+  '<h3>부품 비용 계산기</h3><p>위 사례와 별도로 체크한 항목만 합산해요. 이미 산 총은 본체 체크를 풀어 주세요. 매장과 할인에 따라 가격이 달라질 수 있어요.</p>'+
   '<div class="wb-price"><label><input type="checkbox" data-wb-part="0" data-cost="'+cost+'" checked>일반형 본체<b>'+dollars(cost)+'</b></label>'+
   list.map(([part,price],i)=>'<label><input type="checkbox" data-wb-part="'+(i+1)+'" data-cost="'+price+'">'+part+'<b>'+dollars(price)+'</b></label>').join('')+
-  '</div><div class="wb-total"><button type="button" data-wb-reset="'+p+'">기본으로</button><span>예상 지출 <output>'+dollars(cost)+'</output></span></div></div>').join('')
+  '</div>'+(p===0?'<p class="wb-note" data-wb-requires hidden>조명은 전술 프레임이 필요해요. 프레임이 없다면 비용에 추가해 주세요.</p>':'')+
+  '<div class="wb-total"><button type="button" data-wb-reset="'+p+'">기본으로</button><span>예상 지출 <output>'+dollars(cost)+'</output></span></div></div>').join('')
  const title='GTA6 전설 무기 도감과 개조 가이드'
- const description='고유 무기 위치와 획득 조건을 찾고 두 총의 성능을 비교하세요. 일반형은 원하는 개조 부품만 골라 비용을 계산할 수 있어요.'
- const tabs=['획득 공략','성능 비교','개조 비용','위치 찾기']
+ const description='고유 무기 위치와 획득 조건을 찾고 일반형과 성능을 비교하세요. 듀크 1922, 듀크 556, 장 우 타입 9의 개조 전후 수치와 부품 비용을 확인할 수 있어요.'
+ const tabs=['획득 공략','성능 비교','개조·비용','위치 찾기']
  const html='<article class="learn wb"><div class="lr-lead"><span>GTA6 KOREA &nbsp; / &nbsp; 스토리 모드</span><h1>전설 무기 도감</h1>'+
- '<p>금색 아이콘은 고유 무기예요. 외형과 부품이 정해져 있어서 직접 개조하려면 무기점에서 일반형을 구매하세요.</p></div>'+
+ '<p>금색 아이콘은 고유 무기예요. 외형과 부품이 정해져 있어서 직접 개조하려면 무기점에서 일반형을 구매하세요.</p><div class="lr-links"><a href="#aim" data-go="aim">조준 감도와 패드 연습</a></div></div>'+
  '<div class="wb-tabs" role="group" aria-label="무기 도감 메뉴" hidden>'+tabs.map((s,i)=>button('tab',i,s)).join('')+'</div>'+
  '<section class="wb-panel"><div class="wb-intro"><h2>숨겨진 무기 '+variants.length+'종</h2>'+
  '<p>처음이라면 어쌔신 니퍼를, 독특한 디자인을 찾는다면 금빛 소음기가 달린 라 폴리야 네그라를 추천해요.</p></div>'+
  '<div class="wb-tools" hidden><input type="search" aria-label="공략에서 찾기" placeholder="이름, 지역, 임무, 소음기 검색"><select aria-label="무기 종류">'+['전체 종류','권총','기관단총','라이플','나이프'].map((t,i)=>option(t,i?t:'')).join('')+'</select></div>'+
  '<div class="wb-filter" hidden><span role="status"></span><label><input type="checkbox">미완료만</label></div>'+
  '<div class="wb-cards">'+variants.map(entry).join('')+'</div></section>'+
- '<section class="wb-panel"><div class="wb-intro"><h2>고유 무기 성능 비교</h2><p>게임 메뉴의 10점 척도예요. 피해량과 사거리는 게임 속 비교 점수라 실제 체력 감소량이나 거리와는 달라요.</p></div>'+
+ '<section class="wb-panel"><div class="wb-intro"><h2>고유형과 일반형 성능 비교</h2><p>게임 메뉴의 10점 척도예요. 피해량과 사거리는 게임 속 비교 점수라 실제 체력 감소량이나 거리와는 달라요.</p></div>'+
  '<div class="wb-tools wb-pair" hidden><label>첫 번째<select>'+names+'</select></label><label>두 번째<select>'+names+'</select></label></div>'+
  '<div class="wb-bars" aria-live="polite"></div>'+
- '<details><summary>무기별 수치 모두 보기</summary><div class="wb-grid"><b>무기</b>'+metrics.map(m=>'<b>'+m+'</b>').join('')+guns.map(w=>link(w.id,w.name)+w.stats.map(n=>'<span>'+n.toFixed(1)+'</span>').join('')).join('')+'</div></details>'+
+ '<details><summary>무기별 수치 모두 보기</summary><div class="wb-grid"><b>무기</b>'+metrics.map(m=>'<b>'+m+'</b>').join('')+guns.map(w=>modelLink(w)+w.stats.map(n=>'<span>'+n.toFixed(1)+'</span>').join('')).join('')+'</div></details>'+
  '<p class="wb-note">공개된 게임 메뉴 기준으로 정리했어요. 버전이나 화면에 따라 일부 수치가 다를 수 있어요. 특히 스토너 K17 MCD와 컨스피러시스트 타입 9의 조작성은 자료별로 차이가 있어요.</p></section>'+
- '<section class="wb-panel"><div class="wb-intro"><h2>내 총도 개조할 수 있을까?</h2>'+
- '<p>무기 선택 화면에서 아이콘 색을 먼저 확인하세요.</p></div>'+
+ '<section class="wb-panel"><div class="wb-intro"><h2>일반형 개조 전후 비교</h2>'+
+ '<p>무기점과 무기 휠에 표시된 10점 기준 수치예요. 탄창은 장전 가능한 탄약 수를 표시해요.</p></div>'+
+ '<details><summary>내 총도 개조할 수 있을까?</summary>'+
  '<dl class="wb-keys"><div><dt>금색 · 고유형</dt><dd>부품과 도색이 고정돼요. 잃어버렸다면 무기 보관함의 변형 모델 목록을 확인하세요.</dd></div>'+
  '<div><dt>흰색 · 주운 총</dt><dd>임시로 쓰는 총이에요. 같은 모델을 무기점에서 구매해야 개조 메뉴를 이용할 수 있어요.</dd></div>'+
- '<div><dt>하늘색 · 보유</dt><dd>일반형을 구매하면 둘 다 쓸 수 있어요. 루시아와 제이슨의 개조 부품은 각각 적용해야 해요.</dd></div></dl>'+
+ '<div><dt>하늘색 · 보유</dt><dd>무기점에서 구매한 일반형은 부품과 도색을 바꿀 수 있어요. 루시아와 제이슨의 개조 부품은 각각 적용해야 해요.</dd></div></dl></details>'+
  '<details><summary>무기점에서 개조 메뉴 열기</summary><div class="lr-body"><p>앰뮤네이션 카운터에서 PS5는 L2를 누른 채 △, Xbox는 LT를 누른 채 Y를 선택하세요. 무기 및 개조(Weapons &amp; Mods)에서 보유한 일반형을 고르고 개조(Modify)를 여세요.</p>'+
+ '<p>부착물(Attachments)에서 부품 종류를 고른 다음 원하는 부품에 커서를 올려요. 오른쪽에 뜨는 정확도와 조작성을 먼저 비교하고, PS5에서는 오른쪽 스틱(R3)을 눌러 두 번째 화면에서 탄창 용량을 확인하세요.</p>'+
+ '<p>다른 부품이 함께 필요하다는 안내가 뜨면 두 부품의 합계를 확인하세요. 결제 후 적용됨(Applied)이 표시되는지 보고, 매장을 나와 무기 휠에서 그 총을 다시 선택해 보세요.</p>'+
  '<p>외형만 바꾸고 싶다면 꾸미기(Cosmetics)에서 본체와 부품 색을 따로 골라 보세요. 무광 느낌을 원하면 어두운 색으로 통일하고, 더 눈에 띄게 하려면 작은 부품에만 밝은 색을 써 보세요.</p></div></details>'+
- '<div class="wb-intro"><h2>일반형 개조 비용</h2><p>총을 이미 샀다면 본체를 해제하세요. 스토리 모드 매장 가격 예시로, 매장 재고와 할인에 따라 달라져요. 탄약과 도색은 제외했어요.</p></div>'+
  '<div class="wb-tabs wb-models" role="group" aria-label="일반형 선택" hidden>'+presets.map(([name],i)=>button('model',i,name)).join('')+'</div>'+parts+'</section>'+
  '<section class="wb-panel"><div class="wb-intro"><h2>지도에서 무기 찾기</h2><p>지도에 등록된 고유 무기 제보와 획득 공략을 모았어요. 같은 무기가 여러 곳에 표시될 수 있고, 임무 전용이나 상점 한정 무기도 포함돼요.</p></div>'+
  '<div class="wb-tools" hidden><input type="search" aria-label="무기 지도 검색" placeholder="무기 이름이나 영문 모델명"><select aria-label="지도 지역"></select></div>'+
@@ -105,9 +153,10 @@
    }
    buttons.forEach((b,i)=>b.onclick=()=>{set(i);save()})
    set(buttons[saved[prop]]?saved[prop]:0)
+   return set
   }
-  switcher('tab','tab',panels)
-  switcher('model','model',all('.wb-build'))
+  const setTab=switcher('tab','tab',panels)
+  const setModel=switcher('model','model',all('.wb-build'))
   const normalized=s=>String(s).toLowerCase().replace(/[^a-z0-9가-힣]/g,'')
   const matches=(s,q)=>q.trim().split(/\s+/).every(w=>normalized(s).includes(normalized(w)))
   const cards=all('.wb-entry')
@@ -139,6 +188,15 @@
   const [a,b]=all('select',compare)
   a.selectedIndex=guns[saved.a]?saved.a:2
   b.selectedIndex=guns[saved.b]?saved.b:3
+  const detailLink=w=>w.id?link(w.id,w.name+' 공략'):modelLink(w)
+  compare.onclick=ev=>{
+   const btn=ev.target.closest('[data-wb-open]')
+   if(!btn)return
+   setTab(2)
+   setModel(Number(btn.dataset.wbOpen))
+   one('[data-wb-model][aria-pressed=true]',modify).focus()
+   save()
+  }
   function draw(){
    prefs.a=a.selectedIndex
    prefs.b=b.selectedIndex
@@ -146,7 +204,7 @@
    const meter=n=>'<i><i style="width:'+n*10+'%"></i></i>'
    one('.wb-bars').innerHTML=x===y?'<p>다른 무기를 고르면 차이를 확인할 수 있어요.</p>':
      metrics.map((label,i)=>'<div><b>'+x.stats[i].toFixed(1)+'</b>'+meter(x.stats[i])+'<span>'+label+'</span>'+meter(y.stats[i])+'<b>'+y.stats[i].toFixed(1)+'</b></div>').join('')+
-     '<div class="wb-duo">'+link(x.id,x.name+' 공략')+link(y.id,y.name+' 공략')+'</div>'
+     '<div class="wb-duo">'+detailLink(x)+detailLink(y)+'</div>'
   }
   compare.onchange=()=>{
    draw()
@@ -158,6 +216,18 @@
   }
   draw()
   const buildOptions=all('.wb-build',modify)
+  prefs.samples=buildOptions.map((node,i)=>{
+   const buttons=all('[data-wb-sample]',node)
+   const selected=buttons[saved.samples?.[i]]?saved.samples[i]:0
+   const show=j=>{
+    buttons.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===j)))
+    one('.wb-view',node).innerHTML=sampleView(i,models[i].samples[j-1])
+   }
+   one('.wb-samples',node).hidden=false
+   buttons.forEach((b,j)=>b.onclick=()=>{show(j);prefs.samples[i]=j;save()})
+   show(selected)
+   return selected
+  })
   prefs.costs=buildOptions.map((node,i)=>{
    const inputs=all('input',node)
    const choices=inputs.map((el,j)=>el.checked=saved.costs?.[i]?.[j]??el.checked)
@@ -166,9 +236,11 @@
      choices[j]=el.checked
      return sum+(el.checked?Number(el.dataset.cost):0)
     },0)
+    const requires=one('[data-wb-requires]',node)
+    if(requires)requires.hidden=!choices[6]||choices[5]
     one('output',node).textContent=dollars(n)
    }
-   one('button',node).onclick=()=>{inputs.forEach((el,j)=>el.checked=j===0);total();save()}
+   one('[data-wb-reset]',node).onclick=()=>{inputs.forEach((el,j)=>el.checked=j===0);total();save()}
    node.onchange=()=>{total();save()}
    total()
    return choices
@@ -207,5 +279,5 @@
    if(b)api.openMap(b.dataset.wbMap)
   })
  }
- window.WeaponBook={id:'weapons',path:'/weapons',title,description,html,mount}
+ window.WeaponBook={id:'weapons',path:'/weapons',title,description,keywords:'듀크 1922 듀크 556 듀크556 장 우 타입 9 장우 타입9 Duke 1922 Duke 556 Zhang Wu Type 9 총기 튜닝 개조 성능 조준기 소음기 탄창 정확도 조작성 사거리 피해량',html,mount}
 })()

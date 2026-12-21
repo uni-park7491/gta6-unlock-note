@@ -24,7 +24,7 @@ function createFront(){
  const extras=[['weapons','무기 도감','Crosshair'],['trophies','트로피·100%','Trophy'],['mission-help','미션 도우미','Waypoints'],['cheats','치트키·조작','Gamepad2'],['pc','PC판 소식','Mouse']]
  const directory=[
   ['공략 도구',extras.map(([id,title])=>['read:'+id,title])],
-  ['플레이 가이드',[['read:beginner','초보자 길잡이'],['read:controller','패드 설정'],['read:money','돈 버는 법'],['read:wanted','수배 해제'],['read:next','지금 뭐 하지?'],['read:missables','한정 보상'],['read:supercars','무료 슈퍼카'],['read:homes','거처와 차고']]],
+  ['플레이 가이드',[['read:beginner','초보자 길잡이'],['read:controller','패드 설정'],['read:aim','총 조준과 스틱 연습'],['read:money','돈 버는 법'],['read:wanted','수배 해제'],['read:next','지금 뭐 하지?'],['read:missables','한정 보상'],['read:supercars','무료 슈퍼카'],['read:homes','거처와 차고']]],
   ['게임 공략',[['cat:전체','전체 공략'],['nav:story','스토리 공략'],['unlocks:chapters','챕터별 해금'],['cat:꿀팁 모음','꿀팁 모음'],['cat:이스터에그','이스터에그'],['nav:bugs','버그·글리치'],['unlocks:packs','유료 콘텐츠']]],
   ['발견과 수집',cats.slice(1).map(k=>['cat:'+k,k]).concat([['preview:hair','매장 미리보기']])],
   ['지도와 활동',[['nav:atlas','전체 지도'],['nav:garage','차량 도감'],['read:screen-cars','작품 속 유명 차량'],['read:drift','후토 드리프트'],['navRanks','차량 순위'],['activity:robberies','강도·약탈'],['activity:fishing','낚시'],['activity:hunting','사냥'],['activity:racing','레이싱'],['activity:gyms','헬스장']]],

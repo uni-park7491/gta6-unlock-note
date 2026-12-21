@@ -69,6 +69,7 @@
    ])+fold('스틱에서 손을 떼도 화면이 돌아가요','<p>평지에서 스틱을 놓고 잠시 기다리세요. 화면만 움직이면 오른쪽, 인물이 걸으면 왼쪽 데드존을 한 칸씩 올려 멈추는 지점에서 다시 시험하세요. 한 번에 한 항목만 바꾸면 원인을 찾기 쉬워요.</p>'+shot('dualsense-setting','듀얼센스 설정 화면 · 좌우 스틱 데드존'))+
    fold('스틱을 조금만 밀었을 때 더 섬세하게 조준하려면','<p>감도를 먼저 맞춘 다음 조준 반응 곡선(Aim Response Curve)을 표준(Standard)에서 정밀(Precision)로 바꿔 보세요. 중앙 근처의 작은 입력에 덜 민감해져요.</p>'+shot('aim-response-curve-setting','조준 반응 곡선 설정 화면')))+
   group('조준 보정과 사격',
+   more(['aim','스틱으로 표적을 따라가는 연습'],['weapons','무기 성능과 개조'])+
    '<p>설정 → 게임플레이 → 전투에서 조절하세요. 조준을 도와주는 정도와 사격을 보조하는 옵션은 따로 설정할 수 있어요.</p>'+
    settings([['조준 방식','부분 보정','부분 보정','적을 따라가기 어렵다면 목표 고정(Lock-On)을 시험해 보세요.'],['조준 보정 강도','4','4','원하는 표적으로 움직이기 어렵다면 한 칸 낮추세요.'],['사격 / 차량 사격 보조','켬 / 켬','켬 / 켬','직접 조준하는 연습을 할 때만 하나씩 꺼 보세요.']]))+
   group('카메라·화면·미니맵',
@@ -151,7 +152,7 @@
   '챕터가 끝나기 전에도 특정 미션을 시작하면 사라지는 보상이 있어요. 다음 임무를 시작하기 전에 확인하세요.',
   group('1챕터 · 시한이 있는 세 가지',misses.map(([t,p,id,label])=>fold(t,'<p>'+p+'</p>'+more([id,label]))).join(''))+
   group('내가 있는 챕터부터 확인하기','<p>한정 보상과 신규 매장, 활동을 순서대로 살펴보세요. 내 진행을 저장했다면 ‘지금 뭐 하지?’에서 ‘시한 주의’를 선택하세요.</p>'+more(...[1,2,3,4,5].map(n=>['chapter-'+n,n+'챕터']),['next','지금 뭐 하지?'])))
- const books=[window.WeaponBook,window.TrophyBook,window.CheatBook,...window.FieldGuides,window.ScreenCars,window.DriftGuide]
+ const books=[window.WeaponBook,window.TrophyBook,window.CheatBook,...window.FieldGuides,window.ScreenCars,window.DriftGuide,window.AimGuide]
  pages.push(...books)
  function mount(root,id,api){
   const book=books.find(item=>item.id===id)

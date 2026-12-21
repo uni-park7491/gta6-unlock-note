@@ -30,3 +30,13 @@
 
 - [GTA Playbook](https://gtaplaybook.com/gta6/guides/buying-weapons-and-ammo/), [GTA Top](https://gta-top.com/en/guides/gta-6-weapon-attachments), [Games.gg](https://games.gg/grand-theft-auto-vi/guides/gta-6-weapon-guide/)에서 무기 소유 및 매장 메뉴 구분을 확인했다.
 - [GitM의 PS5 매장 사례](https://gitm.gg/guides/gta-6-weapon-customization/), [듀크 1922의 개조 전후](https://gitm.gg/guides/gta-6-duke-1922-mods/), [듀크 556 가격표](https://gtanotes.com/en/wiki/weapons/duke-556/), [듀크 556 부품 목록](https://leonidapedia.wiki/weapons/duke-556). 가격은 게임 내 사례로 표시하고 본체와 선택 부품만 합산한다. 초기 상태는 부품 미선택이다. 추정 성능을 합산하지 않는다.
+
+## 2026-12-21 일반형의 개조 전후
+
+점수 순서는 피해량 / 정확도 / 조작성 / 사거리다. 점수는 게임 화면에서 읽을 수 있는 10점 척도이며 탄창은 발수다. [일반형 3종 매장 수치표](https://allthings.how/gta-6-best-guns-stats/)를 공통으로 대조했다. 듀크 1922와 장 우 타입 9는 공개된 수치표와 플레이 기록을 사용했다. 듀크 556의 기본과 7인치 총열은 각각 메뉴 화면에서도 확인했다. 운영자가 직접 콘솔에서 재현한 기록은 없다.
+
+- 듀크 1922 · [포트 겔혼 매장의 PS5 장착 사례](https://gitm.gg/guides/gta-6-duke-1922-mods/). 기본 5.5 / 4.8 / 8.0 / 4.6, 8발. 야광 조준기 단독 미리보기에서 정확도 5.1, 확장 탄창은 15발. 프레임 포함 아홉 부품을 함께 장착한 무기 휠은 5.5 / 5.5 / 6.9 / 4.3, 15발. 부품 합계 $2,265. 이 조합에는 헤비 배럴이 없다. 조명에는 전술 프레임이 필요하다.
+- 듀크 556 · [PS5 무기 휠](https://gta6missionpassed.com/blogs/news/gta-6-weapon-loadout-guide), [개조 부품 표](https://allthings.how/gta-6-weapon-attachments-mods/). [기본 화면](https://static.allthings.how/wp-content/uploads/2026/11/10-duke-556-modify-list.webp) 5.0 / 6.0 / 5.8 / 6.2, 기본 탄창 30발. [7인치 총열](https://static.allthings.how/wp-content/uploads/2026/11/11-duke-556-7-inch-pistol-barrel.webp) 5.0 / 6.0 / 6.6 / 5.4. 계산에는 판매 화면의 정가 $800을 썼다. 할인가는 $720이다. 40발 금속 탄창은 별도 사례다.
+- 장 우 타입 9 · [일반형과 탄창](https://gtanotes.com/en/wiki/weapons/zhang-wu-type-9/), [그리핀 사격장 개조 사례](https://gitm.gg/guides/gta-6-weapon-customization/). 기본 4.2 / 3.8 / 7.8 / 3.5, 10발. 여섯 부품 장착 후 4.2 / 5.1 / 6.6 / 2.6, 20발. 플레이어가 지출한 $2,210 중 3인치 총열과 맞지 않아 빠진 앞손잡이 $175를 제외했다. 장착 부품 합계는 $2,035다.
+
+각 화면에서 확인하지 못한 항목은 ‘—’로 표시한다. 변화량은 선택한 사례와 기본값의 차이다. 무기점의 부품 체크리스트는 비용만 더하며 임의 조합의 성능을 추정하지 않는다. 매장 가격은 장비 기본가와 별도 부품가로 표시하며 할인, 끼워팔기, 기존 보유 상태에 따라 실제 결제액은 달라질 수 있다.
