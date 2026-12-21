@@ -95,6 +95,10 @@ function noteCard(g){
  const n=g.summary,done=state.done.has(g.id),pic=picFor(g)
  const meta=[g.chapter&&g.chapter+'챕터',g.region].filter(Boolean).join(' · ')
  const image=pic?'<img alt="" loading="lazy" referrerpolicy="no-referrer" src="'+e(smallPhoto(pic,true))+'" onerror="fallback.call(this)">':''
+ if(n.article)return btn('read:'+n.article,
+  '<span class="note-heading"><span class="thumb">'+I('RaceFlag',22)+image+'</span><span class="note-meta"><span class="kicker">'+e(n.tag)+' · 레이싱</span><strong>'+e(n.title)+'</strong></span></span>'+
+  '<span class="rd-summary">'+e(n.text)+'</span><span class="note-more">패드 조작과 연습 순서 '+I('ChevronRight',14)+'</span>',
+  'record field-note rd-article','','style="--c:'+color(g)+'"')
  return '<article class="record field-note" data-id="'+g.id+'" style="--c:'+color(g)+'">'+
   '<div class="note-heading"><div class="thumb">'+I(icon(g),22)+image+'</div><div class="note-meta">'+
   '<div class="kicker">'+e(n.tag)+(done?I('CircleCheck',16):'')+'<span>'+e(meta)+'</span></div>'+

@@ -14,16 +14,24 @@ const cats={vehicles:'이동수단',stats:'능력치',items:'아이템',containe
 const gateNames={need:'먼저 완료',part:'1부까지 완료',during:'진행 중',before:'시작 전 마감',suggest:'시작 전 권장',after:'치트 사용 조건'}
 export function publish(shell){
  const ctx=createContext({window:{},D:{}})
- for(const file of ['routes',...['guides','story','timing','rewards','field','updates','rankings','notes','prices'].map(k=>'data/'+k),'weapons','trophies','cheats','playbook','learn']){
+ for(const file of ['routes',...['guides','story','timing','rewards','field','updates','rankings','notes','prices'].map(k=>'data/'+k),'weapons','trophies','cheats','playbook','screen-cars','drift','learn']){
   runInContext(readFileSync(file+'.js','utf8'),ctx,{filename:file+'.js'})
  }
  const {D,window:{Learn,GTA_UPDATES:news,RANK_DATA,GUIDE_NOTES,VEHICLE_PRICES}}=ctx
  const paths=ctx.publicRoutes(D,Learn.pages)
  assert.equal(paths.size,new Set(paths.values()).size,'URL 중복')
- for(const [key,route] of Object.entries({pc:'/pc',weapons:'/weapons',trophies:'/trophies',cheats:'/cheats','mission-help':'/story/help'})){
+ for(const [key,route] of Object.entries({pc:'/pc',weapons:'/weapons',trophies:'/trophies',cheats:'/cheats','mission-help':'/story/help','screen-cars':'/vehicles/screen-cars',drift:'/tips/drift'})){
   assert.equal(paths.get(key),route,'공략 주소 확인 '+key)
  }
  const items=new Map([...D.guides,...D.story].map(g=>[g.id,g]))
+ const films=ctx.window.ScreenCars.entries
+ assert.equal(films.size,(ctx.window.ScreenCars.html.match(/data-sc-id=/g)||[]).length,'작품 차량 중복')
+ for(const [id,c] of films){
+  const car=items.get(id)
+  assert(car?.cat==='이동수단'&&car.mapId&&c.image&&VEHICLE_PRICES[id],id+' 차량 도감 연결 누락')
+  assert(['find','build','like'].includes(c.kind)&&c.work&&c.subject&&c.tip,id+' 작품 정보 누락')
+ }
+ for(const n of GUIDE_NOTES.tips)if(n.article)assert(paths.has(n.article),'꿀팁 연결 누락 '+n.article)
  const href=id=>paths.get(id)||'/#'+id
  const anchor=(id,title)=>'<a href="'+esc(href(id))+'">'+esc(title||items.get(id)?.title||id)+'</a>'
  const guides=group=>list(group.map(g=>anchor(g.id)+' '+esc(joinLabels([g.chapter&&g.chapter+'챕터',g.region,g.unknown?'보상 미확인':'']))))
@@ -38,10 +46,10 @@ export function publish(shell){
  set('all','GTA6 해금노트 전체 공략','보상, 위치, 해금 순서와 임무 마감 시점을 유형별로 확인하세요.',list(groups)+guides(D.guides))
  set('story','GTA6 스토리 미션 공략','챕터별 스토리와 임무의 시작 위치 및 선행 조건을 확인하세요.',list(chapters)+guides(D.story))
  for(const [key,cat] of Object.entries(cats)){
-  set(key,'GTA6 '+cat+' 공략','게임 속 '+cat+' 위치, 준비물, 챕터별 획득 조건과 시한을 살펴보세요.',guides(D.guides.filter(g=>g.cat===cat||key==='outfits'&&g.wear||key==='vehicles'&&g.ride)))
+  set(key,'GTA6 '+cat+' 공략','게임 속 '+cat+' 위치, 준비물, 챕터별 획득 조건과 시한을 살펴보세요.',(key==='vehicles'?list([anchor('screen-cars','작품 속 유명 차량 도감'),anchor('drift','후토 드리프트 연습')]):'')+guides(D.guides.filter(g=>g.cat===cat||key==='outfits'&&g.wear||key==='vehicles'&&g.ride)))
  }
  D.field.chapters.forEach((ch,i)=>set('chapter-'+(i+1),'GTA6 '+(i+1)+'챕터 해금과 한정 보상','다음 챕터 전 챙길 의상, 매장과 놓치기 쉬운 미션을 확인하세요.',ch.map(t=>'<h2>'+esc(t.title)+'</h2>'+para(t.when)+para(t.note)+list((t.links||[]).filter(id=>items.has(id)).map(id=>anchor(id)))).join('')+list(chapters)))
- const notes=rows=>rows.map(n=>'<h2>'+(items.has(n.guide)?anchor(n.guide,n.title):esc(n.title))+'</h2>'+para(joinLabels([n.status,n.platform,n.date]))+para(n.text||n.summary)+para(n.detail||n.followUp)).join('')
+ const notes=rows=>rows.map(n=>'<h2>'+(n.article?anchor(n.article,n.title):items.has(n.guide)?anchor(n.guide,n.title):esc(n.title))+'</h2>'+para(joinLabels([n.status,n.platform,n.date]))+para(n.text||n.summary)+para(n.detail||n.followUp)).join('')
  set('tips','GTA6 꿀팁 모음','조작, 아이템 저장과 활동에 유용한 팁을 확인하세요.',notes(GUIDE_NOTES.tips))
  set('easter-eggs','GTA6 이스터에그 위치','숨겨진 사건과 탐색 장소를 살펴보세요.',notes(GUIDE_NOTES.eggs))
  set('bugs','GTA6 버그와 글리치 확인 현황','이용자 제보와 실제 패치 내용을 구분해 확인하세요.',anchor('bugs-money','돈 복사 제보')+notes([...news.glitches,...news.issues]))
@@ -69,6 +77,8 @@ export function publish(shell){
    }
    if(g.steps?.length)body+='<h2>진행 순서</h2><ol>'+g.steps.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol>'
    body+=para(g.note)
+   if(ctx.window.ScreenCars.entries.has(id))body+=anchor('screen-cars','작품 속 유명 차량 도감')
+   if(id==='ride-karin-futo'||id==='car-street-racer-5')body+=' '+anchor('drift','후토 드리프트 연습')
    if(g.reel)body+='<p><a href="https://www.instagram.com/reel/'+esc(g.reel)+'/" rel="noreferrer">'+esc(g.reelTitle)+' · Instagram</a></p>'
    if(g.showroom)body+='<h2>법인 차량 선택지</h2>'+list(g.showroom.map(t=>anchor(t.guide)))
    if(g.related?.length)body+='<h2>관련 공략</h2>'+list(g.related.filter(k=>items.has(k)).map(k=>anchor(k)))

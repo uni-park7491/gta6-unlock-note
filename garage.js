@@ -179,6 +179,10 @@ function render(){
    <h1>차량 도감</h1>
    <div>${btn('navRanks',I('Trophy',16)+'차량 순위')}${btn('navVehicles',I('MapPin',16)+'획득 공략')}</div>
   </div>
+  <div class="gb-road">
+   ${btn('read:screen-cars',I('CarFront',17)+'작품 속 유명 차량 '+I('ChevronRight',14))}
+   ${btn('read:drift',I('RaceFlag',17)+'후토 드리프트 '+I('ChevronRight',14))}
+  </div>
   <div class="gb-filters">
    <label>${I('Search',19)}<input type="search" id="garageQuery" value="${e(S.q)}" placeholder="차량명, 제조사, 연식 검색" aria-label="차량 검색" autocomplete="off" enterkeyhint="search"></label>
    ${sel('garageType',types,S.gbType||'','차종')}

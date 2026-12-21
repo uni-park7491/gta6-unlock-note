@@ -93,7 +93,9 @@ const Activities=(()=>{
   const extra=S.activity==='robberies'&&!group?btn('atlas:safe','금고 위치 '+I('ChevronRight',13),'chip')+btn('atlas:doubloon','금화 위치 '+I('ChevronRight',13),'chip'):''
   const related=guideLinks((group||t).links)+extra
   const top=group?btn('target:',I('ChevronLeft',14)+'전체 분류','activity-all'):''
-  return html+'<div class="callout activity-intro">'+top+e(desc)+(related?'<div class="lineup">'+related+'</div>':'')+'</div>'
+  const driving=S.activity==='racing'&&(!S.target||['street','track','cross','mud','supercar'].includes(S.target))
+   ?btn('read:drift',I('RaceFlag',17)+'후토로 드리프트 하는 법 '+I('ArrowRight',16),'rd-racing'):''
+  return driving+html+'<div class="callout activity-intro">'+top+e(desc)+(related?'<div class="lineup">'+related+'</div>':'')+'</div>'
  }
  const extra=Object.values(themes).flatMap(t=>t.extra||[])
  return {extra,decorate,links,active,route,fragment,select,matches,change,intro,note,where}

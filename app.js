@@ -235,9 +235,9 @@ function prepareFieldPhotos(){
  const checked=new Map()
  const files={
   'gta6-random-event':'62 75 137 815',
-  'gta6-standout-vehicle':'1 3 7 11 14-15 17-18 26-31 33 35-36 38 42 46-47 49 56 61 66 68 70-71 73 75 78 81 84-85 88 104 106-108 111 115 121-122 128-130 139-141 144-146 294 296-298 302-310',
+  'gta6-standout-vehicle':'1 3 7 11 14-15 17-18 26-31 33 35-36 38 42 46-47 49 56 61 66 68 70-71 73 75 78 81 84-85 88 92 104 106-108 111 115 121-122 128-130 139-141 144-146 294 296-298 302-310',
   'gta6-gang-operation':'25 41',
-  'gta6-easter-egg':'171',
+  'gta6-easter-egg':'131 171',
   'gta6-unique-weapon':'7 18-19 21 43 91 96',
   'gta6-fence':'7 14',
   'weapon-spawn':'2',
@@ -261,7 +261,7 @@ function prepareFieldPhotos(){
   'gta6-treasure':'10-50',
   'gta6-underwater':'4',
   'message-bottle':'1-6',
-  'gta6-vehicle-spawn':'127 143 168',
+  'gta6-vehicle-spawn':'127 143 168 321',
  }
  for(const [prefix,ranges] of Object.entries(files)){
   const ext=['safehouse','landmark','garage'].includes(prefix)?'jpg':'webp'
@@ -417,7 +417,7 @@ for(const g of [...guide,...story]){
 }
 function vehicleAliases(g){
  const guides=g?.atlas?byMid[g.mid]||[]:[g]
- return guides.flatMap(item=>item?.aliases||[]).join(' ')
+ return guides.flatMap(item=>[...(item?.aliases||[]),window.ScreenCars.entries.get(item?.id)?.words||'']).join(' ')
 }
 function timingSearch(g){
  const c=specOf(g)
@@ -452,6 +452,13 @@ function followUps(g){
   return `<section class="next-quests gate-${key}"><h3>${header}</h3>${display(entries.slice(0,4))}
    ${entries.length>4?`<details><summary>${entries.length-4}개 더 보기</summary>${display(entries.slice(4))}</details>`:''}</section>`
  }).join('')
+}
+function drivingLinks(g){
+ const car=window.ScreenCars.entries.get(g.id)
+ const drift=['ride-karin-futo','car-street-racer-5'].includes(g.id)
+ if(!car&&!drift)return ''
+ return '<div class="rd-context">'+(car?btn('read:screen-cars',e(car.work)+' · 유명 차량 도감 '+I('ChevronRight',14)):'')+
+  (drift?btn('read:drift','후토 드리프트 연습 '+I('ChevronRight',14)):'')+'</div>'
 }
 function mediaLinks(g){
  const video=D.videos[g.id],links=[]
@@ -538,7 +545,7 @@ function library(){
   root.innerHTML=libraryPages.get(page).html
   Learn.mount(root,page,api)
   root.querySelector('.learn').insertAdjacentHTML('afterbegin',shareButton(page,true))
-  if(!['pc','mission-help','weapons','cheats','trophies'].includes(page))root.querySelector('.learn').insertAdjacentHTML('beforeend',Pulse.panel(page))
+  if(!['pc','mission-help','weapons','cheats','trophies','screen-cars','drift'].includes(page))root.querySelector('.learn').insertAdjacentHTML('beforeend',Pulse.panel(page))
   Pulse.mount(root)
   for(const a of root.querySelectorAll('a[href^="#"]')){
    const id=a.getAttribute('href').slice(1)
@@ -671,7 +678,7 @@ function rideNav(){
  }[S.ride]
  return '<div role="group" aria-label="차량 획득 방식" class="ride-tabs">'+tabs+'</div>'+
   (hint?'<p class="ride-hint">'+hint+'</p>':'')+
-  '<div class="ride-links">'+btn('nav:garage',I('CarFront',15)+'차량 도감')+btn('cat:차량 순위',I('Trophy',15)+'차량 순위')+btn('open:g-moses',I('KeyRound',15)+'등록·차고')+'</div>'
+  '<div class="ride-links">'+btn('nav:garage',I('CarFront',15)+'차량 도감')+btn('read:screen-cars',I('Star',15)+'유명 차량')+btn('cat:차량 순위',I('Trophy',15)+'차량 순위')+btn('open:g-moses',I('KeyRound',15)+'등록·차고')+'</div>'
 }
 function switchRide(key){
  if(!rideView()||key===S.ride||key&&!Object.hasOwn(rideTypes,key))return
@@ -1264,7 +1271,7 @@ function detail(){
  const searchArea=g.areas?.length&&g.mapId?'<div class="callout ride-areas"><strong>'+I('MapPin',15)+'추가 탐색 지역 · '+e(g.areaType)+'</strong>'+g.areas.map(e).join(' · ')+'<br>같은 차종을 찾을 수 있는 구역이에요. 정확한 위치와 도색은 달라질 수 있어요.</div>':''
  const npcInfo=g.npc?'<section class="npc-save"><h3>'+I('Bookmark',17)+'착용과 옷장 저장</h3><ol class="steps">'+pickupSteps(g).map(s=>'<li>'+e(s)+'</li>').join('')+'</ol></section>':''
  const related=group.length?'<h3>관련 공략</h3><div class="lineup">'+group.map(g=>btn('quest:'+g.id,e(g.title)+I('ChevronRight',14),'chip')).join('')+'</div>':''
- $('detail').innerHTML='<div class="dtop">'+btn('back',I('ArrowLeft')+'뒤로 가기')+'<span class="grow"></span>'+shareButton(g.id)+btn('complete:'+g.id,I('CircleCheck')+(done?'완료됨':'완료 표시'),done?'checked':'')+mark(g)+'</div><div class="dmain" style="--c:'+color(g)+'"><div class="kicker">'+I(icon(g),16)+e(a?g.title:guideCat(g))+(g.chapter?'<span>· '+g.chapter+'챕터</span>':'')+(st?'<span>· '+e(g.kind)+'</span>':!a?'<span>· '+e(g.cat==='헤어·잡지'&&g.who!=='공통'?'적용 '+g.who+(g.id==='style-l15'?'':' · 스캔 공통'):g.who)+'</span>':'')+(isLimited(g)?'<span class="alert">시한 주의</span>':'')+'</div><div class="item-title"><h2>'+e(title)+'</h2>'+gauge(g,true)+'</div><div class="en">'+e(a?(g.localName?g.en:g.type):g.en)+'</div><div id="gallery">'+gallery(g)+'</div>'+Preview.vehicle(g)+Preview.related(g)+mediaLinks(g)+(locstr?'<div class="detail-place">'+I('MapPin',17)+'<div>'+e(locstr)+'</div></div>':'')+
+ $('detail').innerHTML='<div class="dtop">'+btn('back',I('ArrowLeft')+'뒤로 가기')+'<span class="grow"></span>'+shareButton(g.id)+btn('complete:'+g.id,I('CircleCheck')+(done?'완료됨':'완료 표시'),done?'checked':'')+mark(g)+'</div><div class="dmain" style="--c:'+color(g)+'"><div class="kicker">'+I(icon(g),16)+e(a?g.title:guideCat(g))+(g.chapter?'<span>· '+g.chapter+'챕터</span>':'')+(st?'<span>· '+e(g.kind)+'</span>':!a?'<span>· '+e(g.cat==='헤어·잡지'&&g.who!=='공통'?'적용 '+g.who+(g.id==='style-l15'?'':' · 스캔 공통'):g.who)+'</span>':'')+(isLimited(g)?'<span class="alert">시한 주의</span>':'')+'</div><div class="item-title"><h2>'+e(title)+'</h2>'+gauge(g,true)+'</div><div class="en">'+e(a?(g.localName?g.en:g.type):g.en)+'</div><div id="gallery">'+gallery(g)+'</div>'+Preview.vehicle(g)+Preview.related(g)+mediaLinks(g)+drivingLinks(g)+(locstr?'<div class="detail-place">'+I('MapPin',17)+'<div>'+e(locstr)+'</div></div>':'')+
  (routePoints.length>1?'<div class="lineup" id="route">'+routePoints.map((p,i)=>btn('seek:'+i,(i+1)+'. '+e(p.rname),'chip '+(routeIndex===i?'on':''))).join('')+'</div>':'')+
  (st?btn('trouble:'+g.id,'이 미션이 안 뜰 때 '+I('ArrowRight',15),'pb-context'):g.cat==='아이템'&&g.tags.includes('무기')?btn('read:weapons','무기 도감과 개조 '+I('ArrowRight',15),'pb-context'):'')+
  Bulletins.missionLink(g)+Board.guideButton(g)+timingBlock(g)+(st?storyText(g):a?'<div class="callout">'+Unlocks.edition(g)+(g.activity?Activities.note(g):g.key==='easteregg'?Collections.pinNote(g):Unlocks.locationNote(g))+'</div>':('<div class="reward '+(g.unknown?'caution':'')+'"><strong>'+I(g.unknown?'TriangleAlert':sighting?'Info':'Trophy',17)+(g.unknown?'위치 제보':sighting?'차량 식별':g.ride==='street'?'찾을 차량':'얻는 것'+(g.wear?' · '+e(g.wear):''))+'</strong>'+rewardBlock(g)+'</div><h3>'+(g.unknown?'위치 확인 방법':sighting?'구별하는 법':g.npc?'어디서 누구를 찾을까':'진행 순서')+'</h3><ol class="steps">'+g.steps.map(s=>'<li>'+e(s)+'</li>').join('')+'</ol>'+searchArea+npcInfo+(g.note?'<div class="callout">'+e(g.note)+'</div>':'')))+

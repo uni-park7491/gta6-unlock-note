@@ -33281,6 +33281,10 @@ D.guides = [
       [
         "차량",
         "https://img.gtaboss.gg/vehicles/gta-6/gta6_montagnexl/hero-a8d2295d-render.webp"
+      ],
+      [
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-easter-egg-131.webp"
       ]
     ],
     "related": [
@@ -43008,6 +43012,10 @@ D.guides = [
       [
         "차량",
         "https://img.gtaboss.gg/vehicles/gta-6/futo/hero-bfae08f5-render.webp"
+      ],
+      [
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-092.webp"
       ]
     ],
     "aliases": [
@@ -46604,6 +46612,10 @@ D.guides = [
       [
         "차량",
         "https://img.gtaboss.gg/vehicles/gta-6/gta6_journey78/hero-1bebb1b1-render.webp"
+      ],
+      [
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-vehicle-spawn-321.webp"
       ]
     ]
   },
