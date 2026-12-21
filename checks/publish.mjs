@@ -81,7 +81,12 @@ export function publish(shell){
   const unconfirmed=!!g?.unknown
   if(!unconfirmed)indexed.push(url)
   let tags='<link rel="canonical" href="'+url+'"><meta name="description" content="'+esc(description)+'">'
-  if(id==='guide')tags+='<link rel="preload" as="image" href="https://www.rockstargames.com/VI/_next/static/media/Jason_and_Lucia_20.0cd~.c7jr~5g9.jpg" fetchpriority="high">'
+  if(id==='guide'){
+   // Keep the ownership checks in the static homepage across deployments.
+   tags+='<meta name="google-site-verification" content="oCmQ5-TI3oCn_OyOVVoKwZXJvwGaTgkDH9EdT3BBrm4" />'
+   tags+='<meta name="naver-site-verification" content="7c456302820ad3203ed01b03baacd6d9bb4a456e" />'
+   tags+='<link rel="preload" as="image" href="https://www.rockstargames.com/VI/_next/static/media/Jason_and_Lucia_20.0cd~.c7jr~5g9.jpg" fetchpriority="high">'
+  }
   if(unconfirmed)tags+='<meta name="robots" content="noindex,follow">'
   for(const [k,v] of Object.entries({title,description,image,url,type:g?'article':'website',site_name:'GTA6 KOREA',locale:'ko_KR'}))tags+='<meta property="og:'+k+'" content="'+esc(v)+'">'
   tags+='<meta name="twitter:card" content="summary_large_image">'
