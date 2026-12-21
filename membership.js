@@ -44,7 +44,7 @@ const Membership=(()=>{
   if(!client||!window.crypto?.subtle)throw Error('Safari 또는 Chrome에서 사이트를 열어 주세요.')
   const owner=id()
   if(mode==='login'?owner:!owner)throw Error('로그인 상태가 바뀌었어요. 새로고침 후 시도해 주세요.')
-  const redirectTo=new URL('./',location.href).href
+  const redirectTo=new URL('./',document.baseURI).href
   const opts={provider:'google',options:{redirectTo,skipBrowserRedirect:true,queryParams:{prompt:'select_account'}}}
   try{
    const {data,error}=await (mode==='link'?client.linkIdentity(opts):client.signInWithOAuth(opts))

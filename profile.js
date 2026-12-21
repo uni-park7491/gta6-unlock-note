@@ -12,6 +12,8 @@ const MemberProfile=(()=>{
   ['Moon','한밤','#bad0ff','#a695ff'],['Heart','하트','#ffb1b4','#fb7698'],['Trophy','챔피언','#fcf3bd','#ffca71']
  ]
  const badges={
+  trial:['현장 확인단','BadgeCheck','#72dfc7','서로 다른 공략·글리치에 제보',10],
+  discovery:['차량 발견자','CarFront','#87beff','운영진이 반영한 차량 제보',1],
   founder:['개국공신','Star','#ffca6c','먼저 가입한 100명'],
   map:['지도 개척자','MapPinned','#64e7c7','지도에 반영된 위치 제보',10],
   car:['자동차 전문가','CarFront','#81d5ff','회원 추천을 받은 차량 게시글',10],
@@ -100,13 +102,13 @@ const MemberProfile=(()=>{
    }).join('')+'</div><p class="b-member-error" role="alert" hidden></p></section>'
  }
  function rules(){
-  const awards=[['첫 출석','5','하루 한 번'],['게시글','10','하루 3건까지'],['댓글·답글','2','하루 10건까지'],['받은 회원 추천','5','본인 제외'],['답변 채택','30','질문 글당 1건'],['제보 반영','100','운영진 확인 후'],['이스터에그 확인','200','제보 반영과 중복 없음']]
+  const awards=[['공략·글리치 제보','2','서로 다른 항목의 첫 제보만 하루 5건까지'],['첫 출석','5','하루 한 번'],['게시글','10','하루 3건까지'],['댓글·답글','2','하루 10건까지'],['받은 회원 추천','5','본인 제외'],['답변 채택','30','질문 글당 1건'],['제보 반영','100','운영진 확인 후'],['이스터에그 확인','200','제보 반영과 중복 없음']]
   return '<details class="b-box p-rules"><summary>'+I('Medal',19)+'등급과 경험치 기준'+I('ChevronDown',16)+'</summary><div class="p-tiers">'+
    tiers.map(([n,name,color])=>'<div style="--tone:'+color+'"><span>Lv.'+n+'</span>'+name+'</div>').join('')+
    '</div><dl>'+awards.map(([activity,value,detail])=>'<div><dt>'+activity+'<small>'+detail+'</small></dt><dd>+'+value+' EXP</dd></div>').join('')+
    '</dl><p>한국 시간 자정에 하루가 시작돼요. 삭제되거나 숨겨진 글과 댓글, 취소된 추천은 경험치에 반영되지 않아요.</p></details>'
  }
- const records=()=>'<div class="p-shortcuts">'+btn('nav:saved',I('Bookmark',17)+'보관함'+I('ChevronRight',16))+btn('done',I('CircleCheck',17)+'완료 기록'+I('ChevronRight',16))+'</div>'+Sync.panel()
+ const records=()=>'<div class="p-shortcuts">'+btn('nav:saved',I('Bookmark',17)+'보관함'+I('ChevronRight',16))+btn('done',I('CircleCheck',17)+'완료 기록'+I('ChevronRight',16))+'</div>'+Sync.panel()+Pulse.completion()
  const tabs={posts:'게시글',comments:'댓글·답글',reports:'반영된 제보'}
  function historyBox(p,owner,kind){
   const counts={posts:p.postCount,comments:p.commentCount,reports:p.verifiedCount}

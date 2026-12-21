@@ -1,0 +1,97 @@
+// Build ordinary documents for search, social previews and readers without JS.
+// Use the same records, guide IDs, article markup and routes as the interactive client.
+import {readFileSync,writeFileSync,mkdirSync} from 'node:fs'
+import {join,dirname} from 'node:path'
+import {createContext,runInContext} from 'node:vm'
+import assert from 'node:assert/strict'
+
+const domain='https://gta6kr.com'
+const esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const list=rows=>'<ul>'+rows.filter(Boolean).map(t=>'<li>'+t+'</li>').join('')+'</ul>'
+const para=t=>t?'<p>'+esc(t)+'</p>':''
+const joinLabels=a=>a.filter(Boolean).join(' · ')
+const cats={vehicles:'이동수단',stats:'능력치',items:'아이템',containers:'컨테이너',outfits:'의상',hair:'헤어·잡지',collectibles:'수집·기타'}
+const gateNames={need:'먼저 완료',part:'1부까지 완료',during:'진행 중',before:'시작 전 마감',suggest:'시작 전 권장',after:'치트 사용 조건'}
+export function publish(shell){
+ const ctx=createContext({window:{},D:{}})
+ for(const file of ['routes','learn',...['guides','story','timing','rewards','field','updates','rankings','notes','prices'].map(k=>'data/'+k)]){
+  runInContext(readFileSync(file+'.js','utf8'),ctx,{filename:file+'.js'})
+ }
+ const {D,window:{Learn,GTA_UPDATES:news,RANK_DATA,GUIDE_NOTES,VEHICLE_PRICES}}=ctx
+ const paths=ctx.publicRoutes(D,Learn.pages)
+ assert.equal(paths.size,new Set(paths.values()).size,'URL 중복')
+ const items=new Map([...D.guides,...D.story].map(g=>[g.id,g]))
+ const href=id=>paths.get(id)||'/#'+id
+ const anchor=(id,title)=>'<a href="'+esc(href(id))+'">'+esc(title||items.get(id)?.title||id)+'</a>'
+ const guides=group=>list(group.map(g=>anchor(g.id)+' '+esc(joinLabels([g.chapter&&g.chapter+'챕터',g.region,g.unknown?'보상 미확인':'']))))
+ const meta=new Map()
+ const set=(id,title,description,body)=>meta.set(id,{title,description,body})
+ const common=Learn.pages.map(p=>anchor(p.id,p.title)).concat(anchor('next','지금 뭐 하지?'),anchor('all','전체 공략'),anchor('story','스토리 미션'),anchor('rankings','차량 순위'),anchor('bugs','버그·글리치'),anchor('updates','업데이트 소식'))
+ const groups=Object.entries(cats).map(([id,label])=>anchor(id,label))
+ const chapters=D.field.chapters.map((_,i)=>anchor('chapter-'+(i+1),(i+1)+'챕터'))
+ set('guide','GTA6 KOREA · 대한민국 GTA6 비공식 팬 커뮤니티','GTA6 한국어 공략. 처음 시작할 때 필요한 PS5 설정부터 돈 버는 법, 시한이 있는 보상과 숨겨진 이동수단까지 찾아보세요.',
+ '<h2>1챕터에서 놓치기 쉬운 보상 세 가지</h2>'+list(['g-rum','g-ring','outfit-yacht-shades'].map(id=>anchor(id)))+'<h2>추천 공략</h2>'+list(['car-girlypop-16','box-kenton','story-company-cars'].map(id=>anchor(id)))+list([...common,...groups,anchor('tips','꿀팁'),anchor('easter-eggs','이스터에그'),...chapters]))
+ set('next','지금 뭐 하지? 내 진행에 맞는 GTA6 공략','진행한 챕터와 완료한 공략, 플레이할 시간과 목표에 따라 다음에 할 일을 찾아보세요.',para('자바스크립트를 켜면 내 진행과 완료 기록에 맞춰 추천받을 수 있어요. 처음이라면 먼저 초보자 길잡이에서 순서를 살펴보세요.')+list(common))
+ set('all','GTA6 해금노트 전체 공략','보상, 위치, 해금 순서와 임무 마감 시점을 유형별로 확인하세요.',list(groups)+guides(D.guides))
+ set('story','GTA6 스토리 미션 공략','챕터별 스토리와 임무의 시작 위치 및 선행 조건을 확인하세요.',list(chapters)+guides(D.story))
+ for(const [key,cat] of Object.entries(cats)){
+  set(key,'GTA6 '+cat+' 공략','게임 속 '+cat+' 위치, 준비물, 챕터별 획득 조건과 시한을 살펴보세요.',guides(D.guides.filter(g=>g.cat===cat||key==='outfits'&&g.wear||key==='vehicles'&&g.ride)))
+ }
+ D.field.chapters.forEach((ch,i)=>set('chapter-'+(i+1),'GTA6 '+(i+1)+'챕터 해금과 한정 보상','다음 챕터 전 챙길 의상, 매장과 놓치기 쉬운 미션을 확인하세요.',ch.map(t=>'<h2>'+esc(t.title)+'</h2>'+para(t.when)+para(t.note)+list((t.links||[]).filter(id=>items.has(id)).map(id=>anchor(id)))).join('')+list(chapters)))
+ const notes=rows=>rows.map(n=>'<h2>'+(items.has(n.guide)?anchor(n.guide,n.title):esc(n.title))+'</h2>'+para(joinLabels([n.status,n.platform,n.date]))+para(n.text||n.summary)+para(n.detail||n.followUp)).join('')
+ set('tips','GTA6 꿀팁 모음','조작, 아이템 저장과 활동에 유용한 팁을 확인하세요.',notes(GUIDE_NOTES.tips))
+ set('easter-eggs','GTA6 이스터에그 위치','숨겨진 사건과 탐색 장소를 살펴보세요.',notes(GUIDE_NOTES.eggs))
+ set('bugs','GTA6 버그와 글리치 확인 현황','이용자 제보와 실제 패치 내용을 구분해 확인하세요.',anchor('bugs-money','돈 복사 제보')+notes([...news.glitches,...news.issues]))
+ set('bugs-money','GTA6 돈 복사 버그가 패치됐나요?','가방 복사와 금액 변화에 관한 플랫폼별 제보와 패치 후 재현 여부를 확인하세요.',notes(news.glitches.filter(g=>g.topic==='돈 복사')))
+ set('updates','GTA6 업데이트 소식','PS5와 Xbox 패치 버전별 변경 사항과 확인된 문제를 정리합니다.',notes(news.patches))
+ set('rankings','GTA6 가장 빠른 차와 오토바이 순위','차종별 기본 속도와 내구성 점수를 비교하세요. 게임 내 성능 척도로 실제 주행 속도와 다릅니다.',
+ ['car','bike'].map(k=>'<h2>'+(k==='car'?'자동차':'오토바이')+' 기본 속도 점수</h2>'+list(RANK_DATA.vehicles.filter(v=>v.category===k&&Number.isFinite(v.speed)).sort((a,b)=>b.speed-a.speed).slice(0,12).map(v=>(v.guide?anchor(v.guide,v.model):esc(v.model))+' · '+v.speed))).join(''))
+ for(const p of Learn.pages)set(p.id,p.title,p.description,p.html.replace(/href="#([a-z0-9_.-]+)"/gi,(_,id)=>'href="'+href(id)+'"'))
+ let indexed=[]
+ for(const [id,path] of paths){
+  assert(/^\/[a-zA-Z0-9_./-]*$/.test(path)&&!path.includes('..'))
+  const g=items.get(id)
+  let {title,description,body}=meta.get(id)||{}
+  let image=domain+'/icon180.png'
+  if(g){
+   const where=joinLabels([g.chapter&&g.chapter+'챕터',g.who,g.region,g.place])
+   const gate=D.timing[id]||{}
+   const prices=VEHICLE_PRICES[id]
+   const cost=prices?joinLabels([['등록비',prices.registration],['미등록 판매가',prices.sale]].filter(([,v])=>Number.isFinite(v)).map(([n,v])=>n+' $'+v.toLocaleString('en-US'))):''
+   title='GTA6 '+g.title+' · '+(g.unknown?'위치와 보상 확인 현황':g.cat+' 공략')
+   description=joinLabels([where,g.reward||g.mission,g.unknown?'보상 미확인':g.note||gate.hint||g.steps?.[0]])
+   body=para(where)+para(g.en)+para(g.mission)+para(g.reward)+para(cost)+para(gate.hint)
+   for(const [key,label] of Object.entries(gateNames)){
+    if(gate[key]?.length)body+='<h2>'+label+'</h2>'+list(gate[key].map(k=>anchor(k)))
+   }
+   if(g.steps?.length)body+='<h2>진행 순서</h2><ol>'+g.steps.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol>'
+   body+=para(g.note)
+   if(g.showroom)body+='<h2>법인 차량 선택지</h2>'+list(g.showroom.map(t=>anchor(t.guide)))
+   if(g.related?.length)body+='<h2>관련 공략</h2>'+list(g.related.filter(k=>items.has(k)).map(k=>anchor(k)))
+   let src=D.rewards[id]?.find(t=>!t.external)?.url||g.pics?.[0]?.[1]
+   if(/^https:\/\/[^\s"]+\.(jpg|jpeg|webp|png)(\?|$)/i.test(src))image=src
+  }
+  if(['story-company-cars','ride-pfister-comet-88','rankings','vehicles'].includes(id))image=domain+'/photos/company-comet-88.jpg'
+  assert(title&&description&&body,'게시 데이터 누락 '+id)
+  const url=domain+path
+  const heading=title
+  if(id!=='guide')title+=' | GTA6 KOREA'
+  description=Array.from(description).slice(0,155).join('')
+  // Keep all direct links usable. Leave unverified rewards out of search until confirmed.
+  const unconfirmed=!!g?.unknown
+  if(!unconfirmed)indexed.push(url)
+  let tags='<link rel="canonical" href="'+url+'"><meta name="description" content="'+esc(description)+'">'
+  if(id==='guide')tags+='<link rel="preload" as="image" href="https://www.rockstargames.com/VI/_next/static/media/Jason_and_Lucia_20.0cd~.c7jr~5g9.jpg" fetchpriority="high">'
+  if(unconfirmed)tags+='<meta name="robots" content="noindex,follow">'
+  for(const [k,v] of Object.entries({title,description,image,url,type:g?'article':'website',site_name:'GTA6 KOREA',locale:'ko_KR'}))tags+='<meta property="og:'+k+'" content="'+esc(v)+'">'
+  tags+='<meta name="twitter:card" content="summary_large_image">'
+  const content='<div id="published-content"><div class="published-inner">'+anchor('guide','GTA6 KOREA')+(body.includes('<h1>')?'':'<h1>'+esc(heading)+'</h1>'+(g?'':para(description)))+body+'<nav>'+common.join(' · ')+'</nav></div></div>'
+  const doc=shell.replace('<html lang="ko">','<html lang="ko" data-published>').replace('<head>','<head><base href="/">').replace(/<title>.*?<\/title>/,()=>'<title>'+esc(title)+'</title>').replace(/<meta name="description" content="[^"]*">/,()=>tags).replace('<body>',()=>'<body>'+content)
+  const file=join('dist',path==='/'?'index.html':path.slice(1)+'.html')
+  mkdirSync(dirname(file),{recursive:true})
+  writeFileSync(file,doc)
+ }
+ writeFileSync('dist/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+indexed.map(url=>'<url><loc>'+esc(url)+'</loc></url>').join('\n')+'\n</urlset>\n')
+ writeFileSync('dist/robots.txt','User-agent: *\nAllow: /\nSitemap: '+domain+'/sitemap.xml\n')
+ console.log(paths.size+'개 문서 · 사이트맵 '+indexed.length+'개')
+}

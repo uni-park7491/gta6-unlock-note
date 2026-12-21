@@ -31,7 +31,7 @@ const Bulletins=(()=>{
   const p=patchFor(i)
   const tag=i.date?'<time datetime="'+i.date+'">'+date(i.date)+'</time>':''
   const nearby=i.nearby?'<div class="issue-links">'+i.nearby.map(([id,label])=>btn('guideItem:map-'+id,I('MapPin',15)+e(label),'issue-guide')).join('')+'</div>':''
-  const detail=i.detail?'<details data-glitch="'+i.id+'"'+(S.expanded?.includes(i.id)?' open':'')+'><summary>상황과 확인 방법'+I('ChevronDown',16)+'</summary><p>'+e(i.detail)+'</p>'+nearby+'</details>':''
+  const detail=i.detail?'<details data-glitch="'+i.id+'"'+(S.expanded?.includes(i.id)?' open':'')+'><summary>상황과 확인 방법'+I('ChevronDown',16)+'</summary><p>'+e(i.detail)+'</p>'+nearby+Pulse.panel('glitch-'+i.id)+'</details>':''
   return '<article class="issue-card"><div class="issue-tag"><b data-state="'+i.status+'">'+labels[i.status]+'</b><span>'+e(i.topic)+'</span><span>'+e(i.platform)+'</span>'+tag+'</div>'+
    '<h2>'+e(i.title)+'</h2><p>'+e(i.text)+'</p>'+
    (detail?'<small>'+I('Clock3',13)+e(i.when)+'</small>'+detail:'')+
@@ -54,12 +54,14 @@ const Bulletins=(()=>{
   $('issueRows').innerHTML=list.length?list.map(card).join(''):'<p class="issue-empty">일치하는 내역이 없어요. 다른 검색어나 분류를 선택해 보세요.</p>'
   for(const el of $('issueRows').querySelectorAll('details[data-glitch]'))el.ontoggle=()=>{
    if(!el.isConnected)return
+   if(el.open)Pulse.mount(el)
    const expanded=new Set(S.expanded)
    if(el.open)expanded.add(el.dataset.glitch)
    else expanded.delete(el.dataset.glitch)
    S.expanded=[...expanded]
    scheduleCheckpoint()
   }
+  for(const el of $('issueRows').querySelectorAll('details[data-glitch][open]'))Pulse.mount(el)
  }
  function tabs(){
   return '<div class="issue-tabs" role="group" aria-label="버그 목록 선택">'+Object.entries({'':'전체',...sections}).map(([key,label])=>

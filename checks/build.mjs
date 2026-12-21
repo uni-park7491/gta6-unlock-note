@@ -35,3 +35,5 @@ for (const filepath of files) {
 }
 writeFileSync('dist/version.json', JSON.stringify({commit}) + '\n')
 console.log('배포 준비 완료', files.length, 'files', commit)
+import {publish} from './publish.mjs'
+publish(html)

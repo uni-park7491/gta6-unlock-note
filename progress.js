@@ -27,6 +27,7 @@ function showProgress(){
    <div class="up-actions"><button type="submit">${I('Check',18)} 내 진행 저장</button><button type="button" id="up-reset">초기화</button></div>
    <div id="up-feedback" role="status"></div>
   </form>
+  <button type="button" data-act="read:next" class="fk-up-next">지금 뭐 하지? ${I("ArrowRight",16)}</button>
   <div id="up-list"></div>
  </section>`)
  const root=$('up-panel'), mission=$('up-mission'), rate=$('up-rate'), feedback=$('up-feedback'), scanNote=$('up-scan-note')

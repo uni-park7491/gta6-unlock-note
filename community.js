@@ -17,6 +17,7 @@ const Board=(()=>{
  function accountChange(before){
   identity=null
   Account.changed(before)
+  Pulse.changed()
   if(before){drafts.clear();replyTo=null}
   memberMode=''
   if(page!=='community')return

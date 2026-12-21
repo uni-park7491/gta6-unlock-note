@@ -1,0 +1,216 @@
+// Home edition. All article links point to existing guide records.
+function createFront(){
+ const photos={"9": "https://www.rockstargames.com/VI/_next/static/media/Jason_and_Lucia_15.0m-_zb~mcy2zr.jpg", "20": "https://www.rockstargames.com/VI/_next/static/media/Jason_and_Lucia_20.0cd~.c7jr~5g9.jpg", "25": "https://www.rockstargames.com/VI/_next/static/media/Leonida_Keys_07.0z9tb69ssp4rq.jpg", "41": "https://www.rockstargames.com/VI/_next/static/media/Vice_City_24.0r9tor5-x.p75.jpg", "car": "https://cdn.mos.cms.futurecdn.net/x2KDmfbo3AjPLh3qD9eUmF-1920-80.jpg"}
+ const icon=(name,size=20)=>I(name,size)
+ const logo=`<svg viewBox="0 0 43 40" aria-hidden="true" class="fk-mark">
+  <defs><linearGradient id="fk-warm" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffad83"/><stop offset="1" stop-color="#fd4685"/></linearGradient></defs>
+  <path fill="url(#fk-warm)" d="M2 22C1 11 10 2 21 2s20 9 19 20ZM2.3 24h37.5l-1 3H3.3zm2 5h33.5l-2 3H6.5zm4.4 5h24.6q-12 9-24.6 0Z"/>
+  <path fill="#101012" d="M20 39q2-10-3-22l2-1q6 10 6 23zm-2-23Q10 10 5 20l7-3 1-2v2l5-1M17 16Q9 15 8 27l5-6v-2l1 1zM18 15Q9 14 11 5l4 4v2l1-1zM17 15q-1-10 11-10l-4 3-1 0 1 1zM17 16q7-11 16 0l-8-2-2-1 1 2zM17 15q10-3 11 10l-6-5v-2l-1 1z"/>
+ </svg><span class="fk-word">GTA6 <b>KOREA</b></span>`
+ const covers=[
+  ['초보자 길잡이','1챕터에서 놓치기 쉬운<br>보상 세 가지','셜리의 심부름부터 요트 위 선글라스까지, 언제 어디로 가야 할까요?','firstSteps','공략 읽기',20,'차 안에서 위를 바라보는 루시아와 제이슨'],
+  ['강도·약탈 지도','다음 목표는<br>어디로 갈까?','숨은 현금부터 보석상까지, 목표별 위치와 준비 조건.','activity:robberies','지도 보기',9,'마스크를 쓴 제이슨과 루시아'],
+  ['차량 도감','내 취향에 맞는 차,<br>어디서 찾을까?','차종별 성능과 등록비, 발견 위치를 한눈에.','nav:garage','차량 둘러보기',41,'야자수 옆 분홍색 자동차']
+ ]
+ const picks=[
+ ['car-girlypop-16','이동수단','바네사의 분홍 그라울러 얻는 법','3챕터 · 바이스 시티',photos.car],
+ ['box-kenton','수집 공략','켄턴의 난파선 7곳과 보물 41점','1챕터 · 키 렌토',photos[25]],
+ ['story-company-cars','스토리','법인 차량 5대, 어떤 차를 고를까?','4챕터 · 바이스 시티','photos/company-comet-88.jpg']
+ ]
+ const links=[
+  ['read:beginner','BookOpen','초보자 길잡이'],['read:money','Bag','돈 버는 법'],['read:next','Compass','지금 뭐 하지?'],
+  ['navRanks','Trophy','차량 순위'],['unlocks:chapters','KeyRound','챕터별 해금'],['nav:bugs','Bug','버그·글리치']
+ ]
+ const directory=[
+  ['플레이 가이드',[['read:beginner','초보자 길잡이'],['read:controller','패드 설정'],['read:money','돈 버는 법'],['read:wanted','수배 해제'],['read:next','지금 뭐 하지?'],['read:missables','한정 보상'],['read:supercars','무료 슈퍼카'],['read:homes','거처와 차고']]],
+  ['게임 공략',[['cat:전체','전체 공략'],['nav:story','스토리 공략'],['unlocks:chapters','챕터별 해금'],['cat:꿀팁 모음','꿀팁 모음'],['cat:이스터에그','이스터에그'],['nav:bugs','버그·글리치'],['unlocks:packs','유료 콘텐츠']]],
+  ['발견과 수집',cats.slice(1).map(k=>['cat:'+k,k]).concat([['preview:hair','매장 미리보기']])],
+  ['지도와 활동',[['nav:atlas','전체 지도'],['nav:garage','차량 도감'],['navRanks','차량 순위'],['activity:robberies','강도·약탈'],['activity:fishing','낚시'],['activity:hunting','사냥'],['activity:racing','레이싱'],['activity:gyms','헬스장']]],
+  ['둘러보기',[['nav:updates','업데이트 소식'],['nav:community','커뮤니티'],['progress','내 진행'],['nav:saved','보관함'],['done','완료한 항목'],['myAccount','내 계정'],['info','이용 안내']]]
+ ]
+ const markButton=(g)=>mark(g)
+ let slide=0,el,root,nav
+ const a=(act,label,c='',title='')=>btn(act,label,c,title)
+ function mount(){
+  root=document.createElement('div');root.id='edition'
+  $('browse').prepend(root)
+  nav=document.createElement('div');nav.id='editionHead'
+  document.querySelector('header').append(nav)
+  const top=[['nav:guide','홈'],['allGuides','해금노트'],['nav:atlas','전체 지도'],['nav:story','스토리'],['nav:garage','차량 도감'],['nav:community','커뮤니티']]
+  nav.innerHTML=`<div class="fk-wrap fk-row">
+    ${a('back',icon('ArrowLeft',20),'fk-back','뒤로 가기')}${a('nav:guide',logo,'fk-brand','GTA6 KOREA 홈')}
+    <div class="fk-nav" role="navigation" aria-label="주 메뉴">${top.map(([act,name])=>a(act,name)).join('')}${a('frontIndex','전체 메뉴'+icon('ChevronDown',14),'fk-more')}</div>
+    <div class="fk-utils">${a('frontSearch',icon('Search',19)+'<span>공략, 차량, 장소 검색</span><kbd>/</kbd>','fk-search','검색')}
+    ${a('nav:saved',icon('Bookmark',21),'fk-saved','보관함')}
+    ${a('progress',icon('Gamepad2',20)+'<span>내 진행</span>','fk-progress','내 진행')}
+    ${a('myAccount',icon('UserRound',19),'fk-user','내 계정')}
+    ${a('frontIndex',icon('Menu',23),'fk-menu','전체 메뉴')}</div></div>`
+  root.innerHTML=`<section class="fk-hero" aria-label="주요 공략" aria-roledescription="슬라이드">
+    <div class="fk-cover"></div>
+    <div class="fk-wrap fk-slider">
+     <div class="fk-steps"><span id="fk-number"></span><div>${covers.map(([,title],i)=>a('frontPage:'+i,'','fk-line',title.replace('<br>',' '))).join('')}</div>03</div>
+     <div class="fk-arrows">${a('frontPage:prev',icon('ChevronLeft',21),'','이전 공략')}${a('frontPage:next',icon('ChevronRight',21),'','다음 공략')}</div>
+    </div>
+   </section>
+   <div class="fk-lane"><div class="fk-wrap">${links.map(([act,i,l])=>a(act,icon(i,21)+l)).join('')}</div></div>
+   <div class="fk-wrap fk-content">
+    <section class="fk-picks"><div class="fk-title"><h2>추천 공략</h2>${a('cat:전체','전체 공략 '+icon('ChevronRight',15))}</div>
+     <div class="fk-grid">${picks.map(([id,type,title,meta,src])=>`<article data-record="${id}">
+      ${a('guideItem:'+id,`<div class="fk-pic"><img alt="" src="${e(src)}" referrerpolicy="no-referrer"></div>
+       <div class="fk-txt"><span>${type}</span><h3>${title}</h3><small>${meta}</small></div>`,'fk-story')}
+      <div class="fk-book">${markButton(index.get(id))}</div></article>`).join('')}</div>
+    </section>
+    <section class="fk-atlas"><div class="fk-title"><h2>리오나이다 지도</h2>${a('nav:atlas',icon('ArrowUpRight',22),'','전체 지도')}</div>
+     <div class="fk-map">${a('nav:atlas',`<canvas width="800" height="480" aria-hidden="true"></canvas><span class="fk-map-text">${icon('Map',20)}지도 열기 ${icon('ArrowRight',16)}</span>`,'','리오나이다 지도 열기')}
+      ${a('credits','지도 출처','fk-credit')}
+     </div>
+     <div class="fk-sub">${a('activity:fishing',icon('Fish',18)+'낚시터')}${a('activity:gyms',icon('Weight',18)+'헬스장')}${a('activity:racing',icon('RaceFlag',18)+'레이싱')}</div>
+    </section>
+   </div>
+   <div class="fk-wrap fk-history" hidden></div>
+   <section class="fk-wrap fk-fresh"><div class="fk-title"><h2>놓치기 쉬운 소식</h2></div>
+    <div class="fk-topics">
+     ${a('read:next','내 진행에 맞는 추천 '+icon('ChevronRight',15))}
+     ${a('guideItem:'+['g-parrot','box-kenton','g-kyle','g-gil'][Math.floor((Date.now()+32400000)/604800000)%4],'<small>이번 주 돈벌이</small> <span class="fk-week"></span>'+icon('ChevronRight',15))}
+     ${a('guideItem:story-company-cars','새로 추가한 법인 차량 전시 사진 '+icon('ChevronRight',15))}
+     ${a('patchIssues:'+window.GTA_UPDATES.patches[0].date,'최근 패치에서 바뀐 공략 '+icon('ChevronRight',15))}
+    </div>
+   </section>
+   <div class="fk-wrap" data-pulse-home hidden></div>
+   <div class="fk-wrap fk-lower">
+    <section class="fk-tax"><div class="fk-title"><h2>카테고리별 공략</h2>${a('frontIndex','전체 메뉴 '+icon('ChevronRight',15))}</div>
+     <div class="fk-categories">${cats.map((n,i)=>a('cat:'+n,icon(sty[n][0],19)+(i?short[i]:'전체')+'<small>'+f(categoryCounts[i])+'</small>')).join('')}</div>
+    </section>
+    <section class="fk-news"><div class="fk-title"><h2>업데이트 소식</h2>${a('nav:updates',icon('ArrowUpRight',22),'','업데이트 전체 보기')}</div>
+    ${window.GTA_UPDATES.patches.map((p,i)=>a('patchNotes:'+p.date,'<time>'+p.date.slice(5).replace('-','.')+'</time><span>'+e(p.title)+'</span>','fk-newsitem')).join('')}</section>
+   </div>
+   <section class="fk-wrap fk-starter"><div class="fk-title"><h2>플레이 길잡이</h2></div><div class="fk-topics"></div></section>
+   <footer class="fk-wrap fk-end"><span>GTA6 KOREA · 비공식 팬 커뮤니티</span>${a('info','이용 안내')}<a href="./privacy.html">개인정보처리방침</a><a href="https://www.rockstargames.com/VI/launch-gallery" target="_blank" rel="noopener noreferrer">이미지 © Rockstar Games</a></footer>
+   <div class="fk-dock" role="navigation" aria-label="빠른 이동">${[['nav:guide','House','홈'],['cat:전체','BookOpen','공략'],['nav:atlas','Map','전체 지도'],['nav:community','Messages','커뮤니티'],['progress','Gamepad2','내 진행']].map(([act,i,label])=>a(act,icon(i)+label)).join('')}</div>`
+  const week=root.querySelector('.fk-week')
+  week.textContent=index.get(week.parentElement.dataset.act.split(':')[1]).title
+  el=root.querySelector('.fk-cover')
+  root.querySelector('.fk-starter .fk-topics').innerHTML=[...Learn.pages,{id:'next',title:'지금 뭐 하지?'},{id:'bugs-money',title:'돈 복사 글리치 제보'},{id:'outfit-wrestler',title:'루차도르 마스크 얻기'},{id:'car-street-racer-14',title:'쓰나미 조루쏘 위치'}].map(p=>'<a href="'+urlFor(p.id)+'" data-go="'+p.id+'">'+e(p.title.replace(/^GTA6 /,''))+icon('ArrowUpRight',16)+'</a>').join('')
+  root.querySelectorAll('.fk-pic img').forEach(img=>{img.onerror=()=>{img.onerror=null;img.src='dusk.webp'}})
+  root.querySelector('.fk-history').addEventListener('click',ev=>{
+   if(!ev.target.closest('[data-clear-history]'))return
+   try{localStorage.removeItem(recentKey)}catch{}
+   recent=[];showRecent()
+  })
+  let origin
+  const hero=root.querySelector('.fk-hero')
+  hero.addEventListener('touchstart',ev=>{origin=ev.touches.length===1?ev.touches[0]:null},{passive:true})
+  hero.addEventListener('touchend',ev=>{
+   if(!origin)return
+   const end=ev.changedTouches[0],dx=end.clientX-origin.clientX,dy=end.clientY-origin.clientY
+   if(Math.abs(dx)>52&&Math.abs(dx)>2*Math.abs(dy))change(dx<0?'next':'prev')
+   origin=null
+  },{passive:true})
+  if(isHome()){change(slide);renderMap()}
+ }
+ function change(next){
+  slide=next==='prev'?(slide+2)%3:next==='next'?(slide+1)%3:Number(next)
+  const [tag,title,text,act,cta,key,alt]=covers[slide]
+  root.dataset.slide=slide
+  el.innerHTML=`<img class="fk-photo" referrerpolicy="no-referrer" fetchpriority="high" src="${photos[key]}" alt="${alt}">
+    <div class="fk-wrap fk-intro" aria-live="polite">
+     <div class="fk-tag"><i></i>${tag}</div>
+     <h1>${title}</h1>
+     <p>${text}</p>
+     ${a(act,cta+icon('ArrowRight',18),'fk-cta')}
+    </div>`
+  el.querySelector('img').onerror=function(){this.onerror=null;this.src='dusk.webp'}
+  $('fk-number').textContent='0'+(slide+1)
+  root.querySelectorAll('.fk-line').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===slide)))
+ }
+ function renderMap(){
+  // Vice City road network in Open GTA 6 Map coordinates. Only the three guide pins are shown.
+  const canvas=root.querySelector('canvas'),ctx=canvas.getContext('2d')
+  ctx.fillStyle='#0d1720';ctx.fillRect(0,0,800,480)
+  const scale=4,cx=516,cy=491
+  ctx.translate(400,240);ctx.rotate(-.24);ctx.scale(scale,scale);ctx.translate(-cx,-cy)
+  for(const [kind,color,w] of [['land','#243941',0],['street','#38515a',.28],['minor','#44616a',.43],['main','#5a767d',.56],['highway','#88a2a6',.78]]){
+   ctx.beginPath()
+   for(const parts of D.geo[kind]){
+    for(const points of kind==='land'?parts:[parts]){
+     let x=0,y=0
+     for(let i=0;i<points.length;i+=2){
+      x+=points[i]; y+=points[i+1]
+      if(!i)ctx.moveTo(x/100,y/100);else ctx.lineTo(x/100,y/100)
+     }
+     if(kind==='land')ctx.closePath()
+    }
+   }
+   if(!w){ctx.fillStyle=color;ctx.fill('evenodd')}else{ctx.strokeStyle=color;ctx.lineWidth=w;ctx.stroke()}
+  }
+  const types=[['vehicle',453,472,'CarFront'],['magazine',498,445,'Scissors'],['weapon',541,493,'Crosshair'],['scoop',491,506,'Box'],['safe',569,451,'KeyRound']]
+  const c=canvas.parentElement
+  for(const [type,x,y,i] of types){
+   const p=atlas.filter(t=>t.key===type).sort((a,b)=>Math.hypot(a.x-x,a.y-y)-Math.hypot(b.x-x,b.y-y))[0]
+   if(!p)continue
+   const z=ctx.getTransform().transformPoint(new DOMPoint(p.x,p.y))
+   if(z.x>25&&z.x<775&&z.y>26&&z.y<455)c.insertAdjacentHTML('beforeend',`<i class="fk-pin" style="left:${z.x/8}%;top:${z.y/4.8}%">${icon(i,15)}</i>`)
+  }
+ }
+ const recentKey='gta6kr-recent-1'
+ let recent=[]
+ const loadRecent=()=>{try{const a=JSON.parse(localStorage.getItem(recentKey));if(Array.isArray(a))recent=a.filter(id=>index.has(id)).slice(0,5)}catch{}}
+ function remember(g){
+  if(g.atlas)return
+  loadRecent()
+  recent=[g.id,...recent.filter(x=>x!==g.id)].slice(0,5)
+  try{localStorage.setItem(recentKey,JSON.stringify(recent))}catch{}
+ }
+ function showRecent(){
+  const section=root.querySelector('.fk-history')
+  section.hidden=!recent.length
+  section.innerHTML=recent.length?'<div class="fk-title"><h2>최근 본 공략</h2><button type="button" data-clear-history>기록 지우기</button></div><div class="fk-trail">'+recent.map(id=>a('guideItem:'+id,e(name(index.get(id)))+icon('ChevronRight',13))).join('')+'</div>':''
+ }
+ function view(home){
+  if(!root)mount()
+  Pulse.home(home)
+  if(home){loadRecent();showRecent()}
+  const route=home?'nav:guide':page==='guide'?'allGuides':'nav:'+page
+  nav.querySelectorAll('.fk-nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.act===route?'page':'false'))
+  nav.querySelector('.fk-back').hidden=home||(!inMap()&&!!current)
+  if(!home)return
+  if(!el.firstChild){change(slide);renderMap()}
+  for(const [id] of picks)root.querySelector('[data-record="'+id+'"] .fk-book').innerHTML=markButton(index.get(id))
+  nav.querySelector('.fk-saved').classList.toggle('fk-has',state.book.size>0)
+ }
+ function listing(){
+  dialog(`<section class="fk-directory"><h2>전체 메뉴</h2>${directory.map(([title,items])=>`<h3>${title}</h3><div>${items.map(([act,name])=>a(act.startsWith('cat:')?'dirCat:'+act.slice(4):act,name)).join('')}</div>`).join('')}</section>`)
+ }
+ function search(){
+  dialog(`<section class="fk-find"><h2>통합 검색</h2><label>${icon('Search',20)}<input type="search" id="fk-q" aria-label="검색어" placeholder="공략, 차량, 장소 검색" autocomplete="off"></label><div id="fk-results"></div></section>`)
+  const q=$('fk-q'),results=$('fk-results')
+  const run=()=>{
+   const words=q.value.trim().split(/\s+/).map(norm).filter(Boolean)
+   if(!words.length){
+    results.innerHTML='<h3>추천 검색어</h3>'+['패드 설정','돈 버는 법','법인 차량','배트모빌','저주받은 나이프'].map(x=>`<button type="button" data-fill="${x}">${x}${icon('ArrowUpRight',16)}</button>`).join('')
+    return
+   }
+   const morePages=[...Learn.pages,{id:'next',title:'지금 뭐 하지?',description:'추천 남은 시간 목표'}].filter(p=>words.every(w=>norm(p.title+' '+p.description).includes(w)))
+   const matches=all.filter(g=>words.every(w=>g.search.includes(w)))
+   const score=g=>Number(g.atlas)+(!words.every(w=>g.mainName.includes(w))?2:0)
+   matches.sort((a,b)=>score(a)-score(b))
+   const part=matches.slice(0,12)
+   results.innerHTML='<h3 role="status">'+(matches.length+morePages.length?'검색 결과 '+f(matches.length+morePages.length)+'건'+(matches.length>12?' · 상위 12건':''):'일치하는 공략이 없습니다')+'</h3>'+morePages.map(p=>a('read:'+p.id,'<span><small>플레이 길잡이</small>'+e(p.title)+'</span>'+icon('ArrowUpRight',16))).join('')+part.map(g=>a('guideItem:'+g.id,`<span><small>${e(g.cat)}</small>${e(name(g))}</span>${icon('ChevronRight',16)}`)).join('')
+   if(matches.length>12)results.insertAdjacentHTML('beforeend',['guide','story','atlas'].map((section,i)=>a('fullSearch:'+section,['공략','스토리','지도'][i]+'에서 더 찾기'+I('ArrowRight',15))).join(''))
+  }
+  results.onclick=ev=>{
+   const el=ev.target.closest('[data-fill]')
+   if(el){q.value=el.dataset.fill;q.focus();run()}
+  }
+  q.oninput=run;q.onkeydown=ev=>{if(!ev.isComposing&&ev.key==='Enter')results.querySelector('[data-act]')?.click()}
+  q.focus();run()
+ }
+ function firstSteps(){
+  const steps=[['g-rum','셜리의 럼 심부름','「배관 작업」이 열리면 제이슨 집 옆의 셜리를 찾아가세요. 「관광 사기」를 시작하면 두 부탁 모두 사라져요.'],
+   ['g-ring','러스티 앵커의 티셔츠와 모자','캘의 문자를 받으면 「수렁」에서 브라이언을 만나기 전에 러스티 앵커 주점에 들르세요.'],
+   ['outfit-yacht-shades','루시아의 요트 선글라스','「연수 휴가」 중 요트 아래층으로 내려가기 전에 난간 옆 커플에게 말을 거세요.']]
+  steps.push(steps.splice(1,1)[0])
+  dialog(`<section class="fk-first"><div class="fk-tag"><i></i>초보자 길잡이</div><h2>1챕터에서 놓치기 쉬운 보상 세 가지</h2>${steps.map(([id,label,how],i)=>a('guideItem:'+id,`<small>0${i+1}</small><span><strong>${label}</strong><em>${how}</em><b>${e(index.get(id).reward)}</b></span>${icon('ChevronRight',17)}`)).join('')}</section>`)
+ }
+ return {view,change,listing,search,firstSteps,remember}
+}

@@ -513,7 +513,39 @@ let S=blank(),page='guide',current=null,rows=[],pagePhoto=0,returnScroll=0,lastM
 const isMobile=()=>matchMedia('(max-width:820px)').matches
 const inMap=()=>document.body.classList.contains('mapview')
 function toast(t){$('notice').textContent=t;$('notice').hidden=false;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('notice').hidden=true,2600)}
-const hubs={unlocks:'unlocks',community:'community',garage:'vehiclesBook',bugs:'bulletins',updates:'bulletins'}
+const libraryPages=new Map(Learn.pages.map(item=>[item.id,item]))
+const publicPaths=publicRoutes(D,Learn.pages)
+const pathIds=new Map(Array.from(publicPaths,([id,path])=>[path,id]))
+const prettyURLs=document.documentElement.hasAttribute('data-published')
+const initialPage=prettyURLs&&pathIds.get(location.pathname)
+const initialTitle=document.title
+const rootTitle='GTA6 KOREA · 대한민국 GTA6 비공식 팬 커뮤니티'
+const urlFor=id=>prettyURLs?(publicPaths.get(id)||'/#'+id):'#'+id
+function openRoute(id){
+ if(index.has(id))return openLinkedGuide(id)
+ if(!id||id==='guide')return goHome()
+ travel(()=>applyRoute(id))
+}
+function library(){
+ const root=$('library')
+ root.hidden=false
+ root.replaceChildren()
+ const api={D,index,state,I,picFor,route,S,checkpoint,navigate,action,openRoute,openMap:id=>{openLinkedGuide(id);if(isMobile())travel(()=>mobile(true))}}
+ if(page==='next')NextUp.mount(root,api)
+ else{
+  root.innerHTML=libraryPages.get(page).html
+  Learn.mount(root,page,api)
+  root.querySelector('.learn').insertAdjacentHTML('beforeend',Pulse.panel(page))
+  Pulse.mount(root)
+  for(const a of root.querySelectorAll('a[href^="#"]')){
+   const id=a.getAttribute('href').slice(1)
+   if(!id||document.getElementById(id))continue
+   a.dataset.go=id
+   a.href=urlFor(id)
+  }
+ }
+}
+const hubs={next:'library',...Object.fromEntries([...libraryPages.keys()].map(id=>[id,'library'])),unlocks:'unlocks',community:'community',garage:'vehiclesBook',bugs:'bulletins',updates:'bulletins'}
 const hubRoot=()=>hubs[page]?$(hubs[page]):null
 function navbar(){
  $('nav').innerHTML=Object.entries(meta).map(([k,m])=>btn('nav:'+k,I(m[0])+m[1]+(k==='saved'&&state.book.size?'<small>'+state.book.size+'</small>':''),k===page?'active':'','',k===page?'aria-current="page"':'')).join('')
@@ -527,13 +559,15 @@ function showPage(next='guide',opts={},restoring=false){
  $('mapcard').hidden=true;$('detail').replaceChildren();$('browse').scrollTop=0
  $('browse').hidden=false;$('detail').hidden=true;mobile(false);navbar()
  if(page!=='unlocks'&&!$('unlocks').hidden){$('unlocks').hidden=true;$('unlocks').replaceChildren()}
+ if(hubs[page]!=='library'&&!$('library').hidden){$('library').hidden=true;$('library').replaceChildren()}
  Board.leave()
  GarageBook.leave()
  Bulletins.leave()
  if(hubRoot()){
   document.body.classList.remove('collection')
   updateLayout()
-  if(page==='community')Board.render()
+  if(hubs[page]==='library')library()
+  else if(page==='community')Board.render()
   else if(page==='garage')GarageBook.render()
   else if(page==='unlocks')Unlocks.render()
   else Bulletins.render()
@@ -870,7 +904,7 @@ function detailedMap(){
  const fallback=()=>{
   if(layer!==tiles||!map.hasLayer(tiles))return
   setMapMode(false)
-  toast('상세 지도를 불러오지 못해 기존 약도로 전환했어요.')
+  if(!isHome())toast('상세 지도를 불러오지 못해 기존 약도로 전환했어요.')
  }
  tiles.on('loading',()=>{stop();failed=false;timeout=setTimeout(fallback,12000)})
  tiles.on('tileerror',()=>{failed=true})
@@ -899,7 +933,6 @@ function baseLayer(){
  }
 }
 
-baseLayer()
 const points=L.layerGroup().addTo(map),labels=L.layerGroup().addTo(map)
 function frame(items,limit=4.5){
  const pts=items.filter(g=>g.hasMap).map(g=>[-g.y,g.x]);if(!pts.length)return
@@ -931,7 +964,7 @@ function route(g){
 }
 function mapDrawStatus(t=''){$('mapStatus').hidden=!t;$('mapStatus').innerHTML=t}
 function draw(){
- if(hubRoot())return
+ if(hubRoot()||isHome())return
  points.clearLayers();labels.clearLayers();activePins=[];liveGroup=[]
  const z=map.getZoom(),rect=map.getBounds(),size=map.getSize()
  const data=current?routePoints:rows
@@ -1009,7 +1042,7 @@ function showItem(id,restore=null){
  $('modal').close()
  toggleMapLabels(false)
  if(!current){returnScroll=$('list').scrollTop;lastMap=[map.getCenter(),map.getZoom()]}
- current=g;pagePhoto=restore?.pic||0;routeIndex=restore?.route||0;routePoints=route(g)
+ current=g;Front.remember(g);pagePhoto=restore?.pic||0;routeIndex=restore?.route||0;routePoints=route(g)
  $('mapcard').hidden=true;$('browse').hidden=true;$('detail').hidden=false
  mobile(false);updateLayout();detail();$('detail').scrollTop=restore?.scroll||0;tools()
  if(routePoints.length)frame(routePoints,5)
@@ -1231,8 +1264,9 @@ function detail(){
  (routePoints.length>1?'<div class="lineup" id="route">'+routePoints.map((p,i)=>btn('seek:'+i,(i+1)+'. '+e(p.rname),'chip '+(routeIndex===i?'on':''))).join('')+'</div>':'')+
  Bulletins.missionLink(g)+Board.guideButton(g)+timingBlock(g)+(st?storyText(g):a?'<div class="callout">'+Unlocks.edition(g)+(g.activity?Activities.note(g):g.key==='easteregg'?Collections.pinNote(g):Unlocks.locationNote(g))+'</div>':('<div class="reward '+(g.unknown?'caution':'')+'"><strong>'+I(g.unknown?'TriangleAlert':sighting?'Info':'Trophy',17)+(g.unknown?'위치 제보':sighting?'차량 식별':g.ride==='street'?'찾을 차량':'얻는 것'+(g.wear?' · '+e(g.wear):''))+'</strong>'+rewardBlock(g)+'</div><h3>'+(g.unknown?'위치 확인 방법':sighting?'구별하는 법':g.npc?'어디서 누구를 찾을까':'진행 순서')+'</h3><ol class="steps">'+g.steps.map(s=>'<li>'+e(s)+'</li>').join('')+'</ol>'+searchArea+npcInfo+(g.note?'<div class="callout">'+e(g.note)+'</div>':'')))+
  (['outfit-eris-narcos','outfit-eris-cap'].includes(g.id)?'<div class="lineup">'+btn('atlas:hoop','농구 골대 지도 열기 '+I('ArrowRight',15),'chip on')+'</div>':'')+
- (g.id==='box-kenton'?'<div class="lineup">'+btn('treasures','보물 41점 찾기 '+I('ArrowRight',15),'chip on')+'</div>':g.id==='g-cut'?'<div class="lineup">'+btn('catlink:컨테이너','컨테이너 찾기 '+I('ArrowRight',15),'chip on')+'</div>':'')+related+Unlocks.related(g)+
+ (g.id==='box-kenton'?'<div class="lineup">'+btn('treasures','보물 41점 찾기 '+I('ArrowRight',15),'chip on')+'</div>':g.id==='g-cut'?'<div class="lineup">'+btn('catlink:컨테이너','컨테이너 찾기 '+I('ArrowRight',15),'chip on')+'</div>':'')+related+Unlocks.related(g)+Pulse.panel(g.id)+
  '<button class="primary '+(done?'checked':'')+'" data-act="complete:'+g.id+'">'+I(done?'CheckCheck':'CircleCheck')+(done?'완료됨 · 취소하기':'완료로 표시')+'</button></div>'
+ Pulse.mount($('detail'))
 }
 function showStory(){
  dialog('<h2>제이슨과 루시아의 이야기</h2><p>바이스 시티가 있는 리오나이다 주. 출소한 루시아 카미노와 제이슨 듀발은 둘만의 생활을 꾸리려 하지만, 작은 일 하나가 어긋나면서 주 전역의 범죄에 얽힌다.</p><div class="callout">게임 내 분홍색 바탕의 표식은 주요 임무다. 모래시계가 뜨는 선택 의뢰는 미루지 않는 편이 좋다.</div>'+chapters.slice(1).map((s,i)=>'<details '+(String(i+1)===S.chapter?'open':'')+'><summary>'+(i+1)+'챕터 · '+s+'</summary><p>'+overview[i]+'</p><p>'+milestones[i]+'</p>'+btn('chapterlinks:'+(i+1),'이 챕터의 해금 공략 '+I('ArrowRight',14),'chip on')+'</details>').join('')+endings())
@@ -1297,6 +1331,9 @@ document.addEventListener('change',ev=>{
 function runAction(raw){
  const [cmd,value]=raw.split(':')
  switch(cmd){
+ case 'firstSteps':return Front.firstSteps()
+ case 'frontIndex':return Front.listing()
+ case 'frontSearch':return Front.search()
  case 'credits':dialog('<h2>지도 출처</h2><p>비공식 커뮤니티 지도입니다. 게임 화면과 일부 차이가 있을 수 있어요.</p><h3>'+link('Open GTA 6 Map','https://github.com/fbritoferreira/gta6')+'</h3><p>지도 데이터 © 2026 fbritoferreira 및 기여자</p><p>지명과 분류를 한국어로 편집하고 좌표를 단순화해 약도를 재구성했습니다. 일부 구역 경계는 근사치입니다.</p><p>'+link('이용 조건 · CC BY 4.0','https://creativecommons.org/licenses/by/4.0/deed.ko')+'</p>');break
  case 'specs':showSpecs(index.get(value));break
  case 'company':showSpecs(index.get(value),'',undefined,'company');break
@@ -1365,6 +1402,11 @@ function runAction(raw){
  }
 }
 document.addEventListener('click',ev=>{
+ const link=ev.target.closest('a[data-go]')
+ if(link){
+  if(!ev.defaultPrevented&&!ev.metaKey&&!ev.ctrlKey&&!ev.shiftKey&&!ev.altKey){ev.preventDefault();openRoute(link.dataset.go)}
+  return
+ }
  let el=ev.target.closest('[data-act]')
  if(el)action(el.dataset.act)
  else{
@@ -1379,6 +1421,7 @@ document.addEventListener('click',ev=>{
 document.addEventListener('keydown',ev=>{
  if($('light').open){if(zoomed&&ev.key==='Escape'){ev.preventDefault();setZoom(false);return}if(!zoomed&&$('light').querySelector('[data-act="next"]')&&['ArrowRight','ArrowLeft'].includes(ev.key))action(ev.key==='ArrowRight'?'next':'prev');return}
  if(document.querySelector('dialog[open]')||ev.isComposing)return
+ if(isHome()&&ev.key==='/'&&ev.target.tagName!=='INPUT'){ev.preventDefault();action('frontSearch');return}
  if(hubRoot()){
   if(ev.key==='Escape'&&!ev.target.matches('textarea,input'))back()
   if(ev.key==='/'&&!ev.target.matches('textarea,input')){ev.preventDefault();hubRoot().querySelector('input[type="search"]')?.focus()}
@@ -1396,12 +1439,13 @@ $('list').addEventListener('mouseleave',()=>$$('.pin.hi').forEach(b=>b.classList
 // Home and list share search and the map. Keep the desktop split view.
 const categoryPages={...Collections.labels,all:'전체',stats:'능력치',vehicles:'이동수단',items:'아이템',hair:'헤어·잡지',outfits:'의상',containers:'컨테이너',collectibles:'수집·기타'}
 const categoryCounts=cats.map(cat=>guide.filter(g=>cat==='전체'||g.cat===cat||cat==='의상'&&g.wear||cat==='이동수단'&&g.ride).length)
-const isHome=()=>isMobile()&&page==='guide'&&S.home&&!current&&!S.q
+const isHome=()=>page==='guide'&&S.home&&!current&&!S.q
 function homeCategories(){
  return cats.map((n,i)=>btn('cat:'+n,
   '<span class="cat-icon">'+I(sty[n][0],23)+'</span><span class="category-name">'+(i?short[i]:'전체 공략')+'<small>'+f(categoryCounts[i])+'건</small></span>'+I('ChevronRight',15),
   'category-card',n,'style="--c:'+sty[n][1]+'"')).join('')
 }
+const Front=createFront()
 function updateBack(){
  // Desktop navigation uses browser history. Standalone phone windows need a visible back control.
  const expandedHub=hubRoot()&&!document.body.classList.contains('compact')
@@ -1412,6 +1456,8 @@ function updateLayout(){
  document.querySelector('main').inert=!!hubRoot()
  const home=isHome(),compact=isMobile()&&!home&&(!hubRoot()||!!(S.thread||S.posting||S.linked||S.profile))
  document.body.classList.toggle('landing',home)
+ Front.view(home)
+ if(!home&&!hubRoot()&&!layer)baseLayer()
  document.body.classList.toggle('compact',compact)
  document.body.classList.toggle('reading',!!current)
  document.body.dataset.page=page
@@ -1464,7 +1510,12 @@ function capture(){
 }
 function commit(push=false){
  clearTimeout(checkpointTimer)
- const target=location.pathname+location.search+'#'+fragment()
+ const id=fragment()
+ const target=prettyURLs?urlFor(id):location.pathname+location.search+'#'+id
+ const label=current?name(current):libraryPages.get(page)?.title||(page==='next'?'지금 뭐 하지?':page==='guide'&&!S.home?S.cat+' 공략':meta[page]?.[1])
+ document.title=initialPage&&id===initialPage?initialTitle:isHome()?rootTitle:label?label+' · GTA6 KOREA':rootTitle
+ const canonical=document.querySelector('link[rel=canonical]')
+ if(canonical)canonical.href='https://gta6kr.com'+(publicPaths.get(id)||'/')
  const data=capture()
  if(push)data.depth++
  try{
@@ -1524,10 +1575,20 @@ function displayPopup(spec){
  }else runAction(spec.raw)
 }
 function popup(raw,members){travel(()=>displayPopup({raw,members}))}
-const dialogs=new Set(['company','credits','rankSpec','preview','progress','specs','reward','info','storyGuide','catalog','backup','light','zoompic'])
+const dialogs=new Set(['firstSteps','frontSearch','frontIndex','company','credits','rankSpec','preview','progress','specs','reward','info','storyGuide','catalog','backup','light','zoompic'])
 const screens=new Set(['nav','cat','kind','ch','box','open','quest','seek','hair'])
 function action(raw){
  const [cmd,value]=raw.split(':')
+ if(cmd==='read')return openRoute(value)
+ if(cmd==='open'&&hubRoot())return openLinkedGuide(value)
+ if(cmd==='frontPage')return Front.change(value)
+ if(cmd==='allGuides')return navigate('guide')
+ if(cmd==='dirCat')return navigate('guide',{cat:value})
+ if(cmd==='nav'&&value==='atlas'&&isMobile()&&isHome()){
+  navigate('atlas')
+  return travel(()=>mobile(true))
+ }
+ if(cmd==='fullSearch')return navigate(value,{q:$('fk-q').value})
  if(cmd==='unlocks')return Unlocks.go(value)
  if(cmd==='activity'){
   const opts=Activities.route(value)||{}
@@ -1617,7 +1678,14 @@ function restore(data){
 }
 function startRoute(){
  clearTimeout(checkpointTimer);depth=0;dismiss()
- const hash=location.hash==='#preview-fitting'?'preview-hair':location.hash.slice(1),item=index.get(hash)
+ const path=location.pathname.replace(/\.html$|\/$/,'')||'/'
+ const hash=location.hash==='#preview-fitting'?'preview-hair':location.hash.slice(1)||pathIds.get(path)||'guide'
+ applyRoute(hash)
+ commit()
+}
+function applyRoute(hash){
+ if(hash==='next'||libraryPages.has(hash))return showPage(hash)
+ const item=index.get(hash)
  const bulletin=Bulletins.route(hash)
  if(item){
   if(item.atlas)showPage('atlas',item.activity?{activity:item.activity.theme,target:item.activity.group}:{kind:item.key})
@@ -1645,14 +1713,13 @@ function startRoute(){
  else if(hash==='done')showPage('saved',{box:'done'})
  else if(Object.hasOwn(meta,hash)&&hash!=='guide')showPage(hash)
  else showPage('guide',{home:true})
- commit()
 }
 $('historyBack').innerHTML=I('ArrowLeft',21)
 $('historyBack').onclick=back
 $('home').onclick=goHome
 $('mobile').onclick=()=>{if(inMap())back();else travel(()=>mobile(true))}
 for(const dialogId of ['modal','light','showroom'])$(dialogId).addEventListener('cancel',ev=>{ev.preventDefault();back()})
-for(const id of ['list','detail','browse','community','vehiclesBook','bulletins','unlocks'])$(id).addEventListener('scroll',scheduleCheckpoint,{passive:true})
+for(const id of ['list','detail','browse','community','vehiclesBook','bulletins','unlocks','library'])$(id).addEventListener('scroll',scheduleCheckpoint,{passive:true})
 map.on('moveend',scheduleCheckpoint)
 window.addEventListener('popstate',ev=>{
  // A map is an alternate view of the same list. Carry manual zoom and legend changes back.
@@ -1676,6 +1743,7 @@ Account.init()
 if('scrollRestoration' in history)history.scrollRestoration='manual'
 if(history.state?.unlock===1)restore(history.state)
 else startRoute()
+$('published-content')?.remove()
 shelf.listen(({themeChanged,warning,identityChanged})=>{
  if(identityChanged&&$('modal').open&&$('importfile'))dismiss()
  if(themeChanged)baseLayer()
