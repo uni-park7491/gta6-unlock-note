@@ -17,6 +17,12 @@
 
 8자 연습, 코너별 조작 예시, 연습 후보지와 튜닝 안내는 편집부의 보충 자료다. 영상 촬영 위치나 장착 부품, 최단 기록을 단정하지 않는다. [기본 버튼과 운전](https://www.gtabites.com/guides/gta-6-driving-tips), [드리프트 가이드](https://leonidaracing.com/guide/drifting/), [후토와 Vice Auto Customs](https://www.gta6zoom.com/en/vehicles/gta-6-karin-85-futo-drift-setup-vice-auto-customs/), 기존 공략의 [후토 투톤](https://www.nextagegames.com/en/gta-6/veiculos/karin-futo-85/) 및 지도 데이터를 참고했다.
 
+## 코너별 조작 설명
+
+[Formula 1 용어 해설](https://www.formula1.com/en/latest/article/how-f1-cars-are-designed.1Pg6tvGZ2y7u4KAnc8WXGl)과 [Virtual Racing School의 차량 제어 설명](https://virtualracingschool.com/academy/iracing-career-guide/second-season/car-control/)에서 한계 주행 중 앞바퀴와 뒷바퀴의 접지력 차이, 조향에 따른 회전 반응을 대조했다. 그림은 게임 조작을 이해하기 위한 개념도다. 실제 타이어 각도나 주행 데이터를 측정한 그림은 아니다. 가속을 덜어 회전을 줄이는 안내는 후토가 가속으로 뒤를 흘리는 연습에 한정한다.
+
+[기본 버튼과 조향](https://www.gtabites.com/guides/driving-tips-and-car-controls) 및 [후토 드리프트 연습](https://leonidaracing.com/guide/drifting/)을 참고해 GTA6에서 두 방향을 연습하는 순서를 작성했다. 기존 릴스의 공개 메타데이터에서 계정 @joyshiftofficial과 게시물 Dgyf1fLxfHp를 재확인했다. 영상은 본문과 분리해 공략 끝에 원본 링크로만 제공한다.
+
 ## 작품과 차량 연결
 
 [영화 차량 목록](https://gtaplaybook.com/gta6/answers/movie-cars/)과 아래 자료를 대조했다. 작품과의 관계는 팬들이 찾은 특징에 기반한다. 공식 제휴나 동일 모델이라는 의미가 없다.

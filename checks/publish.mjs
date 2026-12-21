@@ -24,6 +24,10 @@ export function publish(shell){
   assert.equal(paths.get(key),route,'공략 주소 확인 '+key)
  }
  const items=new Map([...D.guides,...D.story].map(g=>[g.id,g]))
+ const drift=ctx.window.DriftGuide.html
+ const lastSection=drift.lastIndexOf('<section')
+ assert(['언더스티어','오버스티어','카운터 스티어링'].every(t=>drift.slice(0,lastSection).includes(t)),'드리프트 코너별 조작')
+ assert(!drift.slice(0,lastSection).includes('instagram.com/')&&drift.slice(lastSection).includes('@joyshiftofficial')&&drift.slice(lastSection).includes('https://www.instagram.com/reel/Dgyf1fLxfHp/'),'드리프트 공략 끝의 원본 영상과 계정')
  const practice=ctx.window.AimGuide.html
  assert.equal((practice.match(/data-ag-frame=/g)||[]).length,4,'조준 연습 단계')
  assert(practice.includes('href="#weapons"')&&ctx.window.WeaponBook.html.includes('href="#aim"'),'무기 도감과 조준 연습 연결')
