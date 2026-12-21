@@ -14,10 +14,24 @@ const cats={vehicles:'이동수단',stats:'능력치',items:'아이템',containe
 const gateNames={need:'먼저 완료',part:'1부까지 완료',during:'진행 중',before:'시작 전 마감',suggest:'시작 전 권장',after:'치트 사용 조건'}
 export function publish(shell){
  const ctx=createContext({window:{},D:{}})
- for(const file of ['routes',...['guides','story','timing','rewards','field','updates','rankings','notes','prices'].map(k=>'data/'+k),'weapons','trophies','cheats','playbook','screen-cars','drift','aim','learn']){
+ for(const file of ['routes',...['guides','story','timing','rewards','field','updates','rankings','notes','prices'].map(k=>'data/'+k),'data/armory-art','data/armory-guns','data/armory-shops','armory','weapons','trophies','cheats','playbook','screen-cars','drift','aim','learn']){
   runInContext(readFileSync(file+'.js','utf8'),ctx,{filename:file+'.js'})
  }
  const {D,window:{Learn,GTA_UPDATES:news,RANK_DATA,GUIDE_NOTES,VEHICLE_PRICES}}=ctx
+ const armory=ctx.window.Armory.build([]).items
+ const names=new Set(armory.map(w=>w.en))
+ assert.equal(new Set(armory.map(w=>w.key)).size,armory.length,'무기 상세 주소 중복')
+ assert.equal(names.size,armory.length,'무기 중복')
+ for(const w of armory){
+  assert(w.image?.startsWith('https://'),w.en+' 사진 확인')
+  assert(!w.variant||names.has(w.base),w.en+' 일반형 연결')
+  assert(w.method!=='구매'||w.shops.length,w.en+' 판매처 연결')
+  assert(!w.stats||w.stats.slice(0,4).every(n=>Number.isFinite(n)&&n>=0&&n<=10),w.en+' 기본 수치')
+  assert.equal(new Set(w.parts.map(p=>p.slot+'/'+p.name)).size,w.parts.length,w.en+' 중복 부품')
+ }
+ for(const s of ctx.window.ArmoryShops){
+  for(const en of [...s.guns,...s.variants.map(v=>v.en),...s.bundles.map(b=>b.name)])assert(names.has(en),s.name+' 무기 연결 '+en)
+ }
  const paths=ctx.publicRoutes(D,Learn.pages)
  assert.equal(paths.size,new Set(paths.values()).size,'URL 중복')
  for(const [key,route] of Object.entries({pc:'/pc',weapons:'/weapons',trophies:'/trophies',cheats:'/cheats','mission-help':'/story/help','screen-cars':'/vehicles/screen-cars',drift:'/tips/drift',aim:'/tips/aim'})){

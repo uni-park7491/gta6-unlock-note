@@ -50,7 +50,13 @@
    ['근거리 조합',[3,4,0,1,5,2],[4.2,5.1,6.6,2.6,20],'장착 후 기록 · 그리핀 사격장','정확도는 오르고 조작성과 사거리는 낮아져요. 3인치 총열과 호환되지 않는 앞손잡이($175)는 부품 합계에서 뺐어요.']
   ]}
  ]
+ const armory=window.Armory.build(variants)
  const guns=variants.filter(w=>w.stats).concat(models.map((m,i)=>({model:i,name:presets[i][0]+' 일반형',stats:m.base.slice(0,4)})))
+ for(const weapon of armory.items){
+  if(weapon.stats?.length>=4&&!weapon.guide&&!presets.some(p=>p[0]===weapon.name))
+   guns.push({key:weapon.key,name:weapon.name,stats:weapon.stats.slice(0,4)})
+ }
+ const modelFor=w=>w.key?armory.lookup(w.key):armory.items.find(x=>w.id?x.guide===w:x.name===presets[w.model][0])
  const dollars=n=>'$'+n.toLocaleString('en-US')
  const option=(s,i)=>'<option value="'+esc(i)+'">'+esc(s)+'</option>'
  const button=(group,id,title)=>'<button type="button" data-wb-'+group+'="'+esc(id)+'">'+esc(title)+'</button>'
@@ -65,10 +71,11 @@
    '<span class="wb-shot"><span>준비중</span>'+(image?'<img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="'+esc(image)+'" alt="'+badge+'"><small>'+badge+'</small>':'')+'</span>'+
    '<span class="wb-copy"><small>'+timing+'</small><strong>'+esc(name)+'</strong><em>'+tag+'</em></span>'+
    '<span class="wb-tip">'+hint+'</span></a><div class="wb-foot">'+link(id,'획득 순서')+
+   armory.link(modelFor(w).key,'무기 사진')+
    '<span class="wb-done" hidden>공략 완료</span><button type="button" data-wb-map="'+id+'" hidden>'+(id==='g-bunker'?'시작 위치':'지도 보기')+'</button></div></div>'
  }
  const names=guns.map((w,i)=>option(w.name,i)).join('')
- const modelLink=w=>w.id?link(w.id,w.name):'<button type="button" data-wb-open="'+w.model+'">'+w.name+' 개조</button>'
+ const modelLink=w=>w.key?armory.link(w.key,w.name):w.id?link(w.id,w.name):'<button type="button" data-wb-open="'+w.model+'">'+w.name+' 개조</button>'
  function sampleView(p,sample){
   const [name,cost,,,list]=presets[p]
   const {base}=models[p]
@@ -99,12 +106,12 @@
   list.map(([part,price],i)=>'<label><input type="checkbox" data-wb-part="'+(i+1)+'" data-cost="'+price+'">'+part+'<b>'+dollars(price)+'</b></label>').join('')+
   '</div>'+(p===0?'<p class="wb-note" data-wb-requires hidden>조명은 전술 프레임이 필요해요. 프레임이 없다면 비용에 추가해 주세요.</p>':'')+
   '<div class="wb-total"><button type="button" data-wb-reset="'+p+'">기본으로</button><span>예상 지출 <output>'+dollars(cost)+'</output></span></div></div>').join('')
- const title='GTA6 전설 무기 도감과 개조 가이드'
- const description='고유 무기 위치와 획득 조건을 찾고 일반형과 성능을 비교하세요. 듀크 1922, 듀크 556, 장 우 타입 9의 개조 전후 수치와 부품 비용을 확인할 수 있어요.'
- const tabs=['획득 공략','성능 비교','개조·비용','위치 찾기']
- const html='<article class="learn wb"><div class="lr-lead"><span>GTA6 KOREA &nbsp; / &nbsp; 스토리 모드</span><h1>전설 무기 도감</h1>'+
- '<p>금색 아이콘은 고유 무기예요. 외형과 부품이 정해져 있어서 직접 개조하려면 무기점에서 일반형을 구매하세요.</p><div class="lr-links"><a href="#aim" data-go="aim">조준 감도와 패드 연습</a></div></div>'+
- '<div class="wb-tabs" role="group" aria-label="무기 도감 메뉴" hidden>'+tabs.map((s,i)=>button('tab',i,s)).join('')+'</div>'+
+ const title='GTA6 무기 도감 · 총포상과 개조 가이드'
+ const description='일반형과 고유 무기를 사진으로 찾고 총포상별 판매 목록과 번들 가격을 확인하세요. 부품 비용과 성능을 비교하고 회원 세팅도 살펴보세요.'
+ const tabs=['획득 공략','성능 비교','개조 예시','위치 찾기','전체 무기','매장·번들','회원 세팅']
+ const html='<article class="learn wb"><div class="lr-lead"><span>GTA6 KOREA &nbsp; / &nbsp; 스토리 모드</span><h1>무기 도감</h1>'+
+ '<p>무기를 골라 판매처와 획득 조건을 확인하고, 일반형에 부품을 달아 비용과 성능을 비교해 보세요.</p><div class="lr-links"><a href="#aim" data-go="aim">조준 감도와 패드 연습</a></div></div>'+
+ '<div class="wb-tabs" role="group" aria-label="무기 도감 메뉴" hidden>'+[4,5,6,0,1,2,3].map(i=>button('tab',i,tabs[i])).join('')+'</div>'+
  '<section class="wb-panel"><div class="wb-intro"><h2>숨겨진 무기 '+variants.length+'종</h2>'+
  '<p>처음이라면 어쌔신 니퍼를, 독특한 디자인을 찾는다면 금빛 소음기가 달린 라 폴리야 네그라를 추천해요.</p></div>'+
  '<div class="wb-tools" hidden><input type="search" aria-label="공략에서 찾기" placeholder="이름, 지역, 임무, 소음기 검색"><select aria-label="무기 종류">'+['전체 종류','권총','기관단총','라이플','나이프'].map((t,i)=>option(t,i?t:'')).join('')+'</select></div>'+
@@ -112,7 +119,7 @@
  '<div class="wb-cards">'+variants.map(entry).join('')+'</div></section>'+
  '<section class="wb-panel"><div class="wb-intro"><h2>고유형과 일반형 성능 비교</h2><p>게임 메뉴의 10점 척도예요. 피해량과 사거리는 게임 속 비교 점수라 실제 체력 감소량이나 거리와는 달라요.</p></div>'+
  '<div class="wb-tools wb-pair" hidden><label>첫 번째<select>'+names+'</select></label><label>두 번째<select>'+names+'</select></label></div>'+
- '<div class="wb-bars" aria-live="polite"></div>'+
+ '<div class="ar ar-compare"></div><div class="wb-bars" aria-live="polite"></div>'+
  '<details><summary>무기별 수치 모두 보기</summary><div class="wb-grid"><b>무기</b>'+metrics.map(m=>'<b>'+m+'</b>').join('')+guns.map(w=>modelLink(w)+w.stats.map(n=>'<span>'+n.toFixed(1)+'</span>').join('')).join('')+'</div></details>'+
  '<p class="wb-note">공개된 게임 메뉴 기준으로 정리했어요. 버전이나 화면에 따라 일부 수치가 다를 수 있어요. 특히 스토너 K17 MCD와 컨스피러시스트 타입 9의 조작성은 자료별로 차이가 있어요.</p></section>'+
  '<section class="wb-panel"><div class="wb-intro"><h2>일반형 개조 전후 비교</h2>'+
@@ -128,7 +135,7 @@
  '<div class="wb-tabs wb-models" role="group" aria-label="일반형 선택" hidden>'+presets.map(([name],i)=>button('model',i,name)).join('')+'</div>'+parts+'</section>'+
  '<section class="wb-panel"><div class="wb-intro"><h2>지도에서 무기 찾기</h2><p>지도에 등록된 고유 무기 제보와 획득 공략을 모았어요. 같은 무기가 여러 곳에 표시될 수 있고, 임무 전용이나 상점 한정 무기도 포함돼요.</p></div>'+
  '<div class="wb-tools" hidden><input type="search" aria-label="무기 지도 검색" placeholder="무기 이름이나 영문 모델명"><select aria-label="지도 지역"></select></div>'+
- '<p class="wb-note" role="status"></p><div class="wb-places"></div></section></article>'
+ '<p class="wb-note" role="status"></p><div class="wb-places"></div></section>'+armory.html+'</article>'
  function mount(root,api){
   const page=root.querySelector('.wb')
   const all=(s,scope=page)=>Array.from(scope.querySelectorAll(s))
@@ -143,7 +150,7 @@
   page.addEventListener('error',e=>{if(e.target.matches('.wb-shot img'))imageFallback(e.target)},true)
   all('.wb-shot img').forEach(img=>{if(img.complete&&!img.naturalWidth)imageFallback(img)})
   function switcher(prop,attr,sections){
-   const buttons=all('[data-wb-'+attr+']')
+   const buttons=all('[data-wb-'+attr+']').sort((a,b)=>+a.getAttribute('data-wb-'+attr)-b.getAttribute('data-wb-'+attr))
    function set(i){
     prefs[prop]=i
     sections.forEach((section,k)=>{
@@ -151,8 +158,11 @@
      buttons[k].setAttribute('aria-pressed',String(k===i))
     })
    }
-   buttons.forEach((b,i)=>b.onclick=()=>{set(i);save()})
-   set(buttons[saved[prop]]?saved[prop]:0)
+   buttons.forEach((b,i)=>b.onclick=()=>{
+    if(prop==='tab')return api.travel(()=>{set(i);armoryPage.activate(i);root.scrollTop=0})
+    set(i);save()
+   })
+   set(buttons[saved[prop]]?saved[prop]:prop==='tab'?4:0)
    return set
   }
   const setTab=switcher('tab','tab',panels)
@@ -201,6 +211,7 @@
    prefs.a=a.selectedIndex
    prefs.b=b.selectedIndex
    const x=guns[prefs.a],y=guns[prefs.b]
+   one('.ar-compare').innerHTML=[x,y].map(w=>armory.preview(modelFor(w))).join('')
    const meter=n=>'<i><i style="width:'+n*10+'%"></i></i>'
    one('.wb-bars').innerHTML=x===y?'<p>다른 무기를 고르면 차이를 확인할 수 있어요.</p>':
      metrics.map((label,i)=>'<div><b>'+x.stats[i].toFixed(1)+'</b>'+meter(x.stats[i])+'<span>'+label+'</span>'+meter(y.stats[i])+'<b>'+y.stats[i].toFixed(1)+'</b></div>').join('')+
@@ -252,6 +263,7 @@
   for(const {g} of variants){
    if(g.mapId?.startsWith('weapon-spawn-')&&api.index.get('map-'+g.mapId)?.hasMap)points.set(g.mapId,api.index.get('map-'+g.mapId))
   }
+  const armoryPage=armory.mount({page,root,prefs,api,setTab,panels})
   const matching=new Map(variants.filter(w=>w.id!=='g-bunker').map(w=>[w.g.mapId,w]))
   matching.set('unique-weapon-039',variants.find(w=>w.id==='g-donn'))
   matching.set('unique-weapon-076',variants.find(w=>w.id==='g-curse'))
@@ -279,5 +291,5 @@
    if(b)api.openMap(b.dataset.wbMap)
   })
  }
- window.WeaponBook={id:'weapons',path:'/weapons',title,description,keywords:'듀크 1922 듀크 556 듀크556 장 우 타입 9 장우 타입9 Duke 1922 Duke 556 Zhang Wu Type 9 총기 튜닝 개조 성능 조준기 소음기 탄창 정확도 조작성 사거리 피해량',html,mount}
+ window.WeaponBook={lookup:armory.lookup,id:'weapons',path:'/weapons',title,description,keywords:armory.keywords+' 전설 무기 총샵 총포상 파생형 매장 번들 듀크 1922 듀크 556 듀크556 장 우 타입 9 장우 타입9 Duke 1922 Duke 556 Zhang Wu Type 9 총기 튜닝 개조 성능 조준기 소음기 탄창 정확도 조작성 사거리 피해량',html,mount}
 })()

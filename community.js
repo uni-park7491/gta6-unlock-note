@@ -18,6 +18,7 @@ const Board=(()=>{
   identity=null
   Account.changed(before)
   Pulse.changed()
+  document.querySelector('#library .wb')?.dispatchEvent(new Event('accountchange'))
   if(before){drafts.clear();replyTo=null}
   memberMode=''
   if(page!=='community')return

@@ -540,7 +540,7 @@ function library(){
  const root=$('library')
  root.hidden=false
  root.replaceChildren()
- const api={D,index,state,I,picFor,route,S,checkpoint,navigate,action,openRoute,openMap:openGuideMap}
+ const api={D,index,state,I,picFor,route,S,checkpoint,navigate,action,openRoute,openMap:openGuideMap,travel}
  if(page==='next')NextUp.mount(root,api)
  else{
   root.innerHTML=libraryPages.get(page).html
@@ -1516,10 +1516,15 @@ function capture(){
   scroll:current?$('detail').scrollTop:0,pic:pagePhoto,route:routeIndex,
   map:inMap(),view:mapView(),origin:current&&lastMap,card:!$('mapcard').hidden,hidden:hideMapLabels}
 }
+// Only link a known model. Part selections, account details and progress remain private.
+function weaponLink(id){
+ const w=id==='weapons'&&S.weapons?.tab===4&&window.WeaponBook.lookup(S.weapons.item)
+ return w?'?weapon='+encodeURIComponent(w.key):''
+}
 function commit(push=false){
  clearTimeout(checkpointTimer)
  const id=fragment()
- const target=prettyURLs?urlFor(id):location.pathname+location.search+'#'+id
+ const target=prettyURLs?urlFor(id)+weaponLink(id):location.pathname+location.search+'#'+id
  const label=current?name(current):libraryPages.get(page)?.title||(page==='next'?'지금 뭐 하지?':page==='guide'&&!S.home?S.cat+' 공략':meta[page]?.[1])
  document.title=initialPage&&id===initialPage?initialTitle:isHome()?rootTitle:label?label+' · GTA6 KOREA':rootTitle
  const canonical=document.querySelector('link[rel=canonical]')
@@ -1591,8 +1596,8 @@ function shareButton(id,full=false){
 async function shareGuide(id){
  const g=index.get(id),article=libraryPages.get(id),path=publicPaths.get(id)
  if(!path||(!g&&!article))return
- // Do not include query strings, local progress, session URLs or personal notes.
- const url='https://gta6kr.com'+path
+ // Never copy arbitrary URL parameters, local progress, session URLs or personal notes.
+ const url='https://gta6kr.com'+path+weaponLink(id)
  const title=(article?.title||'GTA6 '+g.title)+' | GTA6 KOREA'
  const hint=article?.description||g.summary||D.timing[g.id]?.hint||[g.region,g.place].filter(Boolean).join(' · ')
  const text=[title,hint].filter(Boolean).join('\n')
