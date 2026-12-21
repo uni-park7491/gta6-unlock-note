@@ -254,7 +254,8 @@ body:not(.landing) .record h3,body:not(.landing) #detail :is(p,.steps,li),body:n
  body header #editionHead .fk-back:not([hidden]){display:flex;width:32px;height:38px;margin:0 6px 0 -7px}
  body:not(.landing) .fk-utils .fk-saved{display:none}
  body:not(.landing) .fk-utils{gap:12px}
- body.compact:not(.hub):not(.mapview) .fk-row{padding-right:80px}
+ body.compact:not(.hub):not(.mapview) header{padding:var(--safe-top) 78px 0 0}
+ body.compact:not(.hub) .fk-utils button:is(.fk-search,.fk-menu){height:42px;min-width:28px}
  body:not(.landing) .fk-word{font-size:17px!important}
  body:not(.landing) .fk-mark{width:24px}
  body:not(.landing) .fk-brand{gap:4px}
