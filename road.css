@@ -41,7 +41,10 @@
 .sc-empty button{color:var(--lr-hot);height:44px}
 .dr-page{max-width:860px}
 .dr-reel,.dr-top,.dr-title{display:flex;align-items:center;gap:8px 16px;justify-content:space-between;flex-wrap:wrap}
+.dr-page .dr-clip+.dr-clip{border-top:1px solid var(--lr-line);margin-top:22px;padding-top:22px}
+.dr-page .dr-clip h3{font-size:18px;margin:0 0 6px;letter-spacing:-.035em}
 .dr-page .dr-reel{margin-top:14px;gap:8px}
+@media(max-width:360px){.dr-page .dr-reel strong{font-size:15px}.dr-page .dr-reel a{padding-inline:10px;font-size:14px}}
 .dr-reel strong,.dr-reel small{display:block}
 .dr-reel strong{font-size:17px}
 .dr-reel a span{margin-left:3px}

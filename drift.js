@@ -1,7 +1,15 @@
 // The written guide and corner diagrams work without an Instagram login.
 ;(()=>{
  'use strict'
- const reel='https://www.instagram.com/reel/Dgyf1fLxfHp/'
+ const reels=[
+  ['joyshiftofficial','Dgyf1fLxfHp','1분 22초','후토로 방향 바꾸기','후토가 원을 그리다가 반대쪽으로 방향을 바꿀 때, 차가 잠깐 곧게 서는 순간을 눈여겨보세요.'],
+  ['wattannajrttv','DhJ4lQiIzEr','56초','주차장 나선 램프 내려가기','41~49초 구간에서 흰 차의 앞과 뒤를 번갈아 보세요. 앞쪽은 안쪽 벽을 따라 돌고, 뒷부분은 바깥으로 미끄러져요.']
+ ]
+ const reelCards=reels.map(([account,id,duration,title,tip])=>
+  '<div class="dr-clip"><h3>'+title+'</h3><p>'+tip+'</p>'+
+  '<div class="dr-reel"><div><strong>@'+account+'</strong><small>Instagram · '+duration+'</small></div>'+
+  '<a target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/reel/'+id+'/" aria-label="@'+account+' 인스타그램 영상 보기 (새 탭)">영상 보기 <span aria-hidden="true">↗</span></a></div></div>'
+ ).join('')
  const book={
   id:'drift',path:'/tips/drift',title:'GTA6 후토 드리프트 하는 법',
   description:'언더스티어와 오버스티어를 코너 그림으로 구별하고, 카린 후토로 카운터 스티어링을 연습해 보세요. PS5와 Xbox의 가속, 감속, 핸드브레이크 조작을 단계별로 정리했어요.',
@@ -75,9 +83,7 @@
   group('드리프트 튜닝하기','<p>후토의 등록 상태를 확인한 뒤 바이스 오토 커스텀에서 <strong>Pro Builds → Wheel Kits → Drift Setup</strong>을 찾아보세요. 매장과 차종에 따라 메뉴가 다를 수 있으니 구매 전에 내 차에 표시되는 가격을 확인하세요.</p>'+
    '<p>장착 전후에 같은 주차선에서 원을 그려 보세요. 비슷하게 가속했을 때 뒤가 언제 흐르기 시작하고, 카운터를 얼마나 줘야 같은 원을 유지하는지 비교해 보세요.</p>'+
    '<div class="dr-links">'+pin('vehicle-mod-shop-009','바이스 오토 커스텀')+link('car-street-racer-5','드리프터 엘레지 위치')+link('tips','꿀팁 모음')+'</div>')+
-  group('도움이 될 만한 영상','<p>후토가 원을 그리다가 반대쪽으로 방향을 바꿀 때, 차가 잠깐 곧게 서는 순간을 눈여겨보세요.</p>'+
-   '<div class="dr-reel"><div><strong>@joyshiftofficial</strong><small>Instagram · 1분 22초</small></div>'+
-   '<a target="_blank" rel="noopener noreferrer" href="'+reel+'" aria-label="@joyshiftofficial 인스타그램 영상 보기 (새 탭)">영상 보기 <span aria-hidden="true">↗</span></a></div>')+'</article>'
+  group('도움이 될 만한 영상',reelCards)+'</article>'
  book.mount=(root,api)=>{
   const page=root.querySelector('.dr-page')
   const {S}=api

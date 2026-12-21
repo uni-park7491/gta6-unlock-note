@@ -41,7 +41,13 @@ export function publish(shell){
  const drift=ctx.window.DriftGuide.html
  const lastSection=drift.lastIndexOf('<section')
  assert(['언더스티어','오버스티어','카운터 스티어링'].every(t=>drift.slice(0,lastSection).includes(t)),'드리프트 코너별 조작')
- assert(!drift.slice(0,lastSection).includes('instagram.com/')&&drift.slice(lastSection).includes('@joyshiftofficial')&&drift.slice(lastSection).includes('https://www.instagram.com/reel/Dgyf1fLxfHp/'),'드리프트 공략 끝의 원본 영상과 계정')
+ assert(!drift.slice(0,lastSection).includes('instagram.com/'),'드리프트 설명과 참고 영상 분리')
+ const clips=drift.slice(lastSection).split('<div class="dr-clip">').slice(1)
+ for(const [id,author] of [['Dgyf1fLxfHp','joyshiftofficial'],['DhJ4lQiIzEr','wattannajrttv']]){
+  const clip=clips.filter(c=>c.includes('href="https://www.instagram.com/reel/'+id+'/"'))
+  assert.equal(clip.length,1,'드리프트 영상 누락 또는 중복 '+id)
+  assert(clip[0].includes('<strong>@'+author+'</strong>')&&clip[0].includes('target="_blank" rel="noopener noreferrer"'),'드리프트 영상 계정과 새 탭 '+author)
+ }
  const practice=ctx.window.AimGuide.html
  assert.equal((practice.match(/data-ag-frame=/g)||[]).length,4,'조준 연습 단계')
  assert(practice.includes('href="#weapons"')&&ctx.window.WeaponBook.html.includes('href="#aim"'),'무기 도감과 조준 연습 연결')

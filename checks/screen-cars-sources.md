@@ -32,3 +32,7 @@
 - 닮은꼴 4대는 [레버넌트 건틀렛](https://www.vicehunters.com/find/ambrosia-barn-daytona), 아포칼립스 스탤리언, [소어링 피닉스](https://leonidamotorclub.com/gta-6/cars/soaring-phoenix/), [저니](https://gtajim.com/locations/place/vehicle-spawn-321/)다. 도색이나 영화의 연식과 다를 수 있다.
 
 도감의 14개 차량 사진과 지도 사진을 비교했다. 기존 Open GTA 6 Map 지도 자료 중 easter-egg-131, standout-vehicle-092, vehicle-spawn-321은 플레이 장면을 확인해 현장 탭에 연결했다. 투어카와 캠핑카는 도감에도 해당 사진을 사용한다. 사진의 배경이 최초 획득 위치와 다를 수 있다. 지도는 기존 획득 공략을 따른다.
+
+## 드리프트 참고 영상 추가
+
+2026년 12월 21일 [@wattannajrttv의 원본 릴스](https://www.instagram.com/reel/DhJ4lQiIzEr/)에서 게시 계정과 재생 시간 56.3초를 확인했다. 40초의 주차장 출구와 41~49초 사이 나선형 램프에서 차가 오른쪽으로 돌며 내려가는 모습을 대조했다. 차종과 조작 입력은 단정하지 않았다. 원본 링크만 제공한다.
