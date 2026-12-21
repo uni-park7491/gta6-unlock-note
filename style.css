@@ -981,11 +981,6 @@ button.showroom-row:is(:hover,:focus-visible){background:#71e8e911;outline-offse
 
 /* Navigation and compact mobile lists. */
 #categoryTitle,#quickShelf,#righthead .quick-book{display:none}
-#historyBack{width:40px;height:42px;flex:none;color:#f6f5ff}
-@media(min-width:821px){
- header:has(#historyBack:not([hidden])){padding-left:60px;gap:clamp(20px,3vw,55px)}
- #historyBack{position:absolute;left:12px}
-}
 .up-chapters button{padding-inline:2px;white-space:nowrap;font-size:clamp(12px,3.5vw,15px)}
 @media(max-width:820px){
  body{--safe-top:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px);--h:calc(100px + var(--safe-top));--edge:max(16px,env(safe-area-inset-left),env(safe-area-inset-right));-webkit-text-size-adjust:100%}

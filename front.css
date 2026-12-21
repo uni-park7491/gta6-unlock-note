@@ -119,6 +119,7 @@ body #editionHead{height:100%;background:transparent}
 #modal .fk-directory h3,#modal .fk-find h3{font-size:13px;margin:22px 0 8px;color:#ff7c9f}
 .fk-directory>div{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
 #modal .fk-directory button{min-height:42px;font-size:14px;background:#24242b;border-radius:5px}
+#modal .fk-directory h2 .fk-previous{min-height:42px;padding:0 13px;margin-left:14px;color:#ff9ab6;vertical-align:middle}
 #modal .fk-directory button:hover{background:#393840}
 .fk-find label{display:flex;align-items:center;gap:8px;border:1px solid #ffffff42;padding:12px;border-radius:6px}
 .fk-find label:focus-within{border-color:#ff7c9f}
@@ -226,7 +227,6 @@ body #editionHead{height:100%;background:transparent}
 }
 @media(prefers-reduced-motion:reduce){#edition *{transition:none!important}}
 /* Shared masthead on the article, map and collection screens. */
-body header #editionHead .fk-back{display:none}
 body:not(.landing) #editionHead{--ink:#101013;--milk:#f7f6f3;--dim:#acadb5;--hot:#ff648c}
 body:not(.landing) :is(#detail,aside,#browse){background:var(--ink)}
 body:not(.landing) .dtop{background:#111114f7}
@@ -251,7 +251,6 @@ body:not(.landing) .record h3,body:not(.landing) #detail :is(p,.steps,li),body:n
 @media(max-width:820px){
  body:not(.landing) header,body:not(.compact):not(.landing) header{display:block;gap:0;height:var(--h);padding:var(--safe-top) 0 0;z-index:40}
  body.compact{--gutter:4vw}
- body header #editionHead .fk-back:not([hidden]){display:flex;width:32px;height:38px;margin:0 6px 0 -7px}
  body:not(.landing) .fk-utils .fk-saved{display:none}
  body:not(.landing) .fk-utils{gap:12px}
  body.compact:not(.hub):not(.mapview) header{padding:var(--safe-top) 78px 0 0}

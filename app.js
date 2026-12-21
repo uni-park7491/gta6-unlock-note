@@ -1344,7 +1344,8 @@ function runAction(raw){
  const [cmd,value]=raw.split(':')
  switch(cmd){
  case 'firstSteps':return Front.firstSteps()
- case 'frontIndex':return Front.listing()
+ // A restored menu already occupies one entry. A newly opened menu is pushed after rendering.
+ case 'frontIndex':return Front.listing(depth>(restoring?1:0))
  case 'frontSearch':return Front.search()
  case 'credits':dialog('<h2>지도 출처</h2><p>비공식 커뮤니티 지도입니다. 게임 화면과 일부 차이가 있을 수 있어요.</p><h3>'+link('Open GTA 6 Map','https://github.com/fbritoferreira/gta6')+'</h3><p>지도 데이터 © 2026 fbritoferreira 및 기여자</p><p>지명과 분류를 한국어로 편집하고 좌표를 단순화해 약도를 재구성했습니다. 일부 구역 경계는 근사치입니다.</p><p>'+link('이용 조건 · CC BY 4.0','https://creativecommons.org/licenses/by/4.0/deed.ko')+'</p>');break
  case 'specs':showSpecs(index.get(value));break
@@ -1458,11 +1459,6 @@ function homeCategories(){
   'category-card',n,'style="--c:'+sty[n][1]+'"')).join('')
 }
 const Front=createFront()
-function updateBack(){
- // Desktop navigation uses browser history. Standalone phone windows need a visible back control.
- const expandedHub=hubRoot()&&!document.body.classList.contains('compact')
- $('historyBack').hidden=!isMobile()||(expandedHub?page==='community':!!current&&!inMap()||isHome())
-}
 function updateLayout(){
  document.body.classList.toggle('hub',!!hubRoot())
  document.querySelector('main').inert=!!hubRoot()
@@ -1474,7 +1470,6 @@ function updateLayout(){
  document.body.classList.toggle('reading',!!current)
  document.body.dataset.page=page
  document.body.dataset.activity=Activities.active()?S.activity:''
- updateBack()
  $('categoryTitle').innerHTML=home?'<h2>카테고리</h2>'+btn('preview:hair',I('ShoppingBag',16)+'매장 미리보기'+I('ChevronRight',14),'look-home'):''
  $('quickShelf').innerHTML=home?'<h2>내 기록</h2><div>'+
   btn('nav:saved',I('Bookmark',18)+'보관함 <b>'+f(state.book.size)+'</b>')+
@@ -1536,7 +1531,6 @@ function commit(push=false){
  }catch{
   if(push)toast('브라우저에서 방문 기록을 갱신하지 못했어요.')
  }
- updateBack()
 }
 function checkpoint(){
  if(!writing&&!restoring)commit()
@@ -1614,6 +1608,8 @@ function action(raw){
  if(cmd==='trouble')return navigate('mission-help',{helpId:value})
  if(cmd==='sendGuide')return shareGuide(value)
  if(cmd==='open'&&hubRoot())return openLinkedGuide(value)
+ // Skip both the menu and its underlying page, staying within this app's history.
+ if(cmd==='frontBack'&&overlay?.raw==='frontIndex')return depth>=2?history.go(-2):back()
  if(cmd==='frontPage')return Front.change(value)
  if(cmd==='allGuides')return navigate('guide')
  if(cmd==='dirCat')return navigate('guide',{cat:value})
@@ -1747,8 +1743,6 @@ function applyRoute(hash){
  else if(Object.hasOwn(meta,hash)&&hash!=='guide')showPage(hash)
  else showPage('guide',{home:true})
 }
-$('historyBack').innerHTML=I('ArrowLeft',21)
-$('historyBack').onclick=back
 $('home').onclick=goHome
 $('mobile').onclick=()=>{if(inMap())back();else travel(()=>mobile(true))}
 for(const dialogId of ['modal','light','showroom'])$(dialogId).addEventListener('cancel',ev=>{ev.preventDefault();back()})

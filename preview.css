@@ -12,7 +12,7 @@
 @media(max-width:410px){.cost-line{font-size:11px;gap:3px 7px}.cost-line span{white-space:nowrap}}
 nav .look-nav{color:#d8b8ff}
 @media(min-width:821px) and (max-width:1250px){
- header,header:has(#historyBack:not([hidden])){gap:19px}nav{gap:16px}
+ header{gap:19px}nav{gap:16px}
  nav button{font-size:14px}nav .look-nav svg{display:none}
 }
 @media(min-width:821px) and (max-width:1050px){nav button svg{display:none}nav{gap:14px}#home{font-size:17px;gap:5px}#home svg{width:30px}#righthead{gap:10px}}

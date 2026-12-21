@@ -40,7 +40,7 @@ function createFront(){
   document.querySelector('header').append(nav)
   const top=[['nav:guide','홈'],['allGuides','해금노트'],['nav:atlas','전체 지도'],['nav:story','스토리'],['nav:garage','차량 도감'],['nav:community','커뮤니티']]
   nav.innerHTML=`<div class="fk-wrap fk-row">
-    ${a('back',icon('ArrowLeft',20),'fk-back','뒤로 가기')}${a('nav:guide',logo,'fk-brand','GTA6 KOREA 홈')}
+    ${a('nav:guide',logo,'fk-brand','GTA6 KOREA 홈')}
     <div class="fk-nav" role="navigation" aria-label="주 메뉴">${top.map(([act,name])=>a(act,name)).join('')}${a('frontIndex','전체 메뉴'+icon('ChevronDown',14),'fk-more')}</div>
     <div class="fk-utils">${a('frontSearch',icon('Search',19)+'<span>공략, 차량, 장소 검색</span><kbd>/</kbd>','fk-search','검색')}
     ${a('nav:saved',icon('Bookmark',21),'fk-saved','보관함')}
@@ -178,7 +178,6 @@ function createFront(){
   if(home){loadRecent();showRecent();showToday()}
   const route=home?'nav:guide':page==='guide'?'allGuides':'nav:'+page
   nav.querySelectorAll('.fk-nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.act===route?'page':'false'))
-  nav.querySelector('.fk-back').hidden=home||(!inMap()&&!!current)
   if(!home)return
   if(!el.firstChild){change(slide);renderMap()}
   for(const [id] of picks)root.querySelector('[data-record="'+id+'"] .fk-book').innerHTML=markButton(index.get(id))
@@ -199,8 +198,11 @@ function createFront(){
   setTimeout(()=>{showToday();midnight()},86400000-(Date.now()+32400000)%86400000+100)
  }
  midnight()
- function listing(){
-  dialog(`<section class="fk-directory"><h2>전체 메뉴</h2>${directory.map(([title,items])=>`<h3>${title}</h3><div>${items.map(([act,name])=>a(act.startsWith('cat:')?'dirCat:'+act.slice(4):act,name)).join('')}</div>`).join('')}</section>`)
+ function listing(hasPrevious){
+  // Installed web apps may have no browser toolbar. Keep a text action inside the menu.
+  const previous=hasPrevious&&(navigator.standalone||matchMedia('(display-mode: standalone)').matches)
+   ?a('frontBack','이전 화면','fk-previous'):''
+  dialog(`<section class="fk-directory"><h2>전체 메뉴${previous}</h2>${directory.map(([title,items])=>`<h3>${title}</h3><div>${items.map(([act,name])=>a(act.startsWith('cat:')?'dirCat:'+act.slice(4):act,name)).join('')}</div>`).join('')}</section>`)
  }
  function search(){
   dialog(`<section class="fk-find"><h2>통합 검색</h2><label>${icon('Search',20)}<input type="search" id="fk-q" aria-label="검색어" placeholder="공략, 무기, 차량, 장소 검색" autocomplete="off"></label><div id="fk-results"></div></section>`)
