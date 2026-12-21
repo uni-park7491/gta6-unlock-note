@@ -38,6 +38,10 @@ for(const [id,,x,y,,,pic] of atlas){
 for(const g of guides){
  assert(g.title && g.cat && g.reward && g.steps.length && Array.isArray(g.tags),g.id)
  for(const id of [...(g.route||[]),...(g.atlasLinks||[]),g.mapId].filter(Boolean))assert(pins.has(id),g.id+' → '+id)
+ if(g.reel){
+  assert(/^[a-zA-Z0-9_-]{11}$/.test(g.reel)&&g.reelTitle&&g.summary,g.id+' 릴스 정보 확인')
+  assert(g.mapId&&g.route?.length&&g.routeLabels?.length===g.route.length+1,g.id+' 릴스 지도 경로 확인')
+ }
  for(const [,u] of g.pics||[])photo(u)
  assert(!g.unknown||!rewards[g.id],g.id)
 }

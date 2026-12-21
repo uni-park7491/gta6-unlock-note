@@ -14,12 +14,15 @@ const cats={vehicles:'이동수단',stats:'능력치',items:'아이템',containe
 const gateNames={need:'먼저 완료',part:'1부까지 완료',during:'진행 중',before:'시작 전 마감',suggest:'시작 전 권장',after:'치트 사용 조건'}
 export function publish(shell){
  const ctx=createContext({window:{},D:{}})
- for(const file of ['routes','learn',...['guides','story','timing','rewards','field','updates','rankings','notes','prices'].map(k=>'data/'+k)]){
+ for(const file of ['routes',...['guides','story','timing','rewards','field','updates','rankings','notes','prices'].map(k=>'data/'+k),'weapons','trophies','cheats','playbook','learn']){
   runInContext(readFileSync(file+'.js','utf8'),ctx,{filename:file+'.js'})
  }
  const {D,window:{Learn,GTA_UPDATES:news,RANK_DATA,GUIDE_NOTES,VEHICLE_PRICES}}=ctx
  const paths=ctx.publicRoutes(D,Learn.pages)
  assert.equal(paths.size,new Set(paths.values()).size,'URL 중복')
+ for(const [key,route] of Object.entries({pc:'/pc',weapons:'/weapons',trophies:'/trophies',cheats:'/cheats','mission-help':'/story/help'})){
+  assert.equal(paths.get(key),route,'공략 주소 확인 '+key)
+ }
  const items=new Map([...D.guides,...D.story].map(g=>[g.id,g]))
  const href=id=>paths.get(id)||'/#'+id
  const anchor=(id,title)=>'<a href="'+esc(href(id))+'">'+esc(title||items.get(id)?.title||id)+'</a>'
@@ -29,7 +32,7 @@ export function publish(shell){
  const common=Learn.pages.map(p=>anchor(p.id,p.title)).concat(anchor('next','지금 뭐 하지?'),anchor('all','전체 공략'),anchor('story','스토리 미션'),anchor('rankings','차량 순위'),anchor('bugs','버그·글리치'),anchor('updates','업데이트 소식'))
  const groups=Object.entries(cats).map(([id,label])=>anchor(id,label))
  const chapters=D.field.chapters.map((_,i)=>anchor('chapter-'+(i+1),(i+1)+'챕터'))
- set('guide','GTA6 KOREA · 대한민국 GTA6 비공식 팬 커뮤니티','GTA6 한국어 공략. 처음 시작할 때 필요한 PS5 설정부터 돈 버는 법, 시한이 있는 보상과 숨겨진 이동수단까지 찾아보세요.',
+ set('guide','GTA6 KOREA · 대한민국 GTA6 비공식 팬 커뮤니티','GTA6 한국어 공략과 지도. 무기 위치와 개조, 챕터별 미션, 트로피와 100% 달성 조건, 치트키, PC판 소식을 확인하세요.',
  '<h2>1챕터에서 놓치기 쉬운 보상 세 가지</h2>'+list(['g-rum','g-ring','outfit-yacht-shades'].map(id=>anchor(id)))+'<h2>추천 공략</h2>'+list(['car-girlypop-16','box-kenton','story-company-cars'].map(id=>anchor(id)))+list([...common,...groups,anchor('tips','꿀팁'),anchor('easter-eggs','이스터에그'),...chapters]))
  set('next','지금 뭐 하지? 내 진행에 맞는 GTA6 공략','진행한 챕터와 완료한 공략, 플레이할 시간과 목표에 따라 다음에 할 일을 찾아보세요.',para('자바스크립트를 켜면 내 진행과 완료 기록에 맞춰 추천받을 수 있어요. 처음이라면 먼저 초보자 길잡이에서 순서를 살펴보세요.')+list(common))
  set('all','GTA6 해금노트 전체 공략','보상, 위치, 해금 순서와 임무 마감 시점을 유형별로 확인하세요.',list(groups)+guides(D.guides))
@@ -57,15 +60,16 @@ export function publish(shell){
    const where=joinLabels([g.chapter&&g.chapter+'챕터',g.who,g.region,g.place])
    const gate=D.timing[id]||{}
    const prices=VEHICLE_PRICES[id]
-   const cost=prices?joinLabels([['등록비',prices.registration],['미등록 판매가',prices.sale]].filter(([,v])=>Number.isFinite(v)).map(([n,v])=>n+' $'+v.toLocaleString('en-US'))):''
+   const cost=prices?joinLabels([['등록비',prices.registration],['미등록 판매가',prices.sale]].filter(([,v])=>Number.isFinite(v)).map(([n,v])=>n+' $'+v.toLocaleString('en-US')+(n==='미등록 판매가'&&prices.saleMax?'~$'+prices.saleMax.toLocaleString('en-US'):''))):''
    title='GTA6 '+g.title+' · '+(g.unknown?'위치와 보상 확인 현황':g.cat+' 공략')
-   description=joinLabels([where,g.reward||g.mission,g.unknown?'보상 미확인':g.note||gate.hint||g.steps?.[0]])
-   body=para(where)+para(g.en)+para(g.mission)+para(g.reward)+para(cost)+para(gate.hint)
+   description=g.summary||joinLabels([where,g.reward||g.mission,g.unknown?'보상 미확인':g.note||gate.hint||g.steps?.[0]])
+   body=para(g.summary)+para(where)+para(g.en)+para(g.mission)+para(g.reward)+para(cost)+para(prices?.note)+para(gate.hint)
    for(const [key,label] of Object.entries(gateNames)){
     if(gate[key]?.length)body+='<h2>'+label+'</h2>'+list(gate[key].map(k=>anchor(k)))
    }
    if(g.steps?.length)body+='<h2>진행 순서</h2><ol>'+g.steps.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol>'
    body+=para(g.note)
+   if(g.reel)body+='<p><a href="https://www.instagram.com/reel/'+esc(g.reel)+'/" rel="noreferrer">'+esc(g.reelTitle)+' · Instagram</a></p>'
    if(g.showroom)body+='<h2>법인 차량 선택지</h2>'+list(g.showroom.map(t=>anchor(t.guide)))
    if(g.related?.length)body+='<h2>관련 공략</h2>'+list(g.related.filter(k=>items.has(k)).map(k=>anchor(k)))
    let src=D.rewards[id]?.find(t=>!t.external)?.url||g.pics?.[0]?.[1]
@@ -90,7 +94,7 @@ export function publish(shell){
   if(unconfirmed)tags+='<meta name="robots" content="noindex,follow">'
   for(const [k,v] of Object.entries({title,description,image,url,type:g?'article':'website',site_name:'GTA6 KOREA',locale:'ko_KR'}))tags+='<meta property="og:'+k+'" content="'+esc(v)+'">'
   tags+='<meta name="twitter:card" content="summary_large_image">'
-  const content='<div id="published-content"><div class="published-inner">'+anchor('guide','GTA6 KOREA')+(body.includes('<h1>')?'':'<h1>'+esc(heading)+'</h1>'+(g?'':para(description)))+body+'<nav>'+common.join(' · ')+'</nav></div></div>'
+  const content='<div id="published-content"><div class="published-inner">'+anchor('guide','GTA6 KOREA')+(/<h1[ >]/.test(body)?'':'<h1>'+esc(heading)+'</h1>'+(g?'':para(description)))+body+'<nav>'+common.join(' · ')+'</nav></div></div>'
   const doc=shell.replace('<html lang="ko">','<html lang="ko" data-published>').replace('<head>','<head><base href="/">').replace(/<title>.*?<\/title>/,()=>'<title>'+esc(title)+'</title>').replace(/<meta name="description" content="[^"]*">/,()=>tags).replace('<body>',()=>'<body>'+content)
   const file=join('dist',path==='/'?'index.html':path.slice(1)+'.html')
   mkdirSync(dirname(file),{recursive:true})

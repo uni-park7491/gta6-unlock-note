@@ -64,9 +64,72 @@ function metric(label,value){
  return `<div><span>${label}</span><b>${known?value.toFixed(1):'미확인'}</b>
   <i aria-hidden="true" style="--score:${known?Math.min(100,Math.max(0,value*10)):0}%"></i></div>`
 }
+const modelLabel=row=>companyByModel.get(row.v)?.model||row.v.model
+const regLabel=p=>p.canRegister===false?'등록 불가':Number.isFinite(p.registration)?dollars(p.registration):'미확인'
+const saleLabel=p=>p.canSell===false?'판매 불가':!Number.isFinite(p.sale)?'미확인':dollars(p.sale)+(Number.isFinite(p.saleMax)?'~'+dollars(p.saleMax):'')
+
+// Stable vehicle actions survive filtering, paging, and back navigation. Always use stock values.
+function comparison(rows){
+ const line=(label,cells)=>'<tr><th scope="row">'+label+'</th>'+cells.map(c=>'<td>'+c+'</td>').join('')+'</tr>'
+ const values=metrics.map(([key,label])=>{
+  const scores=rows.map(r=>r.stock?.[key])
+  const both=scores.every(Number.isFinite)
+  return line(label,scores.map((v,i)=>{
+   if(!Number.isFinite(v))return '미확인'
+   const display=key.endsWith('Rating')?f(v):v.toFixed(1)
+   return both&&v>scores[1-i]?'<strong>'+display+'</strong>':display
+  }))
+ }).join('')
+ const columns=rows.map(r=>'<th scope="col"><span>'+e(r.v.make||r.v.type)+'</span>'+e(modelLabel(r))+'</th>').join('')
+ return '<table aria-label="차량 두 대의 일반형 기본 성능 및 가격 비교"><thead><tr><th scope="col">일반형</th>'+columns+'</tr></thead><tbody>'+
+  line('분류',rows.map(r=>e(r.v.type||'미확인')))+
+  line('연식 · 좌석',rows.map(({v})=>[v.year&&v.year+'년',v.seats&&v.seats+'인승'].filter(Boolean).join(' · ')||'미확인'))+
+  line('등록비',rows.map(r=>regLabel(r.pricing)))+line('미등록 판매가',rows.map(r=>saleLabel(r.pricing)))+
+  values+'</tbody></table><p>튜닝 전 일반형 기준이에요. 청록색은 두 수치 중 높은 값이에요. 속도부터 내구성까지는 10점 만점이며 레이팅은 종합 점수예요.</p>'+
+  (rows.some(r=>companyByModel.has(r.v))?'<p>4챕터 법인 차량의 전시 수치는 차량 정보에서 따로 확인하세요.</p>':'')
+}
+function showComparison(){
+ const rows=(S.gbCompare||[]).map(key=>catalog.find(r=>r.action===key)).filter(Boolean)
+ const full=rows.length===2
+ const wrap=$('garageCompare')
+ const toggle=$('garageCompareToggle')
+ wrap.hidden=!rows.length
+ $('garagePicks').innerHTML=rows.map(r=>'<button type="button" data-gb-pick="'+e(r.action)+'" aria-label="'+e(modelLabel(r))+' 비교에서 제외"><span>'+e(modelLabel(r))+'</span>'+I('X',15)+'</button>').join('')+
+  (full?'':'<span>한 대 더 선택하세요</span>')
+ toggle.hidden=!full
+ toggle.textContent=S.gbOpen?'비교 접기':'비교 보기'
+ toggle.setAttribute('aria-expanded',String(!!S.gbOpen))
+ const table=$('garageSideBySide')
+ table.hidden=!(full&&S.gbOpen)
+ table.innerHTML=table.hidden?'':comparison(rows)
+ for(const button of $('garageResults').querySelectorAll('[data-gb-pick]')){
+  const active=rows.some(r=>r.action===button.dataset.gbPick)
+  button.setAttribute('aria-pressed',String(active))
+  button.innerHTML=active?I('Check',15)+'선택됨':I('Plus',15)+'비교'
+  button.closest('.gb-card').classList.toggle('gb-selected',active)
+ }
+}
+const pickHint='한 대를 더 검색하거나 목록에서 선택하세요.'
+function pickCar(key){
+ if($('notice').textContent===pickHint)$('notice').hidden=true
+ const chosen=S.gbCompare||[]
+ const selected=chosen.includes(key)
+ if(!selected&&chosen.length===2){
+  toast('비교 중인 차량의 ×를 눌러 한 대를 제외해 주세요.')
+  $('garageCompare').scrollIntoView({block:'start'})
+  return
+ }
+ S.gbCompare=selected?chosen.filter(x=>x!==key):[...chosen,key]
+ S.gbOpen=S.gbCompare.length===2
+ showComparison()
+ if(S.gbOpen){
+  $('garageCompare').scrollIntoView({block:'start'})
+  $('garageCompareToggle').focus({preventScroll:true})
+ }else if(!selected)toast(pickHint)
+ checkpoint()
+}
 function card({v,guide,pricing:p,stock,image,action}){
- const fee=p.canRegister===false?'등록 불가':Number.isFinite(p.registration)?dollars(p.registration):'미확인'
- const sale=p.canSell===false?'판매 불가':!Number.isFinite(p.sale)?'미확인':dollars(p.sale)+(Number.isFinite(p.saleMax)?'~'+dollars(p.saleMax):'')
+ const fee=regLabel(p),sale=saleLabel(p)
  const meta=[v.make,v.year&&v.year+'년'].filter(Boolean).join(' · ')
  const photo=image?`<img alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="${e(image)}" onerror="this.hidden=true">`:''
  const details=btn(action,I('Gauge',16)+'차량 정보','gb-info',v.model+' 차량 정보','aria-haspopup="dialog"')
@@ -82,7 +145,7 @@ function card({v,guide,pricing:p,stock,image,action}){
    </div>
    <div class="gb-stats" aria-label="기본 성능 10점 만점">${metric('최고 속도',stock?.speed)}${metric('내구성',stock?.strength)}</div>
    <div class="gb-cost"><div>등록비 <b>${fee}</b></div><div>판매가 <b>${sale}</b></div></div>
-   <div class="gb-actions">${details}${guideLink}</div>
+   <div class="gb-actions">${details}${guideLink}<button type="button" class="gb-pick" data-gb-pick="${e(action)}" aria-label="${e(companyByModel.get(v)?.model||v.model)} 비교"></button></div>
   </article>`
 }
 
@@ -93,6 +156,7 @@ function draw(append=false){
  const end=Math.min(rows.length,S.gbLimit||batch)
  if(!append)list.replaceChildren()
  list.insertAdjacentHTML('beforeend',rows.slice(start,end).map(card).join(''))
+ showComparison()
  $('garageEmpty').hidden=!!rows.length
  more.hidden=end>=rows.length
  more.innerHTML='더 보기 · '+f(end)+' / '+f(rows.length)+I('ChevronDown',15)
@@ -126,6 +190,15 @@ function render(){
    </div>
    <button id="garageReset" hidden>초기화</button>
   </div>
+  <section id="garageCompare" aria-label="차량 비교" hidden>
+   <div class="gb-compare-head">
+    <h2>차량 비교</h2>
+    <button id="garageCompareToggle" type="button" aria-controls="garageSideBySide"></button>
+    <button id="garageClear" type="button">선택 해제</button>
+   </div>
+   <div id="garagePicks" aria-live="polite"></div>
+   <div id="garageSideBySide" hidden></div>
+  </section>
   <div class="gb-summary">
    <span role="status">검색 결과 <b id="garageCount"></b>종</span>
    <span>기본 성능 10점 만점 · 판매가는 미등록 차량 기준</span>
@@ -134,6 +207,23 @@ function render(){
   <div id="garageEmpty" hidden>${I('Search',25)}<p>일치하는 차량이 없어요.</p><button>검색·필터 초기화</button></div>
   <button id="garageMore" hidden></button>
  </div>`
+ $('garageClear').onclick=()=>{
+  if($('notice').textContent===pickHint)$('notice').hidden=true
+  S.gbCompare=[]
+  S.gbOpen=false
+  showComparison()
+  checkpoint()
+ }
+ $('garageCompareToggle').onclick=()=>{
+  S.gbOpen=!S.gbOpen
+  showComparison()
+  checkpoint()
+ }
+ const handlePick=ev=>{
+  const button=ev.target.closest('[data-gb-pick]')
+  if(button)pickCar(button.dataset.gbPick)
+ }
+ $('garagePicks').onclick=$('garageResults').onclick=handlePick
  $('garageQuery').oninput=ev=>change({q:ev.target.value})
  $('garageType').onchange=ev=>change({gbType:ev.target.value})
  $('garageSort').onchange=ev=>change({gbSort:ev.target.value})

@@ -21,7 +21,9 @@ function createFront(){
   ['read:beginner','BookOpen','초보자 길잡이'],['read:money','Bag','돈 버는 법'],['read:next','Compass','지금 뭐 하지?'],
   ['navRanks','Trophy','차량 순위'],['unlocks:chapters','KeyRound','챕터별 해금'],['nav:bugs','Bug','버그·글리치']
  ]
+ const extras=[['weapons','무기 도감','Crosshair'],['trophies','트로피·100%','Trophy'],['mission-help','미션 도우미','Waypoints'],['cheats','치트키·조작','Gamepad2'],['pc','PC판 소식','Mouse']]
  const directory=[
+  ['공략 도구',extras.map(([id,title])=>['read:'+id,title])],
   ['플레이 가이드',[['read:beginner','초보자 길잡이'],['read:controller','패드 설정'],['read:money','돈 버는 법'],['read:wanted','수배 해제'],['read:next','지금 뭐 하지?'],['read:missables','한정 보상'],['read:supercars','무료 슈퍼카'],['read:homes','거처와 차고']]],
   ['게임 공략',[['cat:전체','전체 공략'],['nav:story','스토리 공략'],['unlocks:chapters','챕터별 해금'],['cat:꿀팁 모음','꿀팁 모음'],['cat:이스터에그','이스터에그'],['nav:bugs','버그·글리치'],['unlocks:packs','유료 콘텐츠']]],
   ['발견과 수집',cats.slice(1).map(k=>['cat:'+k,k]).concat([['preview:hair','매장 미리보기']])],
@@ -53,6 +55,10 @@ function createFront(){
     </div>
    </section>
    <div class="fk-lane"><div class="fk-wrap">${links.map(([act,i,l])=>a(act,icon(i,21)+l)).join('')}</div></div>
+   <div class="fk-wrap pb-quick">
+    <div class="pb-today"></div>
+    <nav aria-label="공략 도구">${extras.map(([id,label,i])=>'<a data-go="'+id+'" href="'+urlFor(id)+'">'+icon(i,17)+label+'</a>').join('')}</nav>
+   </div>
    <div class="fk-wrap fk-content">
     <section class="fk-picks"><div class="fk-title"><h2>추천 공략</h2>${a('cat:전체','전체 공략 '+icon('ChevronRight',15))}</div>
      <div class="fk-grid">${picks.map(([id,type,title,meta,src])=>`<article data-record="${id}">
@@ -169,7 +175,7 @@ function createFront(){
  function view(home){
   if(!root)mount()
   Pulse.home(home)
-  if(home){loadRecent();showRecent()}
+  if(home){loadRecent();showRecent();showToday()}
   const route=home?'nav:guide':page==='guide'?'allGuides':'nav:'+page
   nav.querySelectorAll('.fk-nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.act===route?'page':'false'))
   nav.querySelector('.fk-back').hidden=home||(!inMap()&&!!current)
@@ -178,19 +184,34 @@ function createFront(){
   for(const [id] of picks)root.querySelector('[data-record="'+id+'"] .fk-book').innerHTML=markButton(index.get(id))
   nav.querySelector('.fk-saved').classList.toggle('fk-has',state.book.size>0)
  }
+ function showToday(){
+  if(!root||!isHome())return
+  const {chapter,pick}=NextUp.today({D,index,state})
+  const box=root.querySelector('.pb-today')
+  if(!pick){box.hidden=true;return}
+  box.hidden=false
+  box.innerHTML=a('guideItem:'+pick.id,'<span>오늘의 추천</span><b>'+e(pick.title)+'</b>'+icon('ChevronRight',16),'','오늘의 추천 · '+chapter+'챕터 기준 · '+pick.title)
+ }
+ window.addEventListener('gta-progress-change',showToday)
+ window.addEventListener('storage',ev=>{if(ev.key==='leonida-progress-1')showToday()})
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)showToday()})
+ function midnight(){
+  setTimeout(()=>{showToday();midnight()},86400000-(Date.now()+32400000)%86400000+100)
+ }
+ midnight()
  function listing(){
   dialog(`<section class="fk-directory"><h2>전체 메뉴</h2>${directory.map(([title,items])=>`<h3>${title}</h3><div>${items.map(([act,name])=>a(act.startsWith('cat:')?'dirCat:'+act.slice(4):act,name)).join('')}</div>`).join('')}</section>`)
  }
  function search(){
-  dialog(`<section class="fk-find"><h2>통합 검색</h2><label>${icon('Search',20)}<input type="search" id="fk-q" aria-label="검색어" placeholder="공략, 차량, 장소 검색" autocomplete="off"></label><div id="fk-results"></div></section>`)
+  dialog(`<section class="fk-find"><h2>통합 검색</h2><label>${icon('Search',20)}<input type="search" id="fk-q" aria-label="검색어" placeholder="공략, 무기, 차량, 장소 검색" autocomplete="off"></label><div id="fk-results"></div></section>`)
   const q=$('fk-q'),results=$('fk-results')
   const run=()=>{
    const words=q.value.trim().split(/\s+/).map(norm).filter(Boolean)
    if(!words.length){
-    results.innerHTML='<h3>추천 검색어</h3>'+['패드 설정','돈 버는 법','법인 차량','배트모빌','저주받은 나이프'].map(x=>`<button type="button" data-fill="${x}">${x}${icon('ArrowUpRight',16)}</button>`).join('')
+    results.innerHTML='<h3>추천 검색어</h3>'+['무기 도감','트로피','미션이 안 뜰 때','치트키','PC판','돈 버는 법','법인 차량'].map(x=>`<button type="button" data-fill="${x}">${x}${icon('ArrowUpRight',16)}</button>`).join('')
     return
    }
-   const morePages=[...Learn.pages,{id:'next',title:'지금 뭐 하지?',description:'추천 남은 시간 목표'}].filter(p=>words.every(w=>norm(p.title+' '+p.description).includes(w)))
+   const morePages=[...Learn.pages,{id:'next',title:'지금 뭐 하지?',description:'추천 남은 시간 목표'}].filter(p=>words.every(w=>norm(p.title+' '+p.description+' '+(p.keywords||'')+' '+(extras.find(x=>x[0]===p.id)?.[1]||'')).includes(w)))
    const matches=all.filter(g=>words.every(w=>g.search.includes(w)))
    const score=g=>Number(g.atlas)+(!words.every(w=>g.mainName.includes(w))?2:0)
    matches.sort((a,b)=>score(a)-score(b))

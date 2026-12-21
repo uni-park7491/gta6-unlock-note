@@ -35,7 +35,7 @@ window.NextUp = (() => {
     default:return true
    }
  }
- function plan({D,index,state},saved,progress){
+ function plan({D,index,state},saved,progress,day=null){
    const prefs=preferences(saved)
    const {goal,time,style}=prefs
    const hasProgress=Number.isInteger(progress?.chapter)&&progress.chapter>=1&&progress.chapter<=5
@@ -87,6 +87,11 @@ window.NextUp = (() => {
      list.push({g,t,r,missing,linked,limited,until,during,score})
    }
    list.sort((a,b)=>Number(!!a.missing.length)-Number(!!b.missing.length)||b.score-a.score)
+   if(day!==null){
+     // Rotate in Korea time without changing the order in the full planner.
+     const ready=list.filter(item=>!item.missing.length)
+     return {chapter,pick:ready.length?ready[day%ready.length].g:null}
+   }
    const count=({10:1,30:3,60:5,any:4})[time]
    const offset=prefs.offset<list.length?prefs.offset:0
    return {items:list.slice(offset,offset+count),total:list.length,count,offset,chapter,hasProgress,recent,prefs}
@@ -177,5 +182,6 @@ window.NextUp = (() => {
      api.checkpoint()
    })
  }
- return {mount,plan}
+ const today=(api,now=Date.now())=>plan(api,{},progressFromDevice(),Math.floor((now+9*3600000)/86400000))
+ return {mount,plan,today,progressFromDevice}
 })()

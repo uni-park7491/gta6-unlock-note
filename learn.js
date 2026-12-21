@@ -151,7 +151,11 @@
   '챕터가 끝나기 전에도 특정 미션을 시작하면 사라지는 보상이 있어요. 다음 임무를 시작하기 전에 확인하세요.',
   group('1챕터 · 시한이 있는 세 가지',misses.map(([t,p,id,label])=>fold(t,'<p>'+p+'</p>'+more([id,label]))).join(''))+
   group('내가 있는 챕터부터 확인하기','<p>한정 보상과 신규 매장, 활동을 순서대로 살펴보세요. 내 진행을 저장했다면 ‘지금 뭐 하지?’에서 ‘시한 주의’를 선택하세요.</p>'+more(...[1,2,3,4,5].map(n=>['chapter-'+n,n+'챕터']),['next','지금 뭐 하지?'])))
- function mount(root,id){
+ const books=[window.WeaponBook,window.TrophyBook,window.CheatBook,...window.FieldGuides]
+ pages.push(...books)
+ function mount(root,id,api){
+  const book=books.find(item=>item.id===id)
+  if(book)return book.mount?.(root,api)
   if(id==='beginner'){
    const all=root.querySelector('.lr-spoilers')
    if(!all)return

@@ -72,6 +72,7 @@ function showProgress(){
    else localStorage.removeItem(storageKey)
    feedback.textContent=next?'이 브라우저에 진행을 저장했어요.':'내 진행만 초기화했어요.'
   }catch{feedback.textContent='저장 공간을 사용할 수 없어 이 창에서만 적용돼요.'}
+  window.dispatchEvent(new Event('gta-progress-change'))
  }
  $('up-form').onsubmit=ev=>{
   ev.preventDefault()

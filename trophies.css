@@ -1,0 +1,44 @@
+.trophy-book{max-width:940px;--tb-mint:#79dfcc}
+.trophy-book .lr-lead{padding-bottom:24px}
+.trophy-book .tb-picker,.trophy-book .tb-tools{display:flex;gap:10px}
+.trophy-book .tb-picker button{flex:1;display:flex;align-items:baseline;flex-wrap:wrap;gap:5px 10px;justify-content:space-between;text-align:left;color:#c2c1ca;background:#1b1b22;border:1px solid #ffffff1c;border-radius:10px;padding:14px 17px;font-size:16px;font-weight:630}
+.trophy-book .tb-picker button[aria-pressed=true],.trophy-book .tb-tools button[aria-pressed=true]{background:#ff799b11;border-color:#ff799bb3;color:var(--lr-hot)}
+.trophy-book .tb-picker strong{font-size:20px;color:#fff;font-variant-numeric:tabular-nums}
+.trophy-book progress{width:100%;height:4px;margin-top:7px;border:0;border-radius:3px;background:#393942;overflow:hidden;appearance:none}
+.trophy-book progress::-webkit-progress-bar{background:#393942}
+.trophy-book progress::-webkit-progress-value{background:var(--tb-mint)}
+.trophy-book progress::-moz-progress-bar{background:var(--tb-mint)}
+.trophy-book .tb-tools{margin:16px 0 10px}
+.trophy-book .tb-tools input,.trophy-book .tb-count input{margin:0}
+.trophy-book .tb-tools button{flex:none;padding:0 15px;border:1px solid #41414a;border-radius:6px;color:#dedee5}
+.trophy-book .tb-storage{font-size:13px;color:var(--lr-dim)}
+.trophy-book .tb-warning{color:#ffc576}
+.trophy-book .tb-panel h2{font-size:22px;margin:28px 0 8px}
+.trophy-book .tb-intro,.trophy-book .tb-empty{font-size:15px;color:#cacbd2;line-height:1.6;margin-bottom:15px}
+.trophy-book .tb-panel>details:first-of-type{border-top:1px solid var(--lr-line)}
+.trophy-book summary small{margin:0 0 0 auto;font-variant-numeric:tabular-nums;font-size:14px}
+.trophy-book .tb-row{padding:13px 0 17px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;border-top:1px solid #ffffff0e;align-items:center}
+.trophy-book .tb-tick{display:flex;align-items:center;min-height:44px;gap:13px;cursor:pointer;font-weight:680;line-height:1.48}
+.trophy-book .tb-tick input{appearance:auto;min-height:0;width:22px;height:22px;accent-color:var(--tb-mint);padding:0;margin:0;flex:none;cursor:pointer}
+.trophy-book .tb-tick small{display:block;font-size:12px;font-weight:560;color:#c6c6ce}
+.trophy-book .tb-tick [data-tier=골드]{color:#ffcf68}
+.trophy-book .tb-tick [data-tier=브론즈]{color:#dda47e}
+.trophy-book .tb-tick [data-tier=플래티넘]{color:#99c3ff}
+.trophy-book .tb-count{display:flex;align-items:center;gap:7px;font-size:14px;font-variant-numeric:tabular-nums;color:var(--lr-dim)}
+.trophy-book .tb-count input{width:6.8em;text-align:right;padding:7px}
+.trophy-book .tb-row p{grid-column:1/-1;padding-left:35px;color:#b8b9c4;font-size:15px;line-height:1.6}
+.trophy-book .tb-row a{display:inline-block;padding:2px 4px;font-size:14px}
+.trophy-book .tb-row a::after{content:" ›"}
+.trophy-book .tb-done .tb-tick{color:var(--tb-mint)}
+@media(max-width:560px){
+ .trophy-book .tb-picker button{display:block;padding:10px 13px;font-size:14px}
+ .trophy-book .tb-picker strong,.trophy-book progress{display:block}
+ .trophy-book .tb-tick{gap:10px}
+ .trophy-book .tb-count{grid-column:1/-1;margin-left:32px}
+ .trophy-book .tb-count input{width:7em}
+ .trophy-book .tb-row p{padding-left:32px;font-size:14px}
+ .trophy-book .tb-row{padding:13px 0;gap:7px}
+}
+.trophy-book:not(.tb-live) :is(.tb-count,.tb-storage,.tb-tick input){display:none}
+.trophy-book:not(.tb-live) .tb-tick{cursor:default}
+.trophy-book:not(.tb-live) .tb-row p{padding-left:0}

@@ -1,0 +1,61 @@
+/* The cheat page uses every available line for a complete D-pad sequence. */
+.ck.learn .lr-lead{padding-bottom:21px}
+.ck.learn .lr-lead h1{margin-bottom:0}
+.ck .ck-bar,.ck .ck-modes,.ck .ck-platform,.ck .ck-copyline,.ck .ck-info,.ck .ck-filters{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ck .ck-bar{border-bottom:1px solid var(--lr-line);padding-bottom:10px;flex-wrap:wrap}
+.ck .ck-modes{gap:clamp(12px,2vw,26px)}
+.ck .ck-modes button{position:relative;padding:0;color:var(--lr-dim);font-size:clamp(14px,3.8vw,17px);font-weight:660}
+.ck .ck-modes button[aria-pressed=true]{color:#fff}
+.ck .ck-modes button[aria-pressed=true]::after{content:"";position:absolute;height:3px;inset:auto 0 -11px;background:var(--lr-hot)}
+.ck .ck-platform{padding:3px;background:#25252e;gap:2px;border-radius:9px}
+.ck .ck-platform button{min-height:38px;padding:0 clamp(10px,3vw,18px);border-radius:6px;font-size:14px;color:#c8c9d3;font-weight:670}
+.ck .ck-platform button[aria-pressed=true]{background:#85e5dc;color:#102526}
+.ck .ck-help{margin:20px 0 18px;color:#d3d4de}
+.ck .ck-help p{padding:10px 15px;background:#ffbe6b0b;border-left:3px solid #ffc787;font-size:15px}
+.ck .ck-help b{color:#ffc787}
+.ck .ck-help li b{color:#fff}
+.ck .ck-help ol{padding-left:22px;margin-top:16px}
+.ck .ck-help li{padding-left:5px;margin-bottom:3px}
+.ck .ck-help li::marker{font-size:14px;font-weight:700;color:var(--lr-hot)}
+.ck .ck-filters{gap:9px}
+.ck .ck-filters input{flex:1}
+.ck .ck-filters select{width:min(36%,210px);text-overflow:ellipsis}
+.ck .ck-info{min-height:44px;color:var(--lr-dim);font-size:14px}
+.ck .ck-info button{font-weight:600}
+.ck .ck-empty{padding:24px 0;text-align:center}
+.ck .ck-section{padding:21px 0 18px;border-top:1px solid var(--lr-line)}
+.ck .ck-section h2,.ck .ck-controls h2{font-size:22px;margin:0 0 10px}
+.ck .ck-section ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,345px),1fr));gap:3px 36px;list-style:none;margin:0;padding:0}
+.ck .ck-item{border-bottom:1px solid #ffffff12;padding:4px 0 15px;min-width:0}
+.ck .ck-item:last-child{border:0}
+.ck .ck-copyline{min-height:44px}
+.ck .ck-copyline h3{padding:0;margin:0;font-size:17px;line-height:1.4;font-weight:680;letter-spacing:-.025em}
+.ck .ck-copyline button{flex:none;min-width:44px;padding:6px 0 6px 7px;text-align:right;font-weight:610}
+.ck .ck-item p{color:#bdbecb;margin:8px 0 0;font-size:14px;line-height:1.55}
+.ck .ck-item p a{display:inline-block;margin-left:3px;white-space:nowrap}
+.ck .ck-arrows{display:flex;gap:3px;max-width:357px;user-select:all;-webkit-user-select:all}
+.ck kbd{display:inline-block;border-radius:5px;border:1px solid #ffffff20;border-bottom-width:2px;background:#23242f;color:#f6f6ff;vertical-align:baseline;font:700 14px/1.65 system-ui,sans-serif;letter-spacing:0;white-space:nowrap;padding:0 7px}
+.ck .ck-arrows kbd{padding:0;flex:0 1 33px;text-align:center;min-width:0;color:#85e5dc;font:700 clamp(17px,5.3vw,20px)/1.65 Arial,sans-serif}
+.ck[data-platform] .ck-or,.ck[data-platform=ps] .ck-xb,.ck[data-platform=xb] .ck-ps{display:none}
+.ck .ck-note{margin-top:16px;color:var(--lr-dim);font-size:14px}
+.ck .ck-controls{padding-top:27px}
+.ck .ck-controls p,.ck .ck-controls dd{color:#c4c5ce}
+.ck .ck-controls dl{margin-top:15px}
+.ck .ck-controls dl>div{display:grid;grid-template-columns:25% 1fr;gap:8px 22px;border-bottom:1px solid var(--lr-line);padding:16px 0}
+.ck .ck-controls dt{font-weight:670}
+.ck button:focus-visible,.ck a:focus-visible{outline:2px solid #85e5dc;outline-offset:3px}
+@media(max-width:600px){
+ .ck .ck-help,.ck .ck-controls{font-size:15px}
+ .ck .ck-controls dl>div{grid-template-columns:1fr}
+ .ck .ck-filters select{font-size:16px;padding:8px 4px;max-width:39%}
+ .ck .ck-filters input::placeholder{font-size:14px}
+ .ck .ck-section ul{gap:0}
+ .ck .ck-section h2{font-size:20px}
+ .ck .ck-modes button{font-size:14px}
+}
+@media(max-width:368px){
+ .ck .ck-modes{gap:10px}
+ .ck .ck-platform button{padding:0 8px;font-size:13px}
+ .ck .ck-filters{display:block}
+ .ck .ck-filters select{width:100%;max-width:none}
+}

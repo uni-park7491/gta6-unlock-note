@@ -121,3 +121,37 @@
  .gb-model,.gb-stats,.gb-cost{gap:10px}
  .gb-card b{font-size:13px}
 }
+
+/* Compare standard vehicles alongside a filtered catalogue. */
+.gb-actions{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(64px,.78fr);gap:6px}
+.gb-actions .gb-pick{position:relative}
+.gb-actions .gb-pick[aria-pressed=true],.gb-card.gb-selected{border-color:#64e1eb91}
+.gb-actions .gb-pick[aria-pressed=true]{color:var(--aqua);background:#64e1eb12}
+#garageCompare{margin-top:14px;padding:10px 18px 15px;border:1px solid #64e1eb42;border-radius:14px;background:#191d29}
+.gb-compare-head,#garagePicks{display:flex;align-items:center;gap:8px}
+.gb-compare-head h2{font-size:17px;margin:0 auto 0 0}
+.gb-compare-head button{min-height:42px;padding:4px;color:var(--muted);font-size:14px}
+#garageCompareToggle{color:var(--aqua)}
+#garagePicks{font-size:14px;color:var(--muted)}
+#garagePicks button{background:#64e1eb13;color:var(--aqua);padding:8px 12px;border-radius:8px;min-height:40px;min-width:0;max-width:49%;font-size:14px}
+#garagePicks button span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#garagePicks svg{flex:none}
+#garageSideBySide{max-width:830px;margin:auto}
+#garageSideBySide table{border-collapse:collapse;table-layout:fixed;width:100%;margin:16px auto 10px;font-size:15px;font-variant-numeric:tabular-nums}
+#garageSideBySide :is(td,th){padding:9px 7px;border-bottom:1px solid var(--line);text-align:center;word-break:keep-all;overflow-wrap:anywhere}
+#garageSideBySide th:first-child{width:29%;text-align:left;font-weight:550;color:#c4c7d3}
+#garageSideBySide thead th{vertical-align:bottom}
+#garageSideBySide th span{display:block;font-size:12px;font-weight:500;color:var(--muted)}
+#garageSideBySide strong{color:var(--aqua)}
+#garageSideBySide p{margin:6px 0 0;color:#b7bbcb;font-size:13px;line-height:1.55}
+@media(max-width:520px){
+ #garageCompare{padding:5px 10px 11px}
+ #garagePicks button{font-size:13px;padding:5px 7px;gap:4px}
+ #garageSideBySide table{font-size:13px}
+ #garageSideBySide :is(td,th){padding:8px 2px}
+ #garageSideBySide th:first-child{font-size:12px}
+ .gb-actions button,.gb-actions .gb-missing{font-size:13px;gap:3px}
+}
+@media(max-width:385px),(min-width:721px) and (max-width:754px),(min-width:1021px) and (max-width:1120px){
+ .gb-actions button svg{display:none}
+}
