@@ -122,3 +122,18 @@
 #list .rd-article{width:100%;text-align:left;white-space:normal;font-size:16px;line-height:1.4}
 #list .rd-article strong{display:block;font-weight:700}
 #list .rd-summary{display:block;font-size:14px;line-height:1.65;color:#d5d7e3;margin:10px 0;word-break:keep-all}
+
+/* Towing guide. Keep the controls and diagram together on small screens. */
+.tw-page h3{font-size:clamp(17px,2vw,20px);letter-spacing:-.04em;line-height:1.45;margin:0 0 12px}
+.tw-page .ag-links+details,.tw-methods+details{margin-top:18px}
+.tw-methods .ag-tabs{display:grid;grid-template-columns:1fr 1fr 1.1fr;margin-bottom:18px}
+.tw-methods .ag-tabs button{min-height:44px;padding:5px 2px}
+.tw-methods svg{display:block;width:100%;max-width:430px;height:auto;color:var(--aqua);margin:0 auto 14px}
+.tw-page .lr-group dl+p{margin-top:15px}
+.tw-page .lr-group :is(b,dt){font-weight:700}
+.tw-page .lr-group .ag-links{gap:2px 18px}
+@media(max-width:520px){
+ .gb-road{gap:0 14px;justify-content:flex-start}
+ .gb-road button{font-size:13px;gap:4px}
+ .gb-road button svg:last-child{display:none}
+}
