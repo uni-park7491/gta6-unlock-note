@@ -165,6 +165,7 @@ function draw(append=false){
 
 function change(fields){
  Object.assign(S,fields,{gbLimit:batch,boardTop:0})
+ $('vehiclesBook').style.removeProperty('--gb-search-top')
  $('vehiclesBook').scrollTop=0
  draw()
  checkpoint()
@@ -229,7 +230,14 @@ function render(){
   if(button)pickCar(button.dataset.gbPick)
  }
  $('garagePicks').onclick=$('garageResults').onclick=handlePick
- $('garageQuery').oninput=ev=>change({q:ev.target.value})
+ $('garageQuery').oninput=ev=>{
+  // Keep room above the input even when filtering reduces the list to zero rows.
+  root.style.setProperty('--gb-search-top',root.scrollTop+'px')
+  S.q=ev.target.value
+  S.gbLimit=batch
+  draw()
+  scheduleCheckpoint()
+ }
  $('garageType').onchange=ev=>change({gbType:ev.target.value})
  $('garageSort').onchange=ev=>change({gbSort:ev.target.value})
  for(const button of root.querySelectorAll('[data-gb-scope]'))button.onclick=()=>change({gbScope:button.dataset.gbScope})
@@ -247,6 +255,7 @@ function render(){
 }
 function leave(){
  const root=$('vehiclesBook')
+ root.style.removeProperty('--gb-search-top')
  root.hidden=true
  root.replaceChildren()
 }

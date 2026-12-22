@@ -3,7 +3,7 @@
  background:radial-gradient(ellipse at 74% -25%,#19425770,transparent 55%),#10121b;
  --aqua:#64e1eb;--plate:#191d29;scroll-padding:16px;scrollbar-color:#ffffff25 transparent
 }
-.gb-shell{max-width:1220px;margin:auto;padding:32px 30px calc(54px + env(safe-area-inset-bottom))}
+.gb-shell{max-width:1220px;min-height:calc(100% + var(--gb-search-top,0px));margin:auto;padding:32px 30px calc(54px + env(safe-area-inset-bottom))}
 .gb-head,.gb-head>div,.gb-filters label,.gb-toolbar,.gb-scopes,.gb-summary,.gb-model,.gb-photo,.gb-missing{
  display:flex;align-items:center
 }

@@ -232,10 +232,36 @@ function createFront(){
    ?a('frontBack','이전 화면','fk-previous'):''
   dialog(`<section class="fk-directory"><h2>전체 메뉴${previous}</h2>${directory.map(([title,items])=>`<h3>${title}</h3><div>${items.map(([act,name])=>a(act.startsWith('cat:')?'dirCat:'+act.slice(4):act,name)).join('')}</div>`).join('')}</section>`)
  }
+ function fitSearch(){
+  const box=$('modal'),viewport=window.visualViewport
+  if(!viewport)return
+  function resize(){
+   box.style.setProperty('--find-height',viewport.height+'px')
+   box.style.setProperty('--find-offset',viewport.offsetTop+'px')
+   box.classList.toggle('fk-short',viewport.height<330)
+  }
+  resize()
+  viewport.addEventListener('resize',resize)
+  viewport.addEventListener('scroll',resize)
+  box.addEventListener('close',()=>{
+   viewport.removeEventListener('resize',resize)
+   viewport.removeEventListener('scroll',resize)
+   if(box.open&&box.querySelector('.fk-find'))return
+   box.style.removeProperty('--find-height')
+   box.style.removeProperty('--find-offset')
+   box.classList.remove('fk-short')
+  },{once:true})
+ }
  function search(){
-  dialog(`<section class="fk-find"><h2>통합 검색</h2><label>${icon('Search',20)}<input type="search" id="fk-q" aria-label="검색어" placeholder="공략, 무기, 차량, 장소 검색" autocomplete="off"></label><div id="fk-results"></div></section>`)
+  dialog(`<section class="fk-find"><h2>통합 검색</h2><label>${icon('Search',20)}<input type="search" id="fk-q" aria-label="검색어" placeholder="공략, 무기, 차량, 장소 검색" autocomplete="off" autofocus enterkeyhint="search" aria-controls="fk-results"></label><div id="fk-results"></div></section>`)
+  fitSearch()
   const q=$('fk-q'),results=$('fk-results')
+  let previous,composeTimer
   const run=()=>{
+   clearTimeout(composeTimer)
+   if(!q.isConnected||previous===q.value)return
+   previous=q.value
+   results.scrollTop=0
    const words=q.value.trim().split(/\s+/).map(norm).filter(Boolean)
    if(!words.length){
     results.innerHTML='<h3>추천 검색어</h3>'+['세계관','크루 모집','드리프트','무기 도감','트로피','미션이 안 뜰 때','치트키','PC판','돈 버는 법','법인 차량'].map(x=>`<button type="button" data-fill="${x}">${x}${icon('ArrowUpRight',16)}</button>`).join('')
@@ -247,18 +273,35 @@ function createFront(){
    if(carMeet&&words.every(w=>norm([carMeet.title,carMeet.text,carMeet.topic,carMeet.terms,carMeet.clip?.account,carMeet.nearby?.map(i=>i[1])].join(' ')).includes(w)))
     morePages.push({id:'bugs-vehicles',title:carMeet.title,section:'버그·글리치 · 재현 미확인'})
    const matches=all.filter(g=>words.every(w=>g.search.includes(w)))
-   const score=g=>Number(g.atlas)+(!words.every(w=>g.mainName.includes(w))?2:0)
+   const score=g=>Number(!!g.atlas)+(!words.every(w=>g.mainName.includes(w))?2:0)
    matches.sort((a,b)=>score(a)-score(b))
    const part=matches.slice(0,12)
-   results.innerHTML='<h3 role="status">'+(matches.length+morePages.length?'검색 결과 '+f(matches.length+morePages.length)+'건'+(matches.length>12?' · 상위 12건':''):'일치하는 공략이 없습니다')+'</h3>'+morePages.map(p=>a(p.act||'read:'+p.id,'<span><small>'+e(p.section||'플레이 길잡이')+'</small>'+e(p.title)+'</span>'+icon('ArrowUpRight',16))).join('')+part.map(g=>a('guideItem:'+g.id,`<span><small>${e(g.cat)}</small>${e(name(g))}</span>${icon('ChevronRight',16)}`)).join('')
-   if(matches.length>12)results.insertAdjacentHTML('beforeend',['guide','story','atlas'].map((section,i)=>a('fullSearch:'+section,['공략','스토리','지도'][i]+'에서 더 찾기'+I('ArrowRight',15))).join(''))
+   const total=matches.length+morePages.length,shown=part.length+morePages.length
+   const status=total?'검색 결과 '+f(total)+'건'+(total>shown?' · '+shown+'건 표시':''):'일치하는 공략이 없습니다'
+   results.innerHTML='<h3 role="status">'+status+'</h3>'+morePages.map(p=>a(p.act||'read:'+p.id,'<span><small>'+e(p.section||'플레이 길잡이')+'</small>'+e(p.title)+'</span>'+icon('ArrowUpRight',16))).join('')+part.map(g=>a('guideItem:'+g.id,`<span><small>${e(g.cat)}</small>${e(name(g))}</span>${icon('ChevronRight',16)}`)).join('')
+   const more=new Set(matches.slice(part.length).map(g=>g.atlas?'atlas':isStory(g)?'story':'guide'))
+   for(const [id,label] of [['guide','공략'],['story','스토리'],['atlas','지도']]){
+    if(more.has(id))results.insertAdjacentHTML('beforeend',a('fullSearch:'+id,label+'에서 더 찾기'+I('ArrowRight',15)))
+   }
   }
   results.onclick=ev=>{
    const el=ev.target.closest('[data-fill]')
-   if(el){q.value=el.dataset.fill;q.focus();run()}
+   if(el){q.value=el.dataset.fill;q.focus({preventScroll:true});run()}
   }
-  q.oninput=run;q.onkeydown=ev=>{if(!ev.isComposing&&ev.key==='Enter')results.querySelector('[data-act]')?.click()}
-  q.focus();run()
+  q.oninput=ev=>{
+   if(!ev.isComposing)return run()
+   // Korean IMEs can keep the last syllable composing until the next keystroke.
+   clearTimeout(composeTimer)
+   composeTimer=setTimeout(run,120)
+  }
+  q.oncompositionend=run
+  q.onkeydown=ev=>{
+   if(ev.key!=='Enter'||ev.isComposing||ev.keyCode===229)return
+   ev.preventDefault()
+   run()
+   results.querySelector('[data-act]')?.click()
+  }
+  q.focus({preventScroll:true});run()
  }
  function firstSteps(){
   const steps=[['g-rum','셜리의 럼 심부름','「배관 작업」이 열리면 제이슨 집 옆의 셜리를 찾아가세요. 「관광 사기」를 시작하면 두 부탁 모두 사라져요.'],

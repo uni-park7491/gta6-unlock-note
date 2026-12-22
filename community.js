@@ -19,14 +19,14 @@ const Board=(()=>{
  const label=g=>[shortName(g),g.region,g.chapter?g.chapter+'챕터':''].filter(Boolean).join(' · ')
  const drafts=new Map()
  let view=0, attached='', reveal=false, readController
- let memberMode='',replyTo=null,commentsById=new Map(),accountBusy=false
+ let memberMode='',replyTo=null,returnReply=0,commentsById=new Map(),accountBusy=false
  const members=()=>Membership.open(api.split('/rest/')[0],publishable,accountChange)
  function accountChange(before){
   identity=null
   Account.changed(before)
   Pulse.changed()
   document.querySelector('#library .wb')?.dispatchEvent(new Event('accountchange'))
-  if(before){drafts.clear();replyTo=null}
+  if(before){drafts.clear();replyTo=null;returnReply=0}
   memberMode=''
   if(page!=='community')return
   const top=root().scrollTop
@@ -97,6 +97,21 @@ const Board=(()=>{
   if(S.linked)return 'community-guide-'+S.linked
   return S.channel==='버그'?'community-bugs':'community'
  }
+ // Keep only navigation choices in the existing one-use OAuth request.
+ function loginContext(){
+  if(page!=='community')return
+  if(S.thread&&Number.isSafeInteger(replyTo?.id)&&replyTo.id>0)return {reply:replyTo.id}
+  if(isCrew()&&(platforms.includes(S.console)||hours.includes(S.hours)))
+   return {platform:platforms.includes(S.console)?S.console:'',hours:hours.includes(S.hours)?S.hours:''}
+ }
+ function resumeLogin(route,choices){
+  if(page!=='community'||route!=='#'+fragment())return
+  if(S.thread&&Number.isSafeInteger(choices.reply)&&choices.reply>0)returnReply=choices.reply
+  if(isCrew()){
+   if(platforms.includes(choices.platform))S.console=choices.platform
+   if(hours.includes(choices.hours))S.hours=choices.hours
+  }
+ }
  const guideButton=g=>btn('discuss:'+g.id,I('Messages',17)+'이 공략에 질문·제보하기'+I('ChevronRight',15),'discuss-link')
  function button(op,html,cls='',aria='',more=''){
   return '<button type="button" data-board="'+e(op)+'" class="'+cls+'" '+(aria?'aria-label="'+e(aria)+'" ':'')+more+'>'+html+'</button>'
@@ -107,7 +122,7 @@ const Board=(()=>{
  const date=t=>{const d=new Date(t);return d.toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false})}
  function leave(){
   view++;readController?.abort()
-  memberMode='';replyTo=null;reveal=false;commentsById.clear()
+  memberMode='';replyTo=null;returnReply=0;reveal=false;commentsById.clear()
   root().hidden=true
   root().replaceChildren()
  }
@@ -260,6 +275,11 @@ const Board=(()=>{
  }
  function thread({post:p,comments}){
   commentsById=new Map(comments.map(c=>[c.id,c]))
+  if(returnReply){
+   const target=commentsById.get(returnReply)
+   returnReply=0
+   if(p.id===S.thread&&target&&!target.deleted&&!target.parent&&Membership.id())replyTo=target
+  }
   if(replyTo&&(!commentsById.has(replyTo.id)||commentsById.get(replyTo.id).deleted))replyTo=null
   const count=comments.filter(c=>!c.deleted).length
   if(p.spoiler&&!reveal&&!p.mine)return '<div class="b-box b-empty">'+I('EyeOff',30)+'<h2>스포일러가 포함된 글이에요.</h2>'+button('reveal','내용 확인하기','b-primary')+'</div>'
@@ -309,7 +329,7 @@ const Board=(()=>{
  async function load(top=0,anchor=false){
   const seq=++view, rows=$('boardRows')
   if(!rows)return
-  if(!anchor)rows.innerHTML='<p class="b-wait" role="status">글을 불러오는 중…</p>'
+  if(!anchor&&top!==null)rows.innerHTML='<p class="b-wait" role="status">글을 불러오는 중…</p>'
   try{
    const scope=isCrew()?{cat:'자유',guide:crewKey,q:crewLabel([S.console,S.hours])}:{cat:S.channel||'',q:S.q,guide:S.linked||''}
    const data=S.thread?await call('thread',{id:S.thread}):await call('list',{...scope,sort:S.order||'new',offset:S.offset||0})
@@ -318,7 +338,7 @@ const Board=(()=>{
    rows.innerHTML=S.thread?thread(data):data.posts.length?data.posts.map(preview).join('')+paging(data.more):empty()
    if(!S.thread&&Membership.id()&&!identity?.nick)
     rows.insertAdjacentHTML('afterbegin',button('me',I('UserRound',17)+'글쓰기 전에 공개 닉네임을 설정해 주세요.'+I('ChevronRight',16),'b-link p-nudge'))
-   root().scrollTop=top
+   if(top!==null)root().scrollTop=top
    if(typeof anchor==='number'||S.focusComment){
     const id=typeof anchor==='number'?anchor:S.focusComment
     if($('comment-'+id)){$('comment-'+id).scrollIntoView({block:'center'});delete S.focusComment}
@@ -355,6 +375,11 @@ const Board=(()=>{
   })
  }
  function reload(){if(S.posting||S.profile)render();else load()}
+ function search(q){
+  // Preserve the input, keyboard, and scroll position while results arrive.
+  S.q=q;S.offset=0;S.boardTop=root().scrollTop
+  checkpoint();return load(null)
+ }
  function filter(params){
   S.offset=0;S.boardTop=0;Object.assign(S,params)
   root().scrollTop=0
@@ -382,9 +407,11 @@ const Board=(()=>{
     if(choices.length===7)break
    }
    $('boardMatches').innerHTML=!q?'':choices.length?choices.map(g=>button('attach:'+g.id,e(label(g)),'b-match')).join(''):'<p>일치하는 공략이 없어요.</p>'
-  }else if(input.id==='boardQuery'&&!input.value&&S.q){
-   S.q='';S.offset=0;S.boardTop=0;checkpoint();load()
-  }
+  }else if(input.id==='boardQuery'&&!input.value&&S.q&&!ev.isComposing)search('')
+ })
+ root().addEventListener('keydown',ev=>{
+  // Enter in the optional guide lookup must never submit the surrounding post.
+  if(ev.target.id==='boardFind'&&ev.key==='Enter'&&!ev.isComposing)ev.preventDefault()
  })
  root().addEventListener('change',ev=>{
   if(ev.target.id==='boardOrder')filter({order:ev.target.value,q:$('boardQuery').value.trim()})
@@ -393,7 +420,7 @@ const Board=(()=>{
  root().addEventListener('submit',async ev=>{
   ev.preventDefault()
   const form=ev.target
-  if(form.id==='boardSearch')return filter({q:$('boardQuery').value.trim()})
+  if(form.id==='boardSearch')return search($('boardQuery').value.trim())
   if(form.id==='memberForm')return authenticate(form)
   if(form.id==='profileEdit'&&Membership.id()){
    const updated=await MemberProfile.saveName(form)
@@ -528,5 +555,5 @@ const Board=(()=>{
   }catch(err){if(view===seq)toast(err.message)}
   finally{b.disabled=false}
  })
- return {render,route,fragment,leave,guideButton,reload,members,connection:()=>({base:api.split('/rest/')[0],key:publishable})}
+ return {render,route,fragment,leave,guideButton,reload,members,loginContext,resumeLogin,connection:()=>({base:api.split('/rest/')[0],key:publishable})}
 })()

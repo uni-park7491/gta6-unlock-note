@@ -83,7 +83,8 @@ const Membership=(()=>{
    if(error||!data.url||!data.flowId||owner!==id())throw Error()
    const dest=new URL(data.url)
    if(dest.protocol!=='https:'||dest.origin!==(mode==='link'?'https://accounts.google.com':new URL(Board.connection().base).origin))throw Error()
-   sessionStorage.setItem(flowKey,JSON.stringify({provider,mode,owner,flowId:data.flowId,time:Date.now(),route:location.hash}))
+   const board=mode==='login'?Board.loginContext():undefined
+   sessionStorage.setItem(flowKey,JSON.stringify({provider,mode,owner,flowId:data.flowId,time:Date.now(),route:location.hash,board}))
    location.assign(dest.href)
   }catch{throw Error(labels[provider]+' 로그인을 시작하지 못했어요. 브라우저의 사이트 데이터 저장 설정을 확인한 뒤 다시 시도해 주세요.')}
  }
@@ -98,6 +99,7 @@ const Membership=(()=>{
    const {data,error}=await client.exchangeCodeForSession(code,{flowId:request.flowId})
    if(error||!data?.session)return label+' 로그인 시간이 지났거나 인증을 마치지 못했어요. 다시 시도해 주세요.'
    current=data.session
+   if(request.mode==='login'&&request.board)Board.resumeLogin(request.route,request.board)
    if(request.mode==='withdraw'&&request.owner===id()&&request.provider===socialProvider()){
     rechecked=id();recheckedAt=Date.now()
     return ''

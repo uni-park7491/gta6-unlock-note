@@ -1440,14 +1440,20 @@ document.addEventListener('click',ev=>{
 document.addEventListener('keydown',ev=>{
  if($('light').open){if(zoomed&&ev.key==='Escape'){ev.preventDefault();setZoom(false);return}if(!zoomed&&$('light').querySelector('[data-act="next"]')&&['ArrowRight','ArrowLeft'].includes(ev.key))action(ev.key==='ArrowRight'?'next':'prev');return}
  if(document.querySelector('dialog[open]')||ev.isComposing)return
- if(isHome()&&ev.key==='/'&&ev.target.tagName!=='INPUT'){ev.preventDefault();action('frontSearch');return}
+ const shortcut=ev.key==='/'&&!ev.ctrlKey&&!ev.metaKey&&!ev.altKey&&!ev.target.matches('textarea,input,select')&&!ev.target.isContentEditable
+ if(isHome()&&shortcut){ev.preventDefault();action('frontSearch');return}
  if(hubRoot()){
   if(ev.key==='Escape'&&!ev.target.matches('textarea,input'))back()
-  if(ev.key==='/'&&!ev.target.matches('textarea,input')){ev.preventDefault();hubRoot().querySelector('input[type="search"]')?.focus()}
+  if(shortcut){
+   ev.preventDefault()
+   const field=Array.from(hubRoot().querySelectorAll('input[type="search"]:enabled')).find(el=>el.getClientRects().length)
+   if(field)field.focus()
+   else action('frontSearch')
+  }
   return
  }
  if(ev.key==='Escape'){if(inMap()||current)back();else if(S.q)action('clear');else if(S.filter){S.filter=false;filters()}}
- if(ev.key==='/'&&ev.target.tagName!=='INPUT'){ev.preventDefault();if(current||inMap())navigate(page,{...S,home:false});$('query').focus()}
+ if(shortcut){ev.preventDefault();if(current||inMap())navigate(page,{...S,home:false});$('query').focus()}
 })
 $('list').addEventListener('mouseover',ev=>{
  let id=ev.target.closest('.record')?.dataset.id
@@ -1630,7 +1636,7 @@ function action(raw){
  if(cmd==='frontPage')return Front.change(value)
  if(cmd==='allGuides')return navigate('guide')
  if(cmd==='dirCat')return navigate('guide',{cat:value})
- if(cmd==='nav'&&value==='atlas'&&isMobile()&&isHome()){
+ if(cmd==='nav'&&value==='atlas'&&isMobile()){
   navigate('atlas')
   return travel(()=>mobile(true))
  }
@@ -1667,7 +1673,7 @@ function action(raw){
  if(cmd==='worldZone'){
   const spot=mapPositions.find(p=>p.ko===value)
   return travel(()=>{
-   showPage('atlas')
+   showPage('atlas',{mapOnly:isMobile()})
    if(isMobile())mobile(true)
    if(spot)map.setView([-spot.y,spot.x],3.5,{animate:false})
    draw()
@@ -1773,7 +1779,13 @@ function applyRoute(hash){
  else showPage('guide',{home:true})
 }
 $('home').onclick=goHome
-$('mobile').onclick=()=>{if(inMap())back();else travel(()=>mobile(true))}
+$('mobile').onclick=()=>{
+ if(!inMap())return travel(()=>mobile(true))
+ // A region link opens the map directly. Browser Back should still return to the region.
+ if(!S.mapOnly||current)return back()
+ S.mapOnly=false
+ mobile(false);updateLayout();checkpoint()
+}
 for(const dialogId of ['modal','light','showroom'])$(dialogId).addEventListener('cancel',ev=>{ev.preventDefault();back()})
 for(const id of ['list','detail','browse','community','vehiclesBook','bulletins','unlocks','library'])$(id).addEventListener('scroll',scheduleCheckpoint,{passive:true})
 map.on('moveend',scheduleCheckpoint)

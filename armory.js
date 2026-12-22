@@ -76,6 +76,8 @@ window.Armory=(()=>{
     (b.note?'<p>'+esc(b.note)+'</p>':'')+'</div>'
   }
   function mount({page,root,prefs:P,api,setTab,panels}){
+   // Older history entries may contain an acquisition-only category here.
+   if(P.kind&&!kinds.includes(P.kind))P.kind=''
    const [catalog,stores,member]=panels.slice(4)
    const $=(s,n=page)=>n.querySelector(s)
    const go=(tab,values)=>api.travel(()=>{

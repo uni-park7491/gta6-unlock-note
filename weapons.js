@@ -174,7 +174,7 @@
   const type=one('select',catalog)
   query.value=saved.q||''
   todo.checked=!!saved.todo
-  type.value=saved.kind||''
+  type.value=saved.guideKind||''
   cards.forEach((card,k)=>{
    const {id,g}=variants[k]
    one('[data-wb-map]',card).hidden=!api.route(g).length
@@ -191,7 +191,7 @@
     if(!card.hidden)count++
    })
    one('[role=status]',catalog).textContent=count?count+'종 · 공략 완료 기준':'일치하는 무기가 없어요'
-   Object.assign(prefs,{q,kind,todo:todo.checked})
+   Object.assign(prefs,{q,guideKind:kind,todo:todo.checked})
   }
   catalog.oninput=()=>{filter();save()}
   filter()
