@@ -3,6 +3,7 @@ window.Account=(()=>{
  'use strict'
  const warnings={
   GOOGLE_REAUTH:'본인 확인 시간이 지났어요. Google로 다시 인증해 주세요.',
+  DISCORD_REAUTH:'본인 확인 시간이 지났어요. Discord로 다시 인증해 주세요.',
   CURRENT:'현재 비밀번호를 확인해 주세요.', INVALID:'인증번호나 복구 코드를 확인해 주세요. 만료됐다면 다시 요청하세요.',
   EXPIRED:'인증 시간이 지났어요. 다시 본인 인증을 해 주세요.', MISSING:'인증한 이메일에 연결된 계정이 없어요.',
   BOUND:'이미 가입한 이메일이에요. 로그인 화면에서 아이디를 찾을 수 있어요.',
@@ -172,19 +173,20 @@ window.Account=(()=>{
   goHome()
   toast('회원 탈퇴가 완료됐어요.')
  }
- function googleWithdrawal(uid){
-  if(!Membership.freshGoogle()){
-   task('회원 탈퇴',withdrawalNote+'<p>본인 확인을 위해 같은 Google 계정으로 다시 로그인해 주세요. 로그인 후 탈퇴 여부를 최종 확인해요.</p>','Google로 본인 확인',async()=>{
-    if(uid!==Membership.id()||!Membership.googleOnly())throw Error(warnings.LOGIN_REQUIRED)
-    await Membership.google('withdraw')
+ function socialWithdrawal(uid,provider){
+  const isDiscord=provider==='discord',label=isDiscord?'Discord':'Google'
+  if(!Membership.freshSocial()){
+   task('회원 탈퇴',withdrawalNote+'<p>본인 확인을 위해 같은 '+label+' 계정으로 다시 로그인해 주세요. 로그인 후 탈퇴 여부를 최종 확인해요.</p>',label+'로 본인 확인',async()=>{
+    if(uid!==Membership.id()||provider!==Membership.socialProvider())throw Error(warnings.LOGIN_REQUIRED)
+    await (isDiscord?Membership.discord('withdraw'):Membership.google('withdraw'))
    })
    return
   }
   task('회원 탈퇴',withdrawalNote+withdrawalConfirm(),'계정 영구 삭제',async data=>{
-   if(uid!==Membership.id()||!Membership.googleOnly())throw Error(warnings.LOGIN_REQUIRED)
-   if(!Membership.freshGoogle())return googleWithdrawal(uid)
+   if(uid!==Membership.id()||provider!==Membership.socialProvider())throw Error(warnings.LOGIN_REQUIRED)
+   if(!Membership.freshSocial())return socialWithdrawal(uid,provider)
    if(data.confirmWord!=='회원탈퇴')throw Error('회원탈퇴를 공백 없이 입력해 주세요.')
-   await send({action:'withdrawGoogle',confirm:data.confirmWord},true)
+   await send({action:isDiscord?'withdrawDiscord':'withdrawGoogle',confirm:data.confirmWord},true)
    await finishWithdrawal(uid)
   })
  }
@@ -194,7 +196,7 @@ window.Account=(()=>{
   const text=linked?'연결을 해제하면 이 계정에 아이디와 비밀번호로 로그인해야 해요. 보관함과 활동 기록은 그대로 유지돼요.':
    '앞으로 아이디와 Google 중 편한 방법으로 로그인할 수 있어요. 지금 사용 중인 계정에 연결할 Google 계정을 선택해 주세요.'
   task(title,'<p>'+text+'</p>',linked?'연결 해제':'Google 계정 선택',async(_,host)=>{
-   if(uid!==Membership.id()||Membership.googleOnly())throw Error(warnings.LOGIN_REQUIRED)
+   if(uid!==Membership.id()||Membership.socialProvider())throw Error(warnings.LOGIN_REQUIRED)
    if(!linked)return Membership.google('link')
    await Membership.unlinkGoogle()
    if(host.isConnected&&sheet.open&&uid===Membership.id()){
@@ -206,16 +208,19 @@ window.Account=(()=>{
  async function security(){
   const uid=Membership.id()
   if(!uid)return
-  if(Membership.googleOnly()){
-   if(Membership.freshGoogle()&&!withdrawalPromptShown){
+  const provider=Membership.socialProvider()
+  if(provider){
+   if(Membership.freshSocial()&&!withdrawalPromptShown){
     withdrawalPromptShown=true
-    return googleWithdrawal(uid)
+    return socialWithdrawal(uid,provider)
    }
-   panel('계정 관리','<div class="ac-provider">'+googleMark+'Google로 로그인 중</div>'+
-    '<p>Google 계정에서 비밀번호와 복구 방법을 관리할 수 있어요. 다른 기기에서도 같은 Google 계정으로 로그인해 주세요.</p>'+
-    '<p>회원 탈퇴는 GTA6 KOREA에만 적용돼요. Google 계정은 그대로 유지돼요.</p>'+
+   const label=provider==='discord'?'Discord':'Google'
+   const mark=provider==='discord'?I('Gamepad2',20):googleMark
+   panel('계정 관리','<div class="ac-provider">'+mark+label+' 계정으로 가입</div>'+
+    '<p>'+label+'에서 비밀번호와 복구 방법을 관리할 수 있어요. 다른 기기에서도 같은 계정으로 로그인해 주세요.</p>'+
+    '<p>회원 탈퇴는 GTA6 KOREA에만 적용돼요. '+label+' 계정은 그대로 유지돼요.</p>'+
     option('withdraw','회원 탈퇴','UserRound'))
-   sheet.querySelector('[data-choice=withdraw]').onclick=()=>googleWithdrawal(uid)
+   sheet.querySelector('[data-choice=withdraw]').onclick=()=>socialWithdrawal(uid,provider)
    return
   }
   panel('계정 관리','<p>내 아이디 <strong>'+e(Membership.login())+'</strong></p><p id="verifiedMail">이메일 등록 상태 확인 중…</p>'+

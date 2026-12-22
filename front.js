@@ -1,6 +1,19 @@
+window.GTA_DISCORD_INVITE='https://discord.gg/3RJbJQ9KpY'
 // Home edition. All article links point to existing guide records.
 function createFront(){
- const photos={"9": "https://www.rockstargames.com/VI/_next/static/media/Jason_and_Lucia_15.0m-_zb~mcy2zr.jpg", "20": "https://www.rockstargames.com/VI/_next/static/media/Jason_and_Lucia_20.0cd~.c7jr~5g9.jpg", "25": "https://www.rockstargames.com/VI/_next/static/media/Leonida_Keys_07.0z9tb69ssp4rq.jpg", "41": "https://www.rockstargames.com/VI/_next/static/media/Vice_City_24.0r9tor5-x.p75.jpg", "car": "https://cdn.mos.cms.futurecdn.net/x2KDmfbo3AjPLh3qD9eUmF-1920-80.jpg"}
+ const files={
+  "9": "Jason_and_Lucia_15.0m-_zb~mcy2zr.jpg",
+  "16": "Vice_City_17.0er79m2u3nygs.jpg",
+  "21": "Jason_Duval_13.0xtzlmp0y6mt-.jpg",
+  "23": "Jason_Duval_15.0oze53sounjp2.jpg",
+  "24": "Jason_and_Lucia_19.0n_.5s-v~v5je.jpg",
+  "25": "Leonida_Keys_07.0z9tb69ssp4rq.jpg",
+  "31": "Vice_City_27.0d2e~w_r93hmh.jpg",
+  "40": "Lucia_Caminos_13.08dd3_zn0g59u.jpg",
+  "41": "Vice_City_24.0r9tor5-x.p75.jpg"
+}
+ const photo=(k,w=640)=>'https://www.rockstargames.com/VI/_next/static/media/'+files[k]+'?akim=1&imdensity=1&imwidth='+w
+ const still=(k,w=640,priority=false)=>'<img loading="'+(priority?'eager':'lazy')+'" decoding="async" src="'+e(photo(k,w))+'" alt="" referrerpolicy="no-referrer">'
  const icon=(name,size=20)=>I(name,size)
  const logo=`<svg viewBox="0 0 43 40" aria-hidden="true" class="fk-mark">
   <defs><linearGradient id="fk-warm" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffad83"/><stop offset="1" stop-color="#fd4685"/></linearGradient></defs>
@@ -8,13 +21,13 @@ function createFront(){
   <path fill="#101012" d="M20 39q2-10-3-22l2-1q6 10 6 23zm-2-23Q10 10 5 20l7-3 1-2v2l5-1M17 16Q9 15 8 27l5-6v-2l1 1zM18 15Q9 14 11 5l4 4v2l1-1zM17 15q-1-10 11-10l-4 3-1 0 1 1zM17 16q7-11 16 0l-8-2-2-1 1 2zM17 15q10-3 11 10l-6-5v-2l-1 1z"/>
  </svg><span class="fk-word">GTA6 <b>KOREA</b></span>`
  const covers=[
-  ['초보자 길잡이','1챕터에서 놓치기 쉬운<br>보상 세 가지','셜리의 심부름부터 요트 위 선글라스까지, 언제 어디로 가야 할까요?','firstSteps','공략 읽기',20,'차 안에서 위를 바라보는 루시아와 제이슨'],
+  ['초보자 길잡이','1챕터에서 놓치기 쉬운<br>보상 세 가지','셜리의 심부름부터 요트 위 선글라스까지.','firstSteps','공략 읽기',24,'달리는 차 안에서 몸을 내민 루시아'],
   ['강도·약탈 지도','다음 목표는<br>어디로 갈까?','숨은 현금부터 보석상까지, 목표별 위치와 준비 조건.','activity:robberies','지도 보기',9,'마스크를 쓴 제이슨과 루시아'],
   ['차량 도감','내 취향에 맞는 차,<br>어디서 찾을까?','차종별 성능과 등록비, 발견 위치를 한눈에.','nav:garage','차량 둘러보기',41,'야자수 옆 분홍색 자동차']
  ]
  const picks=[
- ['car-girlypop-16','이동수단','바네사의 분홍 그라울러 얻는 법','3챕터 · 바이스 시티',photos.car],
- ['box-kenton','수집 공략','켄턴의 난파선 7곳과 보물 41점','1챕터 · 키 렌토',photos[25]],
+ ['car-girlypop-16','이동수단','바네사의 분홍 그라울러 얻는 법','3챕터 · 바이스 시티','https://cdn.mos.cms.futurecdn.net/x2KDmfbo3AjPLh3qD9eUmF-1920-80.jpg'],
+ ['box-kenton','수집 공략','켄턴의 난파선 7곳과 보물 41점','1챕터 · 키 렌토',photo(25)],
  ['story-company-cars','스토리','법인 차량 5대, 어떤 차를 고를까?','4챕터 · 바이스 시티','photos/company-comet-88.jpg']
  ]
  const links=[
@@ -22,13 +35,21 @@ function createFront(){
   ['navRanks','Trophy','차량 순위'],['unlocks:chapters','KeyRound','챕터별 해금'],['nav:bugs','Bug','버그·글리치']
  ]
  const extras=[['weapons','무기 도감','Crosshair'],['trophies','트로피·100%','Trophy'],['mission-help','미션 도우미','Waypoints'],['cheats','치트키·조작','Gamepad2'],['pc','PC판 소식','Mouse']]
+ const entries=[
+  ['read:aim','컨트롤','조준이 빗나갈 때, 스틱부터 맞추기',40],
+  ['read:drift','드라이빙','후토로 첫 드리프트 성공하기',16],
+  ['activity:gyms','훈련','지도로 찾는 헬스장 위치',23],
+  ['activity:robberies','돈벌이','목표별 강도·약탈 준비하기',9]
+ ]
  const directory=[
+  ['세계관',[['read:world','공식 스틸컷'],['read:world-videos','공식 영상'],['read:world-characters','등장인물'],['read:world-regions','지역 소개'],['read:world-vice-city','바이스 시티의 역사']]],
+
   ['공략 도구',extras.map(([id,title])=>['read:'+id,title])],
   ['플레이 가이드',[['read:beginner','초보자 길잡이'],['read:controller','패드 설정'],['read:aim','총 조준과 스틱 연습'],['read:money','돈 버는 법'],['read:wanted','수배 해제'],['read:next','지금 뭐 하지?'],['read:missables','한정 보상'],['read:supercars','무료 슈퍼카'],['read:homes','거처와 차고']]],
   ['게임 공략',[['cat:전체','전체 공략'],['nav:story','스토리 공략'],['unlocks:chapters','챕터별 해금'],['cat:꿀팁 모음','꿀팁 모음'],['cat:이스터에그','이스터에그'],['nav:bugs','버그·글리치'],['unlocks:packs','유료 콘텐츠']]],
   ['발견과 수집',cats.slice(1).map(k=>['cat:'+k,k]).concat([['preview:hair','매장 미리보기']])],
   ['지도와 활동',[['nav:atlas','전체 지도'],['nav:garage','차량 도감'],['read:screen-cars','작품 속 유명 차량'],['read:drift','후토 드리프트'],['read:towing','방치 차량 견인'],['navRanks','차량 순위'],['activity:robberies','강도·약탈'],['activity:fishing','낚시'],['activity:hunting','사냥'],['activity:racing','레이싱'],['activity:gyms','헬스장']]],
-  ['둘러보기',[['nav:updates','업데이트 소식'],['nav:community','커뮤니티'],['progress','내 진행'],['nav:saved','보관함'],['done','완료한 항목'],['myAccount','내 계정'],['info','이용 안내']]]
+  ['둘러보기',[['nav:updates','업데이트 소식'],['nav:community','커뮤니티'],['crew','크루 모집'],['progress','내 진행'],['nav:saved','보관함'],['done','완료한 항목'],['myAccount','내 계정'],['info','이용 안내']]]
  ]
  const markButton=(g)=>mark(g)
  let slide=0,el,root,nav
@@ -38,7 +59,7 @@ function createFront(){
   $('browse').prepend(root)
   nav=document.createElement('div');nav.id='editionHead'
   document.querySelector('header').append(nav)
-  const top=[['nav:guide','홈'],['allGuides','해금노트'],['nav:atlas','전체 지도'],['nav:story','스토리'],['nav:garage','차량 도감'],['nav:community','커뮤니티']]
+  const top=[['nav:guide','홈'],['allGuides','해금노트'],['nav:atlas','전체 지도'],['nav:story','스토리'],['nav:garage','차량 도감'],['read:world','세계관'],['nav:community','커뮤니티']]
   nav.innerHTML=`<div class="fk-wrap fk-row">
     ${a('nav:guide',logo,'fk-brand','GTA6 KOREA 홈')}
     <div class="fk-nav" role="navigation" aria-label="주 메뉴">${top.map(([act,name])=>a(act,name)).join('')}${a('frontIndex','전체 메뉴'+icon('ChevronDown',14),'fk-more')}</div>
@@ -47,22 +68,22 @@ function createFront(){
     ${a('progress',icon('Gamepad2',20)+'<span>내 진행</span>','fk-progress','내 진행')}
     ${a('myAccount',icon('UserRound',19),'fk-user','내 계정')}
     ${a('frontIndex',icon('Menu',23),'fk-menu','전체 메뉴')}</div></div>`
-  root.innerHTML=`<section class="fk-hero" aria-label="주요 공략" aria-roledescription="슬라이드">
+  root.innerHTML=`<div class="fk-wrap fk-lead"><section class="fk-hero" aria-label="주요 공략" aria-roledescription="슬라이드">
     <div class="fk-cover"></div>
     <div class="fk-wrap fk-slider">
      <div class="fk-steps"><span id="fk-number"></span><div>${covers.map(([,title],i)=>a('frontPage:'+i,'','fk-line',title.replace('<br>',' '))).join('')}</div>03</div>
      <div class="fk-arrows">${a('frontPage:prev',icon('ChevronLeft',21),'','이전 공략')}${a('frontPage:next',icon('ChevronRight',21),'','다음 공략')}</div>
     </div>
    </section>
+   <div class="fk-covers">
+    ${a('read:world',still(31,960,true)+'<span><small>공식 스틸컷 · 영상</small><strong>리오나이다의 세계</strong></span>'+icon('ArrowUpRight',21),'fk-promo')}
+    ${a('crew',still(21,960,true)+'<span><small>크루 모집</small><strong>같이 할 사람 찾기</strong></span>'+icon('ArrowUpRight',21),'fk-promo')}
+   </div></div>
    <div class="fk-lane"><div class="fk-wrap">${links.map(([act,i,l])=>a(act,icon(i,21)+l)).join('')}</div></div>
-   <div class="fk-wrap pb-quick">
-    <div class="pb-today"></div>
-    <nav aria-label="공략 도구">${extras.map(([id,label,i])=>'<a data-go="'+id+'" href="'+urlFor(id)+'">'+icon(i,17)+label+'</a>').join('')}</nav>
-   </div>
    <div class="fk-wrap fk-content">
     <section class="fk-picks"><div class="fk-title"><h2>추천 공략</h2>${a('cat:전체','전체 공략 '+icon('ChevronRight',15))}</div>
      <div class="fk-grid">${picks.map(([id,type,title,meta,src])=>`<article data-record="${id}">
-      ${a('guideItem:'+id,`<div class="fk-pic"><img alt="" src="${e(src)}" referrerpolicy="no-referrer"></div>
+      ${a('guideItem:'+id,`<div class="fk-pic"><img loading="lazy" alt="" src="${e(src)}" referrerpolicy="no-referrer"></div>
        <div class="fk-txt"><span>${type}</span><h3>${title}</h3><small>${meta}</small></div>`,'fk-story')}
       <div class="fk-book">${markButton(index.get(id))}</div></article>`).join('')}</div>
     </section>
@@ -74,6 +95,13 @@ function createFront(){
     </section>
    </div>
    <div class="fk-wrap fk-history" hidden></div>
+   <div class="fk-wrap pb-quick">
+    <div class="pb-today"></div>
+    <nav aria-label="공략 도구">${extras.map(([id,label,i])=>'<a data-go="'+id+'" href="'+urlFor(id)+'">'+icon(i,17)+label+'</a>').join('')}</nav>
+   </div>
+   <section class="fk-wrap fk-field"><div class="fk-title"><h2>실전 가이드</h2>${a('cat:꿀팁 모음','꿀팁 모음 '+icon('ChevronRight',15))}</div>
+     <div class="fk-features">${entries.map(([act,tag,name,k])=>a(act,still(k)+'<span><small>'+tag+'</small><strong>'+name+'</strong></span>','fk-promo')).join('')}</div>
+   </section>
    <section class="fk-wrap fk-fresh"><div class="fk-title"><h2>놓치기 쉬운 소식</h2></div>
     <div class="fk-topics">
      ${a('read:next','내 진행에 맞는 추천 '+icon('ChevronRight',15))}
@@ -91,13 +119,13 @@ function createFront(){
     ${window.GTA_UPDATES.patches.map((p,i)=>a('patchNotes:'+p.date,'<time>'+p.date.slice(5).replace('-','.')+'</time><span>'+e(p.title)+'</span>','fk-newsitem')).join('')}</section>
    </div>
    <section class="fk-wrap fk-starter"><div class="fk-title"><h2>플레이 길잡이</h2></div><div class="fk-topics"></div></section>
-   <footer class="fk-wrap fk-end"><span>GTA6 KOREA · 비공식 팬 커뮤니티</span>${a('info','이용 안내')}<a href="./privacy.html">개인정보처리방침</a><a href="https://www.rockstargames.com/VI/launch-gallery" target="_blank" rel="noopener noreferrer">이미지 © Rockstar Games</a></footer>
+   <footer class="fk-wrap fk-end"><a href="${window.GTA_DISCORD_INVITE}" target="_blank" rel="noopener noreferrer">Discord 참여 ↗</a><span>GTA6 KOREA · 비공식 팬 커뮤니티</span>${a('info','이용 안내')}<a href="./privacy.html">개인정보처리방침</a><a href="https://www.rockstargames.com/VI/launch-gallery" target="_blank" rel="noopener noreferrer">이미지 © Rockstar Games</a></footer>
    <div class="fk-dock" role="navigation" aria-label="빠른 이동">${[['nav:guide','House','홈'],['cat:전체','BookOpen','공략'],['nav:atlas','Map','전체 지도'],['nav:community','Messages','커뮤니티'],['progress','Gamepad2','내 진행']].map(([act,i,label])=>a(act,icon(i)+label)).join('')}</div>`
   const week=root.querySelector('.fk-week')
   week.textContent=index.get(week.parentElement.dataset.act.split(':')[1]).title
   el=root.querySelector('.fk-cover')
-  root.querySelector('.fk-starter .fk-topics').innerHTML=[...Learn.pages,{id:'next',title:'지금 뭐 하지?'},{id:'bugs-money',title:'돈 복사 글리치 제보'},{id:'outfit-wrestler',title:'루차도르 마스크 얻기'},{id:'car-street-racer-14',title:'쓰나미 조루쏘 위치'}].map(p=>'<a href="'+urlFor(p.id)+'" data-go="'+p.id+'">'+e(p.title.replace(/^GTA6 /,''))+icon('ArrowUpRight',16)+'</a>').join('')
-  root.querySelectorAll('.fk-pic img').forEach(img=>{img.onerror=()=>{img.onerror=null;img.src='dusk.webp'}})
+  root.querySelector('.fk-starter .fk-topics').innerHTML=[...Learn.pages.filter(p=>!p.id.startsWith('world')),{id:'next',title:'지금 뭐 하지?'},{id:'bugs-money',title:'돈 복사 글리치 제보'},{id:'outfit-wrestler',title:'루차도르 마스크 얻기'},{id:'car-street-racer-14',title:'쓰나미 조루쏘 위치'}].map(p=>'<a href="'+urlFor(p.id)+'" data-go="'+p.id+'">'+e(p.title.replace(/^GTA6 /,''))+icon('ArrowUpRight',16)+'</a>').join('')
+  root.querySelectorAll('.fk-pic img,.fk-promo img').forEach(img=>{img.onerror=()=>{img.onerror=null;img.src='dusk.webp'}})
   root.querySelector('.fk-history').addEventListener('click',ev=>{
    if(!ev.target.closest('[data-clear-history]'))return
    try{localStorage.removeItem(recentKey)}catch{}
@@ -118,14 +146,14 @@ function createFront(){
   slide=next==='prev'?(slide+2)%3:next==='next'?(slide+1)%3:Number(next)
   const [tag,title,text,act,cta,key,alt]=covers[slide]
   root.dataset.slide=slide
-  el.innerHTML=`<img class="fk-photo" referrerpolicy="no-referrer" fetchpriority="high" src="${photos[key]}" alt="${alt}">
+  el.innerHTML=`<img class="fk-photo" referrerpolicy="no-referrer" fetchpriority="high" src="${e(photo(key,1280))}" srcset="${[640,960,1280,1920].map(w=>e(photo(key,w))+' '+w+'w').join(',')}" sizes="(max-width: 820px) 100vw, (max-width:1500px) 60vw, 900px" alt="${alt}">
     <div class="fk-wrap fk-intro" aria-live="polite">
      <div class="fk-tag"><i></i>${tag}</div>
      <h1>${title}</h1>
      <p>${text}</p>
      ${a(act,cta+icon('ArrowRight',18),'fk-cta')}
     </div>`
-  el.querySelector('img').onerror=function(){this.onerror=null;this.src='dusk.webp'}
+  el.querySelector('img').onerror=function(){this.onerror=null;this.removeAttribute('srcset');this.src='dusk.webp'}
   $('fk-number').textContent='0'+(slide+1)
   root.querySelectorAll('.fk-line').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===slide)))
  }
@@ -176,7 +204,7 @@ function createFront(){
   if(!root)mount()
   Pulse.home(home)
   if(home){loadRecent();showRecent();showToday()}
-  const route=home?'nav:guide':page==='guide'?'allGuides':'nav:'+page
+  const route=page.startsWith('world')?'read:world':home?'nav:guide':page==='guide'?'allGuides':'nav:'+page
   nav.querySelectorAll('.fk-nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.act===route?'page':'false'))
   if(!home)return
   if(!el.firstChild){change(slide);renderMap()}
@@ -210,10 +238,11 @@ function createFront(){
   const run=()=>{
    const words=q.value.trim().split(/\s+/).map(norm).filter(Boolean)
    if(!words.length){
-    results.innerHTML='<h3>추천 검색어</h3>'+['유명 차량','드리프트','무기 도감','트로피','미션이 안 뜰 때','치트키','PC판','돈 버는 법','법인 차량'].map(x=>`<button type="button" data-fill="${x}">${x}${icon('ArrowUpRight',16)}</button>`).join('')
+    results.innerHTML='<h3>추천 검색어</h3>'+['세계관','크루 모집','드리프트','무기 도감','트로피','미션이 안 뜰 때','치트키','PC판','돈 버는 법','법인 차량'].map(x=>`<button type="button" data-fill="${x}">${x}${icon('ArrowUpRight',16)}</button>`).join('')
     return
    }
    const morePages=[...Learn.pages,{id:'next',title:'지금 뭐 하지?',description:'추천 남은 시간 목표'}].filter(p=>words.every(w=>norm(p.title+' '+p.description+' '+(p.keywords||'')+' '+(extras.find(x=>x[0]===p.id)?.[1]||'')).includes(w)))
+   if(words.every(w=>norm('크루 모집 같이 할 사람 찾기 커뮤니티 온라인 디스코드').includes(w)))morePages.unshift({act:'crew',title:'같이 할 사람 찾기',section:'크루 모집'})
    const carMeet=window.GTA_UPDATES.glitches.find(i=>i.id==='car-meet')
    if(carMeet&&words.every(w=>norm([carMeet.title,carMeet.text,carMeet.topic,carMeet.terms,carMeet.clip?.account,carMeet.nearby?.map(i=>i[1])].join(' ')).includes(w)))
     morePages.push({id:'bugs-vehicles',title:carMeet.title,section:'버그·글리치 · 재현 미확인'})
@@ -221,7 +250,7 @@ function createFront(){
    const score=g=>Number(g.atlas)+(!words.every(w=>g.mainName.includes(w))?2:0)
    matches.sort((a,b)=>score(a)-score(b))
    const part=matches.slice(0,12)
-   results.innerHTML='<h3 role="status">'+(matches.length+morePages.length?'검색 결과 '+f(matches.length+morePages.length)+'건'+(matches.length>12?' · 상위 12건':''):'일치하는 공략이 없습니다')+'</h3>'+morePages.map(p=>a('read:'+p.id,'<span><small>'+e(p.section||'플레이 길잡이')+'</small>'+e(p.title)+'</span>'+icon('ArrowUpRight',16))).join('')+part.map(g=>a('guideItem:'+g.id,`<span><small>${e(g.cat)}</small>${e(name(g))}</span>${icon('ChevronRight',16)}`)).join('')
+   results.innerHTML='<h3 role="status">'+(matches.length+morePages.length?'검색 결과 '+f(matches.length+morePages.length)+'건'+(matches.length>12?' · 상위 12건':''):'일치하는 공략이 없습니다')+'</h3>'+morePages.map(p=>a(p.act||'read:'+p.id,'<span><small>'+e(p.section||'플레이 길잡이')+'</small>'+e(p.title)+'</span>'+icon('ArrowUpRight',16))).join('')+part.map(g=>a('guideItem:'+g.id,`<span><small>${e(g.cat)}</small>${e(name(g))}</span>${icon('ChevronRight',16)}`)).join('')
    if(matches.length>12)results.insertAdjacentHTML('beforeend',['guide','story','atlas'].map((section,i)=>a('fullSearch:'+section,['공략','스토리','지도'][i]+'에서 더 찾기'+I('ArrowRight',15))).join(''))
   }
   results.onclick=ev=>{

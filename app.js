@@ -542,13 +542,13 @@ function library(){
  const root=$('library')
  root.hidden=false
  root.replaceChildren()
- const api={D,index,state,I,picFor,route,S,checkpoint,navigate,action,openRoute,openMap:openGuideMap,travel}
+ const api={D,index,state,I,picFor,route,S,checkpoint,navigate,action,openRoute,openMap:openGuideMap,travel,worldLight:(photos,n)=>travel(()=>displayPopup({raw:'worldLight',photos,n}))}
  if(page==='next')NextUp.mount(root,api)
  else{
   root.innerHTML=libraryPages.get(page).html
   Learn.mount(root,page,api)
   root.querySelector('.learn').insertAdjacentHTML('afterbegin',shareButton(page,true))
-  if(!['pc','mission-help','weapons','cheats','trophies','screen-cars','drift','aim','towing'].includes(page))root.querySelector('.learn').insertAdjacentHTML('beforeend',Pulse.panel(page))
+  if(!page.startsWith('world')&&!['pc','mission-help','weapons','cheats','trophies','screen-cars','drift','aim','towing'].includes(page))root.querySelector('.learn').insertAdjacentHTML('beforeend',Pulse.panel(page))
   Pulse.mount(root)
   for(const a of root.querySelectorAll('a[href^="#"]')){
    const id=a.getAttribute('href').slice(1)
@@ -1117,6 +1117,9 @@ function showLight(url,reward=false,companyPhoto=null){
  shots=reward?rewardPhotos(g).filter(p=>!p.external):url?[{label:'위치 사진',url}]:g.pics.map(([label,url])=>({label,url}))
  if(!shots.length)return
  shotNo=mode==='gallery'?pagePhoto:companyPhoto??0
+ openLight(reward)
+}
+function openLight(reward=false){
  const l=$('light')
  l.setAttribute('aria-label',reward?'보상 사진':'사진 확대')
  l.innerHTML='<div class="lightbar"><strong id="shot-title"></strong><span id="shot-no"></span>'+btn('closeLight',I('X',21),'icon','사진 닫기')+'</div><div id="photo-stage"></div><div class="photo-foot"><span id="pixels" aria-live="polite"></span><button type="button" id="actual" data-act="actual" hidden></button></div>'+(shots.length>1?'<div class="shot-controls">'+btn('prev',I('ChevronLeft',20)+'이전','','이전 사진')+'<div id="shot-dots"></div>'+btn('next','다음'+I('ChevronRight',20),'','다음 사진')+'</div>':'')
@@ -1407,7 +1410,7 @@ function runAction(raw){
  case 'zoompic':showLight(currentImageURL);break
  case 'actual':setZoom(!zoomed);break
 
- case 'prev':case 'next':if(shots.length>1){shotNo=(shotNo+(cmd==='prev'?-1:1)+shots.length)%shots.length;paintLight()}break
+ case 'prev':case 'next':if(shots.length>1){shotNo=(shotNo+(cmd==='prev'?-1:1)+shots.length)%shots.length;paintLight();if(mode==='world'&&overlay){overlay.n=shotNo;checkpoint()}}break
  case 'day':state.day=!state.day;if(!save())toast(shelf.warning);baseLayer();tools();break
  case 'frame':$('mapcard').hidden=true;if(!current&&S.area){S.area=false;refresh()}if(current&&!routePoints.length||!current&&!rows.length)showWorld();else frame(current?routePoints:rows,5);break
  case 'seek':seek(+value);break
@@ -1582,6 +1585,12 @@ function openLinkedGuide(id){
 function openItem(id){if(index.has(id))travel(()=>showItem(id))}
 function displayPopup(spec){
  overlay=spec
+ if(spec.raw==='worldLight'&&page.startsWith('world')&&spec.photos?.[spec.n]){
+  mode='world'
+  shots=spec.photos
+  shotNo=spec.n
+  return openLight()
+ }
  if(spec.raw==='model'||spec.raw.startsWith('preview:'))return Preview.open(spec)
  if(spec.raw==='cluster'){
   const members=spec.members.map(id=>index.get(id)).filter(Boolean)
@@ -1653,6 +1662,17 @@ function action(raw){
  if(cmd==='patchNotes')return navigate('updates',{patch:value})
  if(cmd==='patchIssues')return navigate('bugs',{patch:value})
  if(cmd==='myAccount')return navigate('community',{profile:'me'})
+ if(cmd==='crew')return navigate('community',{channel:'크루'})
+ if(cmd==='worldStyle'&&['제이슨','루시아'].includes(value))return navigate('guide',{cat:'헤어·잡지',hairWho:value})
+ if(cmd==='worldZone'){
+  const spot=mapPositions.find(p=>p.ko===value)
+  return travel(()=>{
+   showPage('atlas')
+   if(isMobile())mobile(true)
+   if(spot)map.setView([-spot.y,spot.x],3.5,{animate:false})
+   draw()
+  })
+ }
  if(cmd==='bugBoard')return navigate('community',{channel:'버그'})
  if(cmd==='bugWrite')return navigate('community',{channel:'버그',posting:true})
  if(cmd==='discuss')return navigate('community',{linked:value})

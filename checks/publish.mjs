@@ -14,7 +14,7 @@ const cats={vehicles:'이동수단',stats:'능력치',items:'아이템',containe
 const gateNames={need:'먼저 완료',part:'1부까지 완료',during:'진행 중',before:'시작 전 마감',suggest:'시작 전 권장',after:'치트 사용 조건'}
 export function publish(shell){
  const ctx=createContext({window:{},D:{}})
- for(const file of ['routes',...['guides','story','timing','rewards','field','updates','rankings','notes','prices'].map(k=>'data/'+k),'data/armory-art','data/armory-guns','data/armory-shops','armory','weapons','trophies','cheats','playbook','screen-cars','drift','aim','towing','learn']){
+ for(const file of ['routes',...['guides','story','timing','rewards','field','updates','rankings','notes','prices'].map(k=>'data/'+k),'data/armory-art','data/armory-guns','data/armory-shops','armory','weapons','trophies','cheats','playbook','screen-cars','drift','aim','towing','data/world','world','learn']){
   runInContext(readFileSync(file+'.js','utf8'),ctx,{filename:file+'.js'})
  }
  const {D,window:{Learn,GTA_UPDATES:news,RANK_DATA,GUIDE_NOTES,VEHICLE_PRICES}}=ctx
@@ -36,6 +36,15 @@ export function publish(shell){
  assert.equal(paths.size,new Set(paths.values()).size,'URL 중복')
  for(const [key,route] of Object.entries({pc:'/pc',weapons:'/weapons',trophies:'/trophies',cheats:'/cheats','mission-help':'/story/help','screen-cars':'/vehicles/screen-cars',drift:'/tips/drift',aim:'/tips/aim',towing:'/tips/towing'})){
   assert.equal(paths.get(key),route,'공략 주소 확인 '+key)
+ }
+ const world=ctx.window.GTA_WORLD
+ for(const p of ctx.window.WorldGuide.pages){
+  assert.equal(paths.get(p.id),p.path)
+  for(const [,id] of p.html.matchAll(/href="#([^"]+)"/g))assert(paths.has(id),'세계관 연결 확인 '+id)
+ }
+ for(const group of [world.stills,world.characters,world.regions,world.history,world.videos]){
+  assert(group.length&&new Set(group.map(x=>x.name)).size===group.length,'세계관 항목 중복')
+  for(const item of group)assert(item.src.startsWith('https://')&&item.url.startsWith('https://'),item.name+' 이미지와 링크')
  }
  const items=new Map([...D.guides,...D.story].map(g=>[g.id,g]))
  const drift=ctx.window.DriftGuide.html
@@ -122,7 +131,9 @@ export function publish(shell){
   assert(/^\/[a-zA-Z0-9_./-]*$/.test(path)&&!path.includes('..'))
   const g=items.get(id)
   let {title,description,body}=meta.get(id)||{}
-  let image=domain+'/icon180.png'
+  const scene={guide:world.stills.find(item=>item.src.includes('/Jason_and_Lucia_19.')),world:world.stills[0],
+   'world-regions':world.regions[1],'world-characters':world.characters[1],'world-videos':world.videos[0],'world-vice-city':world.regions[0]}[id]
+  let image=scene?.src?.replace('imwidth=960','imwidth=1280')||domain+'/icon180.png'
   if(g){
    const where=joinLabels([g.chapter&&g.chapter+'챕터',g.who,g.region,g.place])
    const gate=D.timing[id]||{}
@@ -159,7 +170,10 @@ export function publish(shell){
    // Keep the ownership checks in the static homepage across deployments.
    tags+='<meta name="google-site-verification" content="oCmQ5-TI3oCn_OyOVVoKwZXJvwGaTgkDH9EdT3BBrm4" />'
    tags+='<meta name="naver-site-verification" content="7c456302820ad3203ed01b03baacd6d9bb4a456e" />'
-   tags+='<link rel="preload" as="image" href="https://www.rockstargames.com/VI/_next/static/media/Jason_and_Lucia_20.0cd~.c7jr~5g9.jpg" fetchpriority="high">'
+   if(scene){
+    const srcset=[640,960,1280,1920].map(w=>esc(image.replace('imwidth=1280','imwidth='+w))+' '+w+'w').join(',')
+    tags+='<link rel="preload" as="image" href="'+esc(image)+'" imagesrcset="'+srcset+'" imagesizes="(max-width: 820px) 100vw, (max-width:1500px) 60vw, 900px" fetchpriority="high">'
+   }
   }
   if(unconfirmed)tags+='<meta name="robots" content="noindex,follow">'
   for(const [k,v] of Object.entries({title,description,image,url,type:g?'article':'website',site_name:'GTA6 KOREA',locale:'ko_KR'}))tags+='<meta property="og:'+k+'" content="'+esc(v)+'">'

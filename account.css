@@ -42,15 +42,18 @@
 @media(min-width:1331px) and (max-width:1720px){#nav{gap:13px}}
 @media(max-width:360px){#righthead .progress svg{display:block}}
 
-/* Google and local account paths share one sign-in card. */
+/* Public and social sign-in share one card. */
 .ac-social{display:grid;gap:10px;min-width:0}
-.ac-google{min-height:46px;padding:10px 15px;gap:12px;background:#fff;color:#1f1f1f;border:1px solid #d9dce1;border-radius:11px;font-size:15px;font-weight:600;letter-spacing:0}
+.ac-google,.ac-discord{min-height:46px;padding:10px 15px;gap:12px;border:1px solid transparent;border-radius:11px;font-size:15px;font-weight:600;letter-spacing:0}
+.ac-google{background:#fff;color:#1f1f1f;border-color:#d9dce1}
+.ac-discord{background:#515be5;color:#fff}
+.ac-discord:hover:not(:disabled){background:#454dc7;color:#fff}
 .ac-google:hover:not(:disabled){color:#1f1f1f;background:#eef3fb}
-.ac-google:focus-visible{outline:3px solid #ffa4c3;outline-offset:3px}
-.ac-google[aria-busy=true]{cursor:progress}
+.ac-social button:focus-visible{outline:3px solid #ffa4c3;outline-offset:3px}
+.ac-social button[aria-busy=true]{cursor:progress}
 .ac-social p{margin:0;font-size:13px;line-height:1.6;color:#bec3d5;text-wrap:pretty}
 .ac-social b{color:#ebeefa;font-weight:650}
-.ac-social .ac-google-error{color:#ff9dab}
+.ac-social .ac-social-error{color:#ff9dab}
 .ac-or{display:flex;align-items:center;gap:12px;color:#afb5ca;font-size:13px}
 .ac-or::before,.ac-or::after{content:"";height:1px;background:#ffffff21;flex:1}
 .ac-provider{display:flex;gap:10px;align-items:center;font-size:16px;font-weight:680}

@@ -3,7 +3,24 @@ const Membership=(()=>{
  const suffix='@accounts.gta6kr.invalid'
  let client,current=null,ready,changed
  const flowKey='gta6kr-oauth-v1', storageKey='gta6kr-member-v1'
- let pendingGoogle=readReturn(),rechecked='',recheckedAt=0
+ const labels={google:'Google',discord:'Discord'}
+ let pendingOAuth=readReturn(),rechecked='',recheckedAt=0
+ let discordCheck,checkedAt=0
+ // Check the project's public provider flag only when a sign-in form is opened.
+ function discordAvailable(){
+  if(!client||!window.crypto?.subtle)return Promise.resolve(false)
+  if(discordCheck&&Date.now()-checkedAt<60000)return discordCheck
+  checkedAt=Date.now()
+  discordCheck=(async()=>{
+   try{
+    const {base,key}=Board.connection()
+    const res=await fetch(base+'/auth/v1/settings',{headers:{apikey:key},cache:'no-store',
+     credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(4500)})
+    return res.ok&&(await res.json())?.external?.discord===true
+   }catch{return false}
+  })()
+  return discordCheck
+ }
  function readReturn(){
   // Strip OAuth parameters before app.js snapshots the current route.
   const args=new URLSearchParams(location.search),hash=new URLSearchParams(location.hash.slice(1))
@@ -14,63 +31,79 @@ const Membership=(()=>{
    request=JSON.parse(sessionStorage.getItem(flowKey))
    sessionStorage.removeItem(flowKey)
   }catch{}
-  const valid=request&&['login','link','withdraw'].includes(request.mode)&&typeof request.owner==='string'&&
+  // Google flows started before provider selection was introduced have no provider field.
+  if(request&&typeof request==='object'&&request.provider===undefined)request.provider='google'
+  const valid=request&&['google','discord'].includes(request.provider)&&
+   (request.mode==='login'||request.mode==='withdraw'||request.mode==='link'&&request.provider==='google')&&
+   typeof request.owner==='string'&&(request.mode==='login')===!request.owner&&
    /^[a-zA-Z0-9_-]{8,64}$/.test(request.flowId)&&Math.abs(Date.now()-request.time)<15*60*1000
   const route=valid&&/^#(?:me|community(?:-[\w-]+)?)$/.test(request.route)?request.route:'#me'
   history.replaceState(null,'',location.pathname+route)
   return {request:valid?request:null,code:failed?'':args.get('code'),failed}
  }
- function hasGoogle(user){
-  return !!user&&(user.identities?.some(item=>item.provider==='google')||
-   user.app_metadata?.providers?.includes('google')||user.app_metadata?.provider==='google')
+ function hasProvider(user,provider){
+  return !!user&&(user.identities?.some(item=>item.provider===provider)||
+   user.app_metadata?.providers?.includes(provider)||user.app_metadata?.provider===provider)
  }
- const googleLinked=()=>!!hasGoogle(current?.user)
- const googleOnly=()=>googleLinked()&&!current.user.email?.endsWith(suffix)
- const freshGoogle=()=>!!rechecked&&rechecked===id()&&googleOnly()&&Date.now()-recheckedAt<240000
- // Keep only the site session. A Google access token is not needed by the guide.
+ const googleLinked=()=>hasProvider(current?.user,'google')
+ function socialProvider(){
+  const user=current?.user
+  if(!user||user.email?.endsWith(suffix))return ''
+  // Multiple verified OAuth identities may belong to the same Supabase user.
+  return ['google','discord'].includes(user.app_metadata?.provider)?user.app_metadata.provider:
+   Object.keys(labels).find(provider=>hasProvider(user,provider))||''
+ }
+ const googleOnly=()=>socialProvider()==='google'
+ const freshSocial=()=>!!rechecked&&rechecked===id()&&!!socialProvider()&&Date.now()-recheckedAt<240000
+ // Keep only the site session. The site does not need access to provider APIs.
  async function authFetch(input,init){
   const res=await fetch(input,init)
   if(!res.ok||!String(input).includes('grant_type=pkce'))return res
   const data=await res.json()
-  const request=pendingGoogle?.request
-  if(!request||!hasGoogle(data.user)||request.owner&&data.user.id!==request.owner)
-   throw Error('Google 계정을 다시 확인해 주세요.')
+  const request=pendingOAuth?.request
+  if(!request||!hasProvider(data.user,request.provider)||request.owner&&data.user.id!==request.owner)
+   throw Error('로그인 계정을 다시 확인해 주세요.')
   delete data.provider_token
   delete data.provider_refresh_token
   return new Response(JSON.stringify(data),{status:res.status,headers:{'Content-Type':'application/json'}})
  }
- async function google(mode='login'){
+ const google=(mode='login')=>oauth('google',mode)
+ const discord=(mode='login')=>oauth('discord',mode)
+ async function oauth(provider,mode){
   await ready
   if(!client||!window.crypto?.subtle)throw Error('Safari 또는 Chrome에서 사이트를 열어 주세요.')
+  if(provider==='discord'&&(mode==='link'||!await discordAvailable()))throw Error('지금은 Discord 로그인을 이용할 수 없어요. 잠시 후 다시 시도해 주세요.')
   const owner=id()
-  if(mode==='login'?owner:!owner)throw Error('로그인 상태가 바뀌었어요. 새로고침 후 시도해 주세요.')
+  if((mode==='login')!==!owner||(mode==='withdraw'&&provider!==socialProvider()))throw Error('로그인 상태가 바뀌었어요. 새로고침 후 시도해 주세요.')
   const redirectTo=new URL('./',document.baseURI).href
-  const opts={provider:'google',options:{redirectTo,skipBrowserRedirect:true,queryParams:{prompt:'select_account'}}}
+  const opts={provider,options:{redirectTo,skipBrowserRedirect:true}}
+  if(provider==='google')opts.options.queryParams={prompt:'select_account'}
   try{
    const {data,error}=await (mode==='link'?client.linkIdentity(opts):client.signInWithOAuth(opts))
    if(error||!data.url||!data.flowId||owner!==id())throw Error()
    const dest=new URL(data.url)
    if(dest.protocol!=='https:'||dest.origin!==(mode==='link'?'https://accounts.google.com':new URL(Board.connection().base).origin))throw Error()
-   sessionStorage.setItem(flowKey,JSON.stringify({mode,owner,flowId:data.flowId,time:Date.now(),route:location.hash}))
+   sessionStorage.setItem(flowKey,JSON.stringify({provider,mode,owner,flowId:data.flowId,time:Date.now(),route:location.hash}))
    location.assign(dest.href)
-  }catch{throw Error('Google 로그인을 시작하지 못했어요. 브라우저의 사이트 데이터 저장 설정을 확인한 뒤 다시 시도해 주세요.')}
+  }catch{throw Error(labels[provider]+' 로그인을 시작하지 못했어요. 브라우저의 사이트 데이터 저장 설정을 확인한 뒤 다시 시도해 주세요.')}
  }
- async function finishGoogle(){
-  const {request,code,failed}=pendingGoogle
+ async function finishOAuth(){
+  const {request,code,failed}=pendingOAuth
+  const label=labels[request?.provider]||'간편'
   try{
    if(!request||!code||request.owner!==id()){
     if(failed&&request?.mode==='link')return '연결을 완료하지 못했어요. 다른 회원에게 연결된 Google 계정인지 확인해 주세요.'
-    return failed?'Google 로그인을 취소했거나 완료하지 못했어요.':'로그인을 시작한 브라우저에서 다시 시도해 주세요.'
+    return failed?label+' 로그인을 취소했거나 완료하지 못했어요.':'로그인을 시작한 브라우저에서 다시 시도해 주세요.'
    }
    const {data,error}=await client.exchangeCodeForSession(code,{flowId:request.flowId})
-   if(error||!data?.session)return 'Google 로그인 시간이 지났거나 인증을 마치지 못했어요. 다시 시도해 주세요.'
+   if(error||!data?.session)return label+' 로그인 시간이 지났거나 인증을 마치지 못했어요. 다시 시도해 주세요.'
    current=data.session
-   if(request.mode==='withdraw'&&request.owner===id()&&googleOnly()){
+   if(request.mode==='withdraw'&&request.owner===id()&&request.provider===socialProvider()){
     rechecked=id();recheckedAt=Date.now()
     return ''
    }
-   return request.mode==='link'?'Google 계정을 연결했어요.':'Google로 로그인했어요.'
-  }catch{return 'Google 인증을 완료하지 못했어요. 같은 계정으로 다시 시도해 주세요.'}
+   return request.mode==='link'?'Google 계정을 연결했어요.':label+'로 로그인했어요.'
+  }catch{return label+' 인증을 완료하지 못했어요. 같은 계정으로 다시 시도해 주세요.'}
   finally{
    if(request)try{
     const key=storageKey+'-flow-'+request.flowId+'-code-verifier'
@@ -78,13 +111,13 @@ const Membership=(()=>{
     if(localStorage.getItem(key)===localStorage.getItem(legacy))localStorage.removeItem(legacy)
     localStorage.removeItem(key)
    }catch{}
-   pendingGoogle=null
+   pendingOAuth=null
   }
  }
  async function unlinkGoogle(){
   await ready
   const owner=id()
-  if(!owner||googleOnly())throw Error('아이디로 가입한 회원만 연결을 해제할 수 있어요.')
+  if(!owner||socialProvider())throw Error('아이디로 가입한 회원만 연결을 해제할 수 있어요.')
   const {data}=await client.getUser()
   const identity=data?.user?.identities?.find(item=>item.provider==='google')
   if(!identity||owner!==data.user.id||owner!==id()||!data.user.email?.endsWith(suffix)||
@@ -105,10 +138,10 @@ const Membership=(()=>{
     })
     const initial=await client.getSession()
     current=initial.data.session
-    if(pendingGoogle){
-     const message=await finishGoogle()
+    if(pendingOAuth){
+     const message=await finishOAuth()
      if(message)toast(message)
-     else if(freshGoogle())Account.security()
+     else if(freshSocial())Account.security()
     }
     client.onAuthStateChange((event,session)=>{
      const before=current?.user?.id
@@ -155,5 +188,5 @@ const Membership=(()=>{
   }
   if(backup)Account.showBackup(backup,'가입을 마쳤어요')
  }
- return {open,access,id,enter,end,google,googleLinked,googleOnly,unlinkGoogle,freshGoogle,login:()=>googleOnly()?'':current?.user?.email?.split('@')[0]||''}
+ return {open,access,id,enter,end,google,discord,discordAvailable,googleLinked,googleOnly,unlinkGoogle,socialProvider,freshSocial,login:()=>socialProvider()?'':current?.user?.email?.split('@')[0]||''}
 })()

@@ -5,6 +5,13 @@ const Board=(()=>{
  const publishable='sb_publishable_O-NDYr0yzr0yA1AyJyZDeA_i0Dub7qs'
  const topics=['질문','꿀팁','위치 제보','차량','버그','자유']
  const tints=['#8fc5ff','#ffd272','#65e6c0','#71dce8','#ff947d','#caa1ff']
+ // A reserved guide key keeps recruitment on the existing, moderated 자유 board.
+ const crewKey='community-crew', isCrew=()=>S.channel==='크루'
+ const platforms=['PS5','Xbox Series X|S']
+ const hours=['평일 낮','평일 저녁','평일 심야','주말 낮','주말 저녁','주말 심야','시간 협의']
+ const styles=['느긋한 탐험','드라이브','레이싱','협동 플레이','목표 달성','자유롭게']
+ const crewLabel=values=>values.filter(Boolean).map(value=>'['+value+']').join(' ')
+ const crewPrivacy='글과 댓글은 누구나 볼 수 있어요. 연락처, 계정 ID, 초대 링크는 올리지 마세요.'
  const root=()=>document.getElementById('community')
  const key='unlock-community-device-v1'
  let identity=null
@@ -75,13 +82,21 @@ const Board=(()=>{
   if(user)return {profile:user[1]}
   if(hash==='community-bugs')return {channel:'버그'}
   if(hash==='community-bugs-write')return {channel:'버그',posting:true}
+  if(hash===crewKey||hash===crewKey+'-write')return {channel:'크루',posting:hash.endsWith('-write')}
   const thread=/^community-([1-9]\d{0,8})$/.exec(hash)
   if(thread)return {thread:+thread[1]}
   const topic=/^community-guide-(.+)$/.exec(hash)
   if(topic&&index.has(topic[1]))return {linked:topic[1]}
   if(hash==='community-write')return {posting:true}
  }
- const fragment=()=>S.profile?(S.profile==='me'?'me':'member-'+S.profile):S.posting?(S.channel==='버그'?'community-bugs-write':'community-write'):S.thread?'community-'+S.thread:S.linked?'community-guide-'+S.linked:S.channel==='버그'?'community-bugs':'community'
+ function fragment(){
+  if(S.profile)return S.profile==='me'?'me':'member-'+S.profile
+  if(S.thread)return 'community-'+S.thread
+  if(isCrew())return S.posting?crewKey+'-write':crewKey
+  if(S.posting)return S.channel==='버그'?'community-bugs-write':'community-write'
+  if(S.linked)return 'community-guide-'+S.linked
+  return S.channel==='버그'?'community-bugs':'community'
+ }
  const guideButton=g=>btn('discuss:'+g.id,I('Messages',17)+'이 공략에 질문·제보하기'+I('ChevronRight',15),'discuss-link')
  function button(op,html,cls='',aria='',more=''){
   return '<button type="button" data-board="'+e(op)+'" class="'+cls+'" '+(aria?'aria-label="'+e(aria)+'" ':'')+more+'>'+html+'</button>'
@@ -98,6 +113,13 @@ const Board=(()=>{
  }
  const draftId=()=>Membership.id()+'-'+(S.thread?'reply-'+S.thread+'-'+(replyTo?.id||0):'post-'+(S.linked||S.channel||''))
  function side(){
+  if(isCrew())return '<div class="b-side b-crew-side"><section class="b-box"><h2>크루 찾는 법</h2>'+
+   '<ol><li>'+I('Gamepad2',18)+'<div><strong>같은 기종부터 찾기</strong><p>PS5와 Xbox 중 내가 플레이할 기종을 선택하세요.</p></div></li>'+
+   '<li>'+I('Clock3',18)+'<div><strong>시간 맞추기</strong><p>한국 시간 기준으로 요일과 시간대를 고르세요. 일정이 유동적이면 ‘시간 협의’를 선택하세요.</p></div></li>'+
+   '<li>'+I('Messages',18)+'<div><strong>댓글로 인사하기</strong><p>함께하고 싶은 활동과 가능한 시간을 남겨 보세요. '+crewPrivacy+'</p></div></li></ol></section>'+
+   '<section class="b-box"><h2>미리 연습하기</h2>'+
+   [['read:drift','CarFront','드리프트 하는 법'],['read:aim','Crosshair','패드 조준 연습']].map(([act,icon,text])=>
+    btn(act,I(icon,18)+text+I('ChevronRight',15),'b-crew-practice')).join('')+'</section></div>'
   const guides=['car-girlypop-16','g-curse','g-alien'].map(id=>index.get(id)).filter(Boolean)
   return '<div class="b-side"><div class="b-box"><h2>'+I('MapPinned',18)+'공략에서 이야기하기</h2>'+
    guides.map(g=>button('talk:'+g.id,(picFor(g)?'<img loading="lazy" referrerpolicy="no-referrer" src="'+e(smallPhoto(picFor(g),true))+'" alt="">':'')+
@@ -113,14 +135,22 @@ const Board=(()=>{
  }
  const account=()=>Membership.id()?button('me',I('UserRound',15)+'마이페이지','b-quiet b-account'):button('login','로그인','b-quiet b-account')
  const topBack=(title,show=true)=>'<div class="b-head">'+button('back',I('ArrowLeft',19),'b-square','뒤로 가기')+'<h1>'+title+'</h1>'+(show?account():'')+'</div>'
+ async function showDiscord(){
+  if(!await Membership.discordAvailable())return
+  const google=$('memberForm')?.querySelector('[data-board="google"]')
+  if(!google||$('discordHint'))return
+  google.insertAdjacentHTML('afterend',button('discord',I('Gamepad2',20)+'Discord로 계속하기','ac-discord','','aria-describedby="discordHint googleHint"')+
+   '<p id="discordHint">Discord 서버 가입은 선택이에요. 인증된 이메일이 같으면 두 로그인 방법이 한 계정에 연결될 수 있어요.</p>')
+ }
  function authForm(){
+  showDiscord()
   const signup=memberMode==='signup'
-  const purpose=S.profile?'마이페이지를 보려면':S.posting?(S.channel==='버그'?'버그를 제보하려면':'글이나 제보를 남기려면'):S.thread?(replyTo?'답글을 남기려면':'댓글을 남기려면'):'커뮤니티에 글을 쓰려면'
+  const purpose=S.profile?'마이페이지를 보려면':S.posting?(isCrew()?'크루를 모집하려면':S.channel==='버그'?'버그를 제보하려면':'글이나 제보를 남기려면'):S.thread?(replyTo?'답글을 남기려면':'댓글을 남기려면'):'커뮤니티에 글을 쓰려면'
   return '<form id="memberForm" method="post" class="b-box b-form b-member" data-mode="'+(signup?'signup':'login')+'">'+
    '<div class="b-member-lead"><span>'+I('Messages',19)+'</span><div><h2>'+(signup?'회원가입':'로그인')+'</h2><p>'+(signup?'가입 후 공개 닉네임을 설정할 수 있어요.':purpose+' 로그인해 주세요. 공략과 게시판은 로그인 없이 볼 수 있어요.')+'</p></div></div>'+
    '<div class="ac-social">'+button('google',Account.googleMark+'Google로 계속하기','ac-google','','aria-describedby="googleHint"')+
-   '<p id="googleHint">기존 회원은 아이디로 먼저 로그인한 뒤 <b>마이페이지 → 계정 관리</b>에서 Google 계정을 연결해 주세요. Google로 먼저 가입하면 별도 계정이 생길 수 있어요. <a href="./privacy.html">개인정보처리방침</a></p>'+
-   '<p class="ac-google-error" aria-live="polite" hidden></p></div>'+
+   '<p id="googleHint">기존 아이디가 있다면 먼저 아이디로 로그인해 주세요. 간편 로그인으로 새 계정이 생길 수 있어요. Google 연결은 <b>마이페이지 → 계정 관리</b>에서 할 수 있어요. <a href="./privacy.html">개인정보처리방침</a></p>'+
+   '<p class="ac-social-error" aria-live="polite" hidden></p></div>'+
    '<div class="ac-or">또는 아이디로 '+(signup?'가입':'로그인')+'</div>'+
    '<label class="b-field">아이디<input name="login" required autocomplete="username" autocapitalize="none" spellcheck="false" autocorrect="off" maxlength="24" placeholder="'+(signup?'영문으로 시작하는 4~24자':'아이디 입력')+'"></label>'+
    (signup?'<p class="b-member-note">영문, 숫자, 밑줄(_)을 쓸 수 있어요. 글에는 별도의 닉네임을 표시해요.</p>':'')+
@@ -148,12 +178,47 @@ const Board=(()=>{
   if(g)return '<div class="b-attach">'+I('MapPin')+'<span>'+e(label(g))+'</span>'+button('detach',I('X',16),'b-square','연결 해제')+'</div>'
   return '<input id="boardFind" type="search" aria-label="공략 또는 장소 찾기" placeholder="공략 이름이나 지역으로 검색" maxlength="60" autocomplete="off"><div id="boardMatches"></div>'
  }
+ const options=(items,value)=>items.map(v=>'<option'+(v===value?' selected':'')+'>'+e(v)+'</option>').join('')
+ function crewWrite(d){
+  const field=(title,name,items)=>'<label class="b-field">'+title+'<select required name="'+name+'"><option value="">선택해 주세요</option>'+options(items,d[name]||S[name])+'</select></label>'
+  return topBack('크루 모집')+'<form class="b-box b-form" id="boardPost">'+nickname()+
+   '<div class="b-crew-fields">'+field('기종','console',platforms)+field('접속 시간대 (한국 시간)','hours',hours)+field('플레이 스타일','style',styles)+'</div>'+
+   '<label class="b-field">제목<input name="title" minlength="2" maxlength="64" placeholder="주말에 함께 드라이브할 분 구해요" required value="'+e(d.title)+'"></label>'+
+   '<label class="b-field">모집 내용<textarea name="body" minlength="5" maxlength="1900" rows="5" required placeholder="보통 몇 시에 만날까요? 하고 싶은 활동과 음성 채팅 여부를 적어 주세요.">'+e(d.body)+'</textarea></label>'+
+   '<p class="b-member-note">'+crewPrivacy+'</p>'+disclosure()+
+   '<div class="b-actions">'+button('back','취소','b-quiet')+'<button class="b-primary" type="submit">모집 글 올리기</button></div></form>'
+ }
+ function discordInvite(compact=false){
+  const url=window.GTA_DISCORD_INVITE
+  if(typeof url!=='string'||!/^https:\/\/(?:discord\.gg\/|discord\.com\/invite\/)[a-zA-Z0-9_-]+\/?$/.test(url))return ''
+  const mark='<svg width="23" height="20" viewBox="0 0 24 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M20.3 2.1A19 19 0 0 0 15.6.6l-.6 1.3a17 17 0 0 0-6 0L8.4.6a19 19 0 0 0-4.7 1.5A19.8 19.8 0 0 0 .3 16.4a19 19 0 0 0 5.8 3l1.2-2.1-1.9-1 .5-.4a13.8 13.8 0 0 0 12.2 0l.5.4-1.9 1 1.2 2.1a19 19 0 0 0 5.8-3 19.8 19.8 0 0 0-3.4-14.3ZM8 8a2.2 2.5 0 1 1 0 5 2.2 2.5 0 0 1 0-5Zm8 0a2.2 2.5 0 1 1 0 5 2.2 2.5 0 0 1 0-5Z"/></svg>'
+  return '<a class="b-discord-invite" href="'+e(url)+'" target="_blank" rel="noopener noreferrer" aria-label="GTA6 KOREA 디스코드 서버 참여하기 (새 탭)">'+mark+
+   (compact?'디스코드 참여하기':'<strong>GTA6 KOREA 디스코드</strong><span>참여하기</span>')+I('ArrowUpRight',16)+'</a>'
+ }
+ function crewFeed(){
+  return '<section class="b-crew-cover"><small>'+I('Radio',16)+'GTA6 온라인 준비</small>'+
+   '<h2>같이 할 사람 찾기</h2><p>접속 시간과 취향이 맞는 크루를 찾아<br>댓글로 인사를 나눠 보세요.</p>'+discordInvite(true)+'</section>'+
+   '<div class="b-crew-tools"><div role="group" aria-label="기종 선택">'+['',...platforms].map((v,i)=>
+    button('platform:'+i,v?(i===1?'PS5':'Xbox'):'전체 기종','',v,'aria-pressed="'+((S.console||'')===v)+'"')).join('')+'</div>'+
+   '<select id="boardHours" aria-label="접속 시간대 선택 (한국 시간)"><option value="">전체 시간대</option>'+options(hours,S.hours)+'</select>'+
+   button('reload',I('RotateCcw',16),'b-square','새로고침')+'</div>'
+ }
+ function crewInfo(p){
+  // A regular, readable first line doubles as a server-side filter before pagination.
+  if(p.guide!==crewKey||p.cat!=='자유')return
+  const line=p.body.split('\n',1)[0], parts=line.slice(1,-1).split('] [')
+  if(parts.length!==3||line!==crewLabel(parts)||!platforms.includes(parts[0])||!hours.includes(parts[1])||!styles.includes(parts[2]))return
+  const icons=['Gamepad2','Clock3','Flag']
+  return {body:p.body.slice(line.length+1),tags:'<div class="b-crew-tags">'+parts.map((v,i)=>'<span>'+I(icons[i],15)+e(v)+'</span>').join('')+'</div>'}
+ }
+ const crewChip='<span class="b-chip" style="--accent:#64e4d3">크루 모집</span>'
  function write(){
   const d=drafts.get(draftId())||{}
   attached=d.guide??S.linked??''
   const hint=S.channel==='버그'?'기종, 게임 버전, 챕터, 문제가 생기기 직전에 한 행동과 반복 여부를 적어 주세요.':'현재 챕터와 상황을 적으면 답변에 도움이 돼요.'
-  if(!Membership.id())return topBack(S.channel==='버그'?'버그 제보':'글쓰기',false)+authForm()
+  if(!Membership.id())return topBack(isCrew()?'크루 모집':S.channel==='버그'?'버그 제보':'글쓰기',false)+authForm()
   if(!identity?.nick)return topBack('글쓰기')+MemberProfile.edit(identity||{},true)
+  if(isCrew())return crewWrite(d)
   return topBack('글쓰기')+'<form class="b-box b-form" id="boardPost"><div class="b-pair"><label class="b-field">게시판<select name="cat">'+
    topics.map(t=>'<option '+(t===(d.cat||S.channel||'질문')?'selected':'')+'>'+t+'</option>').join('')+'</select></label>'+nickname()+'</div>'+
    '<label class="b-field">제목<input name="title" minlength="2" maxlength="64" placeholder="무엇을 나누고 싶으세요?" required value="'+e(d.title)+'"></label>'+
@@ -165,23 +230,25 @@ const Board=(()=>{
  function feed(){
   const g=index.get(S.linked)
   if(memberMode&&!Membership.id())return topBack('커뮤니티',false)+authForm()
-  return '<div class="b-head">'+(g?'':button('back',I('ArrowLeft',19),'b-square b-mobile-back','뒤로 가기'))+
-   '<h1>'+(g?'공략 이야기':'커뮤니티')+'</h1>'+(g?button('all','전체 글','b-quiet','전체 게시판'):'')+account()+button('write',I('Plus',18)+'글쓰기','b-primary')+'</div>'+
+  return '<div class="b-head'+(isCrew()?' b-crew-head':'')+'">'+(g?'':button('back',I('ArrowLeft',19),'b-square b-mobile-back','뒤로 가기'))+
+   '<h1>'+(g?'공략 이야기':'커뮤니티')+'</h1>'+(g?button('all','전체 글','b-quiet','전체 게시판'):'')+account()+button('write',I('Plus',18)+(isCrew()?'모집하기':'글쓰기'),'b-primary')+'</div>'+
    (g?place(g.id):'')+
-   '<div class="b-tabs" role="group" aria-label="게시판 선택">'+['',...topics].map(t=>button('topic:'+t,t||'전체','',null,'aria-pressed="'+((S.channel||'')===t)+'"')).join('')+'</div>'+
+   '<div class="b-tabs" role="group" aria-label="게시판 선택">'+(g?['',...topics]:['','크루',...topics]).map(t=>button('topic:'+t,t==='크루'?I('Gamepad2',16)+'크루 모집':t||'전체','',null,'aria-pressed="'+((S.channel||'')===t)+'"')).join('')+'</div>'+
+   (!g&&!S.channel?discordInvite():'')+
    (S.channel==='버그'?btn('nav:bugs',I('FileText')+'공식 수정 내역과 이용자 제보 보기'+I('ChevronRight',15),'b-link'):'')+
-   '<form class="b-tools" id="boardSearch"><div>'+I('Search',18)+'<input type="search" value="'+e(S.q)+'" placeholder="제목, 내용 검색" maxlength="80" id="boardQuery" aria-label="게시글 검색">'+
+   (isCrew()?crewFeed():'<form class="b-tools" id="boardSearch"><div>'+I('Search',18)+'<input type="search" value="'+e(S.q)+'" placeholder="제목, 내용 검색" maxlength="80" id="boardQuery" aria-label="게시글 검색">'+
    '<button type="submit">검색</button></div><select id="boardOrder" aria-label="글 정렬"><option value="new">최신순</option><option value="hot" '+(S.order==='hot'?'selected':'')+'>추천순</option></select>'+
-   button('reload',I('RotateCcw',16),'b-square','새로고침')+'</form>'+
+   button('reload',I('RotateCcw',16),'b-square','새로고침')+'</form>')+
    '<div id="boardRows" aria-live="polite"></div>'
  }
  const author=p=>MemberProfile.author(p)+'<time>'+e(date(p.created))+'</time>'
  const moderation=(p,k)=>p.mine?button('delete:'+k+':'+p.id,'삭제','b-quiet'):button('report:'+k+':'+p.id,I('Flag',13)+'신고','b-quiet')
  function preview(p){
-  return '<article class="b-row p-topic"><div class="b-meta">'+chip(p.cat)+MemberProfile.verified(p.verified)+
+  const crew=crewInfo(p)
+  return '<article class="b-row p-topic"><div class="b-meta">'+(crew?crewChip:chip(p.cat))+MemberProfile.verified(p.verified)+
    (p.accepted?'<span class="p-verified">'+I('CheckCheck',15)+'해결</span>':'')+author(p)+'</div>'+
    button('thread:'+p.id,'<strong>'+(p.spoiler?I('EyeOff',17)+' 스포일러가 포함된 글입니다':e(p.title))+'</strong>','p-topic-open')+
-   (!p.spoiler?'<span class="b-summary">'+e(p.body)+'</span>':'')+
+   (!p.spoiler?(crew?.tags||'')+'<span class="b-summary">'+e(crew?.body??p.body)+'</span>':'')+
    '<span class="b-stats">'+(!p.spoiler&&index.has(p.guide)?'<span>'+I('MapPin',14)+e(shortName(index.get(p.guide)))+'</span>':'')+
    '<span>'+I('Heart',14)+'추천 '+p.votes+'</span><span>'+I('Messages',14)+'댓글 '+p.replies+'</span></span></article>'
  }
@@ -196,11 +263,14 @@ const Board=(()=>{
   if(replyTo&&(!commentsById.has(replyTo.id)||commentsById.get(replyTo.id).deleted))replyTo=null
   const count=comments.filter(c=>!c.deleted).length
   if(p.spoiler&&!reveal&&!p.mine)return '<div class="b-box b-empty">'+I('EyeOff',30)+'<h2>스포일러가 포함된 글이에요.</h2>'+button('reveal','내용 확인하기','b-primary')+'</div>'
-  return '<article class="b-box b-article"><div class="b-meta">'+chip(p.cat)+MemberProfile.verified(p.verified)+author(p)+moderation(p,'post')+'</div><h2>'+e(p.title)+'</h2>'+
-   place(p.guide)+'<p class="b-content">'+e(p.body)+'</p><div class="b-actions">'+
+  const crew=crewInfo(p)
+  return '<article class="b-box b-article"><div class="b-meta">'+(crew?crewChip:chip(p.cat))+MemberProfile.verified(p.verified)+author(p)+moderation(p,'post')+'</div><h2>'+e(p.title)+'</h2>'+
+   (crew?.tags||place(p.guide))+'<p class="b-content">'+e(crew?.body??p.body)+'</p>'+
+   (crew?button('topic:크루',I('Gamepad2',17)+'크루 모집 글 더 보기'+I('ChevronRight',15),'b-link'):'')+'<div class="b-actions">'+
    (p.mine?'<span class="b-quiet">추천 '+p.votes+'</span>':button('vote',I('Heart',16)+'추천 '+p.votes,'b-react',null,'aria-pressed="'+p.liked+'"'))+
    button('share',I('ExternalLink',15)+'주소 복사','b-quiet')+'</div></article>'+
    '<div class="b-box b-comments"><h2>댓글 <b>'+count+'</b></h2>'+
+   (crew?'<p class="b-crew-advice">함께하고 싶다면 가능한 시간을 댓글로 알려 주세요. '+crewPrivacy+'</p>':'')+
    comments.map(c=>c.deleted?'<p class="b-removed">삭제되었거나 볼 수 없는 댓글입니다.</p>':
     '<div id="comment-'+c.id+'" class="b-comment'+(c.parent?' b-child':c.accepted?' p-accepted':'')+'"><div class="b-meta">'+(c.parent?'<span class="b-arrow">↳ 답글</span>':'')+
     author(c)+moderation(c,'comment')+'</div><p class="b-content">'+e(c.body)+'</p>'+
@@ -226,6 +296,12 @@ const Board=(()=>{
   return '<div class="b-paging">'+(S.offset?button('prev',I('ChevronLeft',14)+'이전'):'')+(more?button('next','다음'+I('ChevronRight',14)):'')+'</div>'
  }
  function empty(){
+  if(isCrew()){
+   const selected=S.console||S.hours||S.offset
+   return '<div class="b-box b-empty b-crew-empty">'+I(selected?'Search':'Gamepad2',32)+
+    (selected?'<h2>조건에 맞는 모집 글이 없어요</h2>'+button('reset','모든 모집 글 보기','b-react'):
+     '<h2>아직 모집 글이 없어요</h2><p>기종과 주로 게임하는 시간을 알려 주세요.</p>'+button('write','첫 크루 모집하기'+I('ArrowRight',15),'b-react'))+'</div>'
+  }
   const filter=S.q||S.offset
   return '<div class="b-box b-empty">'+I(filter?'Search':'Messages',30)+'<h2>'+(filter?'일치하는 글이 없어요':'아직 올라온 글이 없어요')+'</h2>'+
    (filter?button('reset','검색 초기화','b-react'):'<p>'+(S.linked?'이 공략에서 막힌 부분이나 새로 발견한 내용을 알려 주세요.':'궁금한 점이나 나만 아는 팁을 남겨 보세요.')+'</p>'+button('write','첫 글 쓰기'+I('ArrowRight',15),'b-react'))+'</div>'
@@ -235,7 +311,8 @@ const Board=(()=>{
   if(!rows)return
   if(!anchor)rows.innerHTML='<p class="b-wait" role="status">글을 불러오는 중…</p>'
   try{
-   const data=S.thread?await call('thread',{id:S.thread}):await call('list',{cat:S.channel||'',q:S.q,guide:S.linked||'',sort:S.order||'new',offset:S.offset||0})
+   const scope=isCrew()?{cat:'자유',guide:crewKey,q:crewLabel([S.console,S.hours])}:{cat:S.channel||'',q:S.q,guide:S.linked||''}
+   const data=S.thread?await call('thread',{id:S.thread}):await call('list',{...scope,sort:S.order||'new',offset:S.offset||0})
    if(seq!==view)return
    identity=data.me||null
    rows.innerHTML=S.thread?thread(data):data.posts.length?data.posts.map(preview).join('')+paging(data.more):empty()
@@ -309,7 +386,10 @@ const Board=(()=>{
    S.q='';S.offset=0;S.boardTop=0;checkpoint();load()
   }
  })
- root().addEventListener('change',ev=>{if(ev.target.id==='boardOrder')filter({order:ev.target.value,q:$('boardQuery').value.trim()})})
+ root().addEventListener('change',ev=>{
+  if(ev.target.id==='boardOrder')filter({order:ev.target.value,q:$('boardQuery').value.trim()})
+  if(ev.target.id==='boardHours')filter({hours:ev.target.value})
+ })
  root().addEventListener('submit',async ev=>{
   ev.preventDefault()
   const form=ev.target
@@ -331,6 +411,12 @@ const Board=(()=>{
   if(!data.nick||!data.body)return toast('닉네임과 내용을 입력해 주세요.')
   if(data.nick.toLowerCase().replaceAll(' ','')===Membership.login())return toast('아이디를 보호하기 위해 다른 닉네임을 적어 주세요.')
   if(post&&(data.title.length<2||data.body.length<5))return toast('제목은 2자, 내용은 5자 이상 입력해 주세요.')
+  if(post&&isCrew()){
+   const tags=[data.console,data.hours,data.style]
+   if(!platforms.includes(data.console)||!hours.includes(data.hours)||!styles.includes(data.style))return toast('기종, 시간대와 플레이 스타일을 골라 주세요.')
+   Object.assign(data,{cat:'자유',guide:crewKey,body:crewLabel(tags)+'\n'+data.body})
+   delete data.console;delete data.hours;delete data.style
+  }
   form.dataset.busy='true';submit.disabled=true
   try{
    const result=await call(post?'post':'comment',data)
@@ -349,13 +435,13 @@ const Board=(()=>{
   const [cmd,val,num]=b.dataset.board.split(':')
   if(cmd==='me')return nav({profile:'me'})
   if(cmd==='member')return nav({profile:val===identity?.id?'me':val})
-  if(cmd==='google'){
+  if(cmd==='google'||cmd==='discord'){
    if(accountBusy)return
-   const msg=b.closest('.ac-social').querySelector('.ac-google-error')
+   const msg=b.closest('.ac-social').querySelector('.ac-social-error')
    accountBusy=true;b.disabled=true;msg.hidden=true
    b.setAttribute('aria-busy','true')
-   try{await Membership.google('login')}
-   catch(error){msg.textContent=error.message||'Google 로그인을 시작하지 못했어요. 다시 시도해 주세요.';msg.hidden=false}
+   try{await (cmd==='discord'?Membership.discord():Membership.google())}
+   catch(error){msg.textContent=error.message||'로그인을 시작하지 못했어요. 다시 시도해 주세요.';msg.hidden=false}
    finally{accountBusy=false;b.disabled=false;b.removeAttribute('aria-busy')}
    return
   }
@@ -408,7 +494,10 @@ const Board=(()=>{
    }
    return render()
   }
+  if(cmd==='topic'&&(val==='크루'||isCrew()))return nav({channel:val})
+  if(cmd==='platform')return filter({console:platforms[+val-1]||''})
   if(cmd==='topic')return filter({channel:val,q:$('boardQuery').value.trim()})
+  if(cmd==='reset'&&isCrew())return filter({console:'',hours:''})
   if(cmd==='reset')return filter({q:'',channel:''})
   if(cmd==='prev'||cmd==='next')return filter({offset:Math.max(0,(S.offset||0)+(cmd==='prev'?-20:20))})
   if(cmd==='reload')return reload()
@@ -416,7 +505,7 @@ const Board=(()=>{
   if(cmd==='all')return nav()
   if(cmd==='link')return openLinkedGuide(val)
   if(cmd==='talk')return nav({linked:val})
-  if(cmd==='write')return nav({posting:true,linked:S.linked,channel:S.channel})
+  if(cmd==='write')return nav({posting:true,linked:S.linked,channel:S.channel,console:S.console,hours:S.hours})
   if(cmd==='thread')return nav({thread:+val,...(num?{focusComment:+num}:{})})
   if(cmd==='reveal'){reveal=true;return load()}
   if(cmd==='attach'||cmd==='detach')return changeLink(val||'')
