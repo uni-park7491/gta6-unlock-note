@@ -49,6 +49,10 @@ export function publish(shell){
   assert(clip[0].includes('<strong>@'+author+'</strong>')&&clip[0].includes('target="_blank" rel="noopener noreferrer"'),'드리프트 영상 계정과 새 탭 '+author)
  }
  const practice=ctx.window.AimGuide.html
+ const footerAt=practice.lastIndexOf('<section')
+ const answerText=practice.slice(0,footerAt),video=practice.slice(footerAt)
+ assert(answerText.includes('data-ag-question=')&&!/릴스|인스타그램|영상|flickadah|instagram|ag-time|\d{2}:\d{2}/i.test(answerText),'조준 Q&A 본문과 참고 영상 분리')
+ assert(video.includes('<h2>도움이 될 만한 영상</h2>')&&video.includes('@flickadah')&&video.includes('href="https://www.instagram.com/reel/DhDBawUh9r3/"'),'조준 공략 끝의 원본 영상')
  assert.equal((practice.match(/data-ag-frame=/g)||[]).length,4,'조준 연습 단계')
  assert(practice.includes('href="#weapons"')&&ctx.window.WeaponBook.html.includes('href="#aim"'),'무기 도감과 조준 연습 연결')
  const films=ctx.window.ScreenCars.entries

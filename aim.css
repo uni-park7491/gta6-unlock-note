@@ -4,6 +4,17 @@
 .ag-page .lr-lead{padding-bottom:22px}
 .ag-page .lr-lead h1{clear:both;margin-top:18px}
 .ag-page .lr-lead p{font-size:16px}
+.ag-first{margin:22px 0}
+.ag-first h2,.ag-page summary{display:flex;align-items:baseline;gap:10px}
+.ag-first h2{font-size:clamp(19px,2.3vw,23px);line-height:1.45;margin-bottom:12px}
+.ag-first h2::before,.ag-page summary::before{content:"Q";flex:none;color:var(--lr-hot);font-size:17px;font-weight:780}
+.ag-page summary span{flex:1}
+.ag-page summary::after{align-self:center;flex:none}
+.ag-page .lr-group details:first-of-type{border-top:1px solid var(--lr-line)}
+.ag-first p{font-size:16px;color:#d5d6df}
+.ag-first p+p{margin-top:8px}
+.ag-first b,.ag-page .lr-lead b{color:#fff}
+.ag-page .dr-reel{gap:8px}
 .ag-console,.ag-foot{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .ag-console{margin-bottom:12px}
 .ag-tabs{display:flex;padding:4px;gap:4px;border-radius:11px;background:#21212b}
@@ -34,8 +45,6 @@
 .ag-links{display:flex;flex-wrap:wrap;gap:2px 24px;margin-top:12px}
 .ag-practice+.ag-links{margin-bottom:24px;justify-content:space-between}
 .ag-links button:hover,.ag-foot button:hover{text-decoration:underline}
-.ag-page .lr-group dl.ag-time>div{grid-template-columns:84px 1fr;gap:10px}
-.ag-page .ag-time dt{font-variant-numeric:tabular-nums;color:var(--lr-hot)}
 .ag-page .lr-group .ag-hint,.ag-page .ag-table td[colspan]{font-size:14px;color:#bcbecb}
 .ag-table{width:100%;margin-top:18px;border-collapse:collapse;text-align:left;line-height:1.5;font-variant-numeric:tabular-nums}
 .ag-table th,.ag-table td{padding:11px 10px 4px}
@@ -51,7 +60,11 @@
  .ag-ring{width:72px;height:72px}
  .ag-foot small{font-size:12px}
  .ag-links{margin-top:8px;gap:0 18px}
- .ag-page .lr-group dl.ag-time>div{grid-template-columns:1fr;gap:2px}
  .ag-table th,.ag-table td{padding-inline:5px}
+ .ag-table td:nth-child(3){white-space:nowrap}
  .ag-console .ag-tabs button{min-height:38px;padding-inline:12px}
+}
+@media(max-width:360px){
+ .ag-page .dr-reel strong{font-size:15px}
+ .ag-page .dr-reel a{padding-inline:10px;font-size:14px}
 }
