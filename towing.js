@@ -2,9 +2,9 @@
  'use strict'
  const book={
   id:'towing',path:'/tips/towing',title:'GTA6 방치 차량 견인·수리와 내 차 등록',
-  description:'시동이 안 걸리는 차를 어떻게 정비소에 넣을까요? 햄릿 폐차장 지도에서 출발해 견인차와 지게차 조작, 페이 앤 스프레이 수리, 추적기별 등록 조건을 확인하세요.',
-  keywords:'버려진 차 폐차 복원 고장차 고철 폐차장 방치차량 렉카 견인 트럭 견인차 양키 벤슨 지게차 텔레핸들러 평판차 트레일러 윈치 손으로 밀기 수리 차고 등록비 페이 스프레이 페이앤스프레이 햄릿 코메트 밴시 tow truck towing forklift flatbed Pay n Spray',
-  related:new Set(['g-moses','car-wyman-start','car-driveshaft-famous-4','ride-interstate-yankee-80','ride-th42-telehandler','ride-lifta','ride-schyster-deviant','car-ripped-shredded-10','car-ripped-shredded-11','ride-pfister-comet-88','ride-albany-hermes-50'])
+  description:'시동이 안 걸리는 차를 어떻게 정비소에 넣을까요? 햄릿 밴시와 바이스 시티 방치 엘레지 위치, 견인차·지게차·트레일러 조작, 수리비와 등록 조건을 확인하세요.',
+  keywords:'버려진 차 폐차 복원 고장차 고철 폐차장 방치차량 렉카 견인 트럭 견인차 양키 벤슨 지게차 텔레핸들러 평판차 트레일러 윈치 손으로 밀기 수리 차고 등록비 페이 스프레이 페이앤스프레이 햄릿 코메트 밴시 방치 엘레지 션터스 스카이라인 Shunters Skyline Elegy tow truck towing forklift flatbed Pay n Spray',
+  related:new Set(['ride-annis-90-elegy','g-moses','car-wyman-start','car-driveshaft-famous-4','ride-interstate-yankee-80','ride-th42-telehandler','ride-lifta','ride-schyster-deviant','car-ripped-shredded-10','car-ripped-shredded-11','ride-pfister-comet-88','ride-albany-hermes-50'])
  }
  const part=(title,body)=>'<section class="lr-group"><h2>'+title+'</h2>'+body+'</section>'
  const qa=(key,title,body)=>'<details data-tw-q="'+key+'"><summary><span>'+title+'</span></summary><div class="lr-body">'+body+'</div></details>'
@@ -12,6 +12,11 @@
  const pin=(id,title)=>'<button type="button" hidden data-tw-map="'+id+'">'+title+' 지도 ↗</button>'
  const guide=(id,title)=>'<a href="#'+id+'">'+title+' ↗</a>'
  const steps=(...lines)=>'<ol>'+lines.map(line=>'<li>'+line+'</li>').join('')+'</ol>'
+ const elegyFee=window.VEHICLE_PRICES['ride-annis-90-elegy']?.registration
+ const reels=[
+  ['quxsak.1','DhNlAj5KD3P','견인차로 끌어오기'],
+  ['_painx_06','DgVAiARhLv6','엘레지 싣고 내리기']
+ ]
  const fee=window.VEHICLE_PRICES['car-driveshaft-famous-4']?.registration
  // Side views illustrate the attachment points. No game images or vehicle dimensions are implied.
  const wheels=(xs,y,r)=>xs.map(x=>'<circle fill="#171922" cx="'+x+'" cy="'+y+'" r="'+r+'"/><circle fill="currentColor" cx="'+x+'" cy="'+y+'" r="1.5"/>').join('')
@@ -46,7 +51,8 @@
     steps('견인 고리(Tow Hitch)가 달린 픽업에 트레일러를 연결해요. 경사판을 펼 공간을 남기고 평지에 세우세요.',
     '내려서 양쪽 경사판 사이에 서세요. <b>PS5는 △, Xbox는 Y</b>로 경사판을 내려요. 이미 실린 차는 그 차에 타서 방향키 →로 고정을 풀고 내리세요.',
     '차 바퀴를 경사판에 맞춰 중앙까지 몰거나 손으로 밀어 올려요. 분리 안내가 뜨면 고정된 거예요. 경사판을 접고 출발하세요.',
-    '도착하면 경사판을 내리고, 실린 차 운전석에서 <b>방향키 →</b>로 고정을 풀어 내려요.')+
+    '정비소에 도착하면 <b>트레일러 뒤쪽이 셔터를 향하게</b> 후진하세요. 경사판을 내린 뒤 실린 차 운전석에 앉아 <b>방향키 →</b>로 고정을 풀어요.',
+    '앞으로 밀어 실은 차라면 <b>앞범퍼 쪽</b>으로 가세요. 차를 뒤로 밀면 뒷바퀴부터 경사판을 타고 정비소 쪽으로 내려가요.')+
     links(pin('map-vehicle-mod-shop-014','웨이스트랜드 오프로드'),guide('ride-schyster-deviant','트레일러 찾기'))}
  ]
  const equipment='<div class="tw-methods"><div class="ag-tabs" hidden role="group" aria-label="운반 장비 선택">'+
@@ -59,6 +65,19 @@
   '<p>햄릿의 <b>분 스피드웨이 남동쪽</b>으로 가세요. 페이 앤 스프레이(Pay ’n’ Spray) 옆에 <b>Used Auto Parts</b> 간판이 보여요. 마당에서 ROADSIDE ASSISTANCE라고 적힌 파란 견인차와 흰 평판차를 찾아보세요.</p>'+
   '<p>초록색 컨테이너 옆의 주황색 <b>드라이브샤프트 밴시</b>는 시동이 걸리면 직접 몰고 나올 수 있어요. 바로 옆 가게에선 근처에서 가져온 차를 거절할 수 있으니, 밴시는 서쪽 <b>왓슨 베이</b> 지점으로 가세요.</p>'+
   links(pin('map-pay-n-spray-005','햄릿 정비소'),pin('car-driveshaft-famous-4','폐차장 밴시'),pin('map-pay-n-spray-003','왓슨 베이 정비소'))+'</section>'+
+  part('바이스 시티 방치 엘레지',
+   qa('elegy','스카이라인처럼 꾸밀 수 있는 엘레지는 어디에 있나요?',
+    steps('잭 오브 하츠 북쪽 <b>NE 4th Ave – A</b> 정류장에서 북서쪽 고속도로 진입로를 향해 걸어가세요.',
+     '왼쪽에 초록색 건물, 오른쪽에 <b>Shunters</b>의 파란 간판이 보이는 골목으로 들어가세요. 노란 글씨로 BODY SHOP이라고 적혀 있어요.',
+     '흰 철문 사이로 들어가 왼쪽 나무 아래를 보세요. 고속도로 옹벽 앞에 바퀴 더미와 차체 부품 선반이 있어요.',
+     '후미등이 양쪽에 두 개씩 달린 쿠페를 찾아 WAiNK로 <b>아니스 ’90 엘레지</b>인지 확인하세요. 색상이나 문짝 상태는 다를 수 있어요.')+
+    links(pin('map-bus-stop-061','출발 정류장'),pin('map-vehicle-spawn-162','방치 엘레지'),guide('ride-annis-90-elegy','엘레지 차량 정보')))+
+   qa('restore','수리부터 은색 차체에 파란 줄을 넣기까지, 어떤 순서가 좋을까요?',
+    steps('시동이 걸리면 직접 몰고 가세요. 안 걸리면 아래 <b>트레일러</b> 탭의 방법으로 차를 실어 스톡야드 페이 앤 스프레이의 초록색 셔터 앞에 내려요.',
+     '수리(Repair) 견적부터 확인하세요. 수리비는 스톡야드에서 $640, 레오니다 오토 월드에서 $915가 나온 사례가 있어요. 차 상태에 따라 달라져요.',
+     '계속 탈 차라면 개조비를 쓰기 전에 <b>소유권 등록</b>부터 마치세요.'+(Number.isFinite(elegyFee)?' 엘레지의 도감 등록비는 <b>$'+elegyFee.toLocaleString('en-US')+'</b>로, 수리비와 별도예요.':''),
+     '바이스 오토 커스텀에서 차체를 은색으로 칠하고 리버리 편집기에서 보닛 중앙부터 지붕과 트렁크까지 파란 줄 두 개를 나란히 맞춰 보세요. 높은 검은색 리어 윙을 달면 뒷모습도 잘 어울려요.')+
+    links(pin('map-pay-n-spray-011','스톡야드 정비소'),pin('map-vehicle-mod-shop-009','바이스 오토 커스텀'))))+
   part('견인 전 확인',
    qa('scan','어떤 차가 복원할 만한 차예요?',
     '<p>엔진과 바퀴 네 개가 남아 있고, 밀거나 탈 수 있는 차를 고르세요. 유리나 문짝이 없어도 운전석에는 앉을 수 있어요. 반대로 햄릿 폐차장 수풀 속 <b>스랙스</b>는 뒷바퀴 하나가 빠져 등록에 실패한 사례가 있어요.</p>'+
@@ -93,8 +112,9 @@
    links(pin('g-moses','모제스 정비소'),guide('g-moses','첫 등록과 무료 차고'),guide('story-dale-mamba','데일 맘바 공략'))+
    qa('wyman','얼티밋 에디션이 있어야 복원할 수 있나요?',
     '<p>일반 방치 차량은 직접 옮겨 수리할 수 있어요. 얼티밋 에디션의 <b>와이먼 의뢰</b>는 지정된 폐차들을 스캔하고 복원을 맡기는 수집 활동이에요.</p>'+links(guide('car-wyman-start','와이먼 의뢰 시작하기'))))+
-  part('도움이 될 만한 영상','<div class="dr-reel"><div><strong>@quxsak.1</strong><small>Instagram · 견인과 복원</small></div>'+
-   '<a target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/reel/DhNlAj5KD3P/" aria-label="@quxsak.1 인스타그램 영상 보기 (새 탭)">영상 보기 <span aria-hidden="true">↗</span></a></div>')+'</article>'
+  part('도움이 될 만한 영상',reels.map(([account,id,label])=>
+   '<div class="dr-reel"><div><strong>@'+account+'</strong><small>'+label+'</small></div>'+
+   '<a target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/reel/'+id+'/" aria-label="@'+account+' 인스타그램 영상 보기 (새 탭)">영상 보기 <span aria-hidden="true">↗</span></a></div>').join(''))+'</article>'
  book.mount=(root,api)=>{
   const page=root.querySelector('.tw-page'),S=api.S
   const each=(selector,fn)=>page.querySelectorAll(selector).forEach(fn)

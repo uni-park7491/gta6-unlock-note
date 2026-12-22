@@ -124,6 +124,7 @@
 #list .rd-summary{display:block;font-size:14px;line-height:1.65;color:#d5d7e3;margin:10px 0;word-break:keep-all}
 
 /* Towing guide. Keep the controls and diagram together on small screens. */
+.tw-page .dr-reel+.dr-reel{margin-top:16px;padding-top:16px;border-top:1px solid var(--lr-line)}
 .tw-page h3{font-size:clamp(17px,2vw,20px);letter-spacing:-.04em;line-height:1.45;margin:0 0 12px}
 .tw-page .ag-links+details,.tw-methods+details{margin-top:18px}
 .tw-methods .ag-tabs{display:grid;grid-template-columns:1fr 1fr 1.1fr;margin-bottom:18px}

@@ -51,8 +51,17 @@ export function publish(shell){
  const towing=ctx.window.TowingGuide
  const split=towing.html.lastIndexOf('<section')
  const article=towing.html.slice(0,split),reel=towing.html.slice(split)
- assert(!/릴스|영상|instagram|quxsak/i.test(article),'차량 복원 본문과 참고 영상 분리')
- assert(reel.includes('<h2>도움이 될 만한 영상</h2>')&&reel.includes('@quxsak.1')&&reel.includes('href="https://www.instagram.com/reel/DhNlAj5KD3P/"'),'견인 영상과 작성자')
+ assert(!/릴스|영상|instagram|quxsak|_painx_06/i.test(article),'차량 복원 본문과 참고 영상 분리')
+ assert(reel.includes('<h2>도움이 될 만한 영상</h2>'),'견인 영상 섹션')
+ const towingClips=reel.split('<div class="dr-reel">').slice(1)
+ for(const [id,author] of [['DhNlAj5KD3P','quxsak.1'],['DgVAiARhLv6','_painx_06']]){
+  const links=towingClips.filter(c=>c.includes('href="https://www.instagram.com/reel/'+id+'/"'))
+  assert.equal(links.length,1,'견인 영상 누락 또는 중복 '+id)
+  assert(links[0].includes('<strong>@'+author+'</strong>')&&links[0].includes('target="_blank" rel="noopener noreferrer"'),'견인 영상 계정과 새 탭 '+author)
+ }
+ const elegy=items.get('ride-annis-90-elegy')
+ const wreck=elegy.route.indexOf('vehicle-spawn-162')
+ assert(wreck>=0&&elegy.routeLabels[wreck+1].includes('방치 엘레지')&&article.includes('data-tw-map="map-vehicle-spawn-162"'),'엘레지 방치차 위치 연결')
  for(const id of towing.related)assert(items.has(id),'견인 공략 연결 '+id)
  for(const id of ['hook','lift','trailer'])assert(article.includes('data-tw-method="'+id+'"')&&article.includes('data-tw-panel="'+id+'"'),'장비 조작 '+id)
  for(const [,id] of article.matchAll(/href="#([^"]+)"/g))assert(paths.has(id),'견인 공략 링크 '+id)

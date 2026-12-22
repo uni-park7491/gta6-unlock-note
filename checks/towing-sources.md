@@ -15,3 +15,11 @@
 - [견인차·평판차·트레일러·윈치 조작](https://alcasthq.com/gta-6-towing/), [지게차 포크 위아래 조작](https://allthings.how/gta-6-help-save-the-chimps-walkthrough/), [차를 옆에서 들어 올린 사례](https://getvicekeys.com/guides/gta-6-forklift-controls), [TH42 목격 위치](https://gtajim.com/vehicles/th42-telehandler/). 일반 지게차의 적재 방법과 텔레핸들러 목격 위치를 구별했다. 직접 그린 그림은 장비 종류와 상대적인 위치만 보여 준다.
 - [국내 이용자 입고 순서](https://www.fmkorea.com/10620537533)와 [손으로 밀기와 조향](https://liveinleonida.com/guides/gta-6-push-car-out-of-gas). 입구에서 견인을 푼 뒤 수리할 차에 탑승해 셔터를 열고 밀어 넣어 다시 탑승하는 순서다.
 - [등록비와 차량 목록 화면](https://allthings.how/gta-6-how-to-register-a-car/), [추적기별 진행 시점](https://www.powerpyx.com/gta-6-how-to-get-new-personal-car/)을 대조했다. 2챕터 모제스의 첫 무료 등록은 추적기 없는 차량에 해당한다. 일반 추적기 거래 및 고급 추적기 의뢰 조건을 나눴다. 콘솔에서 독립 재현하지 않았다.
+
+## 션터스 뒤 방치 엘레지 · 2026-12-22
+
+[@_painx_06 원본](https://www.instagram.com/reel/DgVAiARhLv6/) 공개 플레이어에서 약 49초 분량을 확인했다. 0~8초에 부품 선반 옆의 낡은 쿠페를 두 경사판이 달린 트레일러 위로 민다. 9~12초에 운반하고 13~18초에 정비소로 트레일러 후미를 향하게 한 뒤 앞범퍼에서 차를 뒤로 밀어 내린다. 19~21초에는 미등록 차량 관련 문구 일부가 보인다. 22~45초의 밝은 차체와 파란 줄 두 개, 높은 검은 윙은 스타일 제안으로만 썼다. 46~49초 지도와 현장 특징을 기존 vehicle-spawn-162 및 아래 공략과 대조했다. 특정 개조 부품명, 원본 속 수리 금액과 소유권 취득은 확정하지 않았다.
+
+- [Leonida Motor Club](https://leonidamotorclub.com/gta-6/cars/annis-elegy-90/) 정류장, 간판, 철문, 옹벽, 차종, 스톡야드의 수리 예시 $640과 개조소를 대조했다. 원본과 같은 매장이라고 단정하지 않는다.
+- [XGameStore](https://xgamestore.com.br/elegy-90-gta-6-localizacao-tunagem/) 자력 주행 사례, 레오니다 오토 월드 수리 $915, 등록 $14,250, 리버리와 외관 개조를 확인했다. 등록비는 기존 도감 값을 불러온다. [GTABase](https://www.gtabase.com/gta-6/vehicles/elegy-retro-custom)도 참고했다.
+- 기존 일반형의 위치 6곳에 위 지점만 추가했다. 벤투라스 BLVD는 별도 차종이다. 고정 출현, 재생성 시간과 색상은 보장하지 않는다.
