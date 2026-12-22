@@ -232,34 +232,37 @@ function createFront(){
    ?a('frontBack','이전 화면','fk-previous'):''
   dialog(`<section class="fk-directory"><h2>전체 메뉴${previous}</h2>${directory.map(([title,items])=>`<h3>${title}</h3><div>${items.map(([act,name])=>a(act.startsWith('cat:')?'dirCat:'+act.slice(4):act,name)).join('')}</div>`).join('')}</section>`)
  }
+ // The keyboard changes only the space available below the search field.
+ const box=$('modal')
  function fitSearch(){
-  const box=$('modal'),viewport=window.visualViewport
-  if(!viewport)return
-  function resize(){
-   box.style.setProperty('--find-height',viewport.height+'px')
-   box.style.setProperty('--find-offset',viewport.offsetTop+'px')
-   box.classList.toggle('fk-short',viewport.height<330)
-  }
-  resize()
-  viewport.addEventListener('resize',resize)
-  viewport.addEventListener('scroll',resize)
-  box.addEventListener('close',()=>{
-   viewport.removeEventListener('resize',resize)
-   viewport.removeEventListener('scroll',resize)
-   if(box.open&&box.querySelector('.fk-find'))return
-   box.style.removeProperty('--find-height')
-   box.style.removeProperty('--find-offset')
-   box.classList.remove('fk-short')
-  },{once:true})
+  if(box.open&&box.dataset.kind==='search')
+   box.style.setProperty('--find-height',(window.visualViewport?.height||innerHeight)+'px')
  }
+ window.visualViewport?.addEventListener('resize',fitSearch)
+ window.addEventListener('resize',fitSearch)
+ box.addEventListener('close',()=>{if(!box.open)box.style.removeProperty('--find-height')})
+ // With the iOS keyboard open, an unconsumed swipe can pan the entire web view.
+ let touchStart
+ box.addEventListener('touchstart',ev=>{
+  touchStart=box.dataset.kind==='search'&&ev.touches.length===1?ev.touches[0]:null
+ },{passive:true})
+ box.addEventListener('touchmove',ev=>{
+  if(!touchStart||box.dataset.kind!=='search'||ev.touches.length!==1||!ev.cancelable)return
+  const point=ev.touches[0],dy=point.clientY-touchStart.clientY
+  if(Math.abs(dy)<=Math.abs(point.clientX-touchStart.clientX))return
+  const list=ev.target.closest('#fk-results')
+  if(!list||(dy>0?list.scrollTop<=0:list.scrollTop+list.clientHeight>=list.scrollHeight-1))
+   ev.preventDefault()
+ },{passive:false})
  function search(){
-  dialog(`<section class="fk-find"><h2>통합 검색</h2><label>${icon('Search',20)}<input type="search" id="fk-q" aria-label="검색어" placeholder="공략, 무기, 차량, 장소 검색" autocomplete="off" autofocus enterkeyhint="search" aria-controls="fk-results"></label><div id="fk-results"></div></section>`)
+  dialog(`<section class="fk-find"><h2>통합 검색</h2><label>${icon('Search',20)}<input type="search" id="fk-q" aria-label="검색어" placeholder="공략, 무기, 차량, 장소 검색" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-controls="fk-results"></label><div id="fk-results"></div></section>`,'search')
+  box.querySelector('.close').insertAdjacentHTML('beforeend','<span>닫기</span>')
   fitSearch()
   const q=$('fk-q'),results=$('fk-results')
   let previous,composeTimer
   const run=()=>{
    clearTimeout(composeTimer)
-   if(!q.isConnected||previous===q.value)return
+   if(!box.open||!q.isConnected||previous===q.value)return
    previous=q.value
    results.scrollTop=0
    const words=q.value.trim().split(/\s+/).map(norm).filter(Boolean)

@@ -114,38 +114,49 @@ body #editionHead{height:100%;background:transparent}
 .fk-end a,.fk-end button{color:inherit;font-weight:490}
 .fk-end span{margin-right:auto}
 #edition .fk-dock{display:none}
-#modal:has(.fk-directory),#modal:has(.fk-find),#modal:has(.fk-first){width:min(94vw,590px);background:#19191e;color:#f7f6fa;border-radius:14px;padding:32px 30px}
+#modal:has(.fk-directory),#modal:has(.fk-first){width:min(94vw,590px);background:#19191e;color:#f7f6fa;border-radius:14px;padding:32px 30px}
 #modal .fk-directory h2,#modal .fk-find h2,#modal .fk-first h2{font-size:24px;letter-spacing:-.045em;line-height:1.3;padding-right:24px}
 #modal .fk-directory h3,#modal .fk-find h3{font-size:13px;margin:22px 0 8px;color:#ff7c9f}
 .fk-directory>div{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
 #modal .fk-directory button{min-height:42px;font-size:14px;background:#24242b;border-radius:5px}
 #modal .fk-directory h2 .fk-previous{min-height:42px;padding:0 13px;margin-left:14px;color:#ff9ab6;vertical-align:middle}
 #modal .fk-directory button:hover{background:#393840}
-/* Keep the input anchored when the result count or on-screen keyboard changes. */
-#modal[open]:has(>.fk-find){
- --find-gap:clamp(12px,7svh,68px);
- --find-top:max(var(--find-gap),env(safe-area-inset-top,0px));
- inset:calc(var(--find-offset,0px) + var(--find-top)) 0 auto;
- margin:0 auto;display:flex;flex-direction:column;overflow:hidden;
- max-height:calc(var(--find-height,100dvh) - var(--find-top) - max(12px,env(safe-area-inset-bottom,0px)))
+/* Only the results scroll. Neither the keyboard nor the number of rows sets the header position. */
+#modal[open][data-kind=search]{
+ --find-top:clamp(12px,6svh,60px);
+ position:fixed;inset:var(--find-top) 0 auto;margin:0 auto;
+ width:min(94vw,590px);height:min(724px,calc(var(--find-height,100dvh) - var(--find-top) - 12px));
+ max-height:none;max-width:none;padding:30px 28px 18px;
+ background:#19191e;color:#f7f6fa;border-radius:14px;
+ overflow:hidden;overflow:clip;overscroll-behavior:none
 }
-#modal:has(>.fk-find)>.close{position:absolute;right:24px;top:25px;margin:0}
-.fk-find{display:flex;flex-direction:column;min-height:0}
-#modal .fk-find h2{flex:none;padding-right:42px}
-.fk-find label{display:flex;flex:none;align-items:center;gap:8px;border:1px solid #ffffff42;padding:12px;border-radius:6px}
+#modal[data-kind=search]>.close{position:absolute;top:23px;right:20px;margin:0;width:44px;height:44px;z-index:1}
+#modal[data-kind=search]>.close span{display:none}
+.fk-find{display:grid;grid-template-rows:auto auto minmax(0,1fr);height:100%;min-width:0;overflow:clip}
+#modal .fk-find h2{padding-right:44px}
+.fk-find label{display:flex;align-items:center;gap:8px;height:46px;border:1px solid #ffffff42;border-radius:9px;background:#202027;padding:0 12px;min-width:0}
 .fk-find label:focus-within{border-color:#ff7c9f}
-.fk-find input{width:100%;min-width:0;outline:none;font-size:16px}
-#fk-results{min-height:0;overflow-y:auto;overscroll-behavior:contain;overflow-anchor:none;scrollbar-gutter:stable}
+.fk-find label svg{flex:none}
+.fk-find input{width:100%;height:100%;min-width:0;outline:none;font-size:16px;line-height:1.35}
+#fk-results{min-height:0;overflow:auto;overscroll-behavior:none;overflow-anchor:none;scrollbar-gutter:stable;scroll-padding-block:8px}
 #fk-results button{padding-block:9px;overflow-wrap:anywhere}
-@media(max-width:820px){
- #modal[open]:has(>.fk-find){--find-gap:14px}
- #modal:has(>.fk-find)>.close{right:12px;top:17px}
+@media(max-width:820px),(hover:none) and (max-width:1024px){
+ #modal[open][data-kind=search]{
+  --find-top:0px;--find-pad:calc(env(safe-area-inset-top,0px) + 10px);
+  --find-edge:max(14px,env(safe-area-inset-right,0px));
+  width:100%;height:var(--find-height,100dvh);
+  padding:var(--find-pad) var(--find-edge) 0 max(14px,env(safe-area-inset-left,0px));
+  border:0;border-radius:0;background:#131318
+ }
+ #modal[data-kind=search]>.close{top:calc(var(--find-pad) + 1px);right:var(--find-edge);color:#ff8bad;font-size:15px;font-weight:650}
+ #modal[data-kind=search]>.close svg{display:none}
+ #modal[data-kind=search]>.close span{display:block}
+ .fk-find{grid-template-rows:auto minmax(0,1fr);gap:8px}
+ #modal .fk-find h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0;padding:0}
+ .fk-find label{margin-right:52px}
+ #modal .fk-find h3{margin:10px 0 7px}
+ #fk-results{padding-bottom:max(18px,env(safe-area-inset-bottom,0px))}
 }
-#modal[open].fk-short:has(>.fk-find){--find-gap:6px;padding:10px 14px}
-#modal.fk-short .fk-find h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0;padding:0}
-#modal.fk-short:has(>.fk-find)>.close{top:12px;right:10px}
-#modal.fk-short .fk-find label{margin-right:44px;padding:10px}
-#modal.fk-short .fk-find h3{margin:10px 0 4px}
 .fk-find button,.fk-first button{display:flex;justify-content:space-between;width:100%;min-height:46px;gap:14px;text-align:left;border-bottom:1px solid #ffffff15}
 .fk-find button small{margin-right:9px;color:#bfbfc7}
 .fk-first .fk-tag{margin-bottom:12px}
@@ -237,7 +248,7 @@ body #editionHead{height:100%;background:transparent}
  .fk-grid article{flex:0 0 72vw;scroll-snap-align:start}
  .fk-txt{padding-top:11px}
  #edition .fk-txt h3{margin-top:4px;font-size:17px}
- #modal:has(.fk-directory),#modal:has(.fk-find),#modal:has(.fk-first){padding:24px 18px}
+ #modal:has(.fk-directory),#modal:has(.fk-first){padding:24px 18px}
  #modal .fk-directory button{font-size:12px}
  .fk-directory>div{grid-template-columns:repeat(3,1fr)}
  #modal .fk-first h2{font-size:22px}

@@ -1042,8 +1042,9 @@ function seek(n,fromMap=false){
 }
 map.on('moveend',()=>{if(!current&&(S.area||S.sort==='near')){rows=filtered();filters();renderList()}draw()})
 map.on('click',()=>{$('mapcard').hidden=true})
-function dialog(html){
+function dialog(html,kind=''){
  const box=$('modal')
+ box.dataset.kind=kind
  box.innerHTML=btn('close',I('X',21),'icon close','닫기')+html
  if(!box.open)box.showModal();box.scrollTop=0
 }
