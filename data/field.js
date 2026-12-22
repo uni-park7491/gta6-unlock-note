@@ -2856,6 +2856,9 @@ D.field = {
     "haircut-015": "가브리엘 웩슬러",
     "gang-compound-001": "PTT 영인$ 기지",
     "standout-vehicle-212": "시츄 타이푼 스콸로",
-    "ammu-nation-021": "프레스티지 파이어암스"
+    "ammu-nation-021": "프레스티지 파이어암스",
+    "tourist-camera-cafe": "DSLR 카메라 · 카페 앞 잔디",
+    "tourist-camera-bench": "DSLR 카메라 · 본관 뒤 벤치",
+    "tourist-camera-brush": "DSLR 카메라 · 동쪽 수풀"
   }
 };

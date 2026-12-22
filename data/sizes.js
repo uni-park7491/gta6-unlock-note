@@ -986,5 +986,25 @@ D.sizes = {
   "https://static.actugaming.net/media/2026/12/cheveux-jason-gta-6-5.jpg": [
     "https://static.actugaming.net/media/2026/12/cheveux-jason-gta-6-5-300x170.jpg",
     "https://static.actugaming.net/media/2026/12/cheveux-jason-gta-6-5-889x500.jpg"
+  ],
+  "https://rarethief.com/wp-content/uploads/2026/12/grand-theft-auto-vi-how-to-get-the-camera-grassrivers-visitor-center.png": [
+    "https://rarethief.com/wp-content/uploads/2026/12/grand-theft-auto-vi-how-to-get-the-camera-grassrivers-visitor-center-768x432.png",
+    "https://rarethief.com/wp-content/uploads/2026/12/grand-theft-auto-vi-how-to-get-the-camera-grassrivers-visitor-center-1024x576.png"
+  ],
+  "https://rarethief.com/wp-content/uploads/2026/12/grand-theft-auto-vi-how-to-get-the-camera-push.png": [
+    "https://rarethief.com/wp-content/uploads/2026/12/grand-theft-auto-vi-how-to-get-the-camera-push-768x432.png",
+    "https://rarethief.com/wp-content/uploads/2026/12/grand-theft-auto-vi-how-to-get-the-camera-push-1024x576.png"
+  ],
+  "https://rarethief.com/wp-content/uploads/2026/12/grand-theft-auto-vi-how-to-get-the-camera-pick-up.png": [
+    "https://rarethief.com/wp-content/uploads/2026/12/grand-theft-auto-vi-how-to-get-the-camera-pick-up-768x432.png",
+    "https://rarethief.com/wp-content/uploads/2026/12/grand-theft-auto-vi-how-to-get-the-camera-pick-up-1024x576.png"
+  ],
+  "https://rarethief.com/wp-content/uploads/2026/12/grand-theft-auto-vi-how-to-get-the-camera-weapons-equipment-camera.png": [
+    "https://rarethief.com/wp-content/uploads/2026/12/grand-theft-auto-vi-how-to-get-the-camera-weapons-equipment-camera-768x432.png",
+    "https://rarethief.com/wp-content/uploads/2026/12/grand-theft-auto-vi-how-to-get-the-camera-weapons-equipment-camera-1024x576.png"
+  ],
+  "https://rarethief.com/wp-content/uploads/2026/12/grand-theft-auto-vi-how-to-get-the-camera-use.png": [
+    "https://rarethief.com/wp-content/uploads/2026/12/grand-theft-auto-vi-how-to-get-the-camera-use-768x432.png",
+    "https://rarethief.com/wp-content/uploads/2026/12/grand-theft-auto-vi-how-to-get-the-camera-use-1024x576.png"
   ]
 };

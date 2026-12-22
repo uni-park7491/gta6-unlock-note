@@ -4502,5 +4502,15 @@ D.rewards = {
       "label": "브랜드 · 브루스키",
       "url": "https://howtovideogame.com/wp-content/uploads/2026/11/gta-6-phone-case-capture-4.webp"
     }
+  ],
+  "dslr-camera": [
+    {
+      "label": "카메라 · 장비 휠",
+      "url": "https://rarethief.com/wp-content/uploads/2026/12/grand-theft-auto-vi-how-to-get-the-camera-weapons-equipment-camera.png"
+    },
+    {
+      "label": "카메라로 본 물가",
+      "url": "https://rarethief.com/wp-content/uploads/2026/12/grand-theft-auto-vi-how-to-get-the-camera-use.png"
+    }
   ]
 };

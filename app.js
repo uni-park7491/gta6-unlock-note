@@ -204,8 +204,9 @@ D.icons.Lightbulb='<path d="M9 18h6m-5 4h4M8 15c0-2-3-3-3-7a7 7 0 0 1 14 0c0 4-3
 D.icons.Shirt='<path d="M8 3 2 6l2 5 2-1v11h12V10l2 1 2-5-6-3a4 4 0 0 1-8 0Z"/>'
 const sty={'전체':['Grid2X2','#ff7da7'],'능력치':['Zap','#ffcf62'],'이동수단':['CarFront','#50d8e5'],'아이템':['Backpack','#ff819e'],'헤어·잡지':['Scissors','#c598ff'],'의상':['Shirt','#91adff'],'컨테이너':['Box','#ffa552'],'수집·기타':['Gem','#62ddaa'],'스토리':['BookOpen','#fba1cf'],'장소':['MapPin','#99c3f5']}
 const cats=Object.keys(sty).slice(0,8),short=['전체','능력치','이동수단','아이템','헤어·잡지','의상','컨테이너','수집품']
-const mapCat=k=>({vehicle:'이동수단',weapon:'아이템',clothing:'의상',scoop:'컨테이너',loot:'컨테이너',safe:'컨테이너',magazine:'헤어·잡지',event:'능력치',easteregg:'능력치',shop:'장소',food:'장소',transport:'장소',building:'장소',safehouse:'장소',civic:'장소',store:'장소',bank:'장소',fence:'장소'})[k]||'수집·기타'
-const pinType=k=>({vehicle:'CarFront',easteregg:'Puzzle',event:'Sparkles',scoop:'Box',weapon:'Backpack',magazine:'BookOpen',loot:'PackageOpen',safe:'LockKeyhole',store:'ShoppingBag',transport:'Navigation',food:'Utensils',safehouse:'House',meditation:'Heart',underwater:'Anchor',card:'Ticket',treasure:'Gem',clothing:'Shirt'})[k]||sty[mapCat(k)][0]
+D.groups.equipment='숨겨진 장비'
+const mapCat=k=>({equipment:'아이템',vehicle:'이동수단',weapon:'아이템',clothing:'의상',scoop:'컨테이너',loot:'컨테이너',safe:'컨테이너',magazine:'헤어·잡지',event:'능력치',easteregg:'능력치',shop:'장소',food:'장소',transport:'장소',building:'장소',safehouse:'장소',civic:'장소',store:'장소',bank:'장소',fence:'장소'})[k]||'수집·기타'
+const pinType=k=>({equipment:'Camera',vehicle:'CarFront',easteregg:'Puzzle',event:'Sparkles',scoop:'Box',weapon:'Backpack',magazine:'BookOpen',loot:'PackageOpen',safe:'LockKeyhole',store:'ShoppingBag',transport:'Navigation',food:'Utensils',safehouse:'House',meditation:'Heart',underwater:'Anchor',card:'Ticket',treasure:'Gem',clothing:'Shirt'})[k]||sty[mapCat(k)][0]
 const asString=o=>[o.title,o.alias,o.summary,o.en,o.localName,o.region,o.place,o.who,o.cat,o.wear,o.areas?.join(' '),o.routeLabels?.join(' '),o.reward,o.note,o.tags?.join(' '),o.steps?.join(' '),o.type,o.giver,o.kind,o.mission,o.id,o.chapter?o.chapter+'챕터 '+o.chapter+'장 챕터'+o.chapter:''].join(' ')
 const aliases={'코멧':'코메트','카니스':'캐니스','악세사리':'액세서리','헤드셋':'헤드폰','헤드세트':'헤드폰','이어버드':'이어폰','썬글라스':'선글라스','트랙스':'스랙스','레오니다':'리오나이다','레오니더':'리오나이다','루목스':'루먹스','럼목스':'루먹스','모세스':'모제스','모지스':'모제스','겔호른':'겔혼','바이스시티':'vicecity','vicecity':'vicecity','스탈릿':'스타렛','스탈렛':'스타렛','차량':'자동차','바이크':'오토바이','이륜차':'오토바이','피스톨':'권총','머리스타일':'헤어','헤어스타일':'헤어','스태미나':'기력','스테미나':'기력','소총':'라이플','무기들':'무기','체력증가':'체력','오브젝트':'아이템','스쿱':'scoop','이동수단':'자동차','특수차':'자동차','탈것':'자동차','문신':'타투','캘':'칼','커피타임':'커피브레이크','히든':'숨겨진','유에프오':'ufo','바이스비치':'vicebeach','헤어컷':'헤어','권총류':'권총','퍼즐':'퍼즐'}
 const norm=v=>String(v).toLowerCase().normalize('NFC').replace(/[^가-힣ㄱ-ㅎa-z0-9]/g,'').replace(new RegExp(Object.keys(aliases).join('|'),'g'),s=>aliases[s])
@@ -458,13 +459,17 @@ function drivingLinks(g){
  const drift=['ride-karin-futo','car-street-racer-5'].includes(g.id)
  const towing=window.TowingGuide.related.has(g.id)
  if(!car&&!drift&&!towing)return ''
- return '<div class="rd-context">'+(car?btn('read:screen-cars',e(car.work)+' · 유명 차량 도감 '+I('ChevronRight',14)):'')+
+ return '<div class="rd-context">'+(car?.plan?btn('carPlan',I('MapPin',15)+'매장과 작업 순서 ↓'):'')+
+  (car?btn('read:screen-cars',e(car.work)+' · 유명 차량 도감 '+I('ChevronRight',14)):'')+
   (towing?btn('read:towing','방치 차량 견인과 등록 '+I('ChevronRight',14)):'')+
   (drift?btn('read:drift','후토 드리프트 연습 '+I('ChevronRight',14)):'')+'</div>'
 }
+function guideVideo(g){
+ if(!g.reel)return ''
+ return '<h3>도움이 될 만한 영상</h3><div class="media-tools">'+e(g.reelTitle)+link('영상 보기','https://www.instagram.com/reel/'+g.reel+'/')+'</div>'
+}
 function mediaLinks(g){
  const video=D.videos[g.id],links=[]
- if(g.reel)links.push(link(g.reelTitle+' · Instagram','https://www.instagram.com/reel/'+g.reel+'/'))
  if(video){
   const [code,time]=video
   const label=Math.floor(time/60)+':'+String(time%60).padStart(2,'0')
@@ -537,7 +542,12 @@ function openRoute(id){
  if(!id||id==='guide')return goHome()
  travel(()=>applyRoute(id))
 }
-function openGuideMap(id){openLinkedGuide(id);if(isMobile())travel(()=>mobile(true))}
+function openGuideMap(id,pin){
+ openLinkedGuide(id)
+ const stop=pin&&current?.id===id?routePoints.findIndex(p=>p.id==='map-'+pin):-1
+ if(stop>=0){seek(stop,true);checkpoint()}
+ if(isMobile())travel(()=>mobile(true))
+}
 function library(){
  const root=$('library')
  root.hidden=false
@@ -854,7 +864,7 @@ function renderList(resetScroll=true){
  if(page==='guide'&&S.cat==='컨테이너'&&!S.q)html+='<div class="callout">'+btn('open:g-cut','절단기 얻는 법 '+I('ArrowUpRight',13))+'　SCOOP 제보 370곳과 보물·병 편지 등을 묶었습니다. 보상 미확인 지점은 끝에 표시합니다.</div>'
  if(hairView())html+=hairSegments()
  if(hairView()&&!S.q)html+='<div class="callout">잡지를 스캔한 뒤 미용실이나 타투숍에서 적용하세요. '+btn('atlas:magazine','다른 잡지 위치')+'</div>'
- if(page==='guide'&&(S.cat==='아이템'||/카타나|일본도|^검$|무기/.test(S.q)))html+='<div class="callout">'+btn('read:weapons','무기 도감과 개조 '+I('ArrowRight',13))+'　'+btn('catalog','장비 목록')+'　카타나의 획득 방법은 확인되지 않았습니다. 검·단검 검색에는 수집용 나이프도 포함됩니다.</div>'
+ if(page==='guide'&&((S.cat==='아이템'&&!S.q)||/카타나|일본도|^검$|무기/.test(S.q)))html+='<div class="callout">'+btn('read:weapons','무기 도감과 개조 '+I('ArrowRight',13))+'　'+btn('catalog','장비 목록')+'　카타나의 획득 방법은 확인되지 않았습니다. 검·단검 검색에는 수집용 나이프도 포함됩니다.</div>'
  if(page==='story')html+='<div class="callout">'+btn('read:mission-help','미션이 안 뜰 때 '+I('ArrowRight',15))+'　선행 임무와 연락 조건을 확인하세요.</div>'
  if(Activities.active())html+=Activities.intro()
  else if(page==='atlas'&&!S.q)html+='<div class="callout">같은 수집품에도 여러 발견 지점이 있을 수 있습니다. 분류에서 금고, 보물, 잡지 등을 고르세요.</div>'
@@ -1282,8 +1292,9 @@ function detail(){
  (routePoints.length>1?'<div class="lineup" id="route">'+routePoints.map((p,i)=>btn('seek:'+i,(i+1)+'. '+e(p.rname),'chip '+(routeIndex===i?'on':''))).join('')+'</div>':'')+
  (st?btn('trouble:'+g.id,'이 미션이 안 뜰 때 '+I('ArrowRight',15),'pb-context'):g.cat==='아이템'&&g.tags.includes('무기')?btn('read:weapons','무기 도감과 개조 '+I('ArrowRight',15),'pb-context'):'')+
  Bulletins.missionLink(g)+Board.guideButton(g)+timingBlock(g)+(st?storyText(g):a?'<div class="callout">'+Unlocks.edition(g)+(g.activity?Activities.note(g):g.key==='easteregg'?Collections.pinNote(g):Unlocks.locationNote(g))+'</div>':('<div class="reward '+(g.unknown?'caution':'')+'"><strong>'+I(g.unknown?'TriangleAlert':sighting?'Info':'Trophy',17)+(g.unknown?'위치 제보':sighting?'차량 식별':g.ride==='street'?'찾을 차량':'얻는 것'+(g.wear?' · '+e(g.wear):''))+'</strong>'+rewardBlock(g)+'</div><h3>'+(g.unknown?'위치 확인 방법':sighting?'구별하는 법':g.npc?'어디서 누구를 찾을까':'진행 순서')+'</h3><ol class="steps">'+g.steps.map(s=>'<li>'+e(s)+'</li>').join('')+'</ol>'+searchArea+npcInfo+(g.note?'<div class="callout">'+e(g.note)+'</div>':'')))+
+ (window.ScreenCars.planHTML?.(g.id)||'')+
  (['outfit-eris-narcos','outfit-eris-cap'].includes(g.id)?'<div class="lineup">'+btn('atlas:hoop','농구 골대 지도 열기 '+I('ArrowRight',15),'chip on')+'</div>':'')+
- (g.id==='box-kenton'?'<div class="lineup">'+btn('treasures','보물 41점 찾기 '+I('ArrowRight',15),'chip on')+'</div>':g.id==='g-cut'?'<div class="lineup">'+btn('catlink:컨테이너','컨테이너 찾기 '+I('ArrowRight',15),'chip on')+'</div>':'')+related+Unlocks.related(g)+Pulse.panel(g.id)+
+ (g.id==='box-kenton'?'<div class="lineup">'+btn('treasures','보물 41점 찾기 '+I('ArrowRight',15),'chip on')+'</div>':g.id==='g-cut'?'<div class="lineup">'+btn('catlink:컨테이너','컨테이너 찾기 '+I('ArrowRight',15),'chip on')+'</div>':'')+related+Unlocks.related(g)+guideVideo(g)+Pulse.panel(g.id)+
  '<button class="primary '+(done?'checked':'')+'" data-act="complete:'+g.id+'">'+I(done?'CheckCheck':'CircleCheck')+(done?'완료됨 · 취소하기':'완료로 표시')+'</button></div>'
  Pulse.mount($('detail'))
 }
@@ -1302,7 +1313,7 @@ function info(){
  '<details><summary>이용 허락 및 저작권</summary><p>지도 데이터 © 2026 '+link('Open GTA 6 Map · fbritoferreira 및 기여자','https://github.com/fbritoferreira/gta6')+' · '+link('CC BY 4.0','https://creativecommons.org/licenses/by/4.0/')+'. 지명 번역, 분류 편집, 좌표 단순화 및 약도 재구성. 구역 경계는 근사치입니다.</p><p>Grand Theft Auto VI와 게임 이미지는 Rockstar Games 및 Take-Two Interactive 등 각 권리자에게 권리가 있습니다. 지도 데이터의 이용 허락은 게임 이미지에 적용되지 않습니다.</p><p>Leaflet · Lucide'+(D.public?' · '+link('글자 인식 라이선스','./ocr/NOTICE.txt'):'')+'</p></details>')
 }
 function catalog(){
- dialog('<h2>게임 장비 도감</h2><p>진행도 메뉴에서 장비 수집 기록을 확인할 수 있습니다. 찾고 싶은 분류를 골라 보세요.</p><div class="popup-nav">'+['권총','라이플','단검','샷건','도구'].map(q=>btn('gear:'+q,q+' 공략')).join('')+btn('atlas:weapon','전체 지도에서 보기')+'</div>')
+ dialog('<h2>게임 장비 도감</h2><p>찾고 싶은 분류를 골라 보세요. DSLR 카메라는 무기 휠의 장비 칸에서 확인할 수 있어요.</p><div class="popup-nav">'+['권총','라이플','단검','샷건','도구'].map(q=>btn('gear:'+q,q+' 공략')).join('')+btn('guideItem:dslr-camera','DSLR 카메라 얻기')+btn('atlas:weapon','무기 지도')+btn('atlas:equipment','카메라 지도')+'</div>')
 }
 function backup(){
  shelf.sync()
@@ -1655,6 +1666,11 @@ function action(raw){
  if(cmd==='navVehicles')return navigate('guide',{cat:'이동수단'})
  if(cmd==='guideItem')return openLinkedGuide(value)
  if(cmd==='guideMap')return openGuideMap(value)
+ if(cmd==='carPlan'){
+  const plan=$('detail').querySelector('.sc-plan')
+  if(plan){plan.tabIndex=-1;plan.focus({preventScroll:true});plan.scrollIntoView({block:'start'})}
+  return
+ }
  if(cmd==='companyPhoto'&&overlay){
   const carId=$('spec-body')?.querySelector('.company-photos')?.dataset.exhibit
   if(!displayCars.find(car=>car.guide===carId)?.pics[+value])return

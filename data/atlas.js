@@ -8902,5 +8902,8 @@ D.atlas = [
 ["standout-vehicle-323","vehicle",477.09375,474.21875,"Nagasaki KD's SFB 1000","바이스 시티",null,"Standout vehicle",""],
 ["vehicle-spawn-524","vehicle",438.6875,685.34375,"Vapid Ganado '70","키 렌토","screenshots/gta6-vehicle-spawn-524.webp","Standout vehicle",""],
 ["vehicle-spawn-527","vehicle",484.5625,482.90625,"Sirius Transgressor '67","바이스 시티","screenshots/gta6-vehicle-spawn-527.webp","Standout vehicle",""],
-["vehicle-spawn-528","vehicle",315.625,380.5,"Schyster Deviant '72","포트 겔혼",null,"Standout vehicle",""]
+["vehicle-spawn-528","vehicle",315.625,380.5,"Schyster Deviant '72","포트 겔혼",null,"Standout vehicle",""],
+["tourist-camera-cafe","equipment",429.75,660.24,"Grassrivers Visitor Center · Cafe waterfront","키 렌토",null,"DSLR Camera · 사진기 탐색 지점",""],
+["tourist-camera-bench","equipment",428.39,661.86,"Grassrivers Visitor Center · Visitor center benches","키 렌토",null,"DSLR Camera · 사진기 탐색 지점",""],
+["tourist-camera-brush","equipment",431.26,659.95,"Grassrivers Visitor Center · Eastern bank","키 렌토",null,"DSLR Camera · 사진기 탐색 지점",""]
 ];

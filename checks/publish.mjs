@@ -4,6 +4,7 @@ import {readFileSync,writeFileSync,mkdirSync} from 'node:fs'
 import {join,dirname} from 'node:path'
 import {createContext,runInContext} from 'node:vm'
 import assert from 'node:assert/strict'
+import {atlasById} from './validate.mjs'
 
 const domain='https://gta6kr.com'
 const esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
@@ -84,11 +85,25 @@ export function publish(shell){
  assert.equal((practice.match(/data-ag-frame=/g)||[]).length,4,'조준 연습 단계')
  assert(practice.includes('href="#weapons"')&&ctx.window.WeaponBook.html.includes('href="#aim"'),'무기 도감과 조준 연습 연결')
  const films=ctx.window.ScreenCars.entries
+ const {shops,planHTML}=ctx.window.ScreenCars
+ for(const [pin,,,name] of Object.values(shops)){
+  const row=atlasById.get(pin)
+  assert(row&&['shop','fence'].includes(row[1])&&row[4].startsWith(name.replaceAll('’',"'")),pin+' 정비소 확인')
+ }
+ assert([...films.values()].filter(c=>c.plan).length>=9,'차량 개조·복원 공략 누락')
  assert.equal(films.size,(ctx.window.ScreenCars.html.match(/data-sc-id=/g)||[]).length,'작품 차량 중복')
  for(const [id,c] of films){
   const car=items.get(id)
   assert(car?.cat==='이동수단'&&car.mapId&&c.image&&VEHICLE_PRICES[id],id+' 차량 도감 연결 누락')
   assert(['find','build','like'].includes(c.kind)&&c.work&&c.subject&&c.tip,id+' 작품 정보 누락')
+  if(c.kind==='build')assert(c.plan,id+' 커스텀 안내 누락')
+  if(c.plan){
+   const {steps,shops:stops,pickup}=c.plan
+   assert(steps.length>=2&&stops.length&&c.plan.note,id+' 개조 절차 확인')
+   if(pickup)assert(car.route.includes(pickup),id+' 획득 위치 확인')
+   const html=planHTML(id)
+   for(const k of stops)assert(html.includes('data-act="guideMap:map-'+shops[k][0]+'"'),id+' 매장 지도 연결')
+  }
  }
  for(const n of GUIDE_NOTES.tips)if(n.article)assert(paths.has(n.article),'꿀팁 연결 누락 '+n.article)
  const href=id=>paths.get(id)||'/#'+id
@@ -146,7 +161,7 @@ export function publish(shell){
     if(gate[key]?.length)body+='<h2>'+label+'</h2>'+list(gate[key].map(k=>anchor(k)))
    }
    if(g.steps?.length)body+='<h2>진행 순서</h2><ol>'+g.steps.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol>'
-   body+=para(g.note)
+   body+=para(g.note)+ctx.window.ScreenCars.planHTML(id,false)
    if(towing.related.has(id))body+=' '+anchor('towing','방치 차량 견인과 등록')
    if(ctx.window.ScreenCars.entries.has(id))body+=anchor('screen-cars','작품 속 유명 차량 도감')
    if(id==='ride-karin-futo'||id==='car-street-racer-5')body+=' '+anchor('drift','후토 드리프트 연습')

@@ -109,7 +109,15 @@ const vehicleSet=new Set([...items,...atlas.filter(r=>r[1]==='vehicle').map(r=>'
 for(const [id,n] of Object.entries(vehicles.index)){
  assert(vehicleSet.has(id)&&Number.isInteger(n)&&vehicles.models[n],id)
 }
-const ridePins=new Map(atlas.map(row=>[row[0],row]))
+export const atlasById=new Map(atlas.map(row=>[row[0],row]))
+const camera=guides.find(g=>g.id==='dslr-camera')
+assert(camera?.cat==='아이템'&&camera.action&&camera.pics.length>=5&&rewards[camera.id]?.length,'DSLR 아이템 공략과 사진')
+for(const term of ['카메라','DSLR','사진기'])assert(camera.tags.includes(term)&&camera.title.includes(term),term+' 검색어')
+const cameraStops=[camera.mapId,...camera.route]
+assert.equal(new Set(cameraStops).size,3,'DSLR 탐색 지점')
+assert.deepEqual(camera.atlasLinks,camera.route,'DSLR 연관 지도')
+assert.deepEqual(atlasById.get(camera.mapId).slice(2,4),[camera.x,camera.y],'DSLR 대표 위치')
+for(const pin of cameraStops)assert.equal(atlasById.get(pin)[1],'equipment',pin)
 const coveredModels=new Set()
 for(const g of guides.filter(x=>x.cat==='이동수단'||x.ride)){
  const model=vehicles.index[g.id]
@@ -122,7 +130,7 @@ for(const g of guides.filter(x=>x.cat==='이동수단'||x.ride)){
  else assert(g.mapId||g.areas?.length,g.id)
  if(g.areas)assert(g.areaType&&g.areas.every(place=>typeof place==='string'&&place.trim()),g.id)
  if(g.mapId){
-  const [,kind,x,y]=ridePins.get(g.mapId)
+  const [,kind,x,y]=atlasById.get(g.mapId)
   assert(g.x===x&&g.y===y,g.id)
   if(kind==='vehicle'&&vehicles.index['map-'+g.mapId]!=null)assert.equal(vehicles.index['map-'+g.mapId],model,g.id)
  }
