@@ -2,6 +2,7 @@
 ;(() => {
  'use strict'
  const {boats,spots,hunting}=D.outings
+ const P=window.GuidePhotos
  const fleet=D.guides.filter(g=>D.vehicles.models[D.vehicles.index[g.id]]?.type==='선박')
  const ships=new Map(fleet.map(g=>[g.id,g]))
  const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
@@ -42,6 +43,23 @@
     checkpoint()
    }
   })
+  const looksNav=root.querySelector('.gp-looks')
+  if(looksNav)looksNav.hidden=false
+  for(const b of root.querySelectorAll('[data-fit-jump]'))b.onclick=()=>{
+   const panel=panels[Number(b.dataset.fitJump)]
+   panel.open=true
+   panel.querySelector('summary').focus({preventScroll:true})
+   panel.scrollIntoView({block:'start'})
+  }
+  const shortcut=root.querySelector('[data-headset-jump]')
+  if(shortcut){
+   shortcut.hidden=false
+   shortcut.onclick=()=>{
+    const heading=root.querySelector('#headset-title')
+    heading.focus({preventScroll:true})
+    heading.closest('section').scrollIntoView({block:'start'})
+   }
+  }
   const details=root.querySelector('.out-fleet')
   if(details){
    details.open=!!S.outFleet
@@ -58,7 +76,14 @@
  function card({label,title,text,guide,group,extra,extraLabel,mapLabel},i){
   const boat=ships.get(guide)
   const picture=boat?.pics?.find(([type])=>type==='차량')?.[1]
-  const photo=picture?`<img class="out-vessel" loading="lazy" referrerpolicy="no-referrer" src="${esc(picture)}" alt="${esc(title)} 외형" onerror="this.hidden=true">`:''
+  const place=guide.slice(4)
+  const caption=spots.some(r=>r.guide===guide)?[
+   '칼라가산 명상 지점','저수지 근처 명상 지점','오션 뷰 호텔 앞','다운타운 선착장','대관람차 야경',
+   '주변 풍경 · 카탈란 키 서쪽 다리의 일몰','그래스리버스 엽서','세븐 마일 브리지 항공뷰'
+  ][i]:/^덱 /.test(label)?title:label
+  const chart=['hunting-003','hunting-004'].includes(place)
+  const photo=picture?`<img class="out-vessel" loading="lazy" referrerpolicy="no-referrer" src="${esc(picture)}" alt="${esc(title)} 외형" onerror="this.hidden=true">`:
+   P.figure(P.atlas(place==='landmark-024'?'under-the-bridge-166':place),chart?label+' · 수색 지도':caption,chart?'gp-chart':'')
   const animal=guide.startsWith('map-hunting-')&&D.hunting.animals.find(a=>a[8].includes(Number(guide.slice(-3))))
   const price=animal?' · 최상 $'+animal[5].toLocaleString('en-US'):''
   return `<section data-out-row="${esc(group)}"><div class="out-info"><small>${String(i+1).padStart(2,'0')} &nbsp; / &nbsp; ${esc(label)}${price}</small><h3>${esc(title)}</h3></div>${photo}
@@ -118,35 +143,125 @@
    </section>
    <section class="lr-group"><h2>도움이 될 만한 영상</h2><p>Digital Foundry · 출시판 분석</p>
     <div class="lr-links"><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=lhx-NZmGAdQ&amp;t=43s">00:43 기본 PS5</a><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=lhx-NZmGAdQ&amp;t=476s">07:56 PS5 Pro</a><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=lhx-NZmGAdQ&amp;t=1003s">16:43 기종별 비교</a></div>
-   </section>`)
+   </section>`,[],P.still(8),'공식 스틸 · 야간 조명과 그림자')
 
+ const item=key=>'https://gta6help.com/images/clothing/items/'+key+'.webp'
+ const worn=key=>'https://gta6help.com/images/clothing/'+key+'.webp'
+ const shop=key=>'https://static.allthings.how/wp-content/uploads/2026/12/'+key+'-768x432.webp'
+ const menu=key=>'https://static.allthings.how/wp-content/uploads/2026/11/'+key+'-768x432.webp'
+ const roof=n=>'https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-quit-your-job-'+n+'-768x432.jpg'
+ const camo=P.guide('outfit-bret-camo',1)
  const headset=window.GTA_UPDATES.glitches.find(g=>g.id==='tactical-headset')
- const styles=D.tactical.map(({title,text,items},i)=>`<details class="out-fit"${i===0?' open':''}>
-  <summary><span><small>코디 0${i+1}</small>${esc(title)}</span></summary>
-  <div class="lr-body"><p>${esc(text)}</p><dl>${items.map(({label,text,guide})=>{
-   const dest=!guide?'':guide.startsWith('map-')?map(guide):link(guide,guide==='weapons'?'무기 도감':'관련 공략')
-   return `<div><dt>${esc(label)}</dt><dd>${esc(text)}${dest?'<br>'+dest:''}</dd></div>`
-  }).join('')}</dl></div></details>`).join('')
- const film=(id,name,chapters)=>`<div class="out-film"><p><b>${esc(name)}</b> · 에이사 @itsAsa</p>
+ const looks=[
+  {
+   label:'블랙 SWAT',thumb:item('body-armor/black'),
+   intro:'방탄복은 옷을 맞춘 뒤 장비 메뉴에서 착용하세요. 모자는 옷장에 있는 디디에 삭스를 쓰거나 생략해도 돼요.',
+   shots:[[worn('neck-gaiter-black'),'착용 예시 · 목에 내린 블랙 넥 게이터','gp-worn'],[worn('kneepad-utility-cargos-black-camo'),'무릎 보호대가 달린 블랙 카모 바지','gp-worn']],
+   pieces:[
+    ['basic-jersey-t-shirt/faded-black','베이직 저지 티셔츠','페이디드 블랙 예시','아이언 & 오크',0],
+    ['neck-gaiter/black','넥 게이터','블랙','의류 판매 아뮤네이션',1],
+    ['body-armor/black','방탄복','블랙','의류 판매 아뮤네이션',1],
+    ['kneepad-utility-cargos/black-camo','니패드 유틸리티 카고','블랙 카모','필 아뮤네이션',2],
+    ['old-leather-work-boots/distressed-black','올드 레더 워크 부츠','디스트레스드 블랙','키 렌토 구제점',3],
+    ['shooting-glasses/black-smoky','슈팅 글라스','블랙 & 스모키','스릴빌리 머드클럽',4]
+   ],
+   extras:[
+    ['saute-cap/faded-black','Saute 모자','페이디드 블랙','스톡 305',6],
+    ['curved-wrap-shades/black','커브드 랩 선글라스','블랙','스톡 305',6]
+   ],
+   gun:['Iron & Oak WCR1',7]
+  },{
+   label:'사막 전투복',thumb:item('my-rod-cap/stone'),
+   intro:'상의와 하의는 어둡게, 모자와 부츠는 밝은 모래색으로 맞춰 보세요.',
+   pieces:[
+    ['basic-jersey-t-shirt/muted-brown','베이직 저지 티셔츠','뮤티드 브라운','빅 샷',0],
+    ['kneepad-utility-cargos/earthy-green-camo','니패드 유틸리티 카고','어시 그린 카모','필 아뮤네이션',1],
+    ['neck-gaiter/dark-olive','넥 게이터','다크 올리브','의류 판매 아뮤네이션',2],
+    ['my-rod-cap/stone','마이로드 모자','스톤','키 렌토 구제점',3],
+    ['old-leather-work-boots/ecru-suede','올드 레더 워크 부츠','에크루 스웨이드','햄릿 스리프트',4],
+    ['shooting-glasses/black-smoky','슈팅 글라스','블랙 & 스모키','스릴빌리 머드클럽',5]
+   ],
+   gun:['Killtelligence SM-69',6]
+  },{
+   label:'빅 샷',thumb:item('big-shots-tactical-gear/cargos-t-shirt-cap-boots'),
+   intro:'햄릿 빅 샷에서 제이슨으로 마네킹 앞에 서세요. 티셔츠가 든 세트를 고르면 모자와 부츠도 따라와요.',
+   shots:[[shop('04-d161b-tactical-gear-prompt'),'① 마네킹 앞에서 △ 누르기'],[shop('05-d161b-tactical-gear-outfit-96'),'② 제이슨의 4종 세트 확인']],
+   pieces:[
+    ['big-shots-tactical-gear/cargos-t-shirt-cap-boots','빅 샷 전술복','티셔츠 · 바지 · 캡 · 부츠','빅 샷',1],
+    ['neck-gaiter/dark-olive','넥 게이터','다크 올리브 · 별매','빅 샷',1]
+   ],
+   gun:['Girardi ES9',3]
+  },{
+   label:'스톡야드',thumb:item('quarter-zip-tactical-shirt/brown-camo'),
+   intro:'STOCKYARD WALLS 아치 옆 아이언 & 오크에서 네 가지를 모두 구할 수 있어요. 총기 카운터 옆 옷걸이부터 찾으세요.',
+   shots:[[shop('02-d181i-stockyard-walls'),'스톡야드 매장으로 가는 길'],[worn('quarter-zip-tactical-shirt-brown-camo'),'착용 예시 · 브라운 카모 셔츠','gp-worn']],
+   pieces:[
+    ['quarter-zip-tactical-shirt/brown-camo','쿼터 집업 전술 셔츠','브라운 카모','아이언 & 오크',0],
+    ['tactical-cargos/earthy-green','전술 카고 팬츠','어스톤 그린','아이언 & 오크',0],
+    ['lightweight-tactical-boots/black','경량 전술 부츠','블랙','아이언 & 오크',0],
+    ['army-cap/earthy-green','군용 캡','어스톤 그린','아이언 & 오크',0]
+   ],
+   gun:['Iron & Oak WCR1',3]
+  },{
+   label:'위장 사냥복',thumb:camo,
+   intro:'2챕터에 브렛의 첫 사냥 의뢰로 시작해 타겟 덱 4까지 마치세요. 제이슨의 옷장에서 다섯 부위를 한꺼번에 입을 수 있어요.',
+   shots:[[camo,'제이슨 · 위장 사냥복 전신','gp-fit'],[P.guide('outfit-bret-camo'),'게임에서 사냥 모자까지 착용한 모습']],
+   actions:link('story-veteran-hunted','첫 의뢰')+link('story-brets-hunting-decks','타겟 덱 4')+link('outfit-bret-camo','의상 받기'),
+   gun:['Killtelligence SM-69',1]
+  }
+ ]
+ const dest=(guide,label)=>!guide?esc(label):guide.startsWith('map-')?map(guide,label):link(guide,label)
+ const guidebook=looks.map(({label,thumb},i)=>`<button type="button" data-fit-jump="${i}"><img alt="" src="${esc(thumb)}" referrerpolicy="no-referrer" onerror="this.hidden=true">${label}</button>`).join('')
+ const styles=D.tactical.map(({title,items},i)=>{
+  const {intro,pieces,shots,gun,actions,extras}=looks[i]
+  const rack=rows=>`<div class="gp-rack" data-photo-group>${rows.map(([key,name,shade,store,k])=>
+   `<div>${P.image(item(key),name+' · '+shade,'gp-product')}<b>${name}</b><small>${shade}</small><div>${dest(items[k].guide,store)}</div></div>`
+  ).join('')}</div>`
+  const weapon=items[gun[1]]
+  return `<details class="out-fit"${i===0?' open':''}>
+   <summary><span><small>코디 0${i+1}</small>${esc(title)}</span></summary>
+   <div class="lr-body"><p>${intro}</p>
+    ${shots?P.pair(...shots):''}
+    ${pieces?rack(pieces):''}
+    ${actions?'<div class="lr-links">'+actions+'</div>':''}
+    ${extras?'<details class="gp-options"><summary>얼티밋 전용 대안 · 모자와 선글라스</summary>'+rack(extras)+'</details>':''}
+    <div class="gp-weapon" data-photo-group>${P.image(P.gun(gun[0]),gun[0],'gp-product')}<div><b>${esc(weapon.label)}</b><small>${esc(weapon.text)}</small>${dest(weapon.guide,weapon.guide.startsWith('map-')?'지도 보기':'관련 공략')}</div></div>
+    <details class="gp-options"><summary>구입 순서와 착용 방법</summary><dl>${items.filter(r=>r!==weapon).map(({label,text,guide})=>
+     `<div><dt>${esc(label)}</dt><dd>${esc(text)}${guide?'<br>'+dest(guide,guide.startsWith('map-')?'지도 보기':'관련 공략'):''}</dd></div>`
+    ).join('')}</dl></details>
+   </div></details>`
+ }).join('')
+ const checkpoints={
+  1:P.pair([roof(2),'피콕 베이 콘도 위치'],[roof(3),'콘도 입구 · 가까운 곳에 주차']),
+  2:P.figure(roof(4),'옥상 · 헬기에 타기 전에 조종사를 찾으세요'),
+  3:P.pair([menu('05-outfits-slot-1of3'),'트렁크 아이템 탭 · 현재 복장'],[menu('06-outfit-2of3-put-on'),'여벌 복장을 골라 착용']),
+  5:P.figure(menu('03-saved-outfits-current-outfit'),'옷장 · 저장한 복장의 빈 슬롯')
+ }
+ const film=(id,name,chapters)=>`<div class="out-film">
+  <a class="gp-video" href="https://www.youtube.com/watch?v=${id}" rel="noopener noreferrer" target="_blank" aria-label="${esc(name)} 유튜브 영상 보기">
+   <img loading="lazy" referrerpolicy="no-referrer" src="https://i.ytimg.com/vi/${id}/maxresdefault.jpg" alt="${esc(name)} 영상 표지" onerror="this.parentNode.hidden=true">
+  </a><div><p><b>${esc(name)}</b> · 에이사 @itsAsa</p>
   <div class="lr-links">${chapters.map(([time,label])=>{
    const [m,s]=time.split(':').map(Number)
    return `<a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=${id}&amp;t=${60*m+s}s">${time} ${esc(label)}</a>`
-  }).join('')}</div></div>`
+  }).join('')}</div></div></div>`
  const description='제이슨의 SWAT 세트부터 사막 전투복까지 5가지 코디를 매장별로 맞춰 보세요. 전술 헤드셋은 3챕터 임무와 필드에서 얻는 방법이 달라요.'
  pages.push({id:'tactical',path:'/outfits/tactical',title:'GTA6 제이슨 택티컬 의상과 전술 헤드셋',description,mount,
   keywords:[headset.terms,'총기 밀리터리 특공대 스와트 군복 전술복 앙상블 이어머프 귀마개 분 스피드웨이 에어보트 그리핀 겔혼',...D.tactical.flatMap(t=>[t.title,...t.items.flatMap(r=>[r.label,r.text])])].join(' '),
   html:`<article class="learn outings out-tactical">
-   <div class="lr-lead out-lead"><div><span>GTA6 KOREA &nbsp; / &nbsp; 제이슨 꾸미기</span><h1>택티컬 의상과 전술 헤드셋</h1><p>${description}</p></div></div>
-   <aside class="out-notice"><strong>필드 펠터는 게임 종료 시 사라진다는 제보가 있어요</strong>
-    <p>옷장에 저장해도 게임을 다시 켜면 없어졌다고 해요. PS를 대기 모드로 전환해 같은 게임을 이어 할 때는 계속 쓸 수 있었어요. 파파 오다시티 임무에서 얻는 조종사 헤드셋은 재실행 후에도 남았다는 제보가 있지만, 현재 패치에서 유지될지는 확인되지 않았어요.</p></aside>
-   <section class="lr-group"><h2>어떤 순서로 맞출까요?</h2><p>먼저 옷과 신발을 맞춰 기본 코디를 저장하세요. 헤드셋을 주운 뒤에는 매장을 옮겨 다니거나 차에 타면서 잃어버릴 수 있어요. 옷만 입고 싶다면 아래 코디에서 멈춰도 돼요.</p>
-    <p>총기는 색과 분위기에 맞춰 고른 추천 조합이에요. 의상 세트와 총기는 따로 구해야 해요.</p>${styles}
+   <div class="lr-lead out-lead"><div><span>제이슨 꾸미기 &nbsp; / &nbsp; 코디 5종</span><h1>택티컬 의상과 전술 헤드셋</h1><p>옷과 신발부터 맞추고 기본 복장을 저장하세요. 총기와 헤드셋은 따로 구해요.</p><button type="button" data-headset-jump hidden>헤드셋 얻는 법 ↓</button></div>
+    ${P.figure(P.covers.tactical,'공식 스틸 · 제이슨과 루시아')}</div>
+   <div class="gp-looks" hidden role="group" aria-label="코디 바로가기">${guidebook}</div>
+   <section class="lr-group gp-collection"><h2>코디별 구입처</h2><p>사진은 눌러서 확대하고, 매장 이름으로 위치를 확인하세요.</p>${styles}
     <div class="lr-links">${link('outfits','의상 해금 공략')}${link('weapons','총기와 개조')}${link('hunt-guide','브렛의 사냥 의뢰')}</div></section>
-   <section class="lr-group"><h2>3챕터 임무가 남아 있다면?</h2><p>파파 오다시티의 「사표 내세요, 집을 파세요」에서 조종사 헤드셋을 챙길 수 있다는 제보예요. 옷장에 남기는 과정은 글리치라서 패치에 따라 실패할 수 있어요. 시작 전 별도 슬롯에 수동 저장하세요.</p>
+   <aside class="out-notice"><strong>필드 펠터는 게임 종료 시 사라진다는 제보가 있어요</strong>
+    <p>PS 대기 모드로 같은 게임을 이어갈 때는 남았지만 재시작 뒤에는 사라진 사례가 있어요. 임무에서 얻은 조종사 헤드셋도 현재 패치에서 계속 유지되는지는 확인되지 않았어요.</p></aside>
+   <section class="lr-group"><h2 id="headset-title" tabindex="-1">3챕터 임무가 남아 있다면?</h2><p>파파 오다시티의 「사표 내세요, 집을 파세요」에서 조종사 헤드셋을 챙길 수 있다는 제보예요. 옷장에 남기는 과정은 글리치라서 패치에 따라 실패할 수 있어요. 시작 전 별도 슬롯에 수동 저장하세요.</p>
     <div class="lr-links">${link(headset.guide,'선행 임무 확인')}${link('bugs-outfits','의상·장비 글리치 현황')}</div>
-    <ol>${headset.steps.map(([title,text])=>`<li><b>${esc(title)}</b><br>${esc(text)}</li>`).join('')}</ol></section>
+    <ol>${headset.steps.map(([title,text],i)=>`<li><b>${esc(title)}</b><br>${esc(text)}${checkpoints[i]||''}</li>`).join('')}</ol></section>
    <section class="lr-group"><h2>임무를 끝냈다면 어디로 갈까요?</h2>
     <p>제이슨으로 아래 장소에서 헤드셋을 쓴 NPC를 찾으세요. 게임에서 NPC를 쳤을 때 바닥에 떨어진 장비를 주워 착용하는 방식이에요. 착용한 NPC가 항상 나타나거나 매번 장비를 떨어뜨리진 않아요. 루시아로도 같은 방법이 통하는지는 확인되지 않았어요.</p>
+    ${P.figure(P.atlas('shooting-range-014'),'그리핀 사격장 · 빨간 STAFF 티셔츠를 찾으세요')}
     <dl><div><dt>빨강 · 마이크 있음</dt><dd>햄릿의 분 스피드웨이에서 경기장 직원을 찾아보세요. 지도는 경기장 기준점이에요.<div class="out-map">${map('map-race-052','분 스피드웨이')}</div></dd></div>
      <div><dt>흰색·검정 · 마이크 있음</dt><dd>왓슨 베이에서 햄릿으로 가는 길에 스틸워터 패스 쪽 남쪽 갈림길로 들어가세요. <b>THORPE Adventures Airboat Rides</b> 간판이 있는 나무 매표소와 선착장 사이에서 조종사를 찾으세요. 매표소에 흰색이 없으면 물가까지 내려가 보세요. 영상 2분 5초에 지도가 나와요.</dd></div>
      <div><dt>블랙 & 그레이 · 마이크 없음</dt><dd>그리핀 사격장에서 빨간 STAFF 티셔츠를 입은 직원의 귀마개를 확인하세요.<div class="out-map">${map('map-shooting-range-014','그리핀 사격장')}</div></dd></div>
@@ -157,7 +272,21 @@
      <li>NPC에게 말을 걸거나 차에 타지 않고 걸어서 탈의실로 가세요. 저장 버튼이 비활성화됐다면 신발이나 액세서리 하나를 바꿔 보세요. 펠터를 쓴 모습이 보일 때 빈 슬롯에 저장하세요.</li>
      <li>착용용 복장을 한 칸 더 만들어 두세요. 차에 타거나 대화하기 전에는 다른 옷으로 갈아입고, 나중에 필요할 때 다시 꺼내 쓰세요. 두 칸에 저장해도 게임 종료 후에는 사라질 수 있어요.</li>
     </ol></div></details></section>
+   <details class="gp-credits"><summary>사진 출처</summary>
+    <div class="lr-links">${[
+     ['Rockstar Games','https://www.rockstargames.com/VI/media/screenshots'],
+     ['GTA6 Help · 의상','https://gta6help.com/clothing/kneepad-utility-cargos/'],
+     ['That’s GTA · 사냥복','https://www.thatsgta.com/database/outfits/camo-hunting-outfit-jason/'],
+     ['All Things How · 빅 샷','https://allthings.how/gta-6-big-shots-gun-store/'],
+     ['스톡야드','https://allthings.how/gta-6-iron-and-oak/'],
+     ['트렁크','https://allthings.how/gta-6-car-trunk-stow-longarms-change-outfits/'],
+     ['옷장','https://allthings.how/gta-6-how-to-save-outfits-store-in-trunk/'],
+     ['PowerPyx · 헬기','https://www.powerpyx.com/gta-6-quit-your-job-sell-your-house-help-papa-audacity-walkthrough/'],
+     ['사냥복 보상','https://www.powerpyx.com/gta-6-all-brets-target-decks-locations-brets-hunts/'],
+     ['Leonidapedia · 무기','https://leonidapedia.wiki/'],['사격장 지도','https://fbritoferreira.github.io/gta6/']
+    ].map(([name,url])=>`<a href="${url}" rel="noopener noreferrer" target="_blank">${name}</a>`).join('')}</div></details>
    <section class="lr-group"><h2>도움이 될 만한 영상</h2>
+    <p class="lr-note">아래 시간대를 누르면 영상 속 코디를 볼 수 있어요. 헤드셋의 영구 저장 여부는 현재 패치에서 확인되지 않았어요.</p>
     ${film(headset.youtube.id,'조종사 헤드셋과 사막 전투복',[['2:31','준비'],['3:10','옥상에서 줍기'],['4:45','옷장 저장'],['8:27','사라졌을 때'],['10:24','사막 전투복']])}
     ${film('FZZCnf91KRA','필드 펠터와 SWAT 코디',[['1:10','빨강'],['2:00','흰색·검정'],['2:32','착용·저장'],['6:05','귀마개']])}
    </section></article>`})

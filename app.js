@@ -1152,9 +1152,10 @@ function gallery(g){
   picker='<label class="exhibit-picker">'+I('Car',17)+'4챕터 전시차'+sel('exhibit-car',options,car?.guide||'','전시차 선택')+I('ChevronDown',16)+'</label>'
  }
  const photo=name==='현장'&&!u?fieldPending:'<button class="picture'+(productImage(u)?' item-cutout':'')+'" data-act="light" aria-label="'+e(label)+' 사진 확대"><img alt="'+e(label)+'" referrerpolicy="no-referrer" src="'+e(smallPhoto(u))+'" onload="this.style.maxWidth=this.naturalWidth+\'px\'" onerror="recoverPhoto(this)"><span class="big">'+I('Expand',17)+'</span><span class="cap">'+e(label)+'</span></button>'
+ const previews=!grouped&&g.pics.filter(p=>p[1]).length>1
  const buttons=g.pics.flatMap(([title,url],i)=>grouped&&exhibitByPhoto.get(url)!==car?[]:
-  [btn('pic:'+i,e(title),i===pagePhoto?'on':'','','aria-pressed="'+(i===pagePhoto)+'"')])
- const tabs=buttons.length>1?'<div class="strip">'+buttons.join('')+'</div>':''
+  [btn('pic:'+i,(previews&&url?'<img loading="lazy" referrerpolicy="no-referrer" alt="" src="'+e(smallPhoto(url,true))+'" onerror="this.hidden=true">':'')+e(title),i===pagePhoto?'on':'','','aria-pressed="'+(i===pagePhoto)+'"')])
+ const tabs=buttons.length>1?'<div class="strip'+(previews?' gp-strip':'')+'">'+buttons.join('')+'</div>':''
  if(description)return '<div class="field-capture">'+photo+'</div>'+tabs+'<p class="capture-note">'+e(description)+'</p>'
  if(!car)return picker+photo+tabs
  const caption=grouped?'':'<p class="subtle">4챕터 ‘법인 차량’ 임무에서 전시된 '+e(car.model)+' 사진이에요.</p>'
@@ -1353,12 +1354,13 @@ function detail(){
  (routePoints.length>1?'<div class="lineup" id="route">'+routePoints.map((p,i)=>btn('seek:'+i,(i+1)+'. '+e(p.rname),'chip '+(routeIndex===i?'on':''))).join('')+'</div>':'')+
  (st?btn('trouble:'+g.id,'이 미션이 안 뜰 때 '+I('ArrowRight',15),'pb-context'):g.cat==='아이템'&&g.tags.includes('무기')?btn('read:weapons','무기 도감과 개조 '+I('ArrowRight',15),'pb-context'):'')+
  (g.id==='story-quit-your-job-sell-your-house'?btn('read:tactical','조종사 헤드셋을 챙기려면 '+I('ArrowRight',15),'pb-context'):'')+
- Bulletins.missionLink(g)+Board.guideButton(g)+timingBlock(g)+(st?storyText(g):a?'<div class="callout">'+Unlocks.edition(g)+(g.activity?Activities.note(g):g.key==='easteregg'?Collections.pinNote(g):Unlocks.locationNote(g))+'</div>':('<div class="reward '+(g.unknown?'caution':'')+'"><strong>'+I(g.unknown?'TriangleAlert':sighting?'Info':'Trophy',17)+(g.unknown?'위치 제보':sighting?'차량 식별':g.ride==='street'?'찾을 차량':'얻는 것'+(g.wear?' · '+e(g.wear):''))+'</strong>'+rewardBlock(g)+'</div><h3>'+(g.unknown?'위치 확인 방법':sighting?'구별하는 법':g.npc?'어디서 누구를 찾을까':'진행 순서')+'</h3><ol class="steps">'+g.steps.map(s=>'<li>'+e(s)+'</li>').join('')+'</ol>'+searchArea+npcInfo+(g.note?'<div class="callout">'+e(g.note)+'</div>':'')))+
+ Bulletins.missionLink(g)+Board.guideButton(g)+timingBlock(g)+(st?storyText(g):a?'<div class="callout">'+Unlocks.edition(g)+(g.activity?Activities.note(g):g.key==='easteregg'?Collections.pinNote(g):Unlocks.locationNote(g))+'</div>':('<div class="reward '+(g.unknown?'caution':'')+'"><strong>'+I(g.unknown?'TriangleAlert':sighting?'Info':'Trophy',17)+(g.unknown?'위치 제보':sighting?'차량 식별':g.ride==='street'?'찾을 차량':'얻는 것'+(g.wear?' · '+e(g.wear):''))+'</strong>'+rewardBlock(g)+'</div><h3>'+(g.unknown?'위치 확인 방법':sighting?'구별하는 법':g.npc?'어디서 누구를 찾을까':'진행 순서')+'</h3><ol class="steps">'+g.steps.map((s,i)=>'<li>'+e(s)+window.GuidePhotos.step(g,i)+'</li>').join('')+'</ol>'+searchArea+npcInfo+(g.note?'<div class="callout">'+e(g.note)+'</div>':'')))+
  tuneLinks(g)+(window.ScreenCars.planHTML?.(g.id)||'')+
  (['outfit-eris-narcos','outfit-eris-cap'].includes(g.id)?'<div class="lineup">'+btn('atlas:hoop','농구 골대 지도 열기 '+I('ArrowRight',15),'chip on')+'</div>':'')+
  (g.id==='box-kenton'?'<div class="lineup">'+btn('treasures','보물 41점 찾기 '+I('ArrowRight',15),'chip on')+'</div>':g.id==='g-cut'?'<div class="lineup">'+btn('catlink:컨테이너','컨테이너 찾기 '+I('ArrowRight',15),'chip on')+'</div>':'')+related+Unlocks.related(g)+guideVideo(g)+Pulse.panel(g.id)+
  '<button class="primary '+(done?'checked':'')+'" data-act="complete:'+g.id+'">'+I(done?'CheckCheck':'CircleCheck')+(done?'완료됨 · 취소하기':'완료로 표시')+'</button></div>'
  if(S.screenGame?.[g.id])ScreenCars.selectPhoto($('detail'),g.id,1)
+ window.GuidePhotos.mount($('detail'),(photos,n)=>travel(()=>displayPopup({raw:'worldLight',photos,n})))
  Pulse.mount($('detail'))
 }
 function showStory(){
@@ -1683,7 +1685,7 @@ function displayPopup(spec){
   shotNo=spec.n
   return openLight()
  }
- if(spec.raw==='worldLight'&&page.startsWith('world')&&spec.photos?.[spec.n]){
+ if(spec.raw==='worldLight'&&(libraryPages.has(page)||current)&&spec.photos?.[spec.n]){
   mode='world'
   shots=spec.photos
   shotNo=spec.n

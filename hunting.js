@@ -65,8 +65,11 @@
   ['hawk-little-mediator','메디에이터','여우 · 코요테 · 보브캣','덱 4의 황금여우부터 준비하세요. 빅 샷츠 등 총포상에서 파는 호크 & 리틀 메디에이터예요.']
  ]
  function learn(){
-  return part('첫 사냥은 언제 열리나요?',`<p>2챕터 <a href="#story-coffee-break">커피 브레이크</a>를 마치고 제이슨 혼자 다닐 때 브렛 보겔의 문자를 확인하세요. 러먹스 카운티 북부 킬텔리전스 상점에서 <a href="#story-veteran-hunted">베테랑 사냥</a>을 시작해요. 첫 사슴을 조사하고 브렛과 돌아오면 의뢰 보수 $500을 받아요. 다음 사냥은 브렛이 보내는 타겟 덱 문자에서 시작해요.</p>${links(bret+change('decks','의뢰 15개 보기'))}`)
-  +part('어떤 총을 준비할까요?',`<p>동물별 조사 카드에 표시되는 권장 총기를 먼저 따르세요. 아래 버튼에서 일반 모델의 판매처와 성능을 볼 수 있어요.</p><div class="hn-rifles">${rifles.map(([key,name,types,text])=>`<section><h3>${name}</h3><small>${types}</small><p>${text}</p>${links('<button type="button" data-act="huntGun:'+key+'">무기 도감 ↗</button>')}</section>`).join('')}</div>`)
+  const P=window.GuidePhotos
+  const first=P?P.pair([P.atlas('unique-weapon-085'),'첫 의뢰 · 브렛에게서 총 받기'],[P.guide('outfit-bret-camo'),'타겟 덱 4 보상 · 위장 사냥복']):''
+  const models={'shrewsbury-sm-69':'Shrewsbury SM-69','wortham-w-22':'Wortham W-22','hawk-little-mediator':'Hawk & Little Mediator'}
+  return part('첫 사냥은 언제 열리나요?',first+`<p>2챕터 <a href="#story-coffee-break">커피 브레이크</a>를 마치고 제이슨 혼자 다닐 때 브렛 보겔의 문자를 확인하세요. 러먹스 카운티 북부 킬텔리전스 상점에서 <a href="#story-veteran-hunted">베테랑 사냥</a>을 시작해요. 첫 사슴을 조사하고 브렛과 돌아오면 의뢰 보수 $500을 받아요. 다음 사냥은 브렛이 보내는 타겟 덱 문자에서 시작해요.</p>${links(bret+change('decks','의뢰 15개 보기'))}`)
+  +part('어떤 총을 준비할까요?',`<p>동물별 조사 카드에 표시되는 권장 총기를 먼저 따르세요. 아래 버튼에서 일반 모델의 판매처와 성능을 볼 수 있어요.</p><div class="hn-rifles" data-photo-group>${rifles.map(([key,name,types,text])=>`<section>${P?P.image(P.gun(models[key]),name+' · 일반형','gp-product'):''}<h3>${name}</h3><small>${types}</small><p>${text}</p>${links('<button type="button" data-act="huntGun:'+key+'">무기 도감 ↗</button>')}</section>`).join('')}</div>`)
   +part('최상 등급을 노리는 순서',steps([
    ['차에서 내려 흔적 찾기','목적지 바깥에 차를 세워요. PS5는 L3와 R3, Xbox는 LS와 RS를 동시에 눌러 집중 모드를 켜세요. 흰 흔적에 다가가 추적 안내가 뜨면 △ / Y로 선택하고 노란 흔적을 따라가요.'],
    ['먼저 조사하기','쌍안경이나 조준경으로 동물을 화면 가운데 놓고 R1 / RB를 길게 눌러요. 이름과 권장 무기, 예상 금액을 확인해요. 의뢰가 있으면 성별과 털색까지 대조하세요.'],

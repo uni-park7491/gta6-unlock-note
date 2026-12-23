@@ -19,3 +19,10 @@
 - [카약 조작과 에디션](https://gtaside.com/tips/gta6/kayak/) 및 [벅스킨 늪 카약](https://gtajim.com/locations/place/vehicle-spawn-370/). 선박 목록에는 변형이 포함된다. 고정 위치가 없는 선박은 탑승을 위해 찾아가는 출발점으로 안내한다.
 - 사냥감 가격은 기존 [사냥 자료](hunting-sources.md)와 동물별 지도 연결에서 가져온다. 사진 시간과 구도는 추천이다. 사냥감 출현률은 제공하지 않는다.
 - [PS5 영상 출력](https://www.playstation.com/ko-kr/support/hardware/ps5-4k-resolution-guide/), [HDR](https://www.playstation.com/ko-kr/support/hardware/ps5-enable-adjust-hdr/), [Digital Foundry 비교](https://www.youtube.com/watch?v=lhx-NZmGAdQ&t=1003s), [ComputerBase](https://www.computerbase.de/news/gaming/fps-und-bildqualitaet-so-laeuft-gta-6-auf-playstation-5-und-playstation-5-pro.100386/), [Elgato의 PC 캡처 후처리 안내](https://www.elgato.com/us/en/explorer/products/capture/what-is-veyra/). 출시판 목표 프레임과 디스플레이에서 보이는 보간 프레임을 구분했다.
+
+## 2026-12-23 사진 공략
+
+- [Rockstar 공식 스틸](https://www.rockstargames.com/VI/media/screenshots)은 택티컬 표지와 화질·수배 글의 예시로 사용한다. 코디 구성품, 헤드셋 보존 여부 또는 기종별 화질을 입증하는 용도로 사용하지 않는다.
+- [GTA6 Help 의상 도감](https://gta6help.com/clothing/kneepad-utility-cargos/)에서 색상별 품목과 일부 착용 컷을 대조했다. 상하의, 안경과 모자는 개별 예시다. [That’s GTA 위장 사냥복](https://www.thatsgta.com/database/outfits/camo-hunting-outfit-jason/)과 [PowerPyx 브렛 보상](https://www.powerpyx.com/gta-6-all-brets-target-decks-locations-brets-hunts/)은 전신 및 착용 모습이다.
+- All Things How의 [빅 샷](https://allthings.how/gta-6-big-shots-gun-store/), [스톡야드](https://allthings.how/gta-6-iron-and-oak/), [트렁크](https://allthings.how/gta-6-car-trunk-stow-longarms-change-outfits/), [옷장 슬롯](https://allthings.how/gta-6-how-to-save-outfits-store-in-trunk/)과 [PowerPyx 콘도 및 옥상](https://www.powerpyx.com/gta-6-quit-your-job-sell-your-house-help-papa-audacity-walkthrough/)을 단계별로 연결했다. 메뉴 화면은 일반 복장 조작 예시다. 영상 표지는 해당 채널의 YouTube 링크에서 불러온다.
+- 나머지 사진은 기존 지도와 각 공략 사진, 무기 도감의 개별 모델을 참조한다. 사냥터 003과 004는 수색 지도다. 카탈란 키 등대는 서쪽 다리의 주변 풍경이라고 표시한다. 외부 이미지는 원본 주소로 연결하고 로드에 실패해도 글과 지도는 유지한다.

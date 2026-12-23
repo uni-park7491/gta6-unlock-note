@@ -1,0 +1,59 @@
+// Shared by the app and the prerendered articles. All photos remain ordinary links without JS.
+;(() => {
+ 'use strict'
+ const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+ const locations=new Map([...D.atlas,...D.field.hunting.extra].map(row=>[row[0],row[6]]))
+ const atlas=id=>locations.get(id)?'https://fbritoferreira.github.io/gta6/'+locations.get(id):''
+ const still=i=>window.GTA_WORLD.stills[i].src
+ const gun=en=>window.ArmoryArt.find(a=>a.en===en)?.image
+ const guide=(id,n=0)=>D.guides.find(g=>g.id===id)?.pics?.[n]?.[1]
+ const covers={
+  tactical:window.GTA_WORLD.videos[1].src, boats:atlas('vehicle-spawn-370'),
+  'hunt-areas':window.GTA_WORLD.regions[5].src, 'hunt-guide':'photos/hunt-bear.jpg',
+  sights:'photos/sunset-flight.jpg', 'ps5-video':still(8), aim:still(5),
+  towing:atlas('vehicle-spawn-162'), drift:atlas('standout-vehicle-092'),
+  'g-advanced-tracker':atlas('vehicle-request-023')
+ }
+ function image(src,label,kind=''){
+  if(!src)return ''
+  return `<a class="gp-image ${kind}" data-guide-photo href="${esc(src)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(label)} 사진 확대"><img src="${esc(src)}" alt="${esc(label)}" referrerpolicy="no-referrer" decoding="async" loading="lazy" onerror="this.parentNode.hidden=true"><span aria-hidden="true">↗</span></a>`
+ }
+ function figure(src,label,kind=''){
+  if(!src)return ''
+  return `<figure class="gp-shot">${image(src,label,kind)}<figcaption>${esc(label)}</figcaption></figure>`
+ }
+ const pair=(...shots)=>'<div class="gp-pair" data-photo-group>'+shots.map(args=>figure(...args)).join('')+'</div>'
+ // Match pictures to specific steps. Unmapped steps stay text-only.
+ const sequence={
+  'outfit-bret-camo':{3:0}, 'dslr-camera':{0:0,2:1,4:2,5:3},
+  'ride-progen-emerus':{0:1,1:0}, 'npc-wash-specs':{1:1}, 'car-ultra-luxe-1':{0:3,4:2,5:1},
+  'g-snap':{1:1}, 'collect-peewees':{0:0,6:1}, 'collect-kitty':{0:0,1:1},
+  'g-donn':{1:0,3:1}, 'g-mill':{0:0}, 'box-emerus':{0:2,1:3,2:1},
+  'g-cut':{1:1,2:2,3:3}, 'car-girlypop-16':{1:1,2:3,4:6},
+  'style-l07':{0:2,1:1}, 'g-clone':{1:1,2:0}, 'g-rum':{1:1,2:2}
+ }
+ const tracker={
+  2:['vehicle-request-023','랜디의 의뢰 차량 · 맘바 GT'],
+  3:['fence-009','차량 인도 장소 · 랜디의 정비소'],
+  4:['pay-n-spray-011','등록 가능한 정비소 예시 · 스톡야드']
+ }
+ function step(g,i){
+  if(g.id==='g-advanced-tracker'&&tracker[i])return figure(atlas(tracker[i][0]),tracker[i][1])
+  const pic=g.pics?.[sequence[g.id]?.[i]]
+  return pic?figure(pic[1],pic[0]==='현장'?g.title+' · 현장':pic[0]):''
+ }
+ function mount(root,open){
+  for(const a of root.querySelectorAll('[data-guide-photo]')){
+   a.onclick=event=>{
+    if(event.metaKey||event.ctrlKey||event.altKey||event.shiftKey)return
+    const group=a.closest('[data-photo-group]')||root
+    const links=[...group.querySelectorAll('[data-guide-photo]')].filter(el=>el.getClientRects().length)
+    const n=links.indexOf(a)
+    if(n<0)return
+    event.preventDefault()
+    open(links.map(el=>({url:el.getAttribute('href'),label:el.querySelector('img').alt})),n)
+   }
+  }
+ }
+ window.GuidePhotos={atlas,still,gun,guide,covers,image,figure,pair,step,mount}
+})()

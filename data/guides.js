@@ -31293,7 +31293,10 @@ D.guides = [
     "cat": "의상",
     "unknown": false,
     "action": true,
-    "pics": [],
+    "pics": [
+      ["착용 모습", "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-brets-target-decks-31-768x432.jpg"],
+      ["전신", "https://www.thatsgta.com/media/game-catalogue/outfits/camo-hunting-outfit-jason-relaxed.webp"]
+    ],
     "wear": "의뢰 보상",
     "x": 424.8,
     "y": 281.5

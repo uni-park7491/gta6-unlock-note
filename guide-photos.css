@@ -1,0 +1,88 @@
+/* Image links work in the static reader as well as the gallery overlay. */
+.gp-image[hidden],.gp-shot:has(.gp-image[hidden]){display:none!important}
+.learn a.gp-image,.gp-shot a.gp-image{display:block;position:relative;overflow:hidden;background:#181a21;border-radius:10px;padding:0;cursor:zoom-in;line-height:1}
+.gp-image img,.learn .gp-image img{display:block;width:100%;height:auto;border-radius:0;margin:0;aspect-ratio:16/9;object-fit:cover}
+.gp-image span,.learn .gp-image span{position:absolute;right:7px;bottom:7px;padding:5px 6px;border-radius:6px;background:#08090ebb;color:white;font:14px/1 system-ui}
+.gp-image:focus-visible,.gp-looks button:focus-visible{outline:2px solid var(--lr-hot,#ff799b);outline-offset:3px}
+@media(hover:hover){.gp-image:hover img,.gp-looks button:hover img{filter:brightness(1.08)}}
+.gp-shot,.learn .gp-shot{width:100%;max-width:680px;padding:0;margin:16px 0 20px}
+.gp-shot figcaption,.learn .gp-shot figcaption{margin:7px 0 0;color:var(--lr-dim,#b8b9c2);font-size:13px;line-height:1.5;font-weight:520;text-align:left;letter-spacing:-.02em}
+.gp-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,2vw,20px);margin:17px 0 22px}
+.learn .gp-pair .gp-shot,.learn .out-lead .gp-shot{margin:0}
+.learn .gp-pair:has(.gp-image[hidden]){grid-template-columns:minmax(0,1fr)}
+.learn .gp-image:is(.gp-product,.gp-fit) img{object-fit:contain;padding:8px;background:linear-gradient(140deg,#faf9f6,#dedcd5)}
+.learn .gp-image.gp-chart img{object-fit:contain;background:#101115}
+.learn .gp-image.gp-product img{max-height:220px}
+.out-grid .gp-shot{margin:6px 0 12px}
+.out-grid .gp-shot figcaption{font-size:12px}
+.learn.out-tactical .out-lead{grid-template-columns:1fr 1.15fr;padding:24px 0 26px}
+.out-tactical .out-lead .gp-shot figcaption{font-size:11px}
+.out-tactical .out-lead h1{max-width:10em}
+.learn [data-headset-jump]{padding:5px 0 0;display:block;font-weight:670}
+.gp-video img{display:block;aspect-ratio:16/9;width:100%;border-radius:8px}
+.out-tactical .out-film{display:grid;grid-template-columns:minmax(0,38%) 1fr;gap:14px;margin-top:18px}
+.out-tactical .out-film .lr-links{margin-top:4px;gap:0 14px}
+.out-tactical .out-film .lr-links a{font-size:14px}
+.gp-looks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(6px,1.4vw,15px);padding-bottom:23px}
+.gp-looks button{display:block;line-height:1.5;text-align:center;font-size:14px;font-weight:650;color:#edeae1;letter-spacing:-.02em;background:none;min-width:0;border:none;padding:0;cursor:pointer}
+.gp-looks img{width:100%;height:clamp(82px,10vw,128px);display:block;border-radius:9px;background:#e8e6e1;padding:6px;object-fit:contain;margin-bottom:8px}
+.learn .gp-collection{padding-top:22px}
+.learn .gp-collection h2{margin-bottom:4px}
+.learn .gp-collection>p{font-size:14px;color:var(--lr-dim)}
+.gp-collection .out-fit{scroll-margin-block-start:12px}
+.out-fit>summary{font-size:20px}
+.out-fit>summary small{font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.out-fit .gp-pair img{aspect-ratio:1.45}
+.out-fit .gp-pair .gp-worn img{object-fit:contain;background:#201f1d}
+.hn-rifles .gp-image{margin-bottom:15px}
+.learn .gp-rack{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px 18px;margin:15px 0 18px}
+.gp-rack:has(>div:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}
+.learn .gp-rack .gp-product img{aspect-ratio:1.5;max-height:174px}
+.gp-rack .gp-image span,.gp-weapon .gp-image span{font-size:12px;background:#15161c99;padding:3px 4px}
+.learn .gp-rack b,.gp-weapon b{display:block;font-size:16px;line-height:1.4;letter-spacing:-.03em;margin:10px 0 3px}
+.gp-rack small,.gp-weapon small{display:block;font-size:14px;color:#bbbcc2;line-height:1.55}
+.learn .gp-rack>div>div{font-size:13px;line-height:1.45;color:#dbdad6;min-height:40px;display:flex;align-items:center}
+.learn .gp-rack [data-out-pin]{display:flex;align-items:center;min-height:40px}
+.learn .gp-weapon{display:grid;grid-template-columns:minmax(0,30%) 1fr;gap:18px;align-items:center;margin:16px 0}
+.gp-weapon b{margin-top:0}
+.gp-weapon .gp-product img{aspect-ratio:2}
+.learn .gp-options>summary,.learn .gp-credits>summary{font-size:15px;color:#d3d2d7}
+.learn .gp-options[open]{padding-bottom:15px}
+#list .field-note .thumb{flex-basis:clamp(102px,36%,162px);height:auto;aspect-ratio:1.42}
+#list .field-note .thumb img{width:100%;height:100%;object-fit:cover}
+#list .rd-article .note-more{margin-top:8px;font-size:12px;letter-spacing:-.03em}
+#list .field-note p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#gallery .gp-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(24%,87px),1fr));align-items:stretch;gap:6px}
+#gallery .gp-strip button{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:0;padding:3px 3px 6px;min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.35;font-size:12px;outline-offset:-1px}
+#gallery .gp-strip img{width:100%;height:auto;aspect-ratio:16/10;max-height:82px;object-fit:cover;display:block;border-radius:4px;margin-bottom:5px}
+#gallery .gp-strip img[hidden]{display:none}
+#gallery .gp-strip button.on{outline:1px solid currentColor}
+#detail .steps li:has(.gp-shot){display:grid;grid-template-columns:23px minmax(0,1fr);row-gap:0}
+#detail .steps .gp-shot{grid-column:2;margin:10px 0 6px}
+#detail .steps .gp-shot img{object-fit:contain;max-height:240px}
+@media(max-width:740px){
+ .learn.out-tactical .out-lead{grid-template-columns:minmax(0,1fr);gap:12px;padding:12px 0 16px}
+ .out-tactical .out-lead h1{max-width:none;margin:5px 0 8px;font-size:clamp(23px,6.5vw,30px)}
+ .out-tactical .out-lead p{font-size:15px}
+ .gp-looks button{font-size:clamp(10px,3.1vw,13px);white-space:nowrap;letter-spacing:-.04em}
+ .gp-looks img{height:auto;aspect-ratio:1;padding:3px;margin-bottom:5px}
+ .gp-looks{padding-bottom:16px}
+ .learn .gp-collection{padding-top:15px}
+ .out-fit>summary{font-size:17px}
+ .learn .gp-rack,.gp-rack:has(>div:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .learn .gp-rack .gp-product img{aspect-ratio:1.25}
+ .learn .gp-rack b,.gp-weapon b{font-size:15px}
+ .gp-rack small{font-size:13px}
+ .learn .gp-rack [data-out-pin]{min-height:44px;font-size:13px}
+ .learn .gp-weapon{grid-template-columns:1fr;gap:9px}
+ .learn .gp-weapon .gp-product img{max-height:132px}
+ .learn .gp-shot figcaption{font-size:12px}
+}
+@media(max-width:560px){
+ .out-tactical .out-film{grid-template-columns:1fr}
+ .gp-pair:not(.out-fit .gp-pair){grid-template-columns:minmax(0,1fr);gap:16px}
+ .out-fit .gp-pair img{aspect-ratio:1.22}
+ .out-fit:nth-of-type(3) .gp-pair,.out-fit:nth-of-type(5) .gp-pair{grid-template-columns:minmax(0,1fr)}
+ .out-fit:nth-of-type(3) .gp-pair img,.out-fit:nth-of-type(5) .gp-pair img{aspect-ratio:16/9;object-fit:contain}
+ .out-fit .gp-pair .gp-fit img{aspect-ratio:1}
+}

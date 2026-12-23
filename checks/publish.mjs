@@ -15,7 +15,7 @@ const cats={vehicles:'이동수단',stats:'능력치',items:'아이템',containe
 const gateNames={need:'먼저 완료',part:'1부까지 완료',during:'진행 중',before:'시작 전 마감',suggest:'시작 전 권장',after:'치트 사용 조건'}
 export function publish(shell){
  const ctx=createContext({window:{},D:{}})
- for(const file of ['routes',...['guides','story','timing','rewards','field','updates','rankings','notes','prices'].map(k=>'data/'+k),'data/armory-art','data/armory-guns','data/armory-shops','armory','weapons','trophies','cheats','playbook','screen-cars','drift','aim','towing','data/world','world','invites','data/hunting','hunting','data/vehicles','tuning','vehicle-ranks','data/outings','data/tactical','outings','learn']){
+ for(const file of ['routes',...['guides','story','timing','rewards','field','updates','rankings','notes','prices'].map(k=>'data/'+k),'data/armory-art','data/armory-guns','data/armory-shops','armory','weapons','trophies','cheats','playbook','screen-cars','data/atlas','data/world','guide-photos','drift','aim','towing','world','invites','data/hunting','hunting','data/vehicles','tuning','vehicle-ranks','data/outings','data/tactical','outings','learn']){
   runInContext(readFileSync(file+'.js','utf8'),ctx,{filename:file+'.js'})
  }
  const {D,window:{Learn,GTA_UPDATES:news,VehicleRanks:ranks,GUIDE_NOTES,VEHICLE_PRICES}}=ctx
@@ -291,12 +291,29 @@ export function publish(shell){
    list(top)+'<h2>차종별 순위</h2>'+list(links)+anchor('garage','차량별 튜닝 세팅'))
  }
  for(const p of Learn.pages)set(p.id,p.title,p.description,(p.staticHTML?.()||p.html).replace(/href="#([a-z0-9_.-]+)"/gi,(_,id)=>'href="'+href(id)+'"'))
+ // Keep visual instructions intact in both generated and in-app guides.
+ const photos=ctx.window.GuidePhotos
+ const tactical=Learn.pages.find(p=>p.id==='tactical').html
+ assert.equal((tactical.match(/data-fit-jump=/g)||[]).length,D.tactical.length)
+ assert.equal((tactical.match(/class="gp-rack"/g)||[]).length,5)
+ for(const p of Learn.pages){
+  if(!p.html?.includes('data-guide-photo'))continue
+  assert(!p.html.match(/(?:href|src)="[^"]*(?:undefined|null)"/),p.id+' 사진 주소')
+ }
+ for(const id of ['tactical','hunt-guide','hunt-areas','boats','ps5-video','sights','aim','drift','towing']){
+  assert(photos.covers[id],id+' 꿀팁 대표 사진')
+ }
+ for(const id of ['sights','hunt-areas']){
+  const html=Learn.pages.find(p=>p.id===id).html
+  assert.equal((html.match(/class="gp-shot"/g)||[]).length,8,id+' 장소별 사진')
+ }
  let indexed=[]
  for(const [id,path] of paths){
   assert(/^\/[a-zA-Z0-9_./-]*$/.test(path)&&!path.includes('..'))
   const g=items.get(id)
   let {title,description,body}=meta.get(id)||{}
   const scene={guide:world.stills.find(item=>item.src.includes('/Jason_and_Lucia_19.')),world:world.stills[0],
+   tactical:world.videos[1],aim:world.stills[5],drift:{src:ctx.window.GuidePhotos.covers.drift},towing:{src:ctx.window.GuidePhotos.covers.towing},
    boats:world.regions.find(r=>r.url.endsWith('/leonida-keys')),sights:{src:domain+'/photos/sunset-flight.jpg'},
    'hunt-areas':{src:domain+'/photos/hunt-bear.jpg'},'ps5-video':world.regions[0],
    'hunt-guide':world.regions.find(r=>r.url.endsWith('/kalaga')),join:{src:domain+'/'+joinPage.photo},
@@ -313,7 +330,7 @@ export function publish(shell){
    for(const [key,label] of Object.entries(gateNames)){
     if(gate[key]?.length)body+='<h2>'+label+'</h2>'+list(gate[key].map(k=>anchor(k)))
    }
-   if(g.steps?.length)body+='<h2>진행 순서</h2><ol>'+g.steps.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol>'
+   if(g.steps?.length)body+='<h2>진행 순서</h2><ol>'+g.steps.map((t,i)=>'<li>'+esc(t)+ctx.window.GuidePhotos.step(g,i)+'</li>').join('')+'</ol>'
    body+=para(g.note)+settingsFor(id)+ctx.window.ScreenCars.planHTML(id,false)
    if(['story-veteran-hunted','story-brets-hunting-decks','outfit-bret-camo','car-all-terrain-2'].includes(id))body+=' '+anchor('hunt-guide','사냥감 판매가와 브렛 수거')
    if(towing.related.has(id))body+=' '+anchor('towing','방치 차량 견인과 등록')

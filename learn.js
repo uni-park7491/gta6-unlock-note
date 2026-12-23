@@ -1,6 +1,7 @@
 /* Shared editorial pages. The same body is rendered for readers and the static build. */
 ;(() => {
  'use strict'
+ const P=window.GuidePhotos
  const pages = []
  const link = (id,title) => '<a href="#'+id+'">'+title+'</a>'
  const more = (...items) => '<div class="lr-links">'+items.map(pair=>link(...pair)).join('')+'</div>'
@@ -18,6 +19,7 @@
   '수동 저장 슬롯 15개 중 빈칸을 골라 저장하세요. 중요한 선택 전과 후에 서로 다른 칸을 쓰면 이전 시점으로 돌아갈 수 있어요.',
   '게임 → 불러오기(Load Game)에서 임무 이름과 날짜·시간을 대조하세요. 자동 저장은 이름 앞에 (Autosave)가 붙은 한 칸을 계속 갱신해요. 예전 파일을 불러오면 현재 자동 저장이 사라질 수 있어요.'
  ])+'<p>미션 도중에는 일시 정지 메뉴에서 체크포인트 재시도와 임무 재시작을 확인하세요. 이 사이트의 ‘내 진행’은 공략을 찾기 위한 기록이에요. PS5 저장 파일과는 별개예요.</p>'
+ const missPhoto=id=>P.figure(P.guide(id),{'g-rum':'스리 시츠 주류점 앞','outfit-yacht-shades':'요트 난간에서 만나는 커플','g-ring':'러스티 앵커 입구'}[id])
  const misses = [
   ['셜리가 부르면 옆집부터','제이슨으로 초반 의뢰 네 개를 끝내 「배관 작업」이 열렸다면 옆집에 들러 럼을 건네세요. 게임에서 하루쯤 뒤 스쿠터 부탁도 마치세요. 「추스르기」를 마치면 바로 「관광 사기」가 시작돼 두 의뢰가 사라져요.','g-rum','셜리의 두 부탁'],
   ['요트에서 아래층에 내려가기 전','「연수 휴가」에서 루시아가 드레스를 고르고 마티아를 찾을 때예요. 중간 갑판 앞쪽 계단 근처 난간에서 커플에게 말을 걸어 선글라스를 받으세요.','outfit-yacht-shades','갑판에서 커플 찾기'],
@@ -32,13 +34,13 @@
     ['남은 15분','「낚으러 가기」 후 제이슨 집에서 자유롭게 움직일 수 있으면 수동 저장부터 하세요. 이후 「관심은 꺼 줘」의 차고 뒷방에서 현금 150달러를 챙겨 보세요.']
    ])+more(['story-gone-fishing','첫 거점 열기'],['story-unwanted-attention','차고 위치'],['money','초반 돈벌이']))+
   group('게임을 끄기 전에',fold('수동 저장과 자동 저장 확인하기',save))+
-  group('상점에서 사지 않고 챙기는 장비와 차',
+  group('상점에서 사지 않고 챙기는 장비와 차',P.pair([P.guide('g-aviator'),'전파탑의 낙하산'],[P.guide('g-assassin'),'퍼밋 키스 난파선의 고유 권총'])+
    fold('키 렌토 남쪽 전파탑 · 낙하산','<p>남서쪽 1번 도로 근처의 해안 전파탑 꼭대기에서 주워요. 뛰어내리기 전에 소지품에 들어왔는지 확인하세요.</p>'+more(['g-aviator','전파탑 위치']))+
    fold('퍼밋 키스 난파선 · 고유 권총','<p>키 렌토 서쪽 섬 사이로 배를 타고 가세요. 부서진 선체의 중앙 틈에서 어쌔신 니퍼 .38을 찾을 수 있어요.</p>'+more(['g-assassin','난파선 위치']))+
    fold('캘의 낚시 도전 · 블레이징 피닉스','<p>1챕터 「풍수지리」 후 제이슨으로 캘의 문자를 확인하세요. 도전은 이때 시작할 수 있어요. 다섯 기록을 모두 넘긴 뒤 키 렌토 남서쪽 정비소에서 조이에게 말을 걸면 차를 받을 수 있어요.</p>'+more(['fishing-cal','낚시 도전 순서'],['car-ripped-shredded-2','차량 받는 곳'])))+
   group('1챕터에서 놓치기 쉬운 보상 세 가지',
    '<p>임무 이름과 보상은 접어 두었어요. 원하는 시점만 펼쳐 보세요.</p><div class="lr-spoilers"><button type="button" data-lr-spoiler hidden>스포일러 모두 보기</button>'+
-   misses.map(([when,note,to,label])=>fold(when,'<p>'+note+'</p>'+more([to,label]))).join('')+'</div>')+
+   misses.map(([when,note,to,label])=>fold(when,missPhoto(to)+'<p>'+note+'</p>'+more([to,label]))).join('')+'</div>')+
   group('챕터를 넘기기 전 확인할 것',
    fold('2챕터 · 이사 자금과 무료 등록','<p>루시아의 첫 무료 등록 기회는 조건에 맞는 차 한 대예요. 이사에 필요한 15,000달러를 먼저 남기고 튜닝과 의상은 남은 예산 안에서 고르세요.</p>'+more(['story-moses','무료 등록 조건'],['story-prepare-for-vice-city','이사 준비']))+
    fold('3챕터 · 떠나기 전에 열어 둘 차고','<p>「카르텔 습격」을 시작하기 전에 베이사이드 201호의 단서 두 개를 찾고 라 펄에서 차고까지 열어 두세요. 특별 도색 차를 발견해도 소유권 등록에는 비용이 들 수 있어요.</p>'+more(['car-girlypop-16','분홍 그라울러'],['box-emerus','컨테이너 속 슈퍼카'],['garage','등록비 조회']))+
@@ -77,7 +79,7 @@
    settings([['카메라 · 도보 높이','중간','높음','시점을 올려 앞을 더 넓게 볼 수 있어요.'],['카메라 · 흔들림','켜짐','꺼짐','충격을 받았을 때 화면이 덜 흔들려요.'],['디스플레이 · 모션 블러','3','0~1','카메라를 돌릴 때 화면이 번지는 느낌을 줄여요.'],['UI · 미니맵','초기 선택','항상 표시','길을 배울 때는 경로와 회전 표시도 켜 두세요.'],['UI · 미니맵 크기','기본','기본부터','TV에서 핀이 작을 때는 미니맵 표식 크기도 조절하세요.']])+
    '<p>되돌릴 때는 선택한 설정의 기본값 복원을 먼저 확인하세요. 전체 초기화를 누르면 다른 항목까지 달라질 수 있어요.</p>'+more(['beginner','첫 30분과 저장 방법'],['wanted','수배 아이콘 읽는 법'])))
  add('wanted','/guide/wanted','GTA6 경찰 수배 없애는 법','오른쪽 위 수배 별과 미니맵의 화살표를 함께 보세요. 경찰이 시야를 놓친 시점과 수배가 풀린 시점을 구분할 수 있어요.',
-  group('지금 내 별은 어떤 모양인가요?',
+  group('지금 내 별은 어떤 모양인가요?',P.figure(P.still(9),'루시아와 경찰차의 경광등 · 공식 스틸')+
    pairs([['회색 별','신고가 접수돼 경찰 NPC가 출동하고 있어요. 미션의 탈출 목표가 뜨는지 확인하세요.'],['흰 테두리 별','아직 플레이어를 특정하지 못한 상태예요. 새로운 경보를 일으키면 추격으로 바뀔 수 있어요.'],['흰색으로 찬 별','경찰이 캐릭터를 보고 추격 중이에요. 시야에서 벗어나야 다음 상태로 넘어가요.'],['깜빡이는 회색 별','시야에서 벗어났지만 수색은 계속돼요. 다시 발견되면 별이 채워져요.'],['빨간 별·붉은 지도','최근 추격 지역의 경계(Heat)가 남은 상태예요. 별이 없어져도 그 지역에서 다시 인식되면 수배가 붙을 수 있어요.']]))+
   group('미니맵에서 수색 구역 빠져나가기',
    steps(['일시 정지 → 지도에서 <b>파란 수색 원</b>과 내 화살표를 찾으세요. 수색 원은 상황에 따라 움직여요. 임무에서 지정한 도주 경로가 있다면 그 목표를 먼저 따르세요.',
@@ -119,7 +121,7 @@
  }).join('')
  const calc = '<div class="lr-calc" hidden><div class="lr-fields">'+[['정산액 ($)','1'],['쓴 비용 ($)','1'],['걸린 시간 (분)','0.1']].map(([label,step])=>'<label>'+label+'<input type="number" min="0" max="999999999" step="'+step+'" inputmode="decimal" placeholder="0"></label>').join('')+'</div><output aria-live="polite">정산액과 시간을 입력하세요.</output></div>'
  add('money','/money','GTA6 초반 돈 버는 법과 챕터별 수익','바로 쓸 수 있는 현금부터 차량 납품, 보석 의뢰, 배달까지. 지금 할 수 있는 활동의 준비물과 정산 방법을 비교하세요.',
-  group('어디서 시작할까?',pairs([
+  group('어디서 시작할까?',P.pair([P.atlas('vehicle-request-023'),'차량 의뢰 예시 · 맘바 GT'],[P.atlas('fence-009'),'의뢰 차량을 넘기는 랜디의 정비소'])+pairs([
    ['부담 없이 시작','첫 임무 보수와 스리 시츠의 숨은 현금부터 확인하세요. 별도 장비가 필요 없어요.'],
    ['수배가 부담될 때','난파선의 남은 금화, 캘의 낚시 도전, 피트의 배달처럼 강도 목표가 없는 활동을 고르세요.'],
    ['반복 수익','3챕터 랜디의 요청 차량을 확인하세요. 시간당 수익을 비교할 때는 차를 찾고 돌아오는 시간도 포함하세요.']
@@ -141,22 +143,23 @@
    ['랜디의 선물 · 라울의 템페스타','3챕터 「열쇠도 복사, 돈도 복사」 후 랜디의 문자에서 위시리스트를 확인하세요. 목록의 차량을 전부 인도한 다음, 새 연락이 오면 Domestic Timbers의 빨간 셔터를 열어 보세요. 전용 템페스타와 차고 한 칸을 받습니다.'],
    ['그로티 1010 치타','스냅매틱에서 1010 × Grotti 게시물을 먼저 보고 벽화 다섯 장을 사진으로 남기세요. 이미 찍었어도 기록이 없다면 게시물을 열고 다시 찍으세요. 솔턴 남쪽 창고에서 비밀번호 1010을 입력한 뒤 보유 목록을 확인하세요.']
   ])+more(['car-ultra-luxe-16','템페스타를 받는 순서'],['car-ultra-luxe-1','벽화 다섯 곳과 창고']))+
-  group('발견과 등록은 별개예요',pairs([
+  group('발견과 등록은 별개예요',P.pair([P.guide('box-emerus'),'항구 컨테이너 · 블랙 위도우 에메루스'],[P.guide('car-girlypop-16'),'라 펄 차고 · 바네사의 분홍 그라울러'])+pairs([
    ['블랙 위도우 에메루스','3챕터에 절단기를 얻은 뒤 바이스 시티 항구의 화물선 옆 노란 컨테이너를 찾으세요. 몰고 나올 수 있지만 등록하려면 빈 차고와 등록비가 필요합니다.'],
    ['쓰나미 조루쏘','차고에서 스캔하면 도감에 기록돼요. 고급 추적기가 있어 문을 열고 탑승해도 바로 소유할 수 없어요.']
   ])+more(['box-emerus','항구 컨테이너 위치'],['car-street-racer-14','조루쏘 위치'],['garage','등록비 확인'])))
  add('homes','/guide/homes','GTA6 호텔과 펜트하우스는 언제 열릴까?',
   '챕터를 진행하면서 달라지는 거처와 차고를 확인하세요. 임무 이름과 후반부 보상은 펼쳐서 볼 수 있어요.',
-  group('거처와 차고',fold('4챕터 · Y 호텔 701호','<p>「오션 비치」에서 체크인하면 이용할 수 있어요. 새 의상은 방 안의 옷장에서 확인하세요. 「법인 차량」을 진행하면 선택한 두 대가 등록되고 톰슨 코트의 두 칸짜리 차고가 열려요.</p>'+more(['story-ocean-beach','체크인'],['story-company-cars','법인 차량 비교']))+
-  fold('5챕터 · 차고 다섯 칸이 있는 거처','<p>「도기 백」과 「VC 베이비」를 마친 다음 「새비지 글로리 작전」을 완료하세요. 장비와 의상을 돌려받고 펜트하우스와 차고를 이용할 수 있어요. 자유 이동이 막혔다면 「정직한 에이브」를 확인하세요.</p>'+more(['story-operation-savage-glory','펜트하우스 해금'],['story-honest-abe','자유 이동 재개']))))
+  group('거처와 차고',fold('4챕터 · Y 호텔 701호',P.pair([P.atlas('safehouse-004'),'Y 호텔 입구'],[P.atlas('safehouse-005'),'701호 문 앞'])+'<p>「오션 비치」에서 체크인하면 이용할 수 있어요. 새 의상은 방 안의 옷장에서 확인하세요. 「법인 차량」을 진행하면 선택한 두 대가 등록되고 톰슨 코트의 두 칸짜리 차고가 열려요.</p>'+more(['story-ocean-beach','체크인'],['story-company-cars','법인 차량 비교']))+
+  fold('5챕터 · 차고 다섯 칸이 있는 거처',P.figure(P.atlas('safehouse-006'),'페가시 레지던스 전경')+'<p>「도기 백」과 「VC 베이비」를 마친 다음 「새비지 글로리 작전」을 완료하세요. 장비와 의상을 돌려받고 펜트하우스와 차고를 이용할 수 있어요. 자유 이동이 막혔다면 「정직한 에이브」를 확인하세요.</p>'+more(['story-operation-savage-glory','펜트하우스 해금'],['story-honest-abe','자유 이동 재개']))))
  add('missables','/guide/missables','GTA6 챕터를 넘기기 전에 챙길 보상',
   '챕터가 끝나기 전에도 특정 미션을 시작하면 사라지는 보상이 있어요. 다음 임무를 시작하기 전에 확인하세요.',
-  group('1챕터 · 시한이 있는 세 가지',misses.map(([t,p,id,label])=>fold(t,'<p>'+p+'</p>'+more([id,label]))).join(''))+
+  group('1챕터 · 시한이 있는 세 가지',misses.map(([t,p,id,label])=>fold(t,missPhoto(id)+'<p>'+p+'</p>'+more([id,label]))).join(''))+
   group('내가 있는 챕터부터 확인하기','<p>한정 보상과 신규 매장, 활동을 순서대로 살펴보세요. 내 진행을 저장했다면 ‘지금 뭐 하지?’에서 ‘시한 주의’를 선택하세요.</p>'+more(...[1,2,3,4,5].map(n=>['chapter-'+n,n+'챕터']),['next','지금 뭐 하지?'])))
  const books=[window.WeaponBook,window.TrophyBook,window.CheatBook,...window.FieldGuides,window.ScreenCars,window.DriftGuide,window.AimGuide,window.TowingGuide,window.HuntGuide,window.JoinGuide,...window.OutingGuides]
  pages.push(...books,...window.WorldGuide.pages)
  function mount(root,id,api){
   if(id.startsWith('world'))return window.WorldGuide.mount(root,id,api)
+  P.mount(root,api.worldLight)
   const book=books.find(item=>item.id===id)
   if(book)return book.mount?.(root,api)
   if(id==='beginner'){
