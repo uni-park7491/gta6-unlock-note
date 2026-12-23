@@ -2,7 +2,7 @@ import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {DatabaseSync} from 'node:sqlite'
 import {QuestionBudget} from './question-budget.mjs'
-import {ask} from './question.mjs'
+import {ask,supportedAnswer} from './question.mjs'
 import catalog from './generated/catalog.json' with {type:'json'}
 
 const key='test-only',actor='a'.repeat(64),id='111111111111111111',day=86400000
@@ -97,4 +97,14 @@ test('no raw questions in prompts, no invented price or untrusted URL in private
  assert.deepEqual(patch.allowed_mentions,{parse:[]})
  assert.equal(ask(catalog,'@everyone https://test.example',interaction,env,ctx).type,4)
  assert.equal(send.mock.callCount(),1)
+})
+
+test('equivalent Korean counts, buttons and prices pass, invented prices and links do not',()=>{
+ const source='세 곳을 확인한 뒤 PS5에서 L1. 등록비 $4,750, 판매가 $1,300'
+ for(const text of ['[PS5] 버튼 L1으로 3곳 확인','등록비는 4750달러예요.','판매가는 $1,300이에요.']){
+  assert(supportedAnswer(text,source),text)
+ }
+ for(const text of ['등록비는 $4예요.','등록비는 $5예요.','등록비 1달러','등록비 $999,999','참고 [링크](https://example.org)']){
+  assert.equal(supportedAnswer(text,source),'',text)
+ }
 })

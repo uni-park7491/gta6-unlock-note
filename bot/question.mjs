@@ -23,15 +23,31 @@ function prompt(rows,query){
  const detailed=brief+'\n세부 공략 (각 줄 앞의 숫자는 자료 번호)\n'+detailsFor(rows,query)
  return utf8.encode(detailed).length<=3600?detailed:brief
 }
+const counts={한:1,두:2,세:3,네:4,다섯:5,여섯:6,일곱:7,여덟:8,아홉:9,열:10}
+const numbers=text=>text.normalize('NFKC')
+ .replace(/(?:^|\s)(한|두|세|네|다섯|여섯|일곱|여덟|아홉|열)\s*(?=곳|개|대|군데|번|명|차례)/g,(_,word)=>' '+counts[word])
+ .replace(/(\d),(?=\d{3}(?:\D|$))/g,'$1')
+export function supportedAnswer(text,context){
+ if(typeof text!=='string'||text.length<4||text.length>950||
+    /[@<>]|https?:|www\.|\.[a-z]{2,}\b/i.test(text.normalize('NFKC')))return ''
+ const normalized=numbers(context)
+ const seen=new Set(normalized.match(/\d+(?:\.\d+)?/g)||[])
+ const claims=numbers(text)
+ if((claims.match(/\d+(?:\.\d+)?/g)||[]).some(x=>!seen.has(x)))return ''
+ const prices=new Set([...normalized.matchAll(/\$\s*(\d+(?:\.\d+)?)/g)].map(m=>m[1]))
+ for(const [,amount,prefix] of claims.matchAll(/(?:\$\s*)?(\d+(?:\.\d+)?)\s*달러|\$\s*(\d+(?:\.\d+)?)/g)){
+  if(!prices.has(amount||prefix))return ''
+ }
+ return text.replace(/[\[\]`*_~|\\]/g,'').trim()
+}
 function render(result,rows,fallback,context){
- const text=result?.text
- if(result?.status==='ok'&&typeof text==='string'&&text.length>3&&text.length<950&&
-    !/[@<>[\]`]|https?:|www\.|\.[a-z]{2,}\b/i.test(text)&&
-    (text.match(/\d+(?:[,.]\d+)*/g)||[]).every(x=>context.includes(x))){
+ const text=result?.status==='ok'&&supportedAnswer(result.text,context)
+ if(text){
   const links=rows.map(r=>'['+r.title.replace(/[\[\]@<>\\]/g,'').slice(0,75)+'](<https://gta6kr.com'+r.path+'>)')
   return '**GTA6 KOREA · Claude 답변**\n'+text+'\n\n**관련 공략**\n'+links.join('\n')
  }
  const notice=result?.status==='limit'?'AI 사용 한도에 도달했어요.':
+  result?.status==='ok'?'AI 답변을 공략과 대조하기 어려워요.':
   result?.status==='cooldown'?'AI 답변은 잠시 후 다시 이용해 주세요.':'AI 답변을 지금 이용할 수 없어요.'
  return notice+' 대신 관련 공략을 보여드릴게요.\n\n'+fallback.content
 }
