@@ -194,12 +194,13 @@ const Board=(()=>{
   return '<input id="boardFind" type="search" aria-label="공략 또는 장소 찾기" placeholder="공략 이름이나 지역으로 검색" maxlength="60" autocomplete="off"><div id="boardMatches"></div>'
  }
  const options=(items,value)=>items.map(v=>'<option'+(v===value?' selected':'')+'>'+e(v)+'</option>').join('')
+ // Don't offer saved contact details in public posts. Leave word prediction to the keyboard.
  function crewWrite(d){
   const field=(title,name,items)=>'<label class="b-field">'+title+'<select required name="'+name+'"><option value="">선택해 주세요</option>'+options(items,d[name]||S[name])+'</select></label>'
-  return topBack('크루 모집')+'<form class="b-box b-form" id="boardPost">'+nickname()+
+  return topBack('크루 모집')+'<form class="b-box b-form" id="boardPost" autocomplete="off">'+nickname()+
    '<div class="b-crew-fields">'+field('기종','console',platforms)+field('접속 시간대 (한국 시간)','hours',hours)+field('플레이 스타일','style',styles)+'</div>'+
-   '<label class="b-field">제목<input name="title" minlength="2" maxlength="64" placeholder="주말에 함께 드라이브할 분 구해요" required value="'+e(d.title)+'"></label>'+
-   '<label class="b-field">모집 내용<textarea name="body" minlength="5" maxlength="1900" rows="5" required placeholder="보통 몇 시에 만날까요? 하고 싶은 활동과 음성 채팅 여부를 적어 주세요.">'+e(d.body)+'</textarea></label>'+
+   '<label class="b-field">제목<input name="title" autocomplete="off" minlength="2" maxlength="64" placeholder="주말에 함께 드라이브할 분 구해요" required value="'+e(d.title)+'"></label>'+
+   '<label class="b-field">모집 내용<textarea name="body" autocomplete="off" minlength="5" maxlength="1900" rows="5" required placeholder="보통 몇 시에 만날까요? 하고 싶은 활동과 음성 채팅 여부를 적어 주세요.">'+e(d.body)+'</textarea></label>'+
    '<p class="b-member-note">'+crewPrivacy+'</p>'+disclosure()+
    '<div class="b-actions">'+button('back','취소','b-quiet')+'<button class="b-primary" type="submit">모집 글 올리기</button></div></form>'
  }
@@ -227,11 +228,11 @@ const Board=(()=>{
   if(!Membership.id())return topBack(isCrew()?'크루 모집':S.channel==='버그'?'버그 제보':'글쓰기',false)+authForm()
   if(!identity?.nick)return topBack('글쓰기')+MemberProfile.edit(identity||{},true)
   if(isCrew())return crewWrite(d)
-  return topBack('글쓰기')+'<form class="b-box b-form" id="boardPost"><div class="b-pair"><label class="b-field">게시판<select name="cat">'+
+  return topBack('글쓰기')+'<form class="b-box b-form" id="boardPost" autocomplete="off"><div class="b-pair"><label class="b-field">게시판<select name="cat">'+
    topics.map(t=>'<option '+(t===(d.cat||S.channel||'질문')?'selected':'')+'>'+t+'</option>').join('')+'</select></label>'+nickname()+'</div>'+
-   '<label class="b-field">제목<input name="title" minlength="2" maxlength="64" placeholder="무엇을 나누고 싶으세요?" required value="'+e(d.title)+'"></label>'+
+   '<label class="b-field">제목<input name="title" autocomplete="off" minlength="2" maxlength="64" placeholder="무엇을 나누고 싶으세요?" required value="'+e(d.title)+'"></label>'+
    '<div class="b-field">관련 공략·지도 지점 (선택)<div id="boardAttachment">'+attachment()+'</div></div>'+
-   '<label class="b-field">내용<textarea name="body" minlength="5" maxlength="2000" rows="7" required placeholder="'+hint+'">'+e(d.body)+'</textarea></label>'+
+   '<label class="b-field">게시글 본문<textarea name="body" autocomplete="off" minlength="5" maxlength="2000" rows="7" required placeholder="'+hint+'">'+e(d.body)+'</textarea></label>'+
    '<label class="b-check"><input type="checkbox" name="spoiler" '+(d.spoiler?'checked':'')+'>스포일러 포함 · 목록에서 제목과 내용 가리기</label>'+
    disclosure()+'<div class="b-actions">'+button('back','취소','b-quiet')+'<button class="b-primary" type="submit">공개 등록</button></div></form>'
  }
@@ -296,7 +297,7 @@ const Board=(()=>{
   if(!Membership.id())return context+(memberMode?authForm():button('login',I('Messages',16)+'로그인하고 댓글 쓰기','b-react b-comment-login'))
   if(!identity?.nick)return context+MemberProfile.edit(identity||{},true)
   const kind=replyTo?'답글':'댓글'
-  return context+'<form class="b-form" id="boardComment">'+nickname()+'<label class="b-field">'+kind+'<textarea name="body" rows="3" maxlength="500" required placeholder="답변이나 확인한 내용을 남겨 주세요.">'+e(d.body)+'</textarea></label>'+disclosure()+'<div class="b-actions"><button class="b-primary" type="submit">'+kind+' 등록</button></div></form>'
+  return context+'<form class="b-form" id="boardComment" autocomplete="off">'+nickname()+'<label class="b-field">'+kind+'<textarea name="body" autocomplete="off" rows="3" maxlength="500" required placeholder="답변이나 확인한 내용을 남겨 주세요.">'+e(d.body)+'</textarea></label>'+disclosure()+'<div class="b-actions"><button class="b-primary" type="submit">'+kind+' 등록</button></div></form>'
  }
  function showComposer(){
   const box=$('replyBox')
