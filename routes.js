@@ -2,7 +2,7 @@
 function publicRoutes(data, pages) {
  const paths=new Map([['guide','/'],['all','/guides'],['story','/story'],['rankings','/rankings'],
   ...Object.keys(window.GTA_UPDATES.sections).map(k=>['bugs-'+k,'/bugs/'+k]),
-  ['bugs','/bugs'],['updates','/updates'],['tips','/tips'],
+  ['bugs','/bugs'],['updates','/updates'],['tips','/tips'],['garage','/garage'],
   ['next','/next'],['vehicles','/vehicles'],['outfits','/outfits'],['items','/items'],['hair','/hair'],
   ['containers','/containers'],['collectibles','/collectibles'],['stats','/stats'],['easter-eggs','/easter-eggs'],
   ...pages.map(p=>[p.id,p.path])])

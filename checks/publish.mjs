@@ -15,7 +15,7 @@ const cats={vehicles:'이동수단',stats:'능력치',items:'아이템',containe
 const gateNames={need:'먼저 완료',part:'1부까지 완료',during:'진행 중',before:'시작 전 마감',suggest:'시작 전 권장',after:'치트 사용 조건'}
 export function publish(shell){
  const ctx=createContext({window:{},D:{}})
- for(const file of ['routes',...['guides','story','timing','rewards','field','updates','rankings','notes','prices'].map(k=>'data/'+k),'data/armory-art','data/armory-guns','data/armory-shops','armory','weapons','trophies','cheats','playbook','screen-cars','drift','aim','towing','data/world','world','invites','data/hunting','hunting','data/vehicles','data/outings','data/tactical','outings','learn']){
+ for(const file of ['routes',...['guides','story','timing','rewards','field','updates','rankings','notes','prices'].map(k=>'data/'+k),'data/armory-art','data/armory-guns','data/armory-shops','armory','weapons','trophies','cheats','playbook','screen-cars','drift','aim','towing','data/world','world','invites','data/hunting','hunting','data/vehicles','tuning','data/outings','data/tactical','outings','learn']){
   runInContext(readFileSync(file+'.js','utf8'),ctx,{filename:file+'.js'})
  }
  const {D,window:{Learn,GTA_UPDATES:news,RANK_DATA,GUIDE_NOTES,VEHICLE_PRICES}}=ctx
@@ -167,7 +167,50 @@ export function publish(shell){
  const guides=group=>list(group.map(g=>anchor(g.id)+' '+esc(joinLabels([g.chapter&&g.chapter+'챕터',g.region,g.unknown?'보상 미확인':'']))))
  const meta=new Map()
  const set=(id,title,description,body)=>meta.set(id,{title,description,body})
- const common=Learn.pages.map(p=>anchor(p.id,p.title)).concat(anchor('next','지금 뭐 하지?'),anchor('all','전체 공략'),anchor('story','스토리 미션'),anchor('rankings','차량 순위'),anchor('bugs','버그·글리치'),anchor('updates','업데이트 소식'))
+ const tuning=ctx.window.Tuning
+ const garage=D.vehicles.models.map((model,i)=>{
+  const guide=D.guides.find(g=>D.vehicles.index[g.id]===i)
+  return {model,guide,picks:tuning.options(model)}
+ })
+ const sections=Object.entries(tuning.goals).map(([key,[name,metric]])=>{
+  const matches=garage.filter(row=>row.picks[key])
+  for(const {model,picks} of matches){
+   const pick=picks[key]
+   assert(pick[metric]>model.stock[metric]&&!pick.estimated,model.en+' '+name)
+   assert(pick.parts.length&&pick.parts.every(p=>tuning.names[p]),model.en+' 튜닝 부품')
+   for(const [id,parts] of Object.entries(pick.sellers||{})){
+    assert(tuning.shops[id]&&parts.length&&parts.every(p=>pick.parts.includes(p)),model.en+' 판매처 연결')
+    assert.equal(atlasById.get('vehicle-mod-shop-'+id)?.[1],'shop')
+   }
+   if(pick.parts.some(tuning.bar))assert(pick.sellers?.['015']?.some(tuning.bar),model.en+' 얼티밋 전용')
+   if(key==='offroad')assert(pick.offroad>=model.stock.offroad,model.en)
+  }
+  console.log('튜닝',name,matches.length+'종')
+  return '<h2>'+name+'</h2>'+list(matches.map(({model,guide,picks})=>
+   (guide?anchor(guide.id,model.make+' '+model.model):esc(model.en))+' · '+esc(tuning.change(model,key,picks[key]))))
+ }).join('')
+ const toros=items.get('car-donks-3')
+ assert.deepEqual([...toros.route],['vehicle-mod-shop-005','vehicle-mod-shop-014','vehicle-mod-shop-015'])
+ assert.equal(toros.youtube.id,'xa_PUY_-8O8')
+ assert.equal(toros.routeLabels.length,1+toros.route.length)
+ const focus=id=>'<a href="/map?focus='+esc(id)+'">'
+ set('garage','GTA6 차량 도감 · 차량별 튜닝 세팅','차종별 기본 성능과 속도형, 오프로드형, 내구성형 세팅을 비교하세요. 검증된 조합의 장착 부품과 점수 변화를 확인할 수 있어요.',
+  anchor(toros.id,'차드 토로스 획득과 정비소 위치')+' · '+anchor('vehicles','이동수단 공략')+' · '+anchor('rankings','차량 순위')+sections)
+ function settingsFor(id){
+  const row=garage[D.vehicles.index[id]]
+  if(!row||!Object.keys(row.picks).length)return ''
+  const {model,picks}=row,seen=new Map()
+  return '<h2>차량별 튜닝 세팅</h2>'+Object.entries(picks).map(([key,pick])=>{
+   const label=tuning.goals[key][0],heading='<h3>'+label+' · '+esc(tuning.change(model,key,pick))+'</h3>'
+   if(seen.has(pick))return heading+para(seen.get(pick)+'과 같은 조합이에요.')
+   seen.set(pick,label)
+   return heading+para(pick.parts.map(p=>tuning.names[p]).join(' · '))+
+    (pick.parts.some(tuning.bar)?para('보호 바는 얼티밋 에디션 전용이에요.'):'')+para(pick.note)+
+    list(Object.entries(pick.sellers||{}).map(([shop,parts])=>focus('map-vehicle-mod-shop-'+shop)+esc(tuning.shops[shop])+'</a> · '+esc(parts.map(p=>tuning.names[p]).join(' · '))))+
+    '<a rel="noreferrer" href="'+esc(pick.url)+'">'+esc(pick.label)+'</a>'
+  }).join('')+' '+anchor('garage','전체 차량 도감')
+ }
+ const common=Learn.pages.map(p=>anchor(p.id,p.title)).concat(anchor('next','지금 뭐 하지?'),anchor('all','전체 공략'),anchor('story','스토리 미션'),anchor('rankings','차량 순위'),anchor('garage','차량 도감'),anchor('bugs','버그·글리치'),anchor('updates','업데이트 소식'))
  const groups=Object.entries(cats).map(([id,label])=>anchor(id,label))
  const chapters=D.field.chapters.map((_,i)=>anchor('chapter-'+(i+1),(i+1)+'챕터'))
  set('guide','GTA6 KOREA · 대한민국 GTA6 비공식 팬 커뮤니티','GTA6 한국어 공략과 지도. 무기 개조, 사냥, 챕터별 미션과 트로피를 확인하고 카카오톡 오픈채팅과 디스코드에서 함께할 크루를 찾으세요.',
@@ -235,11 +278,17 @@ export function publish(shell){
     if(gate[key]?.length)body+='<h2>'+label+'</h2>'+list(gate[key].map(k=>anchor(k)))
    }
    if(g.steps?.length)body+='<h2>진행 순서</h2><ol>'+g.steps.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol>'
-   body+=para(g.note)+ctx.window.ScreenCars.planHTML(id,false)
+   body+=para(g.note)+settingsFor(id)+ctx.window.ScreenCars.planHTML(id,false)
    if(['story-veteran-hunted','story-brets-hunting-decks','outfit-bret-camo','car-all-terrain-2'].includes(id))body+=' '+anchor('hunt-guide','사냥감 판매가와 브렛 수거')
    if(towing.related.has(id))body+=' '+anchor('towing','방치 차량 견인과 등록')
    if(ctx.window.ScreenCars.entries.has(id))body+=anchor('screen-cars','작품 속 유명 차량 도감')
    if(id==='ride-karin-futo'||id==='car-street-racer-5')body+=' '+anchor('drift','후토 드리프트 연습')
+   if(g.youtube){
+    const {author,id:clip,chapters}=g.youtube
+    body+='<h2>차량과 정비소 지도</h2>'+list([id,...g.route.map(t=>'map-'+t)].map((pin,i)=>focus(pin)+esc(g.routeLabels[i])+'</a>'))+
+     '<h2>도움이 될 만한 영상</h2><a rel="noreferrer" href="https://www.youtube.com/shorts/'+esc(clip)+'">'+esc(author)+' · 영상 보기</a>'+
+     list(chapters.map(([s,text])=>'<a rel="noreferrer" href="https://www.youtube.com/watch?v='+esc(clip)+'&amp;t='+s+'s">'+esc(text)+'</a>'))
+   }
    if(g.reel)body+='<p><a href="https://www.instagram.com/reel/'+esc(g.reel)+'/" rel="noreferrer">'+esc(g.reelTitle)+' · Instagram</a></p>'
    if(g.showroom)body+='<h2>법인 차량 선택지</h2>'+list(g.showroom.map(t=>anchor(t.guide)))
    if(g.related?.length)body+='<h2>관련 공략</h2>'+list(g.related.filter(k=>items.has(k)).map(k=>anchor(k)))

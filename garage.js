@@ -25,20 +25,27 @@ function build(){
 }
 
 function entry(v,guide,rank){
+ const tunes=Tuning.options(v)
  const pricing=guide?window.VEHICLE_PRICES?.[guide.id]:rank?.profile
  const photo=guide&&(rewardPhotos(guide).find(p=>!p.external)?.url||picFor(guide))
  return {
   v,guide,pricing:pricing||{},stock:guide?v.stock:rank,scope:guide&&guide.ride!=='sighting'?'linked':'profile',
   action:guide?'specs:'+guide.id:'rankSpec:'+rank.slug,
   image:rank?.image||(photo&&smallPhoto(photo,true)),
-  search:norm([v.make,v.model,v.en,v.type,v.year&&v.year+'년',guide?.title,vehicleAliases(guide),vehicleTracker(guide),companySearch(v),rank?.category==='car'?'자동차':''].join(' '))
+  tunes,search:norm([v.make,v.model,v.en,v.type,v.year&&v.year+'년',guide?.title,vehicleAliases(guide),vehicleTracker(guide),companySearch(v),rank?.category==='car'?'자동차':'',Tuning.keywords(tunes)].join(' '))
  }
 }
 
 function results(){
  const words=searchWords(S.q)
- const rows=catalog.filter(row=>(!S.gbType||row.v.type===S.gbType)&&words.every(word=>row.search.includes(word)))
+ const matches=catalog.filter(row=>(!S.gbType||row.v.type===S.gbType)&&words.every(word=>row.search.includes(word)))
+ const rows=S.gbTune?matches.filter(row=>row.tunes[S.gbTune]):matches
  const filtered=S.gbScope?rows.filter(row=>row.scope===S.gbScope):rows
+ for(const button of $('vehiclesBook').querySelectorAll('[data-gb-tune]')){
+  const key=button.dataset.gbTune
+  button.setAttribute('aria-pressed',String(key===S.gbTune))
+  button.querySelector('b').textContent=f(matches.filter(row=>(!S.gbScope||row.scope===S.gbScope)&&row.tunes[key]).length)
+ }
  const key=S.gbSort
  if(key==='name')filtered.sort((a,b)=>a.v.model.localeCompare(b.v.model,'ko',{numeric:true}))
  else if(key){
@@ -55,7 +62,7 @@ function results(){
   button.querySelector('b').textContent=f(scope?rows.filter(r=>r.scope===scope).length:rows.length)
  }
  $('garageCount').textContent=f(filtered.length)
- $('garageReset').hidden=!(S.q||S.gbType||S.gbScope||S.gbSort)
+ $('garageReset').hidden=!(S.q||S.gbType||S.gbScope||S.gbSort||S.gbTune)
  return filtered
 }
 
@@ -128,11 +135,12 @@ function pickCar(key){
  }else if(!selected)toast(pickHint)
  checkpoint()
 }
-function card({v,guide,pricing:p,stock,image,action}){
+function card({v,guide,pricing:p,stock,image,action,tunes}){
  const fee=regLabel(p),sale=saleLabel(p)
  const meta=[v.make,v.year&&v.year+'년'].filter(Boolean).join(' · ')
  const photo=image?`<img alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="${e(image)}" onerror="this.hidden=true">`:''
- const details=btn(action,I('Gauge',16)+'차량 정보','gb-info',v.model+' 차량 정보','aria-haspopup="dialog"')
+ const pick=tunes[S.gbTune]
+ const details=btn(action,I('Gauge',16)+(pick?'세팅 보기':'차량 정보'),'gb-info',v.model+' 차량 정보','aria-haspopup="dialog"')
  const guideLink=guide?btn('guideItem:'+guide.id,I('MapPin',15)+(guide.atlas?'발견 위치':guide.ride==='sighting'?'차량 식별':'획득 공략'),'gb-guide'):'<span class="gb-missing">위치 미확인</span>'
  return `<article class="gb-card">
    <div class="gb-model">
@@ -145,6 +153,7 @@ function card({v,guide,pricing:p,stock,image,action}){
    </div>
    <div class="gb-stats" aria-label="기본 성능 10점 만점">${metric('최고 속도',stock?.speed)}${metric('내구성',stock?.strength)}</div>
    <div class="gb-cost"><div>등록비 <b>${fee}</b></div><div>판매가 <b>${sale}</b></div></div>
+   ${pick?'<div class="gb-gain">'+e(Tuning.change(v,S.gbTune,pick))+(pick.parts.some(Tuning.bar)?'<span>얼티밋</span>':'')+'</div>':''}
    <div class="gb-actions">${details}${guideLink}<button type="button" class="gb-pick" data-gb-pick="${e(action)}" aria-label="${e(companyByModel.get(v)?.model||v.model)} 비교"></button></div>
   </article>`
 }
@@ -190,6 +199,10 @@ function render(){
    <label>${I('Search',19)}<input type="search" id="garageQuery" value="${e(S.q)}" placeholder="차량명, 제조사, 연식 검색" aria-label="차량 검색" autocomplete="off" enterkeyhint="search"></label>
    ${sel('garageType',types,S.gbType||'','차종')}
    ${sel('garageSort',sorts,S.gbSort||'','정렬')}
+  </div>
+  <div class="gb-tunes" role="group" aria-label="차량별 튜닝 세팅">
+   <strong>튜닝</strong>
+   ${Object.entries(Tuning.goals).map(([key,[title]])=>`<button data-gb-tune="${key}">${title} <b></b></button>`).join('')}
   </div>
   <div class="gb-toolbar">
    <div class="gb-scopes" role="group" aria-label="공략 연결 여부">
@@ -242,10 +255,11 @@ function render(){
  }
  $('garageType').onchange=ev=>change({gbType:ev.target.value})
  $('garageSort').onchange=ev=>change({gbSort:ev.target.value})
+ for(const b of root.querySelectorAll('[data-gb-tune]'))b.onclick=()=>change({gbTune:S.gbTune===b.dataset.gbTune?'':b.dataset.gbTune})
  for(const button of root.querySelectorAll('[data-gb-scope]'))button.onclick=()=>change({gbScope:button.dataset.gbScope})
  $('garageReset').onclick=$('garageEmpty').querySelector('button').onclick=()=>{
   $('garageQuery').value=$('garageType').value=$('garageSort').value=''
-  change({q:'',gbType:'',gbSort:'',gbScope:''})
+  change({q:'',gbType:'',gbSort:'',gbScope:'',gbTune:''})
  }
  $('garageMore').onclick=()=>{
   S.gbLimit=(S.gbLimit||batch)+batch

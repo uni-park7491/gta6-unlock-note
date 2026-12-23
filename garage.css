@@ -155,3 +155,45 @@
 @media(max-width:385px),(min-width:721px) and (max-width:754px),(min-width:1021px) and (max-width:1120px){
  .gb-actions button svg{display:none}
 }
+
+/* Tuning filters and verified builds share the garage's accent and score scale. */
+.gb-tunes,.gb-tunes button,.gb-gain,.tune-links button,.tune-lead,.tune-list div{display:flex;align-items:center}
+.gb-tunes{gap:8px;margin:16px 0 7px;color:#c2c8dc;font-size:14px}
+.gb-tunes strong{margin-right:6px}
+.gb-tunes button{padding:0 14px;min-height:40px;gap:7px;border-radius:9px;border:1px solid #ffffff20;background:#1c2130;color:#d8ddeb}
+.gb-tunes b{font-size:13px;color:var(--aqua);font-variant-numeric:tabular-nums}
+.gb-tunes button:is(:hover,[aria-pressed=true]){border-color:#62e6ec77;background:#25424e;color:#91f4fb}
+.gb-tunes button[aria-pressed=true]{box-shadow:inset 0 -2px 0 var(--aqua)}
+.gb-gain{justify-content:space-between;font-size:14px;font-weight:700;color:var(--aqua)}
+.gb-gain span,.tune-edition{font-size:12px;color:#ffcf96}
+.tune-links button{width:100%;min-height:46px;padding:10px 0;gap:9px;font-size:14px;justify-content:space-between;border-bottom:1px solid var(--line);color:#8fe7e9}
+.tune-links button span{margin-left:auto;color:#e3e6ee;font-size:13px;font-variant-numeric:tabular-nums}
+.tune-links button:hover span{color:#8fe7e9}
+.tune-info{margin:15px 0}
+.tune-lead{justify-content:space-between;gap:5px 12px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.tune-lead strong{color:#77e7df;font-size:17px;letter-spacing:-.03em}
+.tune-lead span{font-size:13px;color:#c8cddd}
+.tune-lead b{color:white;margin-left:3px}
+.tune-edition{margin-top:9px}
+.tune-info p{margin:8px 0 10px;word-break:keep-all}
+.tune-list{border-block:1px solid var(--line)}
+.tune-list div{justify-content:space-between;padding:7px 0;gap:12px;font-size:13px;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere}
+.tune-list div+div{border-top:1px solid #ffffff0d}
+.tune-list small{color:var(--muted);text-align:right;max-width:50%;font-size:12px}
+.tune-info footer{color:var(--muted);margin:10px 0;font-size:12px}
+.tune-info footer a{display:inline-flex;align-items:center;gap:3px}
+.tune-shops{margin:14px 0;font-size:13px}
+.tune-shops button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:9px 11px;background:#74dfdf0c;color:#83e4e3;border:1px solid #74dfdf29;border-radius:9px;margin-top:7px}
+.tune-shops button:hover{background:#74dfdf18}
+.tune-shops span{flex:1}
+.tune-shops small{display:block;font-size:12px;color:#c2c8dc;margin-top:4px;word-break:keep-all}
+@media(max-width:600px){
+ .gb-tunes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:9px}
+ .gb-tunes strong{display:none}
+ .gb-tunes button{padding:0 2px;gap:4px;font-size:13px;justify-content:center;white-space:nowrap}
+ .gb-tunes b{font-size:12px}
+}
+@media(max-width:360px){
+ .gb-tunes button,.gb-tunes b{font-size:11px}
+ .tune-links button,.tune-links button span{font-size:12px;gap:3px}
+}

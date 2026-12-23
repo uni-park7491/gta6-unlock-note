@@ -275,6 +275,10 @@ function createFront(){
    }
    const morePages=[...Learn.pages,{id:'next',title:'지금 뭐 하지?',description:'추천 남은 시간 목표'}].filter(p=>words.every(w=>norm(p.title+' '+p.description+' '+(p.keywords||'')+' '+(extras.find(x=>x[0]===p.id)?.[1]||'')).includes(w)))
    if(words.every(w=>norm('크루 모집 같이 할 사람 찾기 커뮤니티 온라인 디스코드').includes(w)))morePages.unshift({act:'crew',title:'같이 할 사람 찾기',section:'크루 모집'})
+   if(words.every(w=>norm('차량 도감 자동차 이동수단 개조 튜닝 세팅 속도형 오프로드형 내구성형').includes(w))){
+    const goal=Object.keys(Tuning.goals).find(key=>words.includes(Tuning.goals[key][0]))
+    morePages.unshift({act:goal?'garageTune:'+goal:'nav:garage',title:goal?Tuning.goals[goal][0]+' 튜닝 세팅':'차량별 튜닝 세팅',section:'차량 도감'})
+   }
    morePages.push(...Bulletins.searchReports(words))
    const matches=all.filter(g=>words.every(w=>g.search.includes(w)))
    const score=g=>Number(!!g.atlas)+(!words.every(w=>g.mainName.includes(w))?2:0)
