@@ -81,6 +81,22 @@ const shortlist=rows=>rows.filter(usable).slice(0,3)
 export function evidenceText(rows){
  return shortlist(rows).map(entry).join('\n\n')
 }
+// Use original guide steps for actionable answers. Select fragments locally
+// and preserve their sequence. Never interpolate raw user text into evidence.
+export function detailsFor(rows,query){
+ const terms=query.match(/[가-힣a-z0-9]{2,}/gi)||[]
+ const fragments=shortlist(rows).flatMap((r,i)=>
+  (r.steps||[]).map(clean).filter(line=>line&&line!==r.summary&&line!==r.hint)
+   .map((line,j)=>({line:(i+1)+') '+line,score:terms.filter(t=>line.includes(t)).length,order:1000*i+j})))
+ let space=2080
+ const encoder=new TextEncoder()
+ return fragments.sort((a,b)=>b.score-a.score||a.order-b.order).filter(({line})=>{
+  const bytes=encoder.encode(line).length+1
+  if(bytes>space)return false
+  space-=bytes
+  return true
+ }).sort((a,b)=>a.order-b.order).map(x=>x.line).join('\n')
+}
 export function fallbackMessage(rows){
  const answers=shortlist(rows).map((r,i)=>{
   const url='https://gta6kr.com'+r.path

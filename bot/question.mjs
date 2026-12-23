@@ -1,11 +1,12 @@
-import {questionContext,evidenceText,fallbackMessage} from './question-context.mjs'
+import {questionContext,evidenceText,detailsFor,fallbackMessage} from './question-context.mjs'
 
 const utf8=new TextEncoder()
 const snowflake=value=>typeof value==='string'&&/^\d{16,20}$/.test(value)
 const intents=[
  [/위치|지도|어디|장소/,'위치와 찾는 방법'],
- [/등록|추적기|해제/,'차량 등록 조건과 진행 순서'],
- [/가격|얼마|등록비|판매|시세/,'가격과 거래 가능 여부'],
+ [/등록(?!비)|추적기|해제/,'차량 등록 조건과 진행 순서'],
+ [/등록비/,'등록 비용을 먼저 안내'],
+ [/가격|얼마|판매|시세/,'가격과 거래 가능 여부'],
  [/해금|획득|얻|구하|열려|챕터/,'해금 조건과 얻는 순서'],
  [/패치|지금|버그|글리치|돈복사/,'현재 재현 여부와 주의점'],
  [/저장|사라|유지/,'저장과 유지 조건'],
@@ -17,7 +18,10 @@ function prompt(rows,query){
  const intent=intents.filter(([r])=>r.test(query)).map(([,name])=>name).join(', ')||'핵심 정보와 첫 단계'
  const chapter=query.match(/(?:챕터\s*([1-5])|([1-5])\s*챕터)/)
  const stage=chapter?' · 진행 중인 챕터 '+(chapter[1]||chapter[2]):''
- return '질문 유형\n'+intent+stage+'\n공개 자료\n'+evidenceText(rows)
+ const brief='질문 유형\n'+intent+stage+'\n공개 자료\n'+evidenceText(rows)
+ if(/등록비|판매가|얼마|시세/.test(query)&&rows[0]?.price)return brief
+ const detailed=brief+'\n세부 공략 (각 줄 앞의 숫자는 자료 번호)\n'+detailsFor(rows,query)
+ return utf8.encode(detailed).length<=3600?detailed:brief
 }
 function render(result,rows,fallback,context){
  const text=result?.text

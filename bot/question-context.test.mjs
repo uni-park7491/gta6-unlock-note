@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {questionContext,evidenceText,fallbackMessage} from './question-context.mjs'
+import {questionContext,evidenceText,detailsFor,fallbackMessage} from './question-context.mjs'
 
 const catalog=JSON.parse(readFileSync(new URL('./generated/catalog.json',import.meta.url),'utf8'))
 const ask=q=>questionContext(catalog,q)
@@ -84,4 +84,15 @@ test('replies are private, link only to the guide site, and omit spoilers and no
  assert(msg.content.length<1600)
  assert.deepEqual(msg.content.match(/https?:\/\/\S+/g),original.map(r=>'https://gta6kr.com'+r.path))
  assert.doesNotMatch(msg.content+evidenceText(rows),/example\.org|evil\.dev|@everyone|비공개 항목|internal-secret/)
+})
+
+test('model context includes actual public steps, bounded and without raw query text',()=>{
+ for(const [q,phrase] of [['DSLR 어디서 얻어?',/피크닉 테이블/],['드리프트 하는 법',/스틱/],['고급 추적기 해제',/키 클로너/]]){
+  const rows=ask(q)
+  const info=detailsFor(rows,'PRIVATE_STRING '+q)
+  assert.match(info,phrase)
+  assert.doesNotMatch(info,/PRIVATE_STRING|https?:|@everyone/)
+  assert(Buffer.byteLength(info)<=2080)
+  assert.equal(detailsFor(rows.map(r=>({...r,spoiler:true})),q),'')
+ }
 })

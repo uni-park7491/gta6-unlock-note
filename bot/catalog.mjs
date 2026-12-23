@@ -36,7 +36,8 @@ const guides=[...D.guides,...D.story].map(g=>{
  const image=!unknown&&meta.image.startsWith('https://')&&meta.image!==domain+'/icon180.png'?meta.image:undefined
  const vehicle=cat==='이동수단'||!!g.ride||!!price
  const summary=g.summary||g.mission||g.steps?.[0]||g.reward
- return {id,title,cat,path,region,place,chapter,tracker,price,image,summary,hint:D.timing[id]?.hint,
+ const steps=!spoiler&&!unknown&&Array.isArray(g.steps)?g.steps.filter(s=>typeof s==='string'):undefined
+ return {id,title,cat,path,region,place,chapter,tracker,price,image,summary,steps,hint:D.timing[id]?.hint,
   map:hasLocation(g),vehicle,unknown:unknown||undefined,spoiler:spoiler||undefined,
   key:normalize(title),names:terms(g.en,g.alias,g.aliases,g.reward,model?.model,model?.en,model?.en?.split(' ').slice(1).join(' ')),
   terms:terms(cat,g.tags,g.areas,g.routeLabels,region,place,tracker,g.giver,g.kind,g.who,model?.type,model?.make,ScreenCars.entries.get(id)?.words,
@@ -60,12 +61,20 @@ const topicAliases={
  '/tips/towing':'견인차 버려진 차 방치차량',
  '/community/join':'디스코드 카카오톡 오픈채팅'
 }
+// Only curated articles. Skip page navigation, messages, site accounts and embeds.
+function articleSteps(path){
+ if(!topicAliases[path]&&path!=='/money')return
+ const html=read(path.slice(1)+'.html').split('</h1>')[1]?.split('</article>')[0]||''
+ return [...html.matchAll(/<p(?: [^>]*)?>([^]*?)<\/p>/g)].map(([,line])=>
+  line.replace(/<[^>]*>/g,' ').replace(/&(?:nbsp|amp|quot|#39);/g,' ').replace(/\s+/g,' ').trim()
+ ).filter(line=>line.length>=20&&line.length<400&&!/https?:|@|<script|\{/.test(line)).slice(0,20)
+}
 for(const [,path] of read('sitemap.xml').matchAll(/<loc>https:\/\/gta6kr\.com(\/[^<]*)<\/loc>/g)){
  if(path==='/'||path==='/map'||pages.has(path))continue
  const meta=metadata(path)
  const title=meta.title.replace(/^GTA6 /,'').replace(/ \| GTA6 KOREA$/,'')
  guides.push({id:'page-'+path.slice(1).replaceAll('/','-'),path,title,cat:'길잡이',topic:true,
-  summary:meta.description,key:normalize(title),terms:terms(meta.description,topicAliases[path])})
+  summary:meta.description,steps:articleSteps(path),key:normalize(title),terms:terms(meta.description,topicAliases[path])})
 }
 
 const pinAliases={
