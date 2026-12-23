@@ -108,6 +108,14 @@ test('unknown rewards, spoilers, and empty or malicious queries are not presente
  assert.deepEqual(search(catalog,'지도','헬스장',0),[])
 })
 
+test('widebody evidence stays separate from regular cars and cosmetic NPC reports',()=>{
+ for(const q of ['RWB','88 코메트 RWB','포르쉐 911 RWB','특수 튜닝','와이드바디']){
+  assert.equal(first('공략',q)?.path,'/vehicles/customs',q)
+ }
+ assert.equal(first('차량','RWB')?.id,'ride-pfister-comet-88')
+ assert.equal(first('공략','NPC 외형')?.path,'/bugs/outfits')
+})
+
 test('community reports and editorial guides resolve to their public sections',()=>{
  for(const [q,path] of [
   ['펜트하우스 조루쏘','/bugs/vehicles'],['트렁크 10칸','/bugs/vehicles'],['애정도','/bugs/progress'],

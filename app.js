@@ -366,6 +366,7 @@ function showSpecs(g,summary='',model=specOf(g),initial='stock',ranking=null){
   body.innerHTML=`<p class="showroom-note"><strong>전시장 기준</strong> ${note}</p>
    ${compareValues(model.stock,car.stats,true)}
    ${companyThumbnails(car)}
+   ${window.Customs.panel(car.guide,true,true)}
    <p class="spec-help">차이는 전시차에서 일반형을 뺀 값이에요. ${ratingHelp}</p>
    <p>임무에서 선택한 차량은 무료로 등록돼요. 수령 후에도 전시 수치가 유지되는지는 확인되지 않았어요.</p>
    ${current===companyMission?'':btn('guideItem:'+companyMission.id,'법인 차량 5대 비교 '+I('ChevronRight',15),'chip on')}`
@@ -384,6 +385,7 @@ function showStock(body,g,model,summary,ranking){
  const head=`${summary}${Preview.vehicle(g)}
   <dl>${properties.map(([k,v])=>`<div><dt>${k}</dt><dd>${e(v)}</dd></div>`).join('')}</dl>
   ${c.installed?.length?`<p class="factory">기본 장착 · ${c.installed.map(e).join(' · ')}</p>`:''}
+  ${window.Customs.panel(g?.id,true,true)}
   ${c.note?`<p>${e(c.note)}</p>`:''}`
  if(!c.stock){
   body.innerHTML=head+`<div class="callout">${e([g.region,g.place].filter(Boolean).join(' · '))}</div><p>이 모델의 기본 성능과 튜닝 수치는 아직 확인되지 않았어요.</p>`
@@ -448,7 +450,7 @@ for(const g of [...guide,...story]){
 }
 function vehicleAliases(g){
  const guides=g?.atlas?byMid[g.mid]||[]:[g]
- return guides.flatMap(item=>[...(item?.aliases||[]),window.ScreenCars.entries.get(item?.id)?.words||'']).join(' ')
+ return guides.flatMap(item=>[...(item?.aliases||[]),window.ScreenCars.entries.get(item?.id)?.words||'',window.Customs.words(item?.id)]).join(' ')
 }
 const trackerOf=window.VehicleTrackers.get
 const vehicleTracker=g=>trackerOf(g)?.words||''
@@ -492,9 +494,11 @@ function drivingLinks(g){
  const towing=window.TowingGuide.related.has(g.id)
  const restore=window.RestorationBook.related.has(g.id)
  const race=window.RaceGuide.related.get(g.id)|| (window.RaceGuide.entries.has(g.mid)&&!g.activity?g.mid:'')
- if(!car&&!drift&&!towing&&!restore&&!race)return ''
+ const custom=window.Customs.lookup.has(g.id)
+ if(!car&&!drift&&!towing&&!restore&&!race&&!custom)return ''
  return '<div class="rd-context">'+(car?btn('carPlan',I('Expand',15)+(car.plan?'작품 사진과 커스텀 ↓':'작품 사진 비교 ↓')):'')+
   (car?btn('read:screen-cars',e(car.work)+' · 유명 차량 도감 '+I('ChevronRight',14)):'')+
+  (custom?btn('read:customs','특수 튜닝 비교 '+I('ChevronRight',14)):'')+
   (race?btn('racePick:'+race,'추천 레이스와 튜닝 '+I('ChevronRight',14)):'')+
   (restore?btn('read:restoration','폐차·방치 차량 복원 '+I('ChevronRight',14)):'')+
   (towing?btn('read:towing','방치 차량 견인과 등록 '+I('ChevronRight',14)):'')+
@@ -605,7 +609,7 @@ function library(){
   root.innerHTML=libraryPages.get(page).html
   Learn.mount(root,page,api)
   root.querySelector('.learn').insertAdjacentHTML('afterbegin',shareButton(page,true))
-  if(!page.startsWith('world')&&!window.OutingGuides.some(p=>p.id===page)&&!['pc','mission-help','weapons','cheats','trophies','screen-cars','drift','aim','towing','restoration','hunt-guide','racing-guide','join'].includes(page))root.querySelector('.learn').insertAdjacentHTML('beforeend',Pulse.panel(page))
+  if(!page.startsWith('world')&&!window.OutingGuides.some(p=>p.id===page)&&!['pc','mission-help','weapons','cheats','trophies','screen-cars','customs','drift','aim','towing','restoration','hunt-guide','racing-guide','join'].includes(page))root.querySelector('.learn').insertAdjacentHTML('beforeend',Pulse.panel(page))
   Pulse.mount(root)
   for(const a of root.querySelectorAll('a[href^="#"]')){
    const id=a.getAttribute('href').slice(1)
@@ -739,7 +743,7 @@ function rideNav(){
  }[S.ride]
  return '<div role="group" aria-label="차량 획득 방식" class="ride-tabs">'+tabs+'</div>'+
   (hint?'<p class="ride-hint">'+hint+'</p>':'')+
-  '<div class="ride-links">'+btn('nav:garage',I('CarFront',15)+'차량 도감')+btn('read:boats',I('Compass',15)+'카약·선박')+btn('read:screen-cars',I('Star',15)+'유명 차량')+btn('cat:차량 순위',I('Trophy',15)+'차량 순위')+btn('read:towing',I('CarFront',15)+'견인 방법')+btn('open:g-moses',I('KeyRound',15)+'등록·차고')+btn('bugView:vehicles',I('Bug',15)+'차량 글리치')+'</div>'
+  '<div class="ride-links">'+btn('nav:garage',I('CarFront',15)+'차량 도감')+btn('read:customs',I('Gauge',15)+'특수 튜닝')+btn('read:boats',I('Compass',15)+'카약·선박')+btn('read:screen-cars',I('Star',15)+'유명 차량')+btn('cat:차량 순위',I('Trophy',15)+'차량 순위')+btn('read:towing',I('CarFront',15)+'견인 방법')+btn('open:g-moses',I('KeyRound',15)+'등록·차고')+btn('bugView:vehicles',I('Bug',15)+'차량 글리치')+'</div>'
 }
 function switchRide(key){
  if(!rideView()||key===S.ride||key&&!Object.hasOwn(rideTypes,key))return
@@ -1342,6 +1346,7 @@ function showroomList(g){
   <p>차량을 누르면 일반형과 전시차의 차이를 볼 수 있어요.</p>
   <div class="spec-tabs" role="group" aria-label="비교 항목">${tabs}</div>
   <div id="showroom-rows" aria-live="polite">${showroomRows(active)}</div>
+  <div class="cx-choice">’88 코메트를 고르면 RWB로 꾸밀 수 있나요? <strong>정비소의 와이드바디 키트는 확인되지 않았어요.</strong> ${btn('read:customs','개조 범위와 사진 보기 '+I('ChevronRight',14))}</div>
   <div class="showroom-foot"><span>항목별 최고점</span>${btn('guideItem:map-car-dealership-001',I('MapPin',15)+'전시장 위치','chip')}</div>
  </section>`
 }
@@ -1384,7 +1389,7 @@ function detail(){
  (st?btn('trouble:'+g.id,'이 미션이 안 뜰 때 '+I('ArrowRight',15),'pb-context'):g.cat==='아이템'&&g.tags.includes('무기')?btn('read:weapons','무기 도감과 개조 '+I('ArrowRight',15),'pb-context'):'')+
  (g.id==='story-quit-your-job-sell-your-house'?btn('read:tactical','조종사 헤드셋을 챙기려면 '+I('ArrowRight',15),'pb-context'):'')+
  Bulletins.missionLink(g)+Board.guideButton(g)+timingBlock(g)+(st?storyText(g):a?'<div class="callout">'+Unlocks.edition(g)+(g.activity?Activities.note(g):g.key==='easteregg'?Collections.pinNote(g):Unlocks.locationNote(g))+'</div>':('<div class="reward '+(g.unknown?'caution':'')+'"><strong>'+I(g.unknown?'TriangleAlert':sighting?'Info':'Trophy',17)+(g.unknown?'위치 제보':sighting?'차량 식별':g.ride==='street'?'찾을 차량':'얻는 것'+(g.wear?' · '+e(g.wear):''))+'</strong>'+rewardBlock(g)+'</div><h3>'+(g.unknown?'위치 확인 방법':sighting?'구별하는 법':g.npc?'어디서 누구를 찾을까':'진행 순서')+'</h3><ol class="steps">'+g.steps.map((s,i)=>'<li>'+e(s)+window.GuidePhotos.step(g,i)+'</li>').join('')+'</ol>'+searchArea+npcInfo+(g.note?'<div class="callout">'+e(g.note)+'</div>':'')))+
- tuneLinks(g)+(window.ScreenCars.planHTML?.(g.id)||'')+
+ window.Customs.panel(g.id)+tuneLinks(g)+(window.ScreenCars.planHTML?.(g.id)||'')+
  (['outfit-eris-narcos','outfit-eris-cap'].includes(g.id)?'<div class="lineup">'+btn('atlas:hoop','농구 골대 지도 열기 '+I('ArrowRight',15),'chip on')+'</div>':'')+
  (g.id==='box-kenton'?'<div class="lineup">'+btn('treasures','보물 41점 찾기 '+I('ArrowRight',15),'chip on')+'</div>':g.id==='g-cut'?'<div class="lineup">'+btn('catlink:컨테이너','컨테이너 찾기 '+I('ArrowRight',15),'chip on')+'</div>':'')+related+Unlocks.related(g)+guideVideo(g)+Pulse.panel(g.id)+
  '<button class="primary '+(done?'checked':'')+'" data-act="complete:'+g.id+'">'+I(done?'CheckCheck':'CircleCheck')+(done?'완료됨 · 취소하기':'완료로 표시')+'</button></div>'

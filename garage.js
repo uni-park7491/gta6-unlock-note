@@ -175,6 +175,7 @@ function draw(append=false){
  list.insertAdjacentHTML('beforeend',rows.slice(start,end).map(card).join(''))
  showComparison()
  $('garageTracker').hidden=S.gbTracker!=='고급'&&!trackerQuery(S.q)
+ $('garageCustoms').hidden=!/rwb|와이드바디|와이드보디|세이브편집|특수튜닝|pisswasser/.test(norm(S.q))
  $('garageEmpty').hidden=!!rows.length
  more.hidden=end>=rows.length
  more.innerHTML='더 보기 · '+f(end)+' / '+f(rows.length)+I('ChevronDown',15)
@@ -200,6 +201,7 @@ function render(){
   </div>
   <div class="gb-road">
    ${btn('read:screen-cars',I('CarFront',17)+'작품 속 유명 차량 '+I('ChevronRight',14))}
+   ${btn('read:customs',I('Gauge',17)+'특수 튜닝과 개조 범위 '+I('ChevronRight',14))}
    ${btn('read:restoration',I('MapPin',17)+'폐차·방치 차량 복원 '+I('ChevronRight',14))}
    ${btn('read:racing-guide',I('RaceFlag',17)+'레이싱 추천 차량과 튜닝 '+I('ChevronRight',14))}
    ${btn('read:drift',I('RaceFlag',17)+'후토 드리프트 '+I('ChevronRight',14))}
@@ -235,6 +237,7 @@ function render(){
   </div>
   <p class="gb-scan-tip">같은 모델도 추적기가 다를 수 있어요. 탑승 전 WAiNK로 확인하세요.</p>
   <div id="garageTracker" hidden><div class="lineup">${trackerShortcut()}</div></div>
+  <div id="garageCustoms" hidden>${btn('read:customs','와이드바디와 특수 튜닝 · 일반형 개조 범위 보기 '+I('ChevronRight',16),'cx-more')}</div>
   <div id="garageResults"></div>
   <div id="garageEmpty" hidden>${I('Search',25)}<p>일치하는 차량이 없어요.</p><button>검색·필터 초기화</button></div>
   <button id="garageMore" hidden></button>

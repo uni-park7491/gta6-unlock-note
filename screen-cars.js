@@ -32,7 +32,7 @@
   'car-driveshaft-famous-3':['christine','플리머스 퓨리','붉은 차체의 은색 옆줄과 흰 테가 있는 타이어를 보세요. 전조등은 양쪽에 두 개씩 붙어 있어요.','두 쌍의 둥근 전조등과 흰 지붕이 비슷해요. 옆면 아래쪽에는 넓은 은색 패널이 들어가요.','002477'],
   'car-street-racer-14':['batman','배트모빌 (1989)','앞쪽 중앙의 터빈부터 뒷바퀴 위로 솟은 날개까지, 검은 차체가 낮고 길게 이어져요.','푸른 조루쏘의 낮은 차체를 바탕으로 삼아요. 뒤쪽의 큼직한 날개 대신 작은 덕테일을 미리 비교해 보세요.','016573'],
   'car-ripped-shredded-1':['john-wick','포드 머스탱 (1969)','회색 차체에 검은 그릴과 은색 휠이 대비돼요. 지붕에서 트렁크까지 완만하게 내려가는 옆선을 보세요.','보닛의 빨간 두 줄이 먼저 눈에 띄어요. 머스탱처럼 꾸밀 땐 바탕과 줄무늬의 명도 차를 줄여 보세요.','739596'],
-  'car-all-terrain-11':['wrangler','지프 랭글러 사하라 18호','회색 문을 사이에 두고 빨간 사선이 두 줄 들어가요. 휠과 앞유리 테두리도 같은 빨간색이에요.','크롤러는 옆면에 가로 띠가 있어요. 지프처럼 보이려면 이 자리에 빨간 사선을 넣고 휠 색을 맞춰 보세요.','003104'],
+  'car-all-terrain-11':['wrangler','지프 랭글러 사하라 18호','회색 문을 사이에 두고 빨간 사선이 두 줄 들어가요. 휠과 앞유리 테두리도 같은 빨간색이에요.','크롤러는 옆면에 가로 띠가 있어요. 지프처럼 보이려면 빨간 사선 무늬와 휠 색을 맞춰 보세요.','003104'],
   'car-driveshaft-famous-7':['charger','닷지 차저','왼쪽 검은 차가 돔의 차저예요. 보닛 위로 솟은 은색 과급기와 가로로 긴 검은 그릴을 보세요.','처음엔 파란 차체와 노란 무늬가 보여요. 보닛 위로 솟은 과급기를 그대로 두고 검은색을 미리 보세요.','002077'],
   'car-ripped-shredded-11':['daytona','닷지 차저 데이토나','영화 속 차는 짙은 붉은색이에요. 앞쪽은 낮고 뾰족하고, 뒷날개는 지붕 높이까지 솟아 있어요.','주황색 차체와 흰색 줄무늬를 찾으세요. 높은 뒷날개가 데이토나의 옆모습을 살려 주는 핵심이에요.','570886'],
   'car-demolition-derby-1':['interceptor','포드 팰컨 XB GT 인터셉터','검은 보닛 위에 은색 과급기가 튀어나와 있어요. 양쪽의 사각 전조등과 넓은 앞 타이어도 비교해 보세요.','엔진이 훨씬 많이 드러나요. 과급기 높이와 폭이 넓은 타이어를 비교해 보세요.','006900'],
@@ -41,6 +41,7 @@
  }
  // The same instructions appear on each acquisition page and in the screen-car catalog.
  const shops={
+  willie:['vehicle-mod-shop-015','밀포트 남서쪽','원 아이드 윌리','One-Eyed Willie'],
   vice:['vehicle-mod-shop-009','발세로 남동쪽','바이스 오토 커스텀','Vice Auto Customs'],
   vinyl:['vehicle-mod-shop-011','스톡야드','바이스 바이닐','Vice Vinyl'],
   capri:['vehicle-mod-shop-007','카프리 남부','카프리 클래식','Capri Classic'],
@@ -143,14 +144,14 @@
 
  const byId=new Map(D.guides.map(g=>[g.id,g]))
  const entries=cars.map(([id,kind,work,car,subject,where,tip,aliases])=>{
-  const g=byId.get(id)
+  const g=byId.get(id),record=window.CustomRecords.get(id)
   const scene=['ride-vapid-montagne-xl','ride-osprey-journey-78'].includes(id)
   const image=(id==='ride-karin-futo'&&g.pics[0][1])||(scene&&g.pics.find(([t])=>t==='현장')?.[1])||g.pics.find(([t])=>t==='차량')?.[1]
   const plan=plans[id]
   const [file,model,detail,contrast,imcdb]=stills[id]
   const photos=[{label:work+' · '+model,url:'photos/screen/'+file+'.jpg',imcdb},{label:'GTA6 · '+car,url:image}]
-  const words=[work,car,subject,model,aliases,plan&&[plan.title,'커스텀 튜닝 개조',...plan.shops.map(k=>shops[k].slice(1).join(' '))].join(' ')].join(' ')
-  return {id,kind,work,car,subject,where,tip,image,model,detail,contrast,photos,words,plan,search:norm([words,detail,g.en,g.title,g.region,where,tip,plan?.steps.flat().join(' ')].join(' '))}
+  const words=[work,car,subject,model,aliases,window.CustomLabels[record.kind],plan&&[plan.title,'커스텀 튜닝 개조',...plan.shops.map(k=>shops[k].slice(1).join(' '))].join(' ')].join(' ')
+  return {id,record,kind,work,car,subject,where,tip,image,model,detail,contrast,photos,words,plan,search:norm([words,detail,g.en,g.title,g.region,where,tip,plan?.steps.flat().join(' ')].join(' '))}
  })
  const entryById=new Map(entries.map(x=>[x.id,x]))
  const book={
@@ -211,12 +212,13 @@
    '<div class="sc-heading"><h2>'+esc(c.work)+'</h2><small>'+labels[c.kind]+'</small></div>'+comparison(c,interactive)+
    '<a class="sc-content" href="#'+c.id+'"><div class="sc-info"><h3>'+esc(c.car)+'<span hidden>완료</span></h3><b>'+esc(c.subject)+'</b>'+
    '<p class="sc-where">'+esc(c.where)+'</p><div>'+esc(c.tip)+'</div></div></a>'+
+   '<div class="cx-film"><b>'+window.CustomLabels[c.record.kind]+'</b> '+esc(c.record.limit)+'</div>'+
    (c.plan?'<details class="sc-build"><summary>'+(c.kind==='find'?(c.id==='car-leonida-man-16'?'무늬 해금과 매장':'원래 도색 복원 방법'):'커스텀 순서와 매장')+'</summary>'+planHTML(c.id,interactive,true)+'</details>':'')+
    '<div class="sc-actions"><a href="#'+c.id+'">획득 공략 ↗</a>'+extra+'<button hidden data-sc-map="'+c.id+'">지도 보기</button></div>'+
    '<button type="button" class="sc-spec" hidden data-act="specs:'+c.id+'">차량 정보'+(Number.isFinite(fee)?' · 등록비 $'+fee.toLocaleString('en-US'):'')+'</button></article>'
  }
  const catalog=interactive=>'<article class="learn sc-page"><div class="lr-lead"><span>차량 도감　/　영화 · 애니 · 드라마</span><h1>작품 속 유명 차량</h1>'+
-  '<p>작품 속 차량과 GTA6 차량을 번갈아 비교해 보세요. 사진을 누르면 더 크게 볼 수 있어요.</p></div>'+
+  '<p>작품 속 차량과 GTA6 차량을 번갈아 비교해 보세요. 사진을 누르면 더 크게 볼 수 있어요.</p><a class="cx-more" href="#customs">특수 튜닝과 글리치 구분하기 →</a></div>'+
   '<details class="sc-prep"><summary>튜닝이 처음이라면</summary><div class="lr-body">'+
   '<p>1챕터 <a href="#story-just-a-scratch">살짝 긁혔을 뿐</a>을 마친 뒤 차를 타고 게임 지도에서 Vehicles → Mod Shops를 여세요. 파란 렌치는 지금 탄 차에 맞는 전문점이에요. PS5는 L1·R1, Xbox는 LB·RB로 탭을 바꿔요.</p>'+
   '<p>원래 외형을 보존하려면 먼저 별도 슬롯에 저장하세요. 시동이 안 걸리면 <a href="#towing">견인 후 수리</a>하고, 계속 탈 차는 <a href="#g-moses">개인 차량 등록</a>이 가능한지 확인한 뒤 꾸미세요. 특수 부품을 떼면 되돌리지 못할 수 있어요.</p>'+

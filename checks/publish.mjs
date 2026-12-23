@@ -15,7 +15,7 @@ const cats={vehicles:'이동수단',stats:'능력치',items:'아이템',containe
 const gateNames={need:'먼저 완료',part:'1부까지 완료',during:'진행 중',before:'시작 전 마감',suggest:'시작 전 권장',after:'치트 사용 조건'}
 export function publish(shell){
  const ctx=createContext({window:{},D:{}})
- for(const file of ['routes',...['guides','story','timing','rewards','field','updates','rankings','notes','prices'].map(k=>'data/'+k),'data/armory-art','data/armory-guns','data/armory-shops','armory','weapons','trophies','cheats','playbook','data/atlas','data/world','guide-photos','screen-cars','drift','aim','towing','restoration','world','invites','data/hunting','hunting','data/vehicles','data/trackers','data/real-cars','tuning','vehicle-ranks','data/outings','data/tactical','outings','data/racing','racing','learn']){
+ for(const file of ['routes',...['guides','story','timing','rewards','field','updates','rankings','notes','prices'].map(k=>'data/'+k),'data/armory-art','data/armory-guns','data/armory-shops','armory','weapons','trophies','cheats','playbook','data/atlas','data/world','guide-photos','data/customs','screen-cars','drift','aim','towing','restoration','world','invites','data/hunting','hunting','data/vehicles','data/trackers','data/real-cars','tuning','vehicle-ranks','data/outings','data/tactical','outings','data/racing','racing','customs','learn']){
   runInContext(readFileSync(file+'.js','utf8'),ctx,{filename:file+'.js'})
  }
  const {D,window:{Learn,GTA_UPDATES:news,VehicleRanks:ranks,GUIDE_NOTES,VEHICLE_PRICES}}=ctx
@@ -59,7 +59,7 @@ export function publish(shell){
   }
  }
  assert.equal(paths.size,new Set(paths.values()).size,'URL 중복')
- for(const [key,route] of Object.entries({pc:'/pc',weapons:'/weapons',trophies:'/trophies',cheats:'/cheats','mission-help':'/story/help','screen-cars':'/vehicles/screen-cars','racing-guide':'/tips/racing',drift:'/tips/drift',aim:'/tips/aim',towing:'/tips/towing',restoration:'/vehicles/restoration',tactical:'/outfits/tactical','street-looks':'/outfits/looks','bugs-outfits':'/bugs/outfits'})){
+ for(const [key,route] of Object.entries({pc:'/pc',weapons:'/weapons',trophies:'/trophies',cheats:'/cheats','mission-help':'/story/help','screen-cars':'/vehicles/screen-cars',customs:'/vehicles/customs','racing-guide':'/tips/racing',drift:'/tips/drift',aim:'/tips/aim',towing:'/tips/towing',restoration:'/vehicles/restoration',tactical:'/outfits/tactical','street-looks':'/outfits/looks','bugs-outfits':'/bugs/outfits'})){
   assert.equal(paths.get(key),route,'공략 주소 확인 '+key)
  }
  assert(D.tactical.length,'제이슨 전술 코디 누락')
@@ -208,6 +208,23 @@ export function publish(shell){
  assert(practice.includes('href="#weapons"')&&ctx.window.WeaponBook.html.includes('href="#aim"'),'무기 도감과 조준 연습 연결')
  const films=ctx.window.ScreenCars.entries
  const {shops,planHTML}=ctx.window.ScreenCars
+ const {Customs,CustomRecords,CustomLabels}=ctx.window
+ assert.equal(CustomRecords.size,38,'튜닝 사례 수')
+ assert.equal(Customs.lookup.get('ride-pfister-comet-88').kind,'edit')
+ assert.equal(Customs.lookup.get('ride-karin-futo').kind,'shop')
+ assert.equal(Customs.lookup.get('box-emerus'),CustomRecords.get('car-street-racer-2'))
+ const customPage=Customs.staticHTML()
+ assert.equal((customPage.match(/data-case=/g)||[]).length,CustomRecords.size)
+ for(const [,id] of customPage.matchAll(/href="#([^"]+)"/g))assert(paths.has(id),'튜닝 페이지 링크 '+id)
+ for(const id of films.keys())assert(CustomRecords.has(id),'작품 차량의 개조 범위 '+id)
+ for(const [id,r] of Customs.lookup){
+  assert(items.has(id)&&paths.has(id)&&CustomLabels[r.kind]&&r.how&&r.limit&&r.feature,id+' 외형 정보')
+  assert(!r.shop||shops[r.shop],id+' 개조 매장')
+  assert.equal(new URL(r.source).protocol,'https:')
+  assert(Customs.panel(id,false).includes(r.source.replaceAll('&','&amp;')),id+' 외형 근거')
+  if(r.kind==='glitch')assert(news.glitches.some(e=>e.topic==='차량 획득'&&e.id===r.glitch),id+' 글리치 제보')
+  if(r.kind==='edit')assert(r.evidence?.startsWith('https://')&&!r.glitch,id+' 일반 부품과 외부 편집 사례 분리')
+ }
  for(const [pin,,,name] of Object.values(shops)){
   const row=atlasById.get(pin)
   assert(row&&['shop','fence'].includes(row[1])&&row[4].startsWith(name.replaceAll('’',"'")),pin+' 정비소 확인')
@@ -279,7 +296,7 @@ export function publish(shell){
  assert.equal(toros.routeLabels.length,1+toros.route.length)
  const focus=id=>'<a href="/map?focus='+esc(id)+'">'
  set('garage','GTA6 차량 도감 · 차량별 튜닝 세팅','포르쉐 911, 벤츠 지바겐, 람보르기니 우루스 등 실차 이름으로 닮은 차량을 찾아보세요. 속도형, 오프로드형, 내구성형 세팅과 기본 성능을 비교할 수 있어요.',
-  anchor(toros.id,'차드 토로스 획득과 정비소 위치')+' · '+anchor('vehicles','이동수단 공략')+' · '+anchor('rankings','차량 순위')+sections)
+  anchor('customs','특수 튜닝과 개조 범위')+' · '+anchor(toros.id,'차드 토로스 획득과 정비소 위치')+' · '+anchor('vehicles','이동수단 공략')+' · '+anchor('rankings','차량 순위')+sections)
  function settingsFor(id){
   const row=garage[D.vehicles.index[id]]
   if(!row||!Object.keys(row.picks).length)return ''
@@ -304,7 +321,7 @@ export function publish(shell){
  set('all','GTA6 해금노트 전체 공략','보상, 위치, 해금 순서와 임무 마감 시점을 유형별로 확인하세요.',list(groups)+guides(D.guides))
  set('story','GTA6 스토리 미션 공략','챕터별 스토리와 임무의 시작 위치 및 선행 조건을 확인하세요.',list(chapters)+guides(D.story))
  for(const [key,cat] of Object.entries(cats)){
-  set(key,'GTA6 '+cat+' 공략','게임 속 '+cat+' 위치, 준비물, 챕터별 획득 조건과 시한을 살펴보세요.',(key==='vehicles'?list([anchor('restoration','폐차·방치 차량 복원'),anchor('boats','카약·보트·선박'),anchor('screen-cars','작품 속 유명 차량 도감'),anchor('racing-guide','레이싱 추천 차량과 튜닝'),anchor('drift','후토 드리프트 연습'),anchor('towing','방치 차량 견인과 등록'),anchor('bugs-vehicles','차량 획득과 트렁크 글리치')]):key==='outfits'?list([anchor('street-looks','루시아와 제이슨 코디 5종'),anchor('tactical','제이슨 전술 복장과 장비 조합'),anchor('bugs-outfits','전술 헤드셋 저장 글리치')]):'')+guides(D.guides.filter(g=>g.cat===cat||key==='outfits'&&g.wear||key==='vehicles'&&g.ride)))
+  set(key,'GTA6 '+cat+' 공략','게임 속 '+cat+' 위치, 준비물, 챕터별 획득 조건과 시한을 살펴보세요.',(key==='vehicles'?list([anchor('customs','특수 튜닝과 개조 범위'),anchor('restoration','폐차·방치 차량 복원'),anchor('boats','카약·보트·선박'),anchor('screen-cars','작품 속 유명 차량 도감'),anchor('racing-guide','레이싱 추천 차량과 튜닝'),anchor('drift','후토 드리프트 연습'),anchor('towing','방치 차량 견인과 등록'),anchor('bugs-vehicles','차량 획득과 트렁크 글리치')]):key==='outfits'?list([anchor('street-looks','루시아와 제이슨 코디 5종'),anchor('tactical','제이슨 전술 복장과 장비 조합'),anchor('bugs-outfits','전술 헤드셋 저장 글리치')]):'')+guides(D.guides.filter(g=>g.cat===cat||key==='outfits'&&g.wear||key==='vehicles'&&g.ride)))
  }
  D.field.chapters.forEach((ch,i)=>set('chapter-'+(i+1),'GTA6 '+(i+1)+'챕터 해금과 한정 보상','다음 챕터 전 챙길 의상, 매장과 놓치기 쉬운 미션을 확인하세요.',ch.map(t=>'<h2>'+esc(t.title)+'</h2>'+para(t.when)+para(t.note)+list((t.links||[]).filter(id=>items.has(id)).map(id=>anchor(id)))).join('')+list(chapters)))
  const notes=rows=>rows.map(n=>'<h2>'+(n.article?anchor(n.article,n.title):items.has(n.guide)?anchor(n.guide,n.title):esc(n.title))+'</h2>'+para(joinLabels([n.status,n.platform,n.date]))+para(n.text||n.summary)+para(n.detail||n.followUp)).join('')
@@ -331,10 +348,10 @@ export function publish(shell){
  set('bugs-money','GTA6 돈 복사 버그가 패치됐나요?','루시아의 타워크레인 가방 복사부터 사다리와 동료 방식까지 조작법과 패치 후 재현 여부를 확인하세요.',reports('돈 복사'))
  const meet=news.glitches.find(g=>g.topic==='차량 획득'&&g.id==='car-meet')
  assert(meet?.clip?.account==='dynastygamingtv'&&meet.clip.reel==='Dgky2SwTKUG'&&new Set(meet.nearby.map(([id])=>id)).size===6,'카 미트 제보 원문과 위치 확인')
- set('bugs-vehicles','GTA6 차량 글리치 · 펜트하우스 조루쏘와 트렁크 10칸','조루쏘를 꺼내는 순서, 밴 트렁크 이식, 모제스 첫 등록과 카 미트 차량 획득 조건을 확인하세요. 패치에 따라 결과가 달라질 수 있어요.',reports('차량 획득'))
+ set('bugs-vehicles','GTA6 차량 글리치 · 펜트하우스 조루쏘와 트렁크 10칸','조루쏘를 꺼내는 순서, 밴 트렁크 이식, 모제스 첫 등록과 카 미트 차량 획득 조건을 확인하세요. 패치에 따라 결과가 달라질 수 있어요.',anchor('customs','특수 튜닝과 글리치 차량 비교')+reports('차량 획득'))
  set('bugs-physics','GTA6 이동·물리 글리치','킥보드 슈퍼점프, 밴과 픽업트럭 벽 통과 등 플레이어가 제보한 현상과 주의점을 확인하세요.',reports('이동·물리'))
  set('bugs-progress','GTA6 관계·도전 글리치 · 애정도와 드론 경주','라 펄과 햄릿의 애정도 제보, 탑 펀 드론 경주와 스턴트 점프의 위치와 주의점을 살펴보세요.',reports('관계·도전'))
- set('bugs-outfits','GTA6 의상·장비 글리치와 전술 헤드셋 저장','3챕터 조종사 헤드셋을 저장하는 순서와 게임 종료 시 필드 펠터가 사라진다는 제보를 확인하세요.',reports('의상·장비'))
+ set('bugs-outfits','GTA6 의상·장비 글리치와 NPC 외형 교체 사례','주인공 외형 변경 시연에서 확인된 내용과 주의점, 3챕터 조종사 헤드셋 저장 방법과 게임 종료 시 필드 펠터가 사라진다는 제보를 확인하세요.',Customs.npc+reports('의상·장비'))
  set('updates','GTA6 업데이트 소식','PS5와 Xbox 패치 버전별 변경 사항과 확인된 문제를 정리합니다.',notes(news.patches))
  const tables=Array.from(ranks.views.values())
  assert.equal(tables.length,14)
@@ -404,7 +421,7 @@ export function publish(shell){
   assert(/^\/[a-zA-Z0-9_./-]*$/.test(path)&&!path.includes('..'))
   const g=items.get(id)
   let {title,description,body}=meta.get(id)||{}
-  const scene={guide:world.stills.find(item=>item.src.includes('/Jason_and_Lucia_19.')),world:world.stills[0],
+  const scene={customs:{src:domain+'/photos/company-comet-88.jpg'},guide:world.stills.find(item=>item.src.includes('/Jason_and_Lucia_19.')),world:world.stills[0],
    tactical:world.videos[1],'street-looks':world.stills[0],aim:world.stills[5],'racing-guide':{src:photos.covers['racing-guide']},drift:{src:ctx.window.GuidePhotos.covers.drift},towing:{src:ctx.window.GuidePhotos.covers.towing},restoration:{src:domain+'/'+photos.covers.restoration},
    boats:world.regions.find(r=>r.url.endsWith('/leonida-keys')),sights:{src:domain+'/photos/sunset-flight.jpg'},
    'hunt-areas':{src:domain+'/photos/hunt-bear.jpg'},'ps5-video':world.regions[0],
@@ -425,7 +442,9 @@ export function publish(shell){
    if(g.steps?.length)body+='<h2>진행 순서</h2><ol>'+g.steps.map((t,i)=>'<li>'+esc(t)+ctx.window.GuidePhotos.step(g,i)+'</li>').join('')+'</ol>'
    const real=ctx.window.RealCars.labels(D.vehicles.models[D.vehicles.index[id]])
    if(real)body+=para('닮은 실차 · '+real)
-   body+=para(g.note)+settingsFor(id)+ctx.window.ScreenCars.planHTML(id,false)
+   body+=para(g.note)+Customs.panel(id,false)
+   if(Customs.lookup.has(id)||id==='story-company-cars')body+=anchor('customs','’88 코메트 RWB와 특수 튜닝 비교')
+   body+=settingsFor(id)+ctx.window.ScreenCars.planHTML(id,false)
    if(['story-veteran-hunted','story-brets-hunting-decks','outfit-bret-camo','car-all-terrain-2'].includes(id))body+=' '+anchor('hunt-guide','사냥감 판매가와 브렛 수거')
    if(ctx.window.RestorationBook.related.has(id))body+=' '+anchor('restoration','폐차·방치 차량 복원')
    if(towing.related.has(id))body+=' '+anchor('towing','방치 차량 견인과 등록')

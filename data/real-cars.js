@@ -4,7 +4,8 @@
  const groups=[
   ["포르쉐 Porsche 포르셰 폴쉐", [
    ["718 카이맨","718 Cayman 케이맨 카이만 카이맨",["Pfister Vanessa's Growler","Pfister Hornet Growler","Pfister Bubblegum Growler","Pfister Growler"]],
-   ["911 터보 (930)","911 Turbo 930 RWB 930 공랭식911 구일일",["Pfister Buttermilk Comet Retro","Pfister Class Act Comet","Pfister Comet '88"]],
+   ["911 터보 (930)","911 Turbo 930 공랭식911 구일일",["Pfister Buttermilk Comet Retro","Pfister Class Act Comet"]],
+   ["911 터보 (930)","911 Turbo 930 RWB 911RWB 930RWB 공랭식911 구일일",["Pfister Comet '88"]],
    ["911 터보 S 카브리올레","911 Turbo S Cabriolet 카브리오 구일일",["Pfister Gentrifier Comet","Pfister Comet S2"]],
    ["마칸","Macan",["Pfister Pink Licorice Astron","Pfister Astron"]],
    ["타이칸","Taycan",["Pfister Neon"]],

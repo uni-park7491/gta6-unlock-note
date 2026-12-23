@@ -77,6 +77,7 @@ function change(cmd,value){
  })
 }
 const articleLabels={
+ customs:['Gauge','특수 튜닝','일반 개조와 특수 차량 비교'],
  'street-looks':['Shirt','코디 5종','품목 사진과 매장 위치'],
  tactical:['Gamepad2','전술 코디','의상과 헤드셋 위치'],
  boats:['Compass','선박','종류별 공략과 선착장'],

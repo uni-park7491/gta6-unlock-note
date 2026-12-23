@@ -141,6 +141,7 @@ const Bulletins=(()=>{
   return '<div class="issue-intro"><div><h1>버그·글리치</h1><p>'+info+'</p></div>'+
    '<div class="issue-action">'+btn('bugBoard',I('Messages',17)+'버그 게시판')+btn('bugWrite',I('Plus',18)+'제보하기','issue-new')+'</div></div>'+
    (scoped()?'':tabs())+
+   (S.section==='outfits'?window.Customs.npc:S.section==='vehicles'?btn('read:customs','정비소 튜닝과 글리치 차량 비교 '+I('ChevronRight',16),'cx-more'):'')+
    '<div class="issue-filters'+(categories.length<2?' compact':'')+'"><label>'+I('Search',18)+'<input id="issueQuery" type="search" aria-label="버그 검색" placeholder="증상, 글리치, 미션, 오류 코드 검색" value="'+e(S.q)+'" maxlength="90"></label>'+
    (categories.length>1?filter('issueTopic','전체 분류',categories,S.topic):'')+filter('issueStatus','전체 상태',statuses,S.status)+filter('issuePlatform','전체 기종',platforms,S.platform)+'</div>'+
    '<div id="issueSummary" aria-live="polite"></div><div id="issueRows"></div>'

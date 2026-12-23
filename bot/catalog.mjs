@@ -7,7 +7,7 @@ import {normalize} from './search.mjs'
 
 const read=file=>readFileSync(new URL('../dist/'+file,import.meta.url),'utf8')
 const ctx=createContext({window:{}})
-for(const file of ['routes',...['base','story','guides','atlas','field','fishing','robberies','vehicles','trackers','real-cars','prices','eggs','timing','hunting','rankings'].map(n=>'data/'+n),'tuning','vehicle-ranks','screen-cars','invites','hunting','activities']){
+for(const file of ['routes',...['base','story','guides','atlas','field','fishing','robberies','vehicles','trackers','real-cars','prices','eggs','timing','hunting','rankings'].map(n=>'data/'+n),'tuning','vehicle-ranks','data/customs','screen-cars','invites','hunting','activities']){
  runInContext(read(file+'.js'),ctx,{filename:file+'.js'})
 }
 const {D,Activities}=runInContext('({D,Activities})',ctx)
@@ -48,7 +48,7 @@ const guides=[...D.guides,...D.story].map(g=>{
  return {id,title,cat,path,region,place,chapter,tracker,trackerDetail,price,image,summary,steps,hint:D.timing[id]?.hint,
   map:hasLocation(g),vehicle,unknown:unknown||undefined,spoiler:spoiler||undefined,
   key:normalize(title),names:terms(g.en,g.alias,g.aliases,g.reward,model?.model,model?.en,model?.en?.split(' ').slice(1).join(' '),g.youtube&&ctx.window.RealCars.words(model).split(' ')),
-  terms:terms(cat,g.tags,g.areas,g.routeLabels,region,place,keywords,g.giver,g.kind,g.who,model?.type,model?.make,!g.youtube&&ctx.window.RealCars.words(model).split(' '),ScreenCars.entries.get(id)?.words,
+  terms:terms(cat,g.tags,g.areas,g.routeLabels,region,place,keywords,g.giver,g.kind,g.who,model?.type,model?.make,!g.youtube&&ctx.window.RealCars.words(model).split(' '),ScreenCars.entries.get(id)?.words,ctx.window.CustomRecords.get(id)?.words,
    chapter&&[chapter+'챕터','챕터'+chapter,chapter+'장'],summary)}
 })
 
@@ -57,13 +57,14 @@ const topicAliases={
  '/bugs/money':'돈복사 돈버그 글리치 루시아 타워크레인 크레인 가방 복사 은닉물 사다리 머니제이 MONEYJAYJAY',
  '/outfits/looks':'의상 옷 코디 루시아 퍼 버킷햇 레깅스 크롭톱 제이슨 검정 폴로 흰 후디 회색 수트 정장 액세서리 구입처',
  '/outfits/tactical':'제이슨 전술 코디 택티컬 복장 군복 전투복 블랙 SWAT 스와트 특공대 사막 전투복 위장복 빅 샷 아이언 앤 오크 헤드셋 펠터 위치',
- '/bugs/outfits':'의상 장비 글리치 복장 저장 제이슨 조종사 헤드셋 파일럿 헤드폰 마이크 펠터 사라짐 파파 오다시티 오대시티 itsAsa',
+ '/bugs/outfits':'의상 장비 글리치 복장 저장 제이슨 조종사 헤드셋 파일럿 헤드폰 마이크 펠터 사라짐 NPC 외형 교체 주인공 캐릭터 맨디 파파 오다시티 오대시티 itsAsa',
  '/vehicles/boats':'카약 제트스키 에어보트 낚싯배 스피드보트 요트 화물선 배 종류',
  '/guide/photo-spots':'관광 명소 일출 노을 풍경 야경 스팟 포토스팟 인생샷 사진 찍기',
  '/guide/hunting-areas':'추천 사냥터 사냥 지역 사냥하기 좋은 곳 사냥터 추천',
  '/tips/ps5':'플스5 플스5프로 PS5 Pro DLSS5 4K HDR FPS 60fps PSSR 캡처카드 베이라',
  '/guide/hunting':'사냥터 동물 가격 브렛 사냥감 곰 전설 동물 11종 스냅매틱 비밀 동물 카르키노스 갱단 표범',
  '/rankings':'차량 순위 자동차 순위 최고 속도',
+ '/vehicles/customs':'특수 튜닝 커스텀 개조 리버리 와이드바디 포르쉐911RWB RWB 피스터 88코메트 튜닝 글리치 세이브 편집',
  '/vehicles/screen-cars':'영화차 유명 차량 이니셜 D',
  '/tips/racing':'레이싱 추천 차량 경주 튜닝 레이스 서킷 머드 클럽 슈퍼바이크 오프로드 겔혼 랠리크로스 파괴전',
  '/tips/drift':'드리프트 오버스티어 언더스티어',
