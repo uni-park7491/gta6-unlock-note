@@ -93,7 +93,7 @@ test('질문 without options opens one native text area without asking the model
   const [{type:label,component:field}]=data.components
   assert.equal(label,18)
   assert.equal(field.custom_id,submitted('').data.components[0].component.custom_id)
-  assert.deepEqual([field.type,field.style,field.min_length,field.max_length,field.required],[4,2,2,180,true])
+  assert.deepEqual([field.type,field.style,field.min_length,field.max_length,field.required],[4,2,undefined,180,true])
  }
  assert.equal((await issue({...openQuestion,type:4})).status,400)
 })

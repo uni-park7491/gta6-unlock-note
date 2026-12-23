@@ -12,9 +12,11 @@ const invalid=status=>new Response(null,{status,headers:{'Cache-Control':'no-sto
 const formId='gta6kr:question:v1'
 const fieldId='question'
 function questionForm(){
+ // Validate the two-character minimum on submit. Live length errors
+ // can redraw Discord's text area while the first syllable is composing.
  return response(9,{custom_id:formId,title:'GTA6 KOREA · 공략 질문',components:[
-  {type:18,label:'궁금한 점을 적어 주세요',description:'답변은 나만 볼 수 있어요. 개인 정보는 적지 마세요. Claude에는 공개 공략과 질문 유형만 보내요.',
-   component:{type:4,custom_id:fieldId,style:2,placeholder:'예) 후토 등록비 얼마야?',required:true,min_length:2,max_length:180}}
+  {type:18,label:'궁금한 점을 적어 주세요 (2~180자)',description:'답변은 나만 볼 수 있어요. 개인 정보는 적지 마세요. Claude에는 공개 공략과 질문 유형만 보내요.',
+   component:{type:4,custom_id:fieldId,style:2,placeholder:'예) 후토 등록비 얼마야?',required:true,max_length:180}}
  ]})
 }
 function submitQuestion(value,interaction,env,ctx){
