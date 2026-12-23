@@ -1,7 +1,7 @@
 // One SQLite Durable Object per bot, shared by every edge location and deployment.
 // The separate Claude workspace must also have its own $30 monthly ceiling.
 const MODEL='claude-haiku-5-5'
-const MAX_TOKENS=768
+const MAX_TOKENS=1536
 const LIMIT=30_000_000 // integer microdollars
 const HOLD=2_000
 const DAY=86_400_000
@@ -50,7 +50,7 @@ export class QuestionBudget {
   const key=this.env.ANTHROPIC_API_KEY
   if(!key||request.method!=='POST')return Response.json({status:'off'})
   const {id,actor,context}=await request.json()
-  const body=JSON.stringify({model:MODEL,max_tokens:MAX_TOKENS,output_config:{effort:'low'},
+  const body=JSON.stringify({model:MODEL,max_tokens:MAX_TOKENS,thinking:{type:'disabled'},output_config:{effort:'low'},
    system,messages:[{role:'user',content:context}]})
   if(!/^\d{16,20}$/.test(id)||!/^[a-f0-9]{64}$/.test(actor)||typeof context!=='string'||!context||
      new TextEncoder().encode(body).length>5200)return Response.json({status:'invalid'})

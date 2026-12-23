@@ -33,6 +33,8 @@ test('only one concurrent request can reserve the last $0.002, even after a rest
   assert.equal(url,'https://api.anthropic.com/v1/messages')
   assert.equal(init.headers['x-api-key'],key)
   assert.equal(init.redirect,'manual')
+  assert.equal(JSON.parse(init.body).thinking.type,'disabled')
+  assert.equal(JSON.parse(init.body).max_tokens,1536)
   assert.equal(cost(),30000000)
   await deferred
   return Response.json({model:JSON.parse(init.body).model,usage:{input_tokens:400,output_tokens:80},stop_reason:'end_turn',content:[{type:'text',text:'후토'}]})
