@@ -1,0 +1,44 @@
+name: Configure GTA6 KOREA commands
+on:
+  workflow_dispatch:
+    inputs:
+      announce:
+        description: '공략 업데이트 채널에 사용 안내 한 건 보내기'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+concurrency:
+  group: gta6kr-production
+  cancel-in-progress: false
+
+jobs:
+  discord:
+    if: github.repository == 'uni-park7491/gta6-unlock-note' && github.ref == 'refs/heads/main'
+    environment: gta6kr-production
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Check server and register guild commands
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          DISCORD_APPLICATION_ID: ${{ vars.DISCORD_APPLICATION_ID }}
+          DISCORD_GUILD_ID: ${{ vars.DISCORD_GUILD_ID }}
+          DISCORD_CHANNEL_ID: ${{ vars.DISCORD_CHANNEL_ID }}
+        run: |
+          curl -fsS https://gta6kr.com/version.json | jq -e --arg sha "$GITHUB_SHA" '.commit == $sha' >/dev/null
+          node bot/register.mjs
+      - name: Send one quiet introductory message
+        if: inputs.announce && github.run_attempt == '1'
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          DISCORD_CHANNEL_ID: ${{ vars.DISCORD_CHANNEL_ID }}
+        run: node bot/announce.mjs --test

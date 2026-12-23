@@ -25,6 +25,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: 24
@@ -32,6 +33,8 @@ jobs:
       - name: Check website and prepare deployment
         run: |
           node checks/build.mjs
+          node bot/catalog.mjs
+          node --test bot/*.test.mjs
           npm install --no-fund --no-audit --prefix "$RUNNER_TEMP/cloudflare" wrangler@4.176.0
       - name: Check that main still points to this commit
         run: |
@@ -40,17 +43,26 @@ jobs:
             echo "::error::A newer commit is on main. Deploy that revision instead."
             exit 1
           fi
-      - name: Publish static assets to gta6kr
+      - name: Publish site and Discord interactions
         env:
+          DISCORD_APPLICATION_ID: ${{ vars.DISCORD_APPLICATION_ID }}
+          DISCORD_GUILD_ID: ${{ vars.DISCORD_GUILD_ID }}
+          DISCORD_PUBLIC_KEY: ${{ vars.DISCORD_PUBLIC_KEY }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: |
           test -n "$CLOUDFLARE_API_TOKEN" && test -n "$CLOUDFLARE_ACCOUNT_ID" || exit 1
-          "$RUNNER_TEMP/cloudflare/node_modules/.bin/wrangler" deploy
+          test -n "$DISCORD_PUBLIC_KEY" && test -n "$DISCORD_GUILD_ID" && test -n "$DISCORD_APPLICATION_ID" || exit 1
+          "$RUNNER_TEMP/cloudflare/node_modules/.bin/wrangler" deploy \
+            --var "DISCORD_PUBLIC_KEY:$DISCORD_PUBLIC_KEY" \
+            --var "DISCORD_GUILD_ID:$DISCORD_GUILD_ID" \
+            --var "DISCORD_APPLICATION_ID:$DISCORD_APPLICATION_ID"
       - name: Verify deployment on the custom domain
         run: |
           for attempt in {1..18}; do
             if curl --max-time 10 -fsS "https://gta6kr.com/version.json?v=$GITHUB_SHA" | jq -e --arg sha "$GITHUB_SHA" '.commit == $sha' >/dev/null &&
+               curl --max-time 10 -fsS "https://gta6kr.com/map?focus=ride-progen-emerus" | cmp -s dist/map.html - &&
+               test "$(curl --max-time 10 -sS -X POST https://gta6kr.com/api/discord/interactions -o /dev/null -w '%{http_code}')" = 401 &&
                curl --max-time 10 -fsS https://gta6kr.com/ | cmp -s dist/index.html -; then
               echo "Verified $GITHUB_SHA on gta6kr.com"
               exit 0
@@ -58,3 +70,10 @@ jobs:
             sleep 5
           done
           exit 1
+      - name: Notify Discord about published content
+        if: github.event_name == 'push' && github.run_attempt == '1'
+        env:
+          BEFORE: ${{ github.event.before }}
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          DISCORD_CHANNEL_ID: ${{ vars.DISCORD_CHANNEL_ID }}
+        run: node bot/announce.mjs "$BEFORE" "$GITHUB_SHA"

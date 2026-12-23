@@ -1,0 +1,109 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+import {gzipSync} from 'node:zlib'
+import {answer,search,suggest} from './search.mjs'
+
+const read=path=>readFileSync(new URL(path,import.meta.url),'utf8')
+const data=name=>JSON.parse(read('../dist/data/'+name+'.js').trim().slice(('D.'+name+' = ').length,-1))
+const json=read('./generated/catalog.json')
+const catalog=JSON.parse(json)
+const first=(cmd,query)=>search(catalog,cmd,query)[0]
+const reply=(cmd,query)=>answer(catalog,cmd,query)
+const buttons=message=>message.components[0].components.map(b=>b.url)
+const site='https://gta6kr.com'
+
+test('the bot includes each public guide and story and respects coordinate availability',()=>{
+ const byID=new Map(catalog.guides.map(g=>[g.id,g]))
+ for(const g of [...data('guides'),...data('story')]){
+  const row=byID.get(g.id)
+  assert.equal(row.title,g.title)
+  assert.equal(row.map,Number.isFinite(g.x)&&Number.isFinite(g.y))
+  assert.equal(!!row.unknown,!!g.unknown)
+ }
+ assert(catalog.pins.length>8000)
+ assert(gzipSync(json).length<2*1024*1024)
+ for(const p of catalog.pins){
+  assert(p.pin&&p.map)
+  assert.match(p.id,/^map-[\w.-]+$/)
+  assert.equal(p.path,'/map?focus='+p.id)
+ }
+ for(const row of [...catalog.guides,...catalog.pins]){
+  assert(row.id.length<=100)
+  assert.equal(new URL(row.path,site).origin,site)
+  if(row.image)assert.equal(new URL(row.image).protocol,'https:')
+ }
+})
+
+test('Korean, English and spacing variants resolve to canonical public articles',()=>{
+ for(const q of ['카메라','사진기','DslR','사진기 DSLR','카메라'.normalize('NFD')]){
+  assert.equal(first('공략',q).path,'/guide/dslr-camera')
+ }
+ for(const q of ['고급추적기','추적기 · 고급','고급 추적기'])assert.equal(first('공략',q).id,'g-advanced-tracker')
+ assert.equal(first('공략','법인 차량').path,'/story/company-cars')
+ assert.equal(first('공략','사냥').path,'/guide/hunting')
+ assert.equal(first('공략','드리프트').path,'/tips/drift')
+ assert.equal(first('차량','배트모빌').path,'/vehicles/tsunami-zorrusso')
+ assert.equal(first('차량','88 코멧').id,'ride-pfister-comet-88')
+ for(const q of ['후토','AE86','이니셜 D','두부차'])assert.equal(first('차량',q).id,'ride-karin-futo')
+ assert(search(catalog,'차량','카메라').every(g=>g.vehicle))
+})
+
+test('base car, container edition and unregistered prices stay separate',()=>{
+ for(const q of ['에메루스','Emerus','에메러스'])assert.equal(first('차량',q).id,'ride-progen-emerus')
+ const result=reply('차량','에메루스')
+ assert.deepEqual(buttons(result),[site+'/vehicles/ride-progen-emerus',site+'/map?focus=ride-progen-emerus'])
+ const [embed]=result.embeds
+ assert.equal(embed.thumbnail.url,site+'/photos/emerus-bayside.jpg')
+ assert.match(embed.fields.find(f=>f.name==='차량 거래').value,/\$59,900.*\$19,900/)
+ assert.match(JSON.stringify(reply('차량','box-emerus')),/\$29,900.*\$30,000/)
+ assert.match(JSON.stringify(reply('차량','car-demolition-derby-4')),/등록 불가.*\$575–\$670/)
+ assert(!JSON.stringify(result).includes('allowed_mentions'))
+ assert(!('type' in result||'flags' in result))
+})
+
+test('map points and guides link only when location is known',()=>{
+ assert.equal(first('지도','햄릿 경찰서').id,'map-police-station-008')
+ assert.deepEqual(buttons(reply('지도','햄릿 경찰서')),[site+'/map?focus=map-police-station-008'])
+ assert.deepEqual(buttons(reply('지도','카메라')),[site+'/map?focus=dslr-camera',site+'/guide/dslr-camera'])
+ assert.match(first('지도','헬스장').id,/^map-gym-/)
+ assert.match(first('지도','페이 앤 스프레이').id,/^map-pay-n-spray-/)
+ const noMap=catalog.guides.find(x=>!x.topic&&!x.map)
+ assert.deepEqual(buttons(reply('공략',noMap.id)),[site+noMap.path])
+ assert(!search(catalog,'지도',noMap.id).some(x=>x.id===noMap.id))
+})
+
+test('autocomplete IDs round-trip even when titles are duplicated',()=>{
+ for(const [cmd,q] of [['공략',''],['공략','카메라'],['차량','에메루스'],['지도','경찰서'],['지도','낚시터']]){
+  const choices=suggest(catalog,cmd,q)
+  assert(choices.length<=10&&choices.length>0)
+  assert.equal(new Set(choices.map(x=>x.value)).size,choices.length)
+  for(const {name,value} of choices){
+   assert(name.length>0&&name.length<=100&&value.length<=100)
+   const [r,...rest]=search(catalog,cmd,value)
+   assert.equal(r.id,value)
+   assert.equal(rest.length,0)
+   const message=reply(cmd,value)
+   assert.equal(message.embeds[0].url,buttons(message)[0])
+   for(const row of message.components[0].components)assert(row.type===2&&row.style===5&&row.url.startsWith(site+'/'))
+  }
+ }
+})
+
+test('unknown rewards, spoilers, and empty or malicious queries are not presented as facts',()=>{
+ const unknown=catalog.guides.find(r=>r.unknown)
+ const [embed]=reply('공략',unknown.id).embeds
+ assert.match(embed.description,/보상 미확인/)
+ assert(!embed.thumbnail)
+ for(const g of catalog.guides.filter(x=>x.spoiler)){
+  const result=reply('공략',g.id)
+  assert(!JSON.stringify(result).includes(g.title))
+ }
+ for(const q of ['',null,'#','@everyone [누르면안돼](https://example.org)']){
+  const response=reply('지도',q)
+  assert.deepEqual(buttons(response),[site+'/map'])
+  assert.doesNotMatch(JSON.stringify(response),/@everyone|example\.org/)
+ }
+ assert.deepEqual(suggest(catalog,'constructor',''),[])
+ assert.deepEqual(search(catalog,'지도','헬스장',0),[])
+})

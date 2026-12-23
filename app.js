@@ -1590,11 +1590,13 @@ function weaponLink(id){
 function commit(push=false){
  clearTimeout(checkpointTimer)
  const id=fragment()
- const target=prettyURLs?urlFor(id)+weaponLink(id):location.pathname+location.search+'#'+id
+ const sharedMap=S.mapFocus&&id===S.mapFocus&&(!isMobile()||inMap())
+ const target=sharedMap?(prettyURLs?'/map':'#atlas')+(current?'?focus='+encodeURIComponent(id):''):
+  prettyURLs?urlFor(id)+weaponLink(id):location.pathname+location.search+'#'+id
  const label=current?name(current):libraryPages.get(page)?.title||(page==='next'?'지금 뭐 하지?':page==='guide'&&!S.home?S.cat+' 공략':meta[page]?.[1])
  document.title=initialPage&&id===initialPage?initialTitle:isHome()?rootTitle:label?label+' · GTA6 KOREA':rootTitle
  const canonical=document.querySelector('link[rel=canonical]')
- if(canonical)canonical.href='https://gta6kr.com'+(publicPaths.get(id)||'/')
+ if(canonical)canonical.href='https://gta6kr.com'+(publicPaths.get(id)||(sharedMap?'/map':'/'))
  const data=capture()
  if(push)data.depth++
  try{
@@ -1828,7 +1830,20 @@ function startRoute(){
  clearTimeout(checkpointTimer);depth=0;dismiss()
  const path=location.pathname.replace(/\.html$|\/$/,'')||'/'
  const hash=location.hash==='#preview-fitting'?'preview-hair':location.hash.slice(1)||pathIds.get(path)||'guide'
- applyRoute(hash)
+ if((path==='/map'&&!location.hash)||hash.startsWith('atlas?')){
+  // Resolve shared links through local IDs only. Don't push an intermediate list or detail page.
+  const focus=new URLSearchParams(location.hash?hash.slice('atlas?'.length):location.search).get('focus')
+  const item=index.get(focus)
+  applyRoute(item?.id||'atlas')
+  if(!item||routePoints.length){
+   S.mapFocus=item?.id||'atlas'
+   if(isMobile())mobile(true)
+   if(item)seek(0,true)
+   updateLayout()
+  }
+  if(focus&&!item)toast('해당 위치를 찾을 수 없어 전체 지도를 열었어요.')
+  else if(item&&!routePoints.length)toast('지도에 표시할 위치가 없어 공략을 열었어요.')
+ }else applyRoute(hash)
  commit()
 }
 function applyRoute(hash){

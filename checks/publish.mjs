@@ -250,6 +250,11 @@ export function publish(shell){
   mkdirSync(dirname(file),{recursive:true})
   writeFileSync(file,doc)
  }
+ // Discord links open the interactive map directly. The target is a client-side state.
+ const map=shell.replace('<html lang="ko">','<html lang="ko" data-published>')
+  .replace('<head>','<head><base href="/"><meta name="robots" content="noindex,follow">')
+  .replace(/<title>.*?<\/title>/,'<title>GTA6 전체 지도 | GTA6 KOREA</title>')
+ writeFileSync('dist/map.html',map)
  writeFileSync('dist/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+indexed.map(url=>'<url><loc>'+esc(url)+'</loc></url>').join('\n')+'\n</urlset>\n')
  writeFileSync('dist/robots.txt','User-agent: *\nAllow: /\nSitemap: '+domain+'/sitemap.xml\n')
  console.log(paths.size+'개 문서 · 사이트맵 '+indexed.length+'개')

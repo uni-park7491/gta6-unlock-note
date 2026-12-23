@@ -1,10 +1,13 @@
 {
   "name": "gta6kr",
   "compatibility_date": "2026-06-01",
+  "main": "bot/worker.mjs",
   "workers_dev": true,
   "preview_urls": false,
   // The two custom domains and redirect rules stay managed in the dashboard.
   "assets": {
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/discord/interactions"],
     "directory": "./dist",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "none"
