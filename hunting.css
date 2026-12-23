@@ -4,9 +4,16 @@
 .hn-row summary::after{content:none}
 .hn-page .hn-row[open] summary,.hn-page .hn-row summary:hover{color:white}
 .hn-page .hn-row summary small{margin-bottom:0}
-.hn-page{position:relative;word-break:keep-all;overflow-wrap:anywhere;--cols:minmax(0,1fr) 20% 20% 16px}
+.hn-page{position:relative;container-type:inline-size;word-break:keep-all;overflow-wrap:anywhere;--cols:minmax(0,1fr) 20% 20% 16px}
 .hn-page button,.hn-pin button,.hn-shortcuts button{font:inherit;color:inherit;border:0;background:transparent;letter-spacing:inherit;cursor:pointer}
-.hn-page .hn-hero{border-radius:16px;overflow:hidden;padding:clamp(21px,3.7vw,38px);background:linear-gradient(90deg,#0e1b15f5,#11211bc9 40%,#10221638 100%),var(--hn-photo) center 56% / cover,#233329;box-shadow:inset 0 0 0 1px #ffffff12}
+.hn-page .hn-hero{display:grid;grid-template-columns:45% 55%;align-items:center;border-radius:16px;overflow:hidden;background:linear-gradient(115deg,#102019,#233329);box-shadow:inset 0 0 0 1px #ffffff12}
+.hn-hero .hn-intro{padding:clamp(18px,3cqi,32px)}
+.hn-page .hn-hero .lr-capture{border-radius:0}
+@container (max-width:600px){
+ .hn-page .hn-hero{grid-template-columns:1fr}
+ .hn-hero .lr-capture{grid-row:1}
+ .hn-hero .hn-intro{padding:15px}
+}
 .hn-page small{display:block;font-weight:650;font-size:13px;color:var(--leaf);line-height:1.47}
 .hn-page .hn-hero h1{font-size:clamp(30px,4vw,44px);margin:5px 0 4px;line-height:1.25}
 .hn-page .hn-hero p{color:#e4e9e4;font-size:15px}
@@ -89,6 +96,6 @@
  .hn-controls select{padding:0 2px}
  .hn-row summary{font-size:13px}
  .hn-row summary>:first-child{font-size:14px}
- .hn-page .hn-hero{padding:18px 12px}
+ .hn-hero .hn-intro{padding:14px 12px}
  .hn-shortcuts button{padding-inline:7px}
 }

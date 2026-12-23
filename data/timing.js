@@ -755,9 +755,10 @@ D.timing = {
   },
   "story-dale-mamba": {
     "need": [
-      "story-randys-wish-list"
+      "story-randys-wish-list",
+      "story-photo-shoot"
     ],
-    "hint": "랜디의 목록을 받은 뒤 코케트 D10을 먼저 인도하세요. 그다음이 맘바 GT예요."
+    "hint": "4챕터 「사진/촬영」 이후 랜디가 보낸 차량 요청을 확인하세요. 맘바 GT 의뢰가 오지 않았다면 코켓 D10 등 남은 요청부터 진행하세요."
   },
   "story-mansion-thrax": {
     "need": [
@@ -4001,7 +4002,7 @@ D.timing = {
     "hint": "제보된 목격 위치예요. 방문 시점에 따라 차량이 다를 수 있어요."
   },
   "ride-progen-emerus": {
-    "hint": "제보된 목격 위치예요. 방문 시점에 따라 차량이 다를 수 있어요."
+    "hint": "발견과 소유 등록은 따로 진행돼요. 베이사이드에서 본 차량을 등록하려면 「데일 맘바」 이후 랜디의 전화를 먼저 받으세요."
   },
   "ride-seashark-hydroblast": {
     "hint": "제보된 목격 위치예요. 방문 시점에 따라 차량이 다를 수 있어요."
@@ -4929,5 +4930,15 @@ D.timing = {
   },
   "dslr-camera": {
     "hint": "낮에 찾아가세요. 지도에 표시한 세 곳은 관광객이 목격된 곳이에요. 특정 임무를 먼저 끝내야 한다는 조건은 확인되지 않았어요."
+  },
+  "g-advanced-tracker": {
+    "need": [
+      "story-steal-the-zorrusso-for-randy",
+      "story-photo-shoot"
+    ],
+    "during": [
+      "story-dale-mamba"
+    ],
+    "hint": "4챕터에 진입한 뒤 랜디의 의뢰와 후속 전화까지 확인하세요."
   }
 };

@@ -31,12 +31,12 @@ function entry(v,guide,rank){
   v,guide,pricing:pricing||{},stock:guide?v.stock:rank,scope:guide&&guide.ride!=='sighting'?'linked':'profile',
   action:guide?'specs:'+guide.id:'rankSpec:'+rank.slug,
   image:rank?.image||(photo&&smallPhoto(photo,true)),
-  search:norm([v.make,v.model,v.en,v.type,v.year&&v.year+'년',guide?.title,vehicleAliases(guide),companySearch(v),rank?.category==='car'?'자동차':''].join(' '))
+  search:norm([v.make,v.model,v.en,v.type,v.year&&v.year+'년',guide?.title,vehicleAliases(guide),vehicleTracker(guide),companySearch(v),rank?.category==='car'?'자동차':''].join(' '))
  }
 }
 
 function results(){
- const words=S.q.trim().split(/\s+/).map(norm)
+ const words=searchWords(S.q)
  const rows=catalog.filter(row=>(!S.gbType||row.v.type===S.gbType)&&words.every(word=>row.search.includes(word)))
  const filtered=S.gbScope?rows.filter(row=>row.scope===S.gbScope):rows
  const key=S.gbSort
@@ -157,6 +157,7 @@ function draw(append=false){
  if(!append)list.replaceChildren()
  list.insertAdjacentHTML('beforeend',rows.slice(start,end).map(card).join(''))
  showComparison()
+ $('garageTracker').hidden=!trackerQuery(S.q)
  $('garageEmpty').hidden=!!rows.length
  more.hidden=end>=rows.length
  more.innerHTML='더 보기 · '+f(end)+' / '+f(rows.length)+I('ChevronDown',15)
@@ -209,6 +210,7 @@ function render(){
    <span role="status">검색 결과 <b id="garageCount"></b>종</span>
    <span>기본 성능 10점 만점 · 판매가는 미등록 차량 기준</span>
   </div>
+  <div id="garageTracker" hidden><div class="lineup">${trackerShortcut()}</div></div>
   <div id="garageResults"></div>
   <div id="garageEmpty" hidden>${I('Search',25)}<p>일치하는 차량이 없어요.</p><button>검색·필터 초기화</button></div>
   <button id="garageMore" hidden></button>

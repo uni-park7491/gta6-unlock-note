@@ -18,6 +18,7 @@
 })()
 
 ;(()=>{
+ const photo='photos/sunset-flight.jpg'
  const questions=[
   ['GTA6 한국어 공략은 어디서 볼 수 있나요?', 'GTA6 KOREA는 GTA VI를 한국어로 즐기는 플레이어가 공략과 지도를 공유하는 비공식 팬 커뮤니티예요. 사이트에서 해금 조건과 지도, 스토리 공략을 로그인 없이 볼 수 있어요.'],
   ['카카오톡 오픈채팅은 어떻게 들어가나요?', '위의 카카오톡 배너에서 ‘GTA6 KOREA 커뮤니티’ 방 이름을 확인하고 참여하세요. 카카오톡에서 바로 대화를 나누고 싶을 때 편해요.'],
@@ -26,12 +27,15 @@
   ['스포일러가 있는 질문은 어디에 남기나요?', '디스코드의 ‘스포일러 토론’에서 먼저 챕터를 알려 주세요. 결말이나 반전은 가려서 올리고, 다른 사람의 개인정보나 인증 코드는 공유하지 마세요.']
  ]
  window.JoinGuide={
-  id:'join',path:'/community/join',title:'GTA6 한국 커뮤니티 · 카카오톡 오픈채팅과 디스코드',
+  id:'join',path:'/community/join',title:'GTA6 한국 커뮤니티 · 카카오톡 오픈채팅과 디스코드',photo,
   description:'GTA6 KOREA 비공식 팬 커뮤니티의 카카오톡 오픈채팅방과 디스코드 초대 링크입니다. 공략을 묻고 발견한 장소를 제보하거나 기종과 시간대가 맞는 크루를 찾으세요.',
   keywords:'카톡 오픈카톡 카카오 오픈톡 단톡방 오카 옵챗 오픈채팅방 디코 디스코드 서버 한국 커뮤니티 링크 초대 가입 같이 할 사람 크루 모집 GTA VI Discord KakaoTalk',
   html:`<article class="learn ci-page">
-   <div class="lr-lead"><span>GTA6 KOREA　/　비공식 팬 커뮤니티</span><h1>카카오톡과 디스코드 참여하기</h1>
+   <div class="lr-lead"><div><span>GTA6 KOREA　/　비공식 팬 커뮤니티</span><h1>카카오톡과 디스코드 참여하기</h1>
    <p>공략을 묻거나 함께할 사람을 찾고 싶을 때, 편한 채팅방을 선택하세요.</p></div>
+   <a class="lr-capture" href="${photo}" target="_blank" rel="noopener noreferrer" aria-label="노을 속 경비행기 사진 원본 보기 (새 탭)">
+    <img src="${photo}" width="1280" height="720" alt="붉은 노을이 비치는 수로 위를 나는 경비행기"><span>원본 보기 ↗</span>
+   </a></div>
    ${window.CommunityLinks.html()}
    <div class="ci-local"><a data-go="community" href="#community">커뮤니티 게시판 ›</a><a href="#community-crew">크루 모집 ›</a><a href="#hunt-guide">사냥 공략 ›</a><a href="#all">해금노트 ›</a></div>
    ${questions.map(([q,a])=>`<section><h2>${q}</h2><p>${a}</p></section>`).join('')}

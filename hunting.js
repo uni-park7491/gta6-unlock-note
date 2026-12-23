@@ -95,14 +95,17 @@
    ${animals.filter(a=>a.deck===i+1).map(a=>`<button type="button" data-hn-find="${a.i}"><span>${a.name} · ${gunName(a.gun)}</span><b>최상 ${cash(maximum(a.best))} ›</b></button>`).join('')}
    ${links(zone(i+1))}</section>`).join('')}</div>`)
  }
- const photo=window.GTA_WORLD?.regions.find(r=>r.url.endsWith('/kalaga'))?.src
+ const photo='photos/hunt-bear.jpg'
  const book=window.HuntGuide={
   id:'hunt-guide',path:'/guide/hunting',title:'GTA6 사냥 공략 · 동물별 판매가와 브렛 수거',
   description:'사냥감 64개 항목의 양호·최상 가격, 사냥터와 권장 총기를 비교하고 제이슨의 첫 사냥, 브렛 사진 수거와 타겟 덱 15개를 확인하세요.',
   keywords:'사냥꾼 사냥법 사냥터 동물 도감 사냥감 가격표 돈 버는 법 돈벌이 고액 출몰 위치 잡는법 판매 납품 사체 사냥총 총기 추천 브렐 브랫 브렛 보겔 호출 부르는 법 가공 픽업 사진 수거 킬텔리전스 스냅매틱 Snapmatic Bret Vogel hunting target deck 전설 '+animals.map(a=>a.keywords).join(' '),
   html:`<article class="learn hn-page">
-   <div class="hn-hero" style="--hn-photo:url('${photo||''}')"><small>스토리 모드　/　제이슨</small><h1>사냥 가이드</h1>
+   <div class="hn-hero"><div class="hn-intro"><small>스토리 모드　/　제이슨</small><h1>사냥 가이드</h1>
    <p>도감 61종 · 특별 개체 3종 · 타겟 덱 15개</p>${links(change('learn','처음 사냥한다면')+allMap)}</div>
+   <a class="lr-capture" href="${photo}" target="_blank" rel="noopener noreferrer" aria-label="숲속 곰 사냥 현장 사진 원본 보기 (새 탭)">
+    <img src="${photo}" width="1280" height="720" alt="숲속에서 사냥한 곰 옆에 있는 두 인물"><span>원본 보기 ↗</span>
+   </a></div>
    <nav class="hn-tabs" aria-label="사냥 가이드" hidden>${Object.entries(tabs).map(([id,t])=>`<button type="button" data-hn-tab="${id}">${t}</button>`).join('')}</nav>
    ${Object.entries({prices,spots,learn,sell,decks:missions}).map(([id,render])=>`<section data-hn-panel="${id}" aria-label="${tabs[id]}">${render()}</section>`).join('')}
    <aside class="ci-join-note"><h2><a href="#join">사냥터가 궁금하면 채팅방에 물어보세요 ›</a></h2>${window.CommunityLinks.html(true)}</aside>

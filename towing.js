@@ -3,7 +3,7 @@
  const book={
   id:'towing',path:'/tips/towing',title:'GTA6 방치 차량 견인·수리와 내 차 등록',
   description:'시동이 안 걸리는 차를 어떻게 정비소에 넣을까요? 햄릿 밴시와 바이스 시티 방치 엘레지 위치, 견인차·지게차·트레일러 조작, 수리비와 등록 조건을 확인하세요.',
-  keywords:'버려진 차 폐차 복원 고장차 고철 폐차장 방치차량 렉카 견인 트럭 견인차 양키 벤슨 지게차 텔레핸들러 평판차 트레일러 윈치 손으로 밀기 수리 차고 등록비 페이 스프레이 페이앤스프레이 햄릿 코메트 밴시 방치 엘레지 션터스 스카이라인 Shunters Skyline Elegy tow truck towing forklift flatbed Pay n Spray',
+  keywords:'고급 추적기 일반 추적기 키 클로너 랜디 데일 맘바 버려진 차 폐차 복원 고장차 고철 폐차장 방치차량 렉카 견인 트럭 견인차 양키 벤슨 지게차 텔레핸들러 평판차 트레일러 윈치 손으로 밀기 수리 차고 등록비 페이 스프레이 페이앤스프레이 햄릿 코메트 밴시 방치 엘레지 션터스 스카이라인 Shunters Skyline Elegy tow truck towing forklift flatbed Pay n Spray',
   related:new Set(['ride-annis-90-elegy','g-moses','car-wyman-start','car-driveshaft-famous-4','ride-interstate-yankee-80','ride-th42-telehandler','ride-lifta','ride-schyster-deviant','car-ripped-shredded-10','car-ripped-shredded-11','ride-pfister-comet-88','ride-albany-hermes-50'])
  }
  const part=(title,body)=>'<section class="lr-group"><h2>'+title+'</h2>'+body+'</section>'
@@ -107,9 +107,9 @@
    '<h3>수리한 차는 어디서 등록하나요?</h3><p>차고에 빈자리가 있는지 확인하고 WAiNK에 표시된 추적기에 맞춰 가세요.</p>'+
    '<dl><div><dt>추적기 없음</dt><dd><b>2챕터 「모제스」</b>에서 등록을 배운 뒤 포트 겔혼의 모제스 정비소로 가세요. 첫 등록은 무료예요.</dd></div>'+
    '<div><dt>일반 추적기</dt><dd><b>3챕터 초반</b>에 차량 거래가 열리면 페이 앤 스프레이에서 등록 메뉴를 확인하세요.</dd></div>'+
-   '<div><dt>고급 추적기</dt><dd>랜디의 차량 의뢰를 <b>데일 맘바(Dale Mamba)</b>까지 완료하고 다시 등록을 시도하세요.</dd></div></dl>'+
+   '<div><dt>고급 추적기</dt><dd>4챕터 「사진/촬영」 이후 랜디의 <b>데일 맘바(Dale Mamba)</b>에서 맘바 GT를 인도하세요. 후속 전화를 받은 뒤 페이 앤 스프레이에서 등록하세요.</dd></div></dl>'+
    '<p>정비소에서 <b>등록(Register)</b>을 선택해 비용을 확인하고, 소유 알림이 뜨면 휴대폰의 <b>Scooter Bros → My Vehicles</b>에서 차량 이름을 확인하세요.</p>'+
-   links(pin('g-moses','모제스 정비소'),guide('g-moses','첫 등록과 무료 차고'),guide('story-dale-mamba','데일 맘바 공략'))+
+   links(pin('g-moses','모제스 정비소'),guide('g-moses','첫 등록과 무료 차고'),guide('g-advanced-tracker','고급 추적기 해제 순서'))+
    qa('wyman','얼티밋 에디션이 있어야 복원할 수 있나요?',
     '<p>일반 방치 차량은 직접 옮겨 수리할 수 있어요. 얼티밋 에디션의 <b>와이먼 의뢰</b>는 지정된 폐차들을 스캔하고 복원을 맡기는 수집 활동이에요.</p>'+links(guide('car-wyman-start','와이먼 의뢰 시작하기'))))+
   part('도움이 될 만한 영상',reels.map(([account,id,label])=>

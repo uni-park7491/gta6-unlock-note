@@ -2496,6 +2496,17 @@ D.field = {
           "story-photo-shoot",
           "map-clothing-011"
         ]
+      },
+      {
+        "kind": "활동",
+        "when": "「사진/촬영」 이후 랜디의 「데일 맘바」 완료 및 후속 통화",
+        "title": "고급 추적기 차량 등록과 판매",
+        "note": "랜디에게 맘바 GT를 인도하고 후속 전화를 받으세요. 페이 앤 스프레이에서 등록비를 내면 베이사이드 주차장 2층에서 발견한 에메루스도 내 차로 남길 수 있어요.",
+        "links": [
+          "g-advanced-tracker",
+          "story-dale-mamba",
+          "ride-progen-emerus"
+        ]
       }
     ],
     [
@@ -2859,6 +2870,10 @@ D.field = {
     "ammu-nation-021": "프레스티지 파이어암스",
     "tourist-camera-cafe": "DSLR 카메라 · 카페 앞 잔디",
     "tourist-camera-bench": "DSLR 카메라 · 본관 뒤 벤치",
-    "tourist-camera-brush": "DSLR 카메라 · 동쪽 수풀"
+    "tourist-camera-brush": "DSLR 카메라 · 동쪽 수풀",
+    "vehicle-spawn-149": "프로젠 에메루스 · 베이사이드 주차장 2층",
+    "vehicle-request-023": "맘바 GT · 데일 맘바 의뢰",
+    "fence-009": "랜디 · 차량 인도",
+    "pay-n-spray-011": "페이 앤 스프레이 · 스톡야드"
   }
 };

@@ -176,7 +176,7 @@ export function publish(shell){
   const g=items.get(id)
   let {title,description,body}=meta.get(id)||{}
   const scene={guide:world.stills.find(item=>item.src.includes('/Jason_and_Lucia_19.')),world:world.stills[0],
-   'hunt-guide':world.regions.find(r=>r.url.endsWith('/kalaga')),join:world.stills[21],
+   'hunt-guide':world.regions.find(r=>r.url.endsWith('/kalaga')),join:{src:domain+'/'+joinPage.photo},
    'world-regions':world.regions[1],'world-characters':world.characters[1],'world-videos':world.videos[0],'world-vice-city':world.regions[0]}[id]
   let image=scene?.src?.replace('imwidth=960','imwidth=1280')||domain+'/icon180.png'
   if(g){

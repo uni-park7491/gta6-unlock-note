@@ -268,7 +268,7 @@ function createFront(){
    if(!box.open||!q.isConnected||previous===q.value)return
    previous=q.value
    results.scrollTop=0
-   const words=q.value.trim().split(/\s+/).map(norm).filter(Boolean)
+   const words=searchWords(q.value)
    if(!words.length){
     results.innerHTML='<h3>추천 검색어</h3>'+['세계관','크루 모집','드리프트','무기 도감','트로피','미션이 안 뜰 때','치트키','PC판','돈 버는 법','법인 차량'].map(x=>`<button type="button" data-fill="${x}">${x}${icon('ArrowUpRight',16)}</button>`).join('')
     return
@@ -280,11 +280,18 @@ function createFront(){
     morePages.push({id:'bugs-vehicles',title:carMeet.title,section:'버그·글리치 · 재현 미확인'})
    const matches=all.filter(g=>words.every(w=>g.search.includes(w)))
    const score=g=>Number(!!g.atlas)+(!words.every(w=>g.mainName.includes(w))?2:0)
-   matches.sort((a,b)=>score(a)-score(b))
+   // When many cars share the same equipment, show the unlock instructions before model lists.
+   const tracker=words.some(w=>w.includes('추적기'))
+   const priority=g=>tracker&&!g.atlas&&words.every(w=>norm([g.title,g.summary,g.mission].join(' ')).includes(w))
+   const featured=new Set(tracker?matches.filter(priority):[])
+   const order=g=>score(g)-(featured.has(g)?4:0)
+   matches.sort((a,b)=>order(a)-order(b))
    const part=matches.slice(0,12)
    const total=matches.length+morePages.length,shown=part.length+morePages.length
    const status=total?'검색 결과 '+f(total)+'건'+(total>shown?' · '+shown+'건 표시':''):'일치하는 공략이 없습니다'
-   results.innerHTML='<h3 role="status">'+status+'</h3>'+morePages.map(p=>a(p.act||'read:'+p.id,'<span><small>'+e(p.section||'플레이 길잡이')+'</small>'+e(p.title)+'</span>'+icon('ArrowUpRight',16))).join('')+part.map(g=>a('guideItem:'+g.id,`<span><small>${e(g.cat)}</small>${e(name(g))}</span>${icon('ChevronRight',16)}`)).join('')
+   const guideResult=g=>a('guideItem:'+g.id,`<span><small>${e(g.cat)}</small>${e(name(g))}</span>${icon('ChevronRight',16)}`)
+   const articles=morePages.map(p=>a(p.act||'read:'+p.id,'<span><small>'+e(p.section||'플레이 길잡이')+'</small>'+e(p.title)+'</span>'+icon('ArrowUpRight',16))).join('')
+   results.innerHTML='<h3 role="status">'+status+'</h3>'+part.filter(g=>featured.has(g)).map(guideResult).join('')+articles+part.filter(g=>!featured.has(g)).map(guideResult).join('')
    const more=new Set(matches.slice(part.length).map(g=>g.atlas?'atlas':isStory(g)?'story':'guide'))
    for(const [id,label] of [['guide','공략'],['story','스토리'],['atlas','지도']]){
     if(more.has(id))results.insertAdjacentHTML('beforeend',a('fullSearch:'+id,label+'에서 더 찾기'+I('ArrowRight',15)))

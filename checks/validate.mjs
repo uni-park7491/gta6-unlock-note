@@ -75,8 +75,9 @@ for(const g of guides.filter(g=>g.npc)){
 for(const g of guides.filter(g=>g.wear&&g.tags.includes('가면')))assert(g.tags.includes('마스크'),g.id)
 const allIds=new Set([...items,...missions])
 const chapters=new Map(story.map(g=>[g.id,g.chapter]))
-// Only these two local captures are bundled. Other showroom images are remote.
+// Only explicitly approved local images are bundled. Keep showroom validation separate.
 export const showroomPhotos=['photos/company-comet-88.jpg','photos/company-comet-88-stats.jpg']
+export const fieldPhotos=['photos/hunt-bear.jpg','photos/sunset-flight.jpg']
 for(const m of story){
  assert(timing[m.id]&&m.mission,m.id)
  for(const [,u] of m.pics||[])photo(u)
@@ -212,6 +213,21 @@ function catalogFile(file,key) {
  return JSON.parse(text.slice(delimiter+1,-1))
 }
 const prices=catalogFile('prices','VEHICLE_PRICES')
+// Protect the specific garage sighting separately from other Emerus variants.
+const trackerGuide=guides.find(g=>g.id==='g-advanced-tracker')
+const bayside=guides.find(g=>g.id==='ride-progen-emerus')
+assert.equal(chapters.get('story-dale-mamba'),4)
+assert(timing['story-dale-mamba'].need.includes('story-photo-shoot'))
+assert.equal(trackerGuide.chapter,4)
+assert(trackerGuide.title.includes('고급 추적기')&&timing[trackerGuide.id].during.includes('story-dale-mamba'))
+assert.deepEqual([trackerGuide.mapId,...trackerGuide.route],['vehicle-request-023','fence-009','pay-n-spray-011'])
+assert.equal(bayside.mapId,'vehicle-spawn-149')
+assert(bayside.routeLabels[0].includes('2층')&&bayside.related.includes(trackerGuide.id))
+assert.equal(bayside.tracker,'고급 추적기')
+assert.notEqual(vehicles.index[bayside.id],vehicles.index['box-emerus'])
+assert.equal(prices[bayside.id].sale,19900)
+assert.equal(prices[bayside.id].registration,59900)
+for(const g of guides.filter(g=>g.tracker))assert(g.mapId&&['고급 추적기','일반 추적기','군용 추적기'].includes(g.tracker),g.id)
 assert.deepEqual(Object.keys(prices).sort(),Object.keys(vehicles.index).sort())
 const reference=new Map()
 const amount=x=>Number.isFinite(x)&&x>=0

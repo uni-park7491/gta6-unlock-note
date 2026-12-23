@@ -210,6 +210,13 @@ const pinType=k=>({equipment:'Camera',vehicle:'CarFront',easteregg:'Puzzle',even
 const asString=o=>[o.title,o.alias,o.summary,o.en,o.localName,o.region,o.place,o.who,o.cat,o.wear,o.areas?.join(' '),o.routeLabels?.join(' '),o.reward,o.note,o.tags?.join(' '),o.steps?.join(' '),o.type,o.giver,o.kind,o.mission,o.id,o.chapter?o.chapter+'챕터 '+o.chapter+'장 챕터'+o.chapter:''].join(' ')
 const aliases={'코멧':'코메트','카니스':'캐니스','악세사리':'액세서리','헤드셋':'헤드폰','헤드세트':'헤드폰','이어버드':'이어폰','썬글라스':'선글라스','트랙스':'스랙스','레오니다':'리오나이다','레오니더':'리오나이다','루목스':'루먹스','럼목스':'루먹스','모세스':'모제스','모지스':'모제스','겔호른':'겔혼','바이스시티':'vicecity','vicecity':'vicecity','스탈릿':'스타렛','스탈렛':'스타렛','차량':'자동차','바이크':'오토바이','이륜차':'오토바이','피스톨':'권총','머리스타일':'헤어','헤어스타일':'헤어','스태미나':'기력','스테미나':'기력','소총':'라이플','무기들':'무기','체력증가':'체력','오브젝트':'아이템','스쿱':'scoop','이동수단':'자동차','특수차':'자동차','탈것':'자동차','문신':'타투','캘':'칼','커피타임':'커피브레이크','히든':'숨겨진','유에프오':'ufo','바이스비치':'vicebeach','헤어컷':'헤어','권총류':'권총','퍼즐':'퍼즐'}
 const norm=v=>String(v).toLowerCase().normalize('NFC').replace(/[^가-힣ㄱ-ㅎa-z0-9]/g,'').replace(new RegExp(Object.keys(aliases).join('|'),'g'),s=>aliases[s])
+// The scan shows “추적기 · 고급”, while guides use “고급 추적기”. Keep the grade with its noun.
+function searchWords(query){
+ return query.normalize('NFC').trim()
+  .replace(/추적기[\s·:：]*(고급|일반|군용)/g,'$1추적기')
+  .replace(/(고급|일반|군용)\s+추적기/g,'$1추적기')
+  .split(/\s+/).map(norm).filter(Boolean)
+}
 const moreNames={'loot':'상자 노랑 보관함','card':'수집품','scoop':'스쿱 상자','weapon':'아이템 장비','easteregg':'이스터에그 비밀 숨겨진','flamingo':'플라밍고','vehicle':'자동차 차량','basejump':'점프','package':'숨겨진 보물','magazine':'헤어스타일 문신','treasure':'켄턴 보물','safe':'보관함 암호'}
 const areaNames=Object.fromEntries(D.districts.map(i=>[i.ko,i.name]))
 const trans=[[/pistol|nipper|revolver|1922|k17|kalinga|es18/i,'권총 리볼버'],[/rifle|laird|vf-g1|kz-59|w-22|sm-69|m306|carbine/i,'라이플 소총'],[/knife|machete|blade/i,'나이프 단검 칼 검 근접'],[/shotgun|comshot/i,'샷건 산탄총'],[/baseball bat/i,'야구 방망이'],[/parachute/i,'낙하산'],[/scuba/i,'잠수 스쿠버 장비'],[/tattoo/i,'타투 잡지'],[/key lento/i,'키 렌토'],[/bunker/i,'벙커'],[/motel/i,'모텔'],[/station/i,'역'],[/helicopter|helipad/i,'헬기'],[/lighthouse/i,'등대'],[/boat/i,'보트'],[/dirt bike|bike|motorcycle|sanchez|bati |carbon rs|hakuchou|nightblade/i,'오토바이'],[/tiger/i,'호랑이'],[/shark/i,'상어'],[/garage/i,'차고'],[/gas station/i,'주유소'],[/watch/i,'시계'],[/barber|salon|haircut/i,'헤어 미용실'],[/cash/i,'현금'],[/gold/i,'금'],[/ghost/i,'유령'],[/alien|ufo/i,'외계인'],[/wreck/i,'잔해 난파선'],[/police/i,'경찰'],[/mushroom/i,'버섯'],[/alligator/i,'악어'],[/satan/i,'사탄'],[/pirate/i,'해적'],[/hotel/i,'호텔'],[/chopper|airfield|plane/i,'항공기 비행기'],[/water/i,'물 수중'],[/dock|pier/i,'부두'],[/snake/i,'뱀'],[/beach/i,'해변'],[/shelter/i,'은신처'],[/rooftop|roof/i,'옥상'],[/bridge/i,'다리'],[/island/i,'섬']]
@@ -420,6 +427,12 @@ function vehicleAliases(g){
  const guides=g?.atlas?byMid[g.mid]||[]:[g]
  return guides.flatMap(item=>[...(item?.aliases||[]),window.ScreenCars.entries.get(item?.id)?.words||'']).join(' ')
 }
+// A scan at one parking spot does not establish the equipment of every spawn of that model.
+function vehicleTracker(g){
+ if(!g)return ''
+ const local=g.atlas?byMid[g.mid]?.find(x=>x.mapId===g.mid&&x.tracker):g
+ return local?.tracker||window.VEHICLE_PRICES?.[g.id]?.note?.match(/(?:일반|고급|군용) 추적기/)?.[0]||''
+}
 function timingSearch(g){
  const c=specOf(g)
  return [D.timing[g.id]?.hint,...gatesFor(g).map(([,m])=>m.title+' '+m.en),c?.make,c?.type,c?.en,c?.model,companySearch(c),vehicleAliases(g),g.showroom?.map(car=>car.model).join(' ')].filter(Boolean).join(' ')
@@ -490,7 +503,11 @@ for(const g of guide){
  if(g.cat==='이동수단'&&specOf(g)?.type&&!g.tags.includes(specOf(g).type))g.tags.push(specOf(g).type)
  g.tags.push(areaNames[g.region]||'')
 }
-for(const t of all){t.search=norm(asString(t)+' '+timingSearch(t)+' '+(specOf(t)?.model||''));t.mainName=norm(t.title+' '+t.en+' '+(t.localName||''));t.hasMap=Number.isFinite(t.x)&&Number.isFinite(t.y)}
+for(const t of all){
+ t.search=norm([asString(t),timingSearch(t),specOf(t)?.model,vehicleTracker(t)].join(' '))
+ t.mainName=norm(t.title+' '+t.en+' '+(t.localName||''))
+ t.hasMap=Number.isFinite(t.x)&&Number.isFinite(t.y)
+}
 const name=g=>g.atlas?(g.localName||g.en):g.title
 const isStory=g=>g.cat==='스토리'
 const guideCat=g=>g.ride&&S.cat==='이동수단'?'이동수단':g.wear&&S.cat==='의상'?'의상':g.cat
@@ -725,7 +742,14 @@ function pickupSteps(g){
    (g.saveUnconfirmed?' 저장 안내가 뜨지 않으면 임시 착용으로만 생각하세요.':' 줍고 저장한 인물의 옷장에서 다시 꺼내 쓸 수 있어요.')]
 }
 const productImage=url=>url?.startsWith('https://gta6help.com/images/clothing/items/')
-const match=(g,q)=>q==='검'?/단검|나이프|근접|마체테|knife|blade|machete/i.test(g.search):!q||norm(q)&&g.search.includes(norm(q))||q.trim().split(/\s+/).every(w=>g.search.includes(norm(w)))
+function queryMatch(q,words=searchWords(q)){
+ const full=norm(q)
+ if(q==='검')return g=>/단검|나이프|근접|마체테|knife|blade|machete/i.test(g.search)
+ return g=>g.search.includes(full)||words.every(w=>g.search.includes(w))
+}
+const match=(g,q)=>queryMatch(q)(g)
+const trackerQuery=q=>searchWords(q).some(w=>w==='추적기'||w.includes('고급추적기'))
+const trackerShortcut=()=>btn('guideItem:g-advanced-tracker',I('KeyRound',15)+'고급 추적기 해제와 차량 등록'+I('ChevronRight',15),'chip on')
 const isAction=g=>!!g.action
 const hairView=()=>page==='guide'&&S.cat==='헤어·잡지'
 const hairTypes=['헤어','수염','메이크업','타투']
@@ -756,7 +780,8 @@ function filtered(who=selectedPerson(),tags=S.tags,group=S.group,ride=S.ride){
  if(Collections.active())return Collections.results()
  const isHair=hairView()
  let source=page==='story'?story:page==='atlas'?atlas:page==='saved'?[...state[S.box]].reverse().map(k=>index.get(k)).filter(Boolean):guide
- const bounds=map.getBounds(),c=map.getCenter(),q=S.q.trim(),words=q.split(/\s+/).map(norm),qn=norm(q)
+ const bounds=map.getBounds(),c=map.getCenter(),q=S.q.trim(),words=searchWords(q),qn=norm(words.join(''))
+ const matchesQuery=queryMatch(q,words)
  let r=source.filter(g=>{
   if(Activities.active()&&!Activities.matches(g,S.target))return false
   if(S.cat!=='전체'&&guideCat(g)!==S.cat)return false
@@ -768,8 +793,7 @@ function filtered(who=selectedPerson(),tags=S.tags,group=S.group,ride=S.ride){
   if(S.status==='pending'&&state.done.has(g.id)||S.status==='bookmark'&&!state.book.has(g.id)||S.status==='done'&&!state.done.has(g.id))return false
   if(S.district&&g.region!==S.district)return false
   if(S.area&&(!g.hasMap||!bounds.contains([-g.y,g.x])))return false
-  if(q==='검'&&!/단검|나이프|근접|마체테|knife|blade|machete/i.test(g.search))return false
-  if(q&&q!=='검'&&!g.search.includes(qn)&&!words.every(w=>g.search.includes(w)))return false
+  if(q&&!matchesQuery(g))return false
   if(tags.some(t=>S.cat==='의상'&&outfitTags.includes(t)?!g.tags.includes(t):hairTypes.includes(t)&&S.cat==='헤어·잡지'?!g.tags.some(u=>norm(u).includes(norm(t))):t==='검'?!/단검|나이프|마체테|knife|blade/i.test(g.search):t==='보상 사진'?!rewardPhotos(g).length:t==='사진 있음'?!hasPhotos(g):t==='위치 있음'?!g.hasMap:t==='시한 주의'?!isLimited(g):t==='보상 미확인'?!g.unknown:t==='조건 공략'?!isAction(g):t==='보상 기재'?g.unknown:!g.search.includes(norm(t))))return false
   return true
  })
@@ -859,6 +883,7 @@ function renderList(resetScroll=true){
  if(hairView())html+=Preview.entry(S.cat)
  if(outfitView())html+=outfitNav()
  if(rideView())html+=rideNav()
+ if(rideView()&&trackerQuery(S.q))html+='<div class="lineup">'+trackerShortcut()+'</div>'
  if(outfitView()&&!S.group&&!S.q)html+='<div class="callout">‘시한 주의’는 임무를 넘기면 놓칠 수 있어요. 필터에서 인물과 옷 종류를 고르세요. '+btn('atlas:clothing','잠수복 포함 의류 지도 '+I('ChevronRight',13))+'</div>'
  if(page==='guide'&&S.cat==='능력치'&&!S.q)html+='<div class="callout">능력치 보상은 완료한 인물에게만 적용될 수 있습니다. 강화하고 싶은 인물로 시작하고, 시한이 있는 의뢰는 먼저 진행하세요.</div>'
  if(page==='guide'&&S.cat==='컨테이너'&&!S.q)html+='<div class="callout">'+btn('open:g-cut','절단기 얻는 법 '+I('ArrowUpRight',13))+'　SCOOP 제보 370곳과 보물·병 편지 등을 묶었습니다. 보상 미확인 지점은 끝에 표시합니다.</div>'
@@ -870,7 +895,8 @@ function renderList(resetScroll=true){
  else if(page==='atlas'&&!S.q)html+='<div class="callout">같은 수집품에도 여러 발견 지점이 있을 수 있습니다. 분류에서 금고, 보물, 잡지 등을 고르세요.</div>'
  const recommendations=page==='guide'&&S.q?Unlocks.suggestions(S.q):''
  if(page==='guide'&&S.q){
-  let n=atlas.filter(g=>match(g,S.q)).length,m=story.filter(g=>match(g,S.q)).length
+  const matchesQuery=queryMatch(S.q)
+  let n=atlas.filter(matchesQuery).length,m=story.filter(matchesQuery).length
   html+=recommendations
   if(n||m)html+='<div class="lineup" style="margin:4px 0 7px">'+(n?btn('cross:atlas','지도에서도 '+f(n)+'곳 '+I('ArrowRight',13),'chip'):'')+(m?btn('cross:story','미션 '+m+'건 '+I('ArrowRight',13),'chip'):'')+'</div>'
  }
@@ -1278,6 +1304,7 @@ function detail(){
  if(g.id==='g-parrot')group.push(index.get('g-rum'))
  if(g.id==='g-cut')group.push(index.get('story-meet-the-heders'))
  if(g.id==='g-moses')group.push(index.get('story-moses'))
+ if(g.id==='g-moses'||vehicleTracker(g)==='고급 추적기')group.push(index.get('g-advanced-tracker'))
  if(g.id==='g-rum')group.push(index.get('story-steal-the-scooter'))
  if(g.id==='car-ultra-luxe-1')for(let j=1;j<=5;j++)group.push(index.get('car-mural-'+j))
  if(g.id.startsWith('car-mural-'))group.push(index.get('car-ultra-luxe-1'))

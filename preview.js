@@ -30,6 +30,7 @@ function vehicle(g){
  return `<section class="car-prices" aria-label="차량 가격">
   <div><div>등록비<strong>${fee}</strong></div><div>미등록 차량 판매가<strong>${sale}</strong></div></div>
   ${p.note?`<p>${e(p.note)}</p>`:''}
+  ${vehicleTracker(g)&&!p.note?.includes(vehicleTracker(g))?`<p>${e(g.atlas?g.localName||g.region:g.place)} · ${e(vehicleTracker(g))}</p>`:''}
   ${Number.isFinite(p.sale)?'<p>실제 판매가는 차량 상태와 판매처에 따라 달라질 수 있어요.</p>':''}
  </section>`
 }
