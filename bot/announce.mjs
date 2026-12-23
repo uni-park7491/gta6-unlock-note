@@ -109,7 +109,8 @@ export function startup(){
   description:['채팅창에서 `/`를 누르고 명령어를 고른 뒤 검색어를 입력해 보세요.','',
    '`/공략 검색어:고급추적기`  차량 등록 조건',
    '`/차량 검색어:후토`  후토의 위치와 차량 정보',
-   '`/지도 검색어:에메루스`  지도에서 위치 보기','',
+   '`/지도 검색어:에메루스`  지도에서 위치 보기',
+   '`/질문 내용:후토 등록비 얼마야?`  공략에 질문하기','',
    '[전체 공략]('+site+'/guides) · [이동수단 공략]('+site+'/vehicles) · [업데이트 소식]('+site+'/updates)'
   ].join('\n')}),flags:4096} // No push notification for an installation check.
 }

@@ -2,6 +2,10 @@
   "name": "gta6kr",
   "compatibility_date": "2026-06-01",
   "main": "bot/worker.mjs",
+  "durable_objects": {
+    "bindings": [{"name":"QUESTION_BUDGET","class_name":"QuestionBudget"}]
+  },
+  "migrations": [{"tag":"question-budget-v1","new_sqlite_classes":["QuestionBudget"]}],
   "workers_dev": true,
   "preview_urls": false,
   // The two custom domains and redirect rules stay managed in the dashboard.

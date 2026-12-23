@@ -1,4 +1,4 @@
-// Install only the three guild commands. Never overwrite the full guild list or modify global commands.
+// Install only our guild commands. Never overwrite the full guild list or modify global commands.
 import {pathToFileURL} from 'node:url'
 export const commands=[
  ['공략','아이템, 스토리, 해금 조건을 찾아봐요','예시  DSLR, 고급추적기, 사냥'],
@@ -7,6 +7,10 @@ export const commands=[
 ].map(([name,description,example])=>({name,description,type:1,options:[
  {name:'검색어',description:example,type:3,required:true,autocomplete:true,min_length:1,max_length:80}
 ]}))
+
+commands.push({type:1,name:'질문',description:'GTA6 공략에 물어보세요. Claude는 공개 자료와 질문 유형만 받아요. 답은 나만 봐요.',options:[
+ {name:'내용',description:'예시  고급 추적기 차량은 어떻게 등록해?  ·  개인 정보는 적지 마세요',type:3,required:true,min_length:2,max_length:180}
+]})
 
 function matches(actual,spec){
  return actual?.name===spec.name&&actual.type===spec.type&&actual.description===spec.description&&

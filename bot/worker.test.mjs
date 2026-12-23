@@ -58,8 +58,21 @@ test('only upsert missing guild commands and double check the destination',async
  }
  await register(fake,mock)
  await register(fake,mock)
- assert.deepEqual(requests,['POST','POST'])
- assert.equal(list.length,4)
+ assert.deepEqual(requests,['POST','POST','POST'])
+ assert.equal(list.length,5)
  await assert.rejects(register({...fake,DISCORD_GUILD_ID:channel},mock),/채널/)
  await assert.rejects(register(env,mock),/설정/)
+})
+
+test('질문 is guild-only, private and works without a model key',async()=>{
+ const question=command('질문','후토 가격 얼마야?')
+ question.data.options[0].name='내용'
+ const {type,data}=await (await issue(question)).json()
+ assert.equal(type,4)
+ assert.equal(data.flags,64)
+ assert.match(data.content,/\$4,750/)
+ assert.equal((await issue({...question,guild_id:'0'})).status,403)
+ assert.equal((await issue({...question,type:4})).status,400)
+ question.data.options[0].value='가'.repeat(181)
+ assert.equal((await issue(question)).status,400)
 })

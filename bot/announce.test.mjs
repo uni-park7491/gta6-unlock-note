@@ -111,7 +111,7 @@ test('installation check posts a quiet command guide, webhook never receives bot
  const data=JSON.parse(request.body)
  assert.equal(data.flags,4096)
  assert.deepEqual(data.allowed_mentions,{parse:[]})
- for(const cmd of ['/공략 검색어:고급추적기','/차량 검색어:후토','/지도 검색어:에메루스']){
+ for(const cmd of ['/공략 검색어:고급추적기','/차량 검색어:후토','/지도 검색어:에메루스','/질문 내용:후토 등록비 얼마야?']){
   assert.ok(data.embeds[0].description.includes(cmd))
  }
 })

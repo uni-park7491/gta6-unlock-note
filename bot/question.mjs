@@ -1,0 +1,67 @@
+import {questionContext,evidenceText,fallbackMessage} from './question-context.mjs'
+
+const utf8=new TextEncoder()
+const snowflake=value=>typeof value==='string'&&/^\d{16,20}$/.test(value)
+const intents=[
+ [/위치|지도|어디|장소/,'위치와 찾는 방법'],
+ [/등록|추적기|해제/,'차량 등록 조건과 진행 순서'],
+ [/가격|얼마|등록비|판매|시세/,'가격과 거래 가능 여부'],
+ [/해금|획득|얻|구하|열려|챕터/,'해금 조건과 얻는 순서'],
+ [/패치|지금|버그|글리치|돈복사/,'현재 재현 여부와 주의점'],
+ [/저장|사라|유지/,'저장과 유지 조건'],
+ [/세팅|조준|드리프트|조작/,'조작과 연습 순서'],
+ [/꾸미|튜닝|커스텀|개조/,'변경 장소와 설정 방법']
+]
+// No raw question or Discord metadata in the model prompt.
+function prompt(rows,query){
+ const intent=intents.filter(([r])=>r.test(query)).map(([,name])=>name).join(', ')||'핵심 정보와 첫 단계'
+ const chapter=query.match(/(?:챕터\s*([1-5])|([1-5])\s*챕터)/)
+ const stage=chapter?' · 진행 중인 챕터 '+(chapter[1]||chapter[2]):''
+ return '질문 유형\n'+intent+stage+'\n공개 자료\n'+evidenceText(rows)
+}
+function render(result,rows,fallback,context){
+ const text=result?.text
+ if(result?.status==='ok'&&typeof text==='string'&&text.length>3&&text.length<950&&
+    !/[@<>[\]`]|https?:|www\.|\.[a-z]{2,}\b/i.test(text)&&
+    (text.match(/\d+(?:[,.]\d+)*/g)||[]).every(x=>context.includes(x))){
+  const links=rows.map(r=>'['+r.title.replace(/[\[\]@<>\\]/g,'').slice(0,75)+'](<https://gta6kr.com'+r.path+'>)')
+  return '**GTA6 KOREA · Claude 답변**\n'+text+'\n\n**관련 공략**\n'+links.join('\n')
+ }
+ const notice=result?.status==='limit'?'AI 사용 한도에 도달했어요.':
+  result?.status==='cooldown'?'AI 답변은 잠시 후 다시 이용해 주세요.':'AI 답변을 지금 이용할 수 없어요.'
+ return notice+' 대신 관련 공략을 보여드릴게요.\n\n'+fallback.content
+}
+async function finish(env,{id,member,application_id,token},context,rows,fallback){
+ let result
+ try{
+  const digest=await crypto.subtle.digest('SHA-256',utf8.encode(env.ANTHROPIC_API_KEY+'|'+member.user.id))
+  const actor=Array.from(new Uint8Array(digest),v=>v.toString(16).padStart(2,'0')).join('')
+  const ns=env.QUESTION_BUDGET
+  const stub=ns.get(ns.idFromName('gta6kr-question-v1'))
+  const r=await stub.fetch('https://budget.internal/ask',{method:'POST',body:JSON.stringify({id,actor,context}),signal:AbortSignal.timeout(16000)})
+  if(r.ok)result=await r.json()
+ }catch{/* Storage failure must never trigger an unmetered model call. */}
+ if(result?.status==='duplicate')return
+ const content=render(result,rows,fallback,context)
+ const url='https://discord.com/api/v10/webhooks/'+application_id+'/'+encodeURIComponent(token)+'/messages/@original'
+ const patch=()=>fetch(url,{method:'PATCH',redirect:'manual',signal:AbortSignal.timeout(5000),
+  headers:{'content-type':'application/json'},body:JSON.stringify({content,allowed_mentions:{parse:[]}})})
+ // A fast fallback may arrive before Discord has processed the deferred ACK.
+ const reply=await patch()
+ if(reply.status===404){
+  await new Promise(resolve=>setTimeout(resolve,650))
+  await patch()
+ }
+}
+
+export function ask(catalog,query,interaction,env,ctx){
+ const rows=questionContext(catalog,query)
+ const fallback=fallbackMessage(rows)
+ if(!rows.length||!env.ANTHROPIC_API_KEY||!env.QUESTION_BUDGET||!ctx?.waitUntil||
+    !snowflake(interaction.id)||!snowflake(interaction.member?.user?.id)||
+    typeof interaction.token!=='string'||!/^[A-Za-z0-9._-]{20,512}$/.test(interaction.token)){
+  return {type:4,data:fallback}
+ }
+ ctx.waitUntil(finish(env,interaction,prompt(rows,query),rows,fallback).catch(()=>{}))
+ return {type:5,data:{flags:64}}
+}
