@@ -289,6 +289,8 @@ function prepareFieldPhotos(){
   checked.set('wyman-car-'+String(i+1).padStart(3,'0'),'https://static.actugaming.net/media/2026/11/'+file+'.jpg')
  })
  checked.set('scoop-container-005',checked.get('wyman-car-013'))
+ // The two player captures belong to the Bayside garage only.
+ checked.set('vehicle-spawn-149','photos/emerus-bayside.jpg')
  for(const g of [...guide,...story]){
   const photos=g.pics||[]
   for(const p of photos)if(p[0]==='현장'&&p[1]!==checked.get(g.mapId||g.id))p[1]=''
@@ -298,6 +300,13 @@ function prepareFieldPhotos(){
  }
 }
 prepareFieldPhotos()
+const baysideEmerus=index.get('ride-progen-emerus')
+if(baysideEmerus?.mapId==='vehicle-spawn-149'){
+ const pin=point[baysideEmerus.mapId]
+ const scene=baysideEmerus.pics.find(([label])=>label==='현장')
+ const location=baysideEmerus.pics.find(([label])=>label==='지도 위치')
+ if(pin&&scene?.[1]&&location)pin.pics=[location,scene,...pin.pics]
+}
 const hasPhotos=g=>g.pics?.some(([,url])=>!!url)
 // 게임 내 수치와 의뢰 연결은 항목 ID로 대조한다.
 const specOf=g=>D.vehicles?.models[D.vehicles.index[g.id]]
@@ -1113,7 +1122,7 @@ const smallPhoto=(url,isList=false)=>D.sizes?.[url]?.[isList?0:1]||photo(url)
 const fieldPending='<div class="picture field-pending" role="img" aria-label="현장 사진 준비중">준비중</div>'
 function gallery(g){
  if(!g.pics?.length)return ''
- const [name,u]=g.pics[pagePhoto]
+ const [name,u,description]=g.pics[pagePhoto]
  const car=exhibitByPhoto.get(u)
  const label=car?car.model+' · '+name:name
  const grouped=g===companyMission||g===showroomSite
@@ -1127,6 +1136,7 @@ function gallery(g){
  const buttons=g.pics.flatMap(([title,url],i)=>grouped&&exhibitByPhoto.get(url)!==car?[]:
   [btn('pic:'+i,e(title),i===pagePhoto?'on':'','','aria-pressed="'+(i===pagePhoto)+'"')])
  const tabs=buttons.length>1?'<div class="strip">'+buttons.join('')+'</div>':''
+ if(description)return '<div class="field-capture">'+photo+'</div>'+tabs+'<p class="capture-note">'+e(description)+'</p>'
  if(!car)return picker+photo+tabs
  const caption=grouped?'':'<p class="subtle">4챕터 ‘법인 차량’ 임무에서 전시된 '+e(car.model)+' 사진이에요.</p>'
  return picker+'<div class="company-capture">'+photo+'</div>'+tabs+caption
@@ -1196,7 +1206,7 @@ function paintLight(){
  zoomed=false
  stage.classList.remove('zoom','canzoom')
  if($('shot-dots'))$('shot-dots').innerHTML=shots.map((_,i)=>'<i class="'+(i===shotNo?'lit':'')+'"></i>').join('')
- if(mode==='gallery'&&shotNo!==pagePhoto){pagePhoto=shotNo;$('gallery').innerHTML=gallery(current)}
+ if(mode==='gallery'&&shotNo!==pagePhoto){pagePhoto=shotNo;$('gallery').innerHTML=gallery(current);checkpoint()}
  const field=mode==='gallery'&&label==='현장'
  if(field&&!url){stage.innerHTML=fieldPending;return}
  stage.innerHTML='<span role="status">사진 불러오는 중…</span>'
@@ -1837,9 +1847,13 @@ for(const dialogId of ['modal','light','showroom'])$(dialogId).addEventListener(
 for(const id of ['list','detail','browse','community','vehiclesBook','bulletins','unlocks','library'])$(id).addEventListener('scroll',scheduleCheckpoint,{passive:true})
 map.on('moveend',scheduleCheckpoint)
 window.addEventListener('popstate',ev=>{
- // A map is an alternate view of the same list. Carry manual zoom and legend changes back.
- if(inMap()&&!overlay&&ev.state?.unlock&&!ev.state.map&&ev.state.depth===depth-1&&
+ // Closing a guide photo keeps the last slide selected, including after a swipe.
+ if(overlay?.raw==='light'&&current&&ev.state?.unlock&&!ev.state.overlay&&
+    ev.state.id===current.id&&ev.state.page===page&&ev.state.depth===depth-1){
+  depth=ev.state.depth;dismiss();updateLayout();checkpoint()
+ }else if(inMap()&&!overlay&&ev.state?.unlock&&!ev.state.map&&ev.state.depth===depth-1&&
     ev.state.page===page&&ev.state.id===current?.id){
+  // A map is an alternate view of the same list. Carry manual zoom and legend changes back.
   depth=ev.state.depth;mobile(false);$('mapcard').hidden=true;updateLayout();checkpoint()
  }else restore(ev.state)
  const finish=afterBack;afterBack=null

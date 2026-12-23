@@ -15,6 +15,7 @@ const ids = rows => {
 }
 const pins=ids(atlas.map(p=>p[0])), items=ids(guides.map(g=>g.id)), missions=ids(story.map(g=>g.id))
 ids([...items,...missions,...[...pins].map(id=>'map-'+id)])
+const baysidePhotos=['photos/emerus-bayside.jpg','photos/emerus-bayside-map.jpg']
 const photo=u=>{
  const url=new URL(u)
  assert(url.protocol==='https:'&&!url.username&&!url.password&&!url.hash,'사진 주소 확인 '+url.hostname)
@@ -42,7 +43,10 @@ for(const g of guides){
   assert(/^[a-zA-Z0-9_-]{11}$/.test(g.reel)&&g.reelTitle&&g.summary,g.id+' 릴스 정보 확인')
   assert(g.mapId&&g.route?.length&&g.routeLabels?.length===g.route.length+1,g.id+' 릴스 지도 경로 확인')
  }
- for(const [,u] of g.pics||[])photo(u)
+ for(const [,u] of g.pics||[]){
+  if(g.id==='ride-progen-emerus'&&baysidePhotos.includes(u))continue
+  photo(u)
+ }
  assert(!g.unknown||!rewards[g.id],g.id)
 }
 for(const [id,images] of Object.entries(rewards)){
@@ -77,7 +81,7 @@ const allIds=new Set([...items,...missions])
 const chapters=new Map(story.map(g=>[g.id,g.chapter]))
 // Only explicitly approved local images are bundled. Keep showroom validation separate.
 export const showroomPhotos=['photos/company-comet-88.jpg','photos/company-comet-88-stats.jpg']
-export const fieldPhotos=['photos/hunt-bear.jpg','photos/sunset-flight.jpg']
+export const fieldPhotos=['photos/hunt-bear.jpg','photos/sunset-flight.jpg',...baysidePhotos]
 for(const m of story){
  assert(timing[m.id]&&m.mission,m.id)
  for(const [,u] of m.pics||[])photo(u)
@@ -222,6 +226,10 @@ assert.equal(trackerGuide.chapter,4)
 assert(trackerGuide.title.includes('고급 추적기')&&timing[trackerGuide.id].during.includes('story-dale-mamba'))
 assert.deepEqual([trackerGuide.mapId,...trackerGuide.route],['vehicle-request-023','fence-009','pay-n-spray-011'])
 assert.equal(bayside.mapId,'vehicle-spawn-149')
+assert.deepEqual(bayside.pics.slice(0,2).map(([label,url])=>[label,url]),[['현장',baysidePhotos[0]],['지도 위치',baysidePhotos[1]]])
+assert.deepEqual(bayside.route,['vehicle-spawn-286','vehicle-spawn-237'])
+assert.equal(bayside.pics[2][0],'차량')
+assert.equal(bayside.related.filter(id=>guides.find(g=>g.id===id)?.en.includes('Emerus')).length,5)
 assert(bayside.routeLabels[0].includes('2층')&&bayside.related.includes(trackerGuide.id))
 assert.equal(bayside.tracker,'고급 추적기')
 assert.notEqual(vehicles.index[bayside.id],vehicles.index['box-emerus'])

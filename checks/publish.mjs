@@ -203,6 +203,7 @@ export function publish(shell){
    if(/^https:\/\/[^\s"]+\.(jpg|jpeg|webp|png)(\?|$)/i.test(src))image=src
   }
   if(['story-company-cars','ride-pfister-comet-88','rankings','vehicles'].includes(id))image=domain+'/photos/company-comet-88.jpg'
+  if(id==='ride-progen-emerus')image=domain+'/'+g.pics[0][1]
   assert(title&&description&&body,'게시 데이터 누락 '+id)
   const url=domain+path
   const heading=title
