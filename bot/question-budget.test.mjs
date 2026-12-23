@@ -82,16 +82,29 @@ test('invalid, oversized, and undurable requests never leave the Worker',async t
  await assert.rejects(budget.fetch(req()),/disk/)
  assert.equal(send.mock.callCount(),0)
 })
+test('price questions use exact transaction fields without calling the model',()=>{
+ const interaction={member:{user:{id}},id,token:'x'.repeat(80),application_id:id}
+ const env={ANTHROPIC_API_KEY:key,QUESTION_BUDGET:{}}
+ for(const [query,expected] of [['후토 등록비 얼마야?',/등록비 \$4,750 · 미등록 판매가 \$675–\$1,300/],
+   ['블랙 위도우 에메루스 등록비',/\$29,900.*\$30,000/],['카약 가격',/등록 불가 · 판매 불가/]]){
+  const {type,data}=ask(catalog,query,interaction,env,{waitUntil:()=>assert.fail('unexpected model request')})
+  assert.equal(type,4)
+  assert.equal(data.flags,64)
+  assert.deepEqual(data.allowed_mentions,{parse:[]})
+  assert.match(data.content,expected)
+  assert.match(data.content,/차량 공략 보기/)
+ }
+})
 test('no raw questions in prompts, no invented price or untrusted URL in private replies',async t=>{
  const send=t.mock.method(globalThis,'fetch',async()=>new Response())
  const ctx={waitUntil:p=>ctx.job=p}
  const interaction={member:{user:{id}},id,token:'x'.repeat(80),application_id:id}
  const env={ANTHROPIC_API_KEY:key,QUESTION_BUDGET:{idFromName:v=>v,get:()=>({fetch:async(_,init)=>{
   const {context}=JSON.parse(init.body)
-  assert(!context.includes('얼마야')&&!context.includes(id))
+  assert(!context.includes('후토 어디야')&&!context.includes(id))
   return Response.json({status:'ok',text:'후토는 $999,999입니다.'})
  }})}}
- assert.equal(ask(catalog,'후토 가격 얼마야?',interaction,env,ctx).type,5)
+ assert.equal(ask(catalog,'후토 어디야?',interaction,env,ctx).type,5)
  await ctx.job
  const patch=JSON.parse(send.mock.calls[0].arguments[1].body)
  assert.match(patch.content,/\$4,750/)

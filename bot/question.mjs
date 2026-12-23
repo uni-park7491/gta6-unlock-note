@@ -1,4 +1,4 @@
-import {questionContext,evidenceText,detailsFor,fallbackMessage} from './question-context.mjs'
+import {questionContext,evidenceText,detailsFor,fallbackMessage,vehiclePriceMessage} from './question-context.mjs'
 
 const utf8=new TextEncoder()
 const snowflake=value=>typeof value==='string'&&/^\d{16,20}$/.test(value)
@@ -85,6 +85,12 @@ async function finish(env,{id,member,application_id,token},context,rows,fallback
 
 export function ask(catalog,query,interaction,env,ctx){
  const rows=questionContext(catalog,query)
+ // Price ranges and sale restrictions are structured facts. A paraphrase
+ // can reverse the sale condition even if every number passes validation.
+ if(rows[0]?.vehicle&&rows[0].price&&/가격|등록\s*비|판매가|얼마|시세/.test(query)&&
+    !/위치|지도|어디|장소|왜|방법|어떻게|해제|해금|얻는|개조|튜닝/.test(query)){
+  return {type:4,data:vehiclePriceMessage(rows[0])}
+ }
  const fallback=fallbackMessage(rows)
  if(!rows.length||!env.ANTHROPIC_API_KEY||!env.QUESTION_BUDGET||!ctx?.waitUntil||
     !snowflake(interaction.id)||!snowflake(interaction.member?.user?.id)||

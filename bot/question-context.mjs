@@ -81,6 +81,11 @@ function entry(r,n){
  return [...new Set(facts.filter(Boolean))].join('\n')
 }
 const shortlist=rows=>rows.filter(usable).slice(0,3)
+export function vehiclePriceMessage(row){
+ const content=['**'+clean(row.title)+'**',prices(row.price),clean(row.price.note).slice(0,700),
+  '[차량 공략 보기](<https://gta6kr.com'+row.path+'>)'].filter(Boolean).join('\n')
+ return {content,flags:64,allowed_mentions:{parse:[]}}
+}
 export function evidenceText(rows){
  return shortlist(rows).map(entry).join('\n\n')
 }
