@@ -198,7 +198,7 @@
 #rs-cars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 22px;margin-bottom:20px}
 .rs-car{display:flex;flex-direction:column;min-width:0;border-bottom:1px solid var(--lr-line);--rs-tag:#ffcf89}
 .rs-car[data-status=owned]{--rs-tag:#77e4c1}
-.rs-car[data-status=quote]{--rs-tag:#93c7ff}
+.rs-car[data-status=reported]{--rs-tag:#93c7ff}
 .rs-shots{display:flex;gap:4px;overflow:hidden;border-radius:10px}
 .rs-shots figure{flex:1;min-width:0;position:relative}
 .learn .rs-shots a.gp-image{border-radius:0}

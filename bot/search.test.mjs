@@ -118,3 +118,14 @@ test('community reports and editorial guides resolve to their public sections',(
  const headsets=search(catalog,'공략','펠터').map(row=>row.path)
  for(const path of ['/bugs/outfits','/outfits/tactical'])assert(headsets.includes(path))
 })
+
+test('real-world makes and model spellings find the corresponding vehicle guides and map pins',()=>{
+ for(const q of ['우루스','람보르기니 우르스','Lamborghini Urus','우루스 튼튼하게']){
+  assert.equal(first('차량',q).id,'car-donks-3',q)
+ }
+ for(const [term,name] of [['벤츠 지바겐','덥스타'],['G-Wagon','덥스타'],['포르쉐 911','코멧'],['아우디 RS5','드래프터'],['쉐보레 콜벳','코켓'],['페라리','치타']]){
+  assert(first('차량',term)?.title.includes(name),term)
+  assert(first('지도',term)?.map,term)
+ }
+ assert(!search(catalog,'차량','우라칸').some(g=>g.id==='car-donks-3'))
+})

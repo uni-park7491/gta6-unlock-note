@@ -38,7 +38,7 @@
 - [DPJ(@dpjsc08) · GTA 6 - 5+ SECRET BARN FINDS You NEED To Restore! (All Car Locations)](https://www.youtube.com/watch?v=IunBm6IVAwM). 공개 YouTube 원본의 라이선스 항목에 ‘크리에이티브 커먼즈 저작자 표시 라이선스(재사용 허용)’ 문구가 있다. [YouTube 라이선스 안내](https://www.youtube.com/t/creative_commons). 구간은 게시자가 적은 시작 시각이다.
 - [GTA 6 Cheats HQ의 해당 플레이 사진 모음](https://gta6cheatshq.com/news/gta-6-barn-find-cars-slamvan-revenant-gauntlet-vamos)에서 개별 사진마다 DPJ · CC BY 문구와 원본 영상 링크를 대조했다. 아래 JPG 14장이 해당된다. 별도 언급한 Koes 사진은 증빙용이다. DPJ CC BY에 포함되지 않는다.
 - 사이트 표기 예시로 “게임 화면 · DPJ (CC BY) / 캡처 · GTA 6 Cheats HQ”에 원본 영상과 수록 글 링크를 연결한다. 편집했다면 변경한 부분도 덧붙인다.
-- [00:50 그래디의 슬램밴](https://www.youtube.com/watch?v=IunBm6IVAwM&t=50s) · [01:59 레버넌트 건틀렛](https://www.youtube.com/watch?v=IunBm6IVAwM&t=119s) · [03:29 마사의 바모스](https://www.youtube.com/watch?v=IunBm6IVAwM&t=209s) · [04:47 드라이브샤프트 밴시](https://www.youtube.com/watch?v=IunBm6IVAwM&t=287s) · [06:08 드라이브샤프트 건틀렛](https://www.youtube.com/watch?v=IunBm6IVAwM&t=368s) · [07:19 우블리에트 코켓](https://www.youtube.com/watch?v=IunBm6IVAwM&t=439s).
+- [00:50 일반형 슬램밴](https://www.youtube.com/watch?v=IunBm6IVAwM&t=50s) · [01:59 레버넌트 건틀렛](https://www.youtube.com/watch?v=IunBm6IVAwM&t=119s) · [03:29 마사의 바모스](https://www.youtube.com/watch?v=IunBm6IVAwM&t=209s) · [04:47 드라이브샤프트 밴시](https://www.youtube.com/watch?v=IunBm6IVAwM&t=287s) · [06:08 드라이브샤프트 건틀렛](https://www.youtube.com/watch?v=IunBm6IVAwM&t=368s) · [07:19 우블리에트 코켓](https://www.youtube.com/watch?v=IunBm6IVAwM&t=439s).
 
 ### 레버넌트 건틀렛 · car-ripped-shredded-11
 
@@ -63,6 +63,17 @@
 
 - 우블리에트 코켓은 [MapHeist](https://mapheist.com/en/case/veh-oubliette-coquette/), [Player Manual](https://playermanual.com/news/gta-6-oubliette-coquette-64-la-perle-scoop-container/), [ChazSG](https://www.youtube.com/watch?v=FDy2NkkwIZw)에서 SCOOP 개봉과 일반 추적기, 라 펄 등록 $29,150 및 카프리 클래식 차체 복원 $200 사례를 대조했다. 차량 도감 사진 대신 현장용 컨테이너 103 캡처를 연결했다.
 - [피닉스의 해변 주택](https://gtaafterdark.com/guides/standout-vehicle-099/)과 [사용 제보](https://www.reddit.com/r/GTACars/comments/1y9j3vp/comment/19thj1f313mqo/)는 포트 겔혼 핀 099에 해당한다. 일반형 가격과 구분했다.
-- [EverythingGaming](https://www.youtube.com/watch?v=tgzUIkcU6Ws)과 [같은 플레이의 짧은 소개](https://www.youtube.com/watch?v=BEYyyh4Tu_I), [현장 단서](https://gta6.wxza.net/map/secret-spots/bravado-youga-abandoned-van/)에서 ’74 유가 운반·복원을 확인했다. 두 편을 독립된 성공 사례로 세지 않았다. 미확인 폐차장에 일반형 위치 123을 연결하지 않는다.
-- DPJ 게임 화면 3쌍은 위 GTA 6 Cheats HQ 글에서 원본 JPG와 같은 파일명 및 바이트를 유지했다. 모든 사진의 화면 확대 및 해당 글·원본 영상·저작자 표시 안내를 제공한다. 헤르메스 6장은 앞서 확인한 원본 영상에서 확보한 현장 사진이다. 건틀렛과 밴시는 각각 [GTA Culture](https://gtaculture.com/guides/gta-6-dom-toretto-charger), [Rare Thief](https://rarethief.com/gta-vi-bravado-driveshaft-banshee-location/)의 외부 이미지와 원문 링크를 사용한다. 유가는 원본 영상 표지로 표시한다.
-- 등록 사례는 차주명 표시·결제 화면·구체적인 등록 후기를 확인한 차, 등록 견적은 스캔·매장의 가격만 확인한 차, 복원 제보는 해당 폐차의 개인 등록 여부를 확인하지 못한 차다. 일반형 가격은 기존 자료를 유지한다. 차량의 고정 출현과 기기별 재현은 보장하지 않는다.
+- [EverythingGaming](https://www.youtube.com/watch?v=tgzUIkcU6Ws)과 [같은 플레이의 짧은 소개](https://www.youtube.com/watch?v=BEYyyh4Tu_I), [현장 단서](https://gta6.wxza.net/map/secret-spots/bravado-youga-abandoned-van/)에서 ’74 유가 운반·복원을 확인했다. 두 편을 독립된 성공 사례로 세지 않았다. 포트 겔혼의 123번 표식은 일반형에만 해당한다.
+- DPJ 게임 화면 중 바모스와 레버넌트 건틀렛의 2쌍은 위 GTA 6 Cheats HQ 글에서 원본 JPG와 같은 파일명 및 바이트를 유지했다. 모든 사진의 화면 확대 및 해당 글·원본 영상·저작자 표시 안내를 제공한다. 헤르메스 6장은 앞서 확인한 원본 영상에서 확보한 현장 사진이다. 건틀렛과 밴시는 각각 [GTA Culture](https://gtaculture.com/guides/gta-6-dom-toretto-charger), [Rare Thief](https://rarethief.com/gta-vi-bravado-driveshaft-banshee-location/)의 외부 이미지와 원문 링크를 사용한다. 유가는 원본 영상 표지로 표시한다.
+
+## 개인 차량 등록 재검토 · 2026-12-23
+
+등록 메뉴의 가격, 수리비 결제, 탑승, 외관 개조, 차고 보관과 개인 등록을 구분했다. 기존 4대의 등록 사례와 별개로 아래 6대를 재검토했다. 개별 플레이의 비용이며 출현 빈도나 모든 버전의 결과를 보장하지 않는다.
+
+- [Camodo Gaming · 엘레지 12분 39초](https://www.youtube.com/watch?v=Y1lbIEgFf5o&t=759s). 워싱턴 비치에서 수리 전 $14,250 등록 후 제이슨 이름과 등록 체크가 나온다. $1,075는 수리 견적이다.
+- [GameRiot · 밴시 5분 10초](https://www.youtube.com/watch?v=wXkJxCwIcX8&t=310s). 웨스트 바이스데일 카운티에서 $145 수리 후 재도색을 건너뛰고 $24,500 결제. 5분 50초 스캔에 제이슨과 등록 표시가 보인다. [DPJ의 다른 사례](https://www.youtube.com/watch?v=IunBm6IVAwM&t=353s), [보유자 토론](https://www.reddit.com/r/GTACars/comments/1yqoqdk/driveshaft_banshee/)도 확인했다. 왓슨 베이는 대체 지점이다.
+- [Camodo Gaming · 그래디의 슬램밴 12분 57초](https://www.youtube.com/watch?v=vd6vpQ4sk1o&t=777s). 6분 32초 상점 문구와 이름, 밀포트에서 $17,500 등록 후 이름 변경, 20분 25초 $185 도색 복원과 문짝 글씨 확인. DPJ의 검은 일반형 사진 두 장을 이 변형의 복원 전후로 쓰던 부분을 바로잡았다.
+- [피닉스 등록과 불새 소실 제보](https://www.reddit.com/r/GTA6unmoderated/comments/1y1nfsh/comment/19txg63hz9ajk/). [보닛 변경 1분 20초](https://www.youtube.com/watch?v=pOxx6UEqJeM&t=80s)는 차체 복원과 잠금장치 비용 $275만 확인된다. 해당 개체의 등록 결제는 미확인이다.
+- [파란 헤르메스](https://www.instagram.com/reel/DhRTqcsg0p6/)는 수리 전에도 차주명이 표시돼 운반 후 신규 등록으로 판단할 수 없다. [회색 트레일러 차량 6분 51초](https://www.youtube.com/watch?v=kNC2OrryWUk&t=411s)는 그래스리버스에서 수리비 $1,585만 결제된다. 37초의 실제 위치 설명과 연출용 늪지 장면을 구분했다.
+- [유가 운반과 출고](https://www.youtube.com/watch?v=tgzUIkcU6Ws&t=308s). 제작자가 [분 스피드웨이 맞은편](https://www.youtube.com/watch?v=tgzUIkcU6Ws&lc=UgztxjRlWluDijWKTJN4AaABAg.AdvRPF0RF5NAdvWeZrZvxi), [밴시와 같은 폐차장](https://www.youtube.com/watch?v=tgzUIkcU6Ws&lc=Ugwm2I-G7IesrQyn16V4AaABAg.AdqUTVHj1iwAdqVSoadR2X), [차고 보관 가능](https://www.youtube.com/watch?v=tgzUIkcU6Ws&lc=UgygdKzFCBc1kswEzqt4AaABAg.Adz50rrT6-2Adz5YZd3-CE)이라고 답했다. 지도 ②는 폐차장 기준점이며 개인 등록은 미확인이다.
+- [Chill Will Arcade의 트레일러 차량 안내 38초](https://www.youtube.com/watch?v=R02EEHPbTaU&t=38s)는 등록 방법을 자막으로 안내한다. 42초의 $3,530은 개조 키트 가격이다. 같은 내용의 쇼츠를 두 번째 사례로 세지 않았다.

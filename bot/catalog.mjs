@@ -7,7 +7,7 @@ import {normalize} from './search.mjs'
 
 const read=file=>readFileSync(new URL('../dist/'+file,import.meta.url),'utf8')
 const ctx=createContext({window:{}})
-for(const file of ['routes',...['base','story','guides','atlas','field','fishing','robberies','vehicles','prices','eggs','timing','hunting','rankings'].map(n=>'data/'+n),'tuning','vehicle-ranks','screen-cars','invites','hunting','activities']){
+for(const file of ['routes',...['base','story','guides','atlas','field','fishing','robberies','vehicles','real-cars','prices','eggs','timing','hunting','rankings'].map(n=>'data/'+n),'tuning','vehicle-ranks','screen-cars','invites','hunting','activities']){
  runInContext(read(file+'.js'),ctx,{filename:file+'.js'})
 }
 const {D,Activities}=runInContext('({D,Activities})',ctx)
@@ -41,8 +41,8 @@ const guides=[...D.guides,...D.story].map(g=>{
  const steps=!spoiler&&!unknown&&Array.isArray(g.steps)?g.steps.filter(s=>typeof s==='string'):undefined
  return {id,title,cat,path,region,place,chapter,tracker,price,image,summary,steps,hint:D.timing[id]?.hint,
   map:hasLocation(g),vehicle,unknown:unknown||undefined,spoiler:spoiler||undefined,
-  key:normalize(title),names:terms(g.en,g.alias,g.aliases,g.reward,model?.model,model?.en,model?.en?.split(' ').slice(1).join(' ')),
-  terms:terms(cat,g.tags,g.areas,g.routeLabels,region,place,tracker,g.giver,g.kind,g.who,model?.type,model?.make,ScreenCars.entries.get(id)?.words,
+  key:normalize(title),names:terms(g.en,g.alias,g.aliases,g.reward,model?.model,model?.en,model?.en?.split(' ').slice(1).join(' '),g.youtube&&ctx.window.RealCars.words(model).split(' ')),
+  terms:terms(cat,g.tags,g.areas,g.routeLabels,region,place,tracker,g.giver,g.kind,g.who,model?.type,model?.make,!g.youtube&&ctx.window.RealCars.words(model).split(' '),ScreenCars.entries.get(id)?.words,
    chapter&&[chapter+'챕터','챕터'+chapter,chapter+'장'],summary)}
 })
 
@@ -110,7 +110,7 @@ for(const [mid,key,x,y,en,region,,type,edition] of [...D.atlas,...D.fishing.extr
  const title=g.localName||model?.model||en
  pins.push({id,title,path:'/map?focus='+id,pin:true,map:true,cat:g.title||'지도',region:g.region,summary:g.activity?.hint,
   edition:edition==='ultimate'?'얼티밋 에디션':edition==='vintage'?'빈티지 바이스 시티 팩':undefined,price:VEHICLE_PRICES[id],
-  key:normalize(title),names:terms(title!==en&&en,alias,alias&&g.region+alias,key==='fishing'&&'낚시터'),terms:terms(g.title,g.region,regions.get(g.region),type,pinKeywords[kind],g.tags)})
+  key:normalize(title),names:terms(title!==en&&en,alias,alias&&g.region+alias,key==='fishing'&&'낚시터'),terms:terms(g.title,g.region,regions.get(g.region),type,pinKeywords[kind],g.tags,ctx.window.RealCars.words(model).split(' '))})
 }
 
 const rows=[...guides,...pins]

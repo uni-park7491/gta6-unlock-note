@@ -15,7 +15,7 @@ const cats={vehicles:'이동수단',stats:'능력치',items:'아이템',containe
 const gateNames={need:'먼저 완료',part:'1부까지 완료',during:'진행 중',before:'시작 전 마감',suggest:'시작 전 권장',after:'치트 사용 조건'}
 export function publish(shell){
  const ctx=createContext({window:{},D:{}})
- for(const file of ['routes',...['guides','story','timing','rewards','field','updates','rankings','notes','prices'].map(k=>'data/'+k),'data/armory-art','data/armory-guns','data/armory-shops','armory','weapons','trophies','cheats','playbook','data/atlas','data/world','guide-photos','screen-cars','drift','aim','towing','restoration','world','invites','data/hunting','hunting','data/vehicles','tuning','vehicle-ranks','data/outings','data/tactical','outings','learn']){
+ for(const file of ['routes',...['guides','story','timing','rewards','field','updates','rankings','notes','prices'].map(k=>'data/'+k),'data/armory-art','data/armory-guns','data/armory-shops','armory','weapons','trophies','cheats','playbook','data/atlas','data/world','guide-photos','screen-cars','drift','aim','towing','restoration','world','invites','data/hunting','hunting','data/vehicles','data/real-cars','tuning','vehicle-ranks','data/outings','data/tactical','outings','learn']){
   runInContext(readFileSync(file+'.js','utf8'),ctx,{filename:file+'.js'})
  }
  const {D,window:{Learn,GTA_UPDATES:news,VehicleRanks:ranks,GUIDE_NOTES,VEHICLE_PRICES}}=ctx
@@ -130,8 +130,23 @@ export function publish(shell){
  for(const id of ['hook','lift','trailer'])assert(article.includes('data-tw-method="'+id+'"')&&article.includes('data-tw-panel="'+id+'"'),'장비 조작 '+id)
  for(const [,id] of article.matchAll(/href="#([^"]+)"/g))assert(paths.has(id),'견인 공략 링크 '+id)
  const banshee=items.get('car-driveshaft-famous-4')
- assert(banshee.route.includes('pay-n-spray-003')&&article.includes('data-tw-map="map-pay-n-spray-003"'),'밴시 등록은 왓슨 베이')
+ for(const id of ['pay-n-spray-007','pay-n-spray-003'])assert(banshee.route.includes(id)&&article.includes('data-tw-map="map-'+id+'"'),'밴시 등록 경로')
+ const real=ctx.window.RealCars
+ const models=new Map(D.vehicles.models.map(v=>[v.en,v]))
+ assert(real.byName.size>=400)
+ for(const key of real.byName.keys())assert(models.has(key),'알 수 없는 차량명 '+key)
+ const torosRef=models.get('Pegassi Charred Toros')
+ for(const term of ['우르스','우루스','urus','람보르기니우루스','lamborghiniurus','아우디q8'])
+  assert(real.words(torosRef).includes(term),term)
+ assert(!real.words(torosRef).includes('우라칸'))
+ assert.equal(real.match(torosRef,['아우디','q8']),'아우디 Q8')
+ for(const term of ['벤츠지바겐','g63','gwagon','포르쉐911','쉐보레콜벳','페라리','아우디rs5','닛산스카이라인','도요타ae86'])
+  assert([...models.values()].some(v=>real.words(v).includes(term)),term)
  const restore=ctx.window.RestorationBook
+ for(const [state,count] of Object.entries({owned:7,reported:1,seen:2}))
+  assert.equal(restore.cars.filter(c=>c.state===state).length,count)
+ for(const [id,clip] of Object.entries({'car-retro-5':'vd6vpQ4sk1o','ride-annis-90-elegy':'Y1lbIEgFf5o','car-driveshaft-famous-4':'wXkJxCwIcX8','ride-albany-hermes-50':'kNC2OrryWUk','ride-imponte-77-phoenix':'pOxx6UEqJeM','ride-bravado-youga-74':'tgzUIkcU6Ws'}))
+  assert(restore.videoFor(id,!!items.get(id).reel).includes(clip),id+' 복원 영상')
  const hermes=items.get('ride-albany-hermes-50')
  assert(hermes.reel==='DhRTqcsg0p6'&&article.includes('href="#'+hermes.id+'"')&&article.includes('href="#restoration"'))
  assert.equal(restore.cars.length,10)
@@ -140,7 +155,7 @@ export function publish(shell){
   const g=items.get(c.id)
   assert(g?.cat==='이동수단'&&g.mapId&&restore.html.includes('href="#'+c.id+'"'),c.id+' 복원 상세 연결')
   if(c.pin)assert(g.route.includes(c.pin),c.id+' 방치 차량 위치')
-  if(c.state!=='seen')assert(Number.isFinite(VEHICLE_PRICES[c.id]?.registration),c.id+' 등록비')
+  if(c.state==='owned')assert(Number.isFinite(VEHICLE_PRICES[c.id]?.registration),c.id+' 등록비')
   if(c.pair)assert(c.pair.every(name=>fieldPhotos.includes('photos/'+name+'.jpg')),c.id+' 복원 사진')
  }
  assert.equal(restore.cars.find(c=>c.id===hermes.id).state,'seen')
@@ -226,7 +241,7 @@ export function publish(shell){
  assert.equal(toros.youtube.id,'xa_PUY_-8O8')
  assert.equal(toros.routeLabels.length,1+toros.route.length)
  const focus=id=>'<a href="/map?focus='+esc(id)+'">'
- set('garage','GTA6 차량 도감 · 차량별 튜닝 세팅','차종별 기본 성능과 속도형, 오프로드형, 내구성형 세팅을 비교하세요. 검증된 조합의 장착 부품과 점수 변화를 확인할 수 있어요.',
+ set('garage','GTA6 차량 도감 · 차량별 튜닝 세팅','포르쉐 911, 벤츠 지바겐, 람보르기니 우루스 등 실차 이름으로 닮은 차량을 찾아보세요. 속도형, 오프로드형, 내구성형 세팅과 기본 성능을 비교할 수 있어요.',
   anchor(toros.id,'차드 토로스 획득과 정비소 위치')+' · '+anchor('vehicles','이동수단 공략')+' · '+anchor('rankings','차량 순위')+sections)
  function settingsFor(id){
   const row=garage[D.vehicles.index[id]]
@@ -371,6 +386,8 @@ export function publish(shell){
     if(gate[key]?.length)body+='<h2>'+label+'</h2>'+list(gate[key].map(k=>anchor(k)))
    }
    if(g.steps?.length)body+='<h2>진행 순서</h2><ol>'+g.steps.map((t,i)=>'<li>'+esc(t)+ctx.window.GuidePhotos.step(g,i)+'</li>').join('')+'</ol>'
+   const real=ctx.window.RealCars.labels(D.vehicles.models[D.vehicles.index[id]])
+   if(real)body+=para('닮은 실차 · '+real)
    body+=para(g.note)+settingsFor(id)+ctx.window.ScreenCars.planHTML(id,false)
    if(['story-veteran-hunted','story-brets-hunting-decks','outfit-bret-camo','car-all-terrain-2'].includes(id))body+=' '+anchor('hunt-guide','사냥감 판매가와 브렛 수거')
    if(ctx.window.RestorationBook.related.has(id))body+=' '+anchor('restoration','폐차·방치 차량 복원')
@@ -385,7 +402,7 @@ export function publish(shell){
    }
    if(g.post)body+='<p><a href="https://www.instagram.com/p/'+esc(g.post.id)+'/" rel="noreferrer">'+esc(g.post.author)+' · 게시물 보기</a></p>'
    if(g.reel)body+='<h2>도움이 될 만한 영상</h2><p>'+esc(g.reelTitle)+' <a href="https://www.instagram.com/reel/'+esc(g.reel)+'/" rel="noopener noreferrer" target="_blank">영상 보기 ↗</a></p>'
-   if(!g.reel&&!g.youtube)body+=restore.videoFor(id)
+   if(!g.youtube)body+=restore.videoFor(id,!!g.reel)
    if(g.showroom)body+='<h2>법인 차량 선택지</h2>'+list(g.showroom.map(t=>anchor(t.guide)))
    if(g.related?.length)body+='<h2>관련 공략</h2>'+list(g.related.filter(k=>items.has(k)).map(k=>anchor(k)))
    let src=D.rewards[id]?.find(t=>!t.external)?.url||g.pics?.[0]?.[1]

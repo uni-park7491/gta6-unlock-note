@@ -209,7 +209,7 @@ const mapCat=k=>({equipment:'아이템',vehicle:'이동수단',weapon:'아이템
 const pinType=k=>({equipment:'Camera',vehicle:'CarFront',easteregg:'Puzzle',event:'Sparkles',scoop:'Box',weapon:'Backpack',magazine:'BookOpen',loot:'PackageOpen',safe:'LockKeyhole',store:'ShoppingBag',transport:'Navigation',food:'Utensils',safehouse:'House',meditation:'Heart',underwater:'Anchor',card:'Ticket',treasure:'Gem',clothing:'Shirt'})[k]||sty[mapCat(k)][0]
 const asString=o=>[o.title,o.alias,o.summary,o.en,o.localName,o.region,o.place,o.who,o.cat,o.wear,o.areas?.join(' '),o.routeLabels?.join(' '),o.reward,o.note,o.tags?.join(' '),o.steps?.join(' '),o.type,o.giver,o.kind,o.mission,o.id,o.chapter?o.chapter+'챕터 '+o.chapter+'장 챕터'+o.chapter:''].join(' ')
 const aliases={'코멧':'코메트','카니스':'캐니스','악세사리':'액세서리','헤드셋':'헤드폰','헤드세트':'헤드폰','이어버드':'이어폰','썬글라스':'선글라스','트랙스':'스랙스','레오니다':'리오나이다','레오니더':'리오나이다','루목스':'루먹스','럼목스':'루먹스','모세스':'모제스','모지스':'모제스','겔호른':'겔혼','바이스시티':'vicecity','vicecity':'vicecity','스탈릿':'스타렛','스탈렛':'스타렛','차량':'자동차','바이크':'오토바이','이륜차':'오토바이','피스톨':'권총','머리스타일':'헤어','헤어스타일':'헤어','스태미나':'기력','스테미나':'기력','소총':'라이플','무기들':'무기','체력증가':'체력','오브젝트':'아이템','스쿱':'scoop','이동수단':'자동차','특수차':'자동차','탈것':'자동차','문신':'타투','캘':'칼','커피타임':'커피브레이크','히든':'숨겨진','유에프오':'ufo','바이스비치':'vicebeach','헤어컷':'헤어','권총류':'권총','퍼즐':'퍼즐'}
-const norm=v=>String(v).toLowerCase().normalize('NFC').replace(/[^가-힣ㄱ-ㅎa-z0-9]/g,'').replace(new RegExp(Object.keys(aliases).join('|'),'g'),s=>aliases[s])
+const norm=v=>String(v).toLowerCase().normalize('NFC').replace(/á/g,'a').replace(/[^가-힣ㄱ-ㅎa-z0-9]/g,'').replace(new RegExp(Object.keys(aliases).join('|'),'g'),s=>aliases[s])
 // The scan shows “추적기 · 고급”, while guides use “고급 추적기”. Keep the grade with its noun.
 function searchWords(query){
  return query.normalize('NFC').trim()
@@ -346,6 +346,7 @@ function companyThumbnails(car){
 }
 function showSpecs(g,summary='',model=specOf(g),initial='stock',ranking=null){
  const car=companyByModel.get(model)
+ const real=window.RealCars.labels(model)
  const views=car?`<div class="spec-tabs spec-origin" role="group" aria-label="차량 구분">
   <button data-spec-view="stock">일반형</button>
   <button data-spec-view="company">4챕터 법인 차량</button>
@@ -353,6 +354,7 @@ function showSpecs(g,summary='',model=specOf(g),initial='stock',ranking=null){
  dialog(`<section class="garage" aria-label="이동수단 정보">
   <div class="spec-label">${I('Gauge',18)}차량 정보</div>
   <h2>${e(car?model.make+' '+car.model:model?.model||name(g))}</h2><div class="en">${e(model?.en||g.en)}</div>
+  ${real?'<p class="real-model">닮은 실차 · '+e(real)+'</p>':''}
   ${views}<div id="spec-body"></div></section>`)
  const body=$('spec-body'),buttons=$('modal').querySelectorAll('[data-spec-view]')
  function choose(view){
@@ -507,7 +509,7 @@ function guideVideo(g){
   return '<h3>도움이 될 만한 영상</h3><div class="media-tools">'+e(author)+link('영상 보기','https://www.youtube.com/shorts/'+id)+'</div><div class="media-tools">'+times+'</div>'
  }
  if(!g.reel)return window.RestorationBook.videoFor(g.id)
- return '<h3>도움이 될 만한 영상</h3><div class="media-tools">'+e(g.reelTitle)+link('영상 보기','https://www.instagram.com/reel/'+g.reel+'/')+'</div>'
+ return '<h3>도움이 될 만한 영상</h3><div class="media-tools">'+e(g.reelTitle)+link('영상 보기','https://www.instagram.com/reel/'+g.reel+'/')+'</div>'+window.RestorationBook.videoFor(g.id,true)
 }
 function mediaLinks(g){
  const video=D.videos[g.id],links=[]
@@ -533,7 +535,7 @@ for(const g of guide){
 }
 for(const t of all){
  const tuning=t.atlas?'':Tuning.keywords(Tuning.options(specOf(t)))
- t.search=norm([asString(t),timingSearch(t),specOf(t)?.model,vehicleTracker(t),tuning].join(' '))
+ t.search=norm([asString(t),timingSearch(t),specOf(t)?.model,vehicleTracker(t),tuning].join(' '))+' '+window.RealCars.words(specOf(t))
  t.mainName=norm(t.title+' '+t.en+' '+(t.localName||''))
  t.hasMap=Number.isFinite(t.x)&&Number.isFinite(t.y)
 }
@@ -671,7 +673,7 @@ function displayCats(){
  const special=Collections.active()
  document.body.classList.toggle('collection',special)
  $('bar').classList.toggle('collection-bar',special)
- if(page==='guide')$('query').placeholder=rideView()?'차량명, 탐색 지역, 획득 조건 검색':outfitView()?'의상, 마스크, NPC, 장소 검색':special?({'차량 순위':'차량명, 제조사, 차종 검색','이스터에그':'이스터에그, 장소 검색','꿀팁 모음':'꿀팁, 보상, 조건 검색'})[S.cat]:'보상, 장소, 해금 조건 검색'
+ if(page==='guide')$('query').placeholder=rideView()?'차량명, 실차 브랜드, 지역 검색':outfitView()?'의상, 마스크, NPC, 장소 검색':special?({'차량 순위':'차량명, 실차 브랜드, 차종 검색','이스터에그':'이스터에그, 장소 검색','꿀팁 모음':'꿀팁, 보상, 조건 검색'})[S.cat]:'보상, 장소, 해금 조건 검색'
 }
 const outfitTags=['세트','상의','모자','안경','마스크','액세서리']
 const outfitView=()=>page==='guide'&&S.cat==='의상'
@@ -1897,6 +1899,9 @@ function startRoute(){
   }
   if(focus&&!item)toast('해당 위치를 찾을 수 없어 전체 지도를 열었어요.')
   else if(item&&!routePoints.length)toast('지도에 표시할 위치가 없어 공략을 열었어요.')
+ }else if(hash==='garage'){
+  const q=new URLSearchParams(location.search).get('q')?.trim().slice(0,80)||''
+  showPage('garage',{q})
  }else applyRoute(hash,new URLSearchParams(location.search).get('glitch'))
  commit()
 }

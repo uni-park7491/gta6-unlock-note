@@ -197,3 +197,8 @@
  .gb-tunes button,.gb-tunes b{font-size:11px}
  .tune-links button,.tune-links button span{font-size:12px;gap:3px}
 }
+
+.gb-caption .real-model,.garage .real-model,#fk-results .real-model{
+ display:block;color:var(--aqua);font-size:12px;line-height:1.45;font-weight:550;margin:4px 0 0;overflow-wrap:anywhere
+}
+.garage .real-model{font-size:14px;margin:6px 0 12px}

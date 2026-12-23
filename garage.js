@@ -32,7 +32,7 @@ function entry(v,guide,rank){
   v,guide,pricing:pricing||{},stock:guide?v.stock:rank,scope:guide&&guide.ride!=='sighting'?'linked':'profile',
   action:guide?'specs:'+guide.id:'rankSpec:'+rank.slug,
   image:rank?.image||(photo&&smallPhoto(photo,true)),
-  tunes,search:norm([v.make,v.model,v.en,v.type,v.year&&v.year+'년',guide?.title,vehicleAliases(guide),vehicleTracker(guide),companySearch(v),rank?.category==='car'?'자동차':'',Tuning.keywords(tunes)].join(' '))
+  tunes,search:norm([v.make,v.model,v.en,v.type,v.year&&v.year+'년',guide?.title,guide?.tags?.join(' '),vehicleAliases(guide),vehicleTracker(guide),companySearch(v),rank?.category==='car'?'자동차':'',Tuning.keywords(tunes)].join(' '))+' '+window.RealCars.words(v)
  }
 }
 
@@ -47,7 +47,8 @@ function results(){
   button.querySelector('b').textContent=f(matches.filter(row=>(!S.gbScope||row.scope===S.gbScope)&&row.tunes[key]).length)
  }
  const key=S.gbSort
- if(key==='name')filtered.sort((a,b)=>a.v.model.localeCompare(b.v.model,'ko',{numeric:true}))
+ if(!key&&window.RealCars.isAlias(words.join('')))filtered.sort((a,b)=>Number(!!b.guide?.youtube)-Number(!!a.guide?.youtube))
+ else if(key==='name')filtered.sort((a,b)=>a.v.model.localeCompare(b.v.model,'ko',{numeric:true}))
  else if(key){
   const value=row=>key==='sale'||key==='registration'?row.pricing[key]:row.stock?.[key]
   filtered.sort((a,b)=>{
@@ -137,6 +138,7 @@ function pickCar(key){
 }
 function card({v,guide,pricing:p,stock,image,action,tunes}){
  const fee=regLabel(p),sale=saleLabel(p)
+ const real=window.RealCars.match(v,searchWords(S.q))||window.RealCars.labels(v).split(' · ')[0]
  const meta=[v.make,v.year&&v.year+'년'].filter(Boolean).join(' · ')
  const photo=image?`<img alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="${e(image)}" onerror="this.hidden=true">`:''
  const pick=tunes[S.gbTune]
@@ -149,6 +151,7 @@ function card({v,guide,pricing:p,stock,image,action,tunes}){
      <div><strong>${e(v.type)}</strong> ${e(meta)}</div>
      <h3>${e(companyByModel.get(v)?.model||v.model)}</h3>
      <span lang="en">${e(v.en)}</span>
+     ${real?'<span class="real-model">닮은 실차 · '+e(real)+'</span>':''}
     </div>
    </div>
    <div class="gb-stats" aria-label="기본 성능 10점 만점">${metric('최고 속도',stock?.speed)}${metric('내구성',stock?.strength)}</div>
@@ -196,7 +199,7 @@ function render(){
    ${btn('read:drift',I('RaceFlag',17)+'후토 드리프트 '+I('ChevronRight',14))}
   </div>
   <div class="gb-filters">
-   <label>${I('Search',19)}<input type="search" id="garageQuery" value="${e(S.q)}" placeholder="차량명, 제조사, 연식 검색" aria-label="차량 검색" autocomplete="off" enterkeyhint="search"></label>
+   <label>${I('Search',19)}<input type="search" id="garageQuery" value="${e(S.q)}" placeholder="게임 차량명, 실차 이름, 연식 검색" aria-label="차량 검색" autocomplete="off" enterkeyhint="search"></label>
    ${sel('garageType',types,S.gbType||'','차종')}
    ${sel('garageSort',sorts,S.gbSort||'','정렬')}
   </div>

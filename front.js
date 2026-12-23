@@ -258,7 +258,7 @@ function createFront(){
    ev.preventDefault()
  },{passive:false})
  function search(){
-  dialog(`<section class="fk-find"><h2>통합 검색</h2><label>${icon('Search',20)}<input type="search" id="fk-q" aria-label="검색어" placeholder="공략, 무기, 차량, 장소 검색" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-controls="fk-results"></label><div id="fk-results"></div></section>`,'search')
+  dialog(`<section class="fk-find"><h2>통합 검색</h2><label>${icon('Search',20)}<input type="search" id="fk-q" aria-label="검색어" placeholder="공략, 무기, 실차 이름, 장소 검색" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-controls="fk-results"></label><div id="fk-results"></div></section>`,'search')
   box.querySelector('.close').insertAdjacentHTML('beforeend','<span>닫기</span>')
   fitSearch()
   const q=$('fk-q'),results=$('fk-results')
@@ -273,13 +273,23 @@ function createFront(){
     results.innerHTML='<h3>추천 검색어</h3>'+['세계관','크루 모집','드리프트','무기 도감','트로피','미션이 안 뜰 때','치트키','PC판','돈 버는 법','법인 차량'].map(x=>`<button type="button" data-fill="${x}">${x}${icon('ArrowUpRight',16)}</button>`).join('')
     return
    }
-   const morePages=[...Learn.pages,{id:'next',title:'지금 뭐 하지?',description:'추천 남은 시간 목표'}].filter(p=>words.every(w=>norm(p.title+' '+p.description+' '+(p.keywords||'')+' '+(extras.find(x=>x[0]===p.id)?.[1]||'')).includes(w)))
+   const query=words.join('')
+   const byRealName=window.RealCars.isAlias(query)
+   const morePages=[...Learn.pages,{id:'next',title:'지금 뭐 하지?',description:'추천 남은 시간 목표'}].filter(p=>{
+    const text=norm(p.title+' '+p.description+' '+(extras.find(x=>x[0]===p.id)?.[1]||''))
+    // A model name can occur inside an unrelated keyword, e.g. 우루스 in 분토사우루스.
+    if(byRealName){
+     const keywords=String(p.keywords||'').split(/\s+/).map(norm)
+     return text.includes(query)||keywords.includes(query)||words.every(w=>keywords.includes(w))
+    }
+    const full=text+norm(p.keywords||'')
+    return words.every(w=>full.includes(w))
+   })
    if(words.every(w=>norm('크루 모집 같이 할 사람 찾기 커뮤니티 온라인 디스코드').includes(w)))morePages.unshift({act:'crew',title:'같이 할 사람 찾기',section:'크루 모집'})
    if(words.every(w=>norm('차량 도감 자동차 이동수단 개조 튜닝 세팅 속도형 오프로드형 내구성형').includes(w))){
     const goal=Object.keys(Tuning.goals).find(key=>words.includes(Tuning.goals[key][0]))
     morePages.unshift({act:goal?'garageTune:'+goal:'nav:garage',title:goal?Tuning.goals[goal][0]+' 튜닝 세팅':'차량별 튜닝 세팅',section:'차량 도감'})
    }
-   const query=words.join('')
    if(/순위|랭킹|풀튜닝|선호도/.test(query)&&!query.replace(/자동차|오토바이|최고|속도|오프로드|비포장|내구성|튼튼함|레이팅|선호도|순정|풀튜닝|순위|랭킹|차/g,'')){
     const type=query.includes('오토바이')?'bike':'car'
     const mode=query.includes('선호도')?'rating':query.includes('풀튜닝')?'full':'stock'
@@ -288,23 +298,42 @@ function createFront(){
     morePages.unshift({id:table.code,title:table.title,section:'차량 순위'})
    }
    morePages.push(...Bulletins.searchReports(words))
-   const matches=all.filter(g=>words.every(w=>g.search.includes(w)))
+   let matches=all.filter(g=>words.every(w=>g.search.includes(w)))
    const score=g=>Number(!!g.atlas)+(!words.every(w=>g.mainName.includes(w))?2:0)
    // When many cars share the same equipment, show the unlock instructions before model lists.
    const tracker=words.some(w=>w.includes('추적기'))
    const priority=g=>tracker&&!g.atlas&&words.every(w=>norm([g.title,g.summary,g.mission].join(' ')).includes(w))
    const featured=new Set(tracker?matches.filter(priority):[])
-   const order=g=>score(g)-(featured.has(g)?4:0)
+   const models=new Set()
+   let mapPins=false
+   if(byRealName){
+    // Keep the first guide for each design. Unlinked variants can still surface through a map pin.
+    matches=matches.filter(g=>{
+     const v=specOf(g)
+     if(!window.RealCars.exact(v,query))return true
+     if(g.atlas)mapPins=true
+     if(models.has(v))return false
+     models.add(v)
+     featured.add(g)
+     return true
+    })
+   }
+   const order=g=>score(g)-(featured.has(g)?4:0)-(featured.has(g)&&g.youtube?1:0)
    matches.sort((a,b)=>order(a)-order(b))
    const part=matches.slice(0,12)
    const total=matches.length+morePages.length,shown=part.length+morePages.length
    const status=total?'검색 결과 '+f(total)+'건'+(total>shown?' · '+shown+'건 표시':''):'일치하는 공략이 없습니다'
-   const guideResult=g=>a('guideItem:'+g.id,`<span><small>${e(g.cat)}</small>${e(name(g))}</span>${icon('ChevronRight',16)}`)
+   const guideResult=g=>{
+    const real=window.RealCars.match(specOf(g),words)
+    return a('guideItem:'+g.id,`<span><small>${e(g.cat)}</small>${e(name(g))}${real?'<span class="real-model">닮은 실차 · '+e(real)+'</span>':''}</span>${icon('ChevronRight',16)}`)
+   }
    const articles=morePages.map(p=>a(p.act||'read:'+p.id,'<span><small>'+e(p.section||'플레이 길잡이')+'</small>'+e(p.title)+'</span>'+icon('ArrowUpRight',16))).join('')
    results.innerHTML='<h3 role="status">'+status+'</h3>'+part.filter(g=>featured.has(g)).map(guideResult).join('')+articles+part.filter(g=>!featured.has(g)).map(guideResult).join('')
+   if(models.size)results.querySelector('h3').insertAdjacentHTML('afterend',a('fullSearch:garage','차량 도감에서 사진으로 비교하기'+I('ArrowRight',15)))
    const more=new Set(matches.slice(part.length).map(g=>g.atlas?'atlas':isStory(g)?'story':'guide'))
+   if(mapPins)more.add('atlas')
    for(const [id,label] of [['guide','공략'],['story','스토리'],['atlas','지도']]){
-    if(more.has(id))results.insertAdjacentHTML('beforeend',a('fullSearch:'+id,label+'에서 더 찾기'+I('ArrowRight',15)))
+    if(more.has(id))results.insertAdjacentHTML('beforeend',a('fullSearch:'+id,(mapPins&&id==='atlas'?'지도에서 발견 위치 보기':label+'에서 더 찾기')+I('ArrowRight',15)))
    }
   }
   results.onclick=ev=>{
@@ -322,7 +351,8 @@ function createFront(){
    if(ev.key!=='Enter'||ev.isComposing||ev.keyCode===229)return
    ev.preventDefault()
    run()
-   results.querySelector('[data-act]')?.click()
+   const first=results.querySelector('[data-act]:not([data-act="fullSearch:garage"])')
+   first?.click()
   }
   q.focus({preventScroll:true});run()
  }

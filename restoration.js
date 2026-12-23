@@ -5,12 +5,12 @@
  const dpj='https://www.youtube.com/watch?v=IunBm6IVAwM'
  const source='https://gta6cheatshq.com/news/gta-6-barn-find-cars-slamvan-revenant-gauntlet-vamos'
  const hermes='ride-albany-hermes-50'
- const states={all:'전체',owned:'등록 사례',quote:'등록 견적',seen:'복원 제보'}
+ const states={all:'전체',owned:'등록 사례',reported:'등록 제보',seen:'복원 확인'}
  const cars=[
   {id:hermes,name:'알바니 ’50 헤르메스',state:'seen',area:'햄릿 · 분 스피드웨이 남동쪽 폐차장',mapLabel:'경주장 남쪽 공터',
-   method:'갈고리로 내리고 집게로 싣기',cost:'수리비 미확인',
+   method:'갈고리로 내리고 집게로 싣기',cost:'회색 차량 수리 $1,585',
    text:'입구를 가로지르는 노란 컨테이너 위를 보세요. 파란 차를 크레인 갈고리로 밀어 내리고, 굴착기 집게를 차체 중앙에 맞춰 트레일러에 실어요. 매번 같은 자리에 나오는지는 확인되지 않았어요.',
-   proof:'수리 후 주행까지 확인했어요. 폐차의 등록 여부는 미확인이에요.',
+   proof:'파란 차는 복원 후 주행까지, 경주장 남쪽 트레일러에 실린 회색 차는 수리비 결제까지 확인했어요. 두 차 모두 등록 여부는 미확인이에요.',
    photos:[[P.guide(hermes,2),'발견 · 노란 컨테이너 위'],[P.guide(hermes,4),'운반 · 굴착기 집게'],[P.guide(hermes),'복원 후 · 주행'] ]},
   {id:'car-ripped-shredded-10',name:'마사의 바모스',state:'owned',area:'보난자 · 록리지 로드 샛길 끝 헛간',
    method:'시동 확인 후 견인',cost:'수리비는 입고 후 확인',
@@ -30,57 +30,64 @@
    text:'건물 동쪽 벽의 노란 SCOOP 컨테이너를 열어요. 일반 추적기가 달린 차라 델 리오 대로의 페이 앤 스프레이로 직접 몰고 가세요.',
    proof:'등록하면 차주 이름이 붙어요. 녹은 카프리 클래식에서 제거해요.',
    photos:[[P.atlas('scoop-container-103'),'흰색 코켓과 열린 컨테이너']]},
-  {id:'ride-annis-90-elegy',name:'아니스 ’90 엘레지',state:'quote',area:'바이스 시티 · 션터스 뒤 부품 선반',pin:'vehicle-spawn-162',
-   method:'직접 운전 또는 트레일러',cost:'수리 $640 또는 $915 사례',
-   text:'파란 간판 옆 흰 철문으로 들어가 왼쪽 나무 아래를 보세요. 바퀴를 경사판에 맞춰 싣고 스톡야드 정비소로 옮겨요.',
-   proof:'레오니다 오토 월드에서 등록 견적까지 확인된 사례예요.',
+  {id:'ride-annis-90-elegy',name:'아니스 ’90 엘레지',state:'owned',area:'바이스 시티 · 션터스 뒤 부품 선반',pin:'vehicle-spawn-162',
+   method:'직접 운전 또는 트레일러',cost:'수리 견적 $640 · $915 · $1,075',
+   text:'파란 간판 옆 흰 철문으로 들어가 왼쪽 나무 아래를 보세요. 시동이 걸리면 바로 몰고, 움직이지 않으면 트레일러에 실어 워싱턴 비치 페이 앤 스프레이로 옮기세요.',
+   proof:'수리 전에 등록한 사례가 있어요. 등록 옆의 체크 표시와 차 이름에 붙은 캐릭터 이름을 확인하세요.',
    photos:[[P.atlas('vehicle-spawn-162'),'트레일러에 실린 엘레지']]},
-  {id:'car-driveshaft-famous-4',name:'드라이브샤프트 밴시',state:'quote',area:'햄릿 폐차장 · 초록 컨테이너 옆',
-   method:'키 클로너 확인',cost:'수리 $125 · 재도색 $100 사례',
-   text:'주황색 밴시의 잠금을 확인하세요. 시동이 걸리면 서쪽 왓슨 베이까지 몰고 가세요. 바로 옆 햄릿 지점은 입고를 거절할 수 있어요.',
-   proof:'왓슨 베이 지점의 등록 메뉴에서 금액을 확인할 수 있어요.',
+  {id:'car-driveshaft-famous-4',name:'드라이브샤프트 밴시',state:'owned',area:'햄릿 폐차장 · 초록 컨테이너 옆',
+   method:'잠겼다면 키 클로너',cost:'수리 $145 사례',
+   text:'주황색 밴시를 웨스트 바이스데일 카운티 페이 앤 스프레이로 가져가세요. 폐차장 바로 옆 햄릿 지점은 입고를 거절할 수 있어요.',
+   proof:'수리 후 재도색을 건너뛰고 등록한 사례예요. 밖에서 다시 스캔하면 ‘제이슨의 밴시’와 ‘등록됨’이 떠요.',
    photos:[['https://rarethief.com/wp-content/uploads/2026/12/grand-theft-auto-vi-bravado-driveshaft-banshee.png','햄릿 폐차장의 주황색 밴시']],credit:['Rare Thief','https://rarethief.com/gta-vi-bravado-driveshaft-banshee-location/']},
-  {id:'car-retro-5',name:'그래디의 슬램밴',state:'quote',area:'모로 · 그래디 상점 옆 차양 아래',
-   method:'잠금 확인',cost:'외관 복원 별도',
-   text:'트랙터와 물탱크 사이의 배달 픽업을 보세요. 상점 글씨를 살리려면 재도색 전에 스톡야드 스피드숍에서 도색 복원 메뉴를 먼저 확인하세요.',
-   proof:'추적기 없음과 등록비가 확인돼요. 등록 완료 화면은 미확인이에요.',pair:['slamvan-under-the-awning','slamvan-restored-teal']},
-  {id:'ride-imponte-77-phoenix',name:'임폰테 ’77 피닉스',state:'seen',area:'포트 겔혼 · 배스천 스트리트 해변 주택',pin:'standout-vehicle-099',
-   method:'운전석에서 시동 확인',cost:'수리비 미확인',
-   text:'라 카스카라 모텔에서 해안을 따라 남쪽으로 내려가세요. 기둥으로 받친 집 아래에 금빛 불새가 그려진 보닛이 보여요.',
-   proof:'복원해 타고 다닌다는 제보가 있어요. 해당 차의 등록 화면은 미확인이에요.',
+  {id:'car-retro-5',name:'그래디의 슬램밴',state:'owned',area:'모로 · 그래디 상점 옆 차양 아래',
+   method:'잠겼다면 슬림 짐',cost:'도색 복원 $185',
+   text:'문에 ‘GRADY’S STORE’라고 적힌 흰색 픽업을 밀포트 페이 앤 스프레이로 몰고 가세요. 상점 글씨를 남기려면 재도색은 건너뛰세요.',
+   proof:'제이슨으로 등록하면 차량명이 제이슨의 ’56 슬램밴으로 바뀌어요. 사라진 상점 글씨는 스톡야드 스피드숍에서 복원할 수 있어요.',
+   photos:[[P.guide('car-retro-5',0),'그래디 상점 로고가 있는 흰색 픽업'],[P.guide('car-retro-5',1),'모로 · 그래디 상점 옆 차양']]},
+  {id:'ride-imponte-77-phoenix',name:'임폰테 ’77 피닉스',state:'reported',area:'포트 겔혼 · 배스천 스트리트 해변 주택',pin:'standout-vehicle-099',
+   method:'재도색 전 별도 저장',cost:'차체·보닛 복원 $275 사례',
+   text:'라 카스카라 모텔 남쪽 해변 주택 아래에서 금빛 불새가 그려진 차를 찾으세요. 따로 저장하고 위슬러 모터스포츠에서 보닛 잠금장치를 바꿔 보세요.',
+   proof:'등록했다는 제보가 있어요. 등록 도중 재도색을 요구하면 금빛 불새 무늬가 사라질 수 있어요.',
    photos:[[P.atlas('standout-vehicle-099'),'해변 주택 아래의 불새 무늬 피닉스']]},
-  {id:'ride-bravado-youga-74',name:'브라바도 ’74 유가',state:'seen',area:'폐차장 · 정확한 지점 미확인',noPin:true,
+  {id:'ride-bravado-youga-74',name:'브라바도 ’74 유가',state:'seen',area:'햄릿 · 분 스피드웨이 맞은편 폐차장',pin:'standout-vehicle-284',mapLabel:'햄릿 폐차장',
    method:'평판 트레일러',cost:'복원비 미확인',
    text:'화물 컨테이너와 노란 통학버스 주변을 살펴보세요. 녹슨 흰색 밴을 평판 트레일러에 실어 카프리 클래식에서 복원한 사례가 있어요.',
-   proof:'개인 등록은 미확인이에요. 상세 지도의 포트 겔혼 차고는 일반형 위치예요.',
+   proof:'영상 제작자는 보유한 차고에 넣을 수 있다고 답했어요. 등록비 결제는 확인되지 않았어요.',
+   credit:['EverythingGaming · CC BY','https://www.youtube.com/watch?v=tgzUIkcU6Ws'],
    photos:[['https://i.ytimg.com/vi/tgzUIkcU6Ws/maxresdefault.jpg','트레일러 위의 유가 · EverythingGaming 영상 표지']]}
  ]
  const clips=[
   [hermes,'@orignal_456','헤르메스 · 크레인 0:11, 집게 0:23, 주행 0:39','https://www.instagram.com/reel/DhRTqcsg0p6/'],
+  [hermes,'OLEPixels','회색 헤르메스 · 6:51부터 수리비 결제','https://www.youtube.com/watch?v=kNC2OrryWUk&amp;t=411s'],
   ['ride-annis-90-elegy','@_painx_06','엘레지 · 경사판에 올리고 정비소 앞에서 내리기','https://www.instagram.com/reel/DgVAiARhLv6/'],
+  ['ride-annis-90-elegy','Camodo Gaming','엘레지 · 12:39부터 수리 전 등록','https://www.youtube.com/watch?v=Y1lbIEgFf5o&amp;t=759s'],
+  ['car-retro-5','Camodo Gaming','그래디의 슬램밴 · 12:57부터 밀포트에서 등록','https://www.youtube.com/watch?v=vd6vpQ4sk1o&amp;t=777s'],
+  ['car-driveshaft-famous-4','GameRiot','드라이브샤프트 밴시 · 5:10부터 등록과 소유권 확인','https://www.youtube.com/watch?v=wXkJxCwIcX8&amp;t=310s'],
+  ['ride-imponte-77-phoenix','Martin Square’s Custom Show','피닉스 · 1:20부터 불새 무늬 보닛 복원','https://www.youtube.com/watch?v=pOxx6UEqJeM&amp;t=80s'],
   ['car-ripped-shredded-11','Koes','레버넌트 건틀렛 · 3:50부터 소유권 등록','https://www.youtube.com/watch?v=vMTXaE6imLA&amp;t=230s'],
   ['car-retro-11','ChazSG','우블리에트 코켓 · 컨테이너 개봉부터 차체 복원까지','https://www.youtube.com/watch?v=FDy2NkkwIZw'],
   ['ride-bravado-youga-74','EverythingGaming','유가 · 트레일러 운반과 카프리 클래식 복원','https://www.youtube.com/watch?v=tgzUIkcU6Ws']
  ]
- const chapters={'car-retro-5':[50,'슬램밴'],'car-ripped-shredded-11':[119,'레버넌트 건틀렛'],'car-ripped-shredded-10':[209,'바모스'],'car-driveshaft-famous-4':[287,'밴시'],'car-driveshaft-famous-7':[368,'드라이브샤프트 건틀렛'],'car-retro-11':[439,'코켓']}
+ const chapters={'car-ripped-shredded-11':[119,'레버넌트 건틀렛'],'car-ripped-shredded-10':[209,'바모스'],'car-driveshaft-famous-4':[287,'밴시'],'car-driveshaft-famous-7':[368,'드라이브샤프트 건틀렛'],'car-retro-11':[439,'코켓']}
  const link=(id,text)=>'<a href="#'+id+'">'+text+' ↗</a>'
  const external=(url,text)=>'<a target="_blank" rel="noopener noreferrer" href="'+url+'">'+text+' ↗</a>'
  const credits='플레이 화면 '+external(dpj,'DPJ')+' · '+external('https://www.youtube.com/t/creative_commons','CC BY')+'  /  캡처 '+external(source,'GTA 6 Cheats HQ')
  const movie=([,by,label,url])=>'<div class="dr-reel"><div><strong>'+by+'</strong><small>'+label+'</small></div>'+external(url,'영상 보기')+'</div>'
- function videoFor(id){
-  const clip=clips.find(c=>c[0]===id),ch=chapters[id]
-  if(!clip&&!ch)return ''
+ function videoFor(id,additional=false){
+  const videos=clips.filter(c=>c[0]===id&&(!additional||!c[3].includes('instagram.com/'))).map(movie).join(''),ch=chapters[id]
+  if(!videos&&!ch)return ''
   const segment=ch?movie([id,'DPJ',ch[1]+' 복원 구간',dpj+'&amp;t='+ch[0]+'s']):''
   const credit=cars.find(c=>c.id===id)?.pair?'<p class="rs-credit">'+credits+'</p>':''
-  return '<h3>도움이 될 만한 영상</h3>'+(clip?movie(clip):'')+segment+credit
+  return (additional?'':'<h3>도움이 될 만한 영상</h3>')+videos+segment+credit
  }
  function card(c){
   const shots=c.pair?c.pair.map((f,i)=>['photos/'+f+'.jpg',i?'복원 예시':'복원 전']):c.photos
   const price=window.VEHICLE_PRICES[c.id]?.registration
-  const fee=c.state==='seen'?'등록 미확인':'등록비 $'+price.toLocaleString('en-US')
+  const fee=c.state==='seen'?'등록 미확인':c.state==='owned'&&Number.isFinite(price)?'등록비 $'+price.toLocaleString('en-US'):'등록비 미확인'
   const featured=c.id===hermes
   const gallery=shots.map(([src,cap])=>'<figure>'+P.image(src,c.name+' · '+cap)+'<figcaption>'+cap+'</figcaption></figure>').join('')
-  const label=c.credit?external(c.credit[1],c.credit[0]):c.pair?'DPJ · CC BY':featured?'@orignal_456':c.noPin?'EverythingGaming · CC BY':''
+  const label=c.credit?external(c.credit[1],c.credit[0]):c.pair?'DPJ · CC BY':featured?'@orignal_456':''
   return `<section class="rs-car${featured?' rs-hero':''}" data-restore="${c.id}" data-status="${c.state}">
    <div class="rs-shots" data-photo-group>${gallery}</div>
    <div class="rs-content">
@@ -88,20 +95,23 @@
     <h2>${c.name}</h2><p class="rs-area">${c.area}</p>
     <p>${c.text}</p><p class="rs-proof">${c.proof}</p>
     <div class="rs-cost"><b>${fee}</b>${c.cost}</div>
-    <div class="rs-actions">${link(c.id,featured?'사진 6장과 복원 순서':'복원 공략')}${c.noPin?link('towing','트레일러 사용법'):'<button hidden type="button" data-rs-map="'+c.id+'">'+(c.mapLabel||'발견 위치')+' 지도 ↗</button>'}</div>
+    <div class="rs-actions">${link(c.id,featured?'사진 6장과 복원 순서':'복원 공략')}<button hidden type="button" data-rs-map="${c.id}">${c.mapLabel||'발견 위치'} 지도 ↗</button></div>
    </div>
   </section>`
  }
  const related=new Set([...cars.map(c=>c.id),'box-103','car-wyman-start','car-wyman-final'])
  const sources=[
+  ['헤르메스 트레일러 차량의 등록 안내 · 결제 장면 미확인','https://www.youtube.com/watch?v=R02EEHPbTaU&amp;t=38s'],
   ['헤르메스 복원 위치','https://thegametap.com/gta-6-albany-50-hermes-doc-hudson-location/'],
-  ['바모스·슬램밴 스캔',source],
+  ['바모스 스캔',source],
   ['레버넌트 건틀렛 등록','https://leonidamotorclub.com/gta-6/cars/revenant-gauntlet/'],
   ['드라이브샤프트 건틀렛 복원','https://mapheist.com/en/case/veh-driveshaft-gauntlet/'],
   ['코켓 등록과 차체 복원','https://playermanual.com/news/gta-6-oubliette-coquette-64-la-perle-scoop-container/'],
   ['엘레지 입고 견적','https://xgamestore.com.br/elegy-90-gta-6-localizacao-tunagem/'],
   ['밴시 수리와 등록','https://rarethief.com/gta-vi-bravado-driveshaft-banshee-location/'],
   ['피닉스 복원 제보','https://www.reddit.com/r/GTACars/comments/1y9j3vp/comment/19thj1f313mqo/'],
+  ['피닉스 등록 제보','https://www.reddit.com/r/GTA6unmoderated/comments/1y1nfsh/comment/19txg63hz9ajk/'],
+  ['유가 차고 보관에 대한 제작자 답변','https://www.youtube.com/watch?v=tgzUIkcU6Ws&amp;lc=UgygdKzFCBc1kswEzqt4AaABAg.Adz50rrT6-2Adz5YZd3-CE'],
   ['유가 견인 과정','https://gta6.wxza.net/map/secret-spots/bravado-youga-abandoned-van/']
  ]
  const book={id:'restoration',path:'/vehicles/restoration',title:'GTA6 폐차·방치 차량 복원',cars,related,videoFor,
@@ -114,12 +124,12 @@
  const checklist=wyman.map(([name,count])=>'<div><b>'+name+'</b>'+Array.from({length:count},(_,i)=>link('car-wyman-'+String(++stop).padStart(2,'0'),(i+1)+'번')).join('')+'</div>').join('')
  book.html=`<article class="learn rs-page">
   <div class="lr-lead"><span>${link('vehicles','이동수단')}</span><h1>폐차·방치 차량 복원</h1>
-   <p>내 차로 오래 탈 거라면 <b>등록 사례</b>부터 보세요. 가격만 확인한 차는 <b>등록 견적</b>에, 수리 후 주행만 확인한 차는 <b>복원 제보</b>에 모았어요.</p>
+   <p>내 차로 등록한 사례가 있는 <b>7대</b>부터 살펴보세요. 피닉스는 <b>등록 제보</b>가 있고, 헤르메스와 유가는 <b>복원</b>까지만 확인됐어요.</p>
    <div class="rs-links">${link('towing','견인·입고 방법')}${link('g-moses','첫 등록과 차고')}${link('g-advanced-tracker','고급 추적기 해제')}</div>
   </div>
   <div class="rs-tabs" hidden role="group" aria-label="차량 복원 확인 범위">${tabs}</div>
   <div id="rs-cars">${cars.map(card).join('')}</div>
-  <p class="rs-credit">슬램밴·레버넌트 건틀렛·바모스의 복원 전후 사진은 ${credits}</p>
+  <p class="rs-credit">레버넌트 건틀렛·바모스의 복원 전후 사진은 ${credits}</p>
   <details class="rs-sources"><summary>차량별 참고 자료와 등록 근거</summary>${sources.map(([label,url])=>external(url,label)).join('')}</details>
   <section class="lr-group"><h2>와이먼에게 복원을 맡기는 방법</h2>
    <p>얼티밋 에디션의 별도 의뢰예요. 2챕터 ‘스릴빌리’ 이후 ${link('car-wyman-start','와이먼의 연락')}을 받으면 차종별로 폐차를 스캔하세요. 직접 끌고 갈 필요는 없어요.</p>
@@ -127,7 +137,7 @@
    <p>차종별로 완성 연락이 오면 카프리 동쪽 폐차장에서 차를 받으세요. 네 차종을 마치면 ${link('car-wyman-final','마지막 제안')}도 확인하세요.</p>
   </section>
   <section class="lr-group"><h2>도움이 될 만한 영상</h2>${clips.map(movie).join('')}
-   ${movie(['','DPJ','헛간과 폐차장에서 찾는 차량 6대',dpj])}<div class="rs-links">${times}</div>
+   ${movie(['','DPJ','헛간과 폐차장 · 공략에 나온 5대의 복원 구간',dpj])}<div class="rs-links">${times}</div>
   </section></article>`
  book.mount=(root,api)=>{
   const controls=root.querySelector('.rs-tabs')
