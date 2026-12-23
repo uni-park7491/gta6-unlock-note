@@ -31,7 +31,7 @@ function fragment(){
 function contents(){
  if(isRank())return currentTable().rows.map(rank=>{
   const v=rank.v,g=index.get(v.guide)
-  return {...g,rank,search:norm([v.model,v.en,v.type,v.make,types[family()],g?.title,vehicleAliases(g)].join(' '))+' '+window.RealCars.words(g&&specOf(g)||v)}
+  return {...g,rank,search:norm([v.model,v.en,v.type,v.make,types[family()],g?.title,vehicleAliases(g),vehicleTracker(g)].join(' '))+' '+window.RealCars.words(g&&specOf(g)||v)}
  })
  if(eggMap())return atlas.filter(g=>g.key==='easteregg')
  return (isEgg()?window.GUIDE_NOTES.eggs:window.GUIDE_NOTES.tips).map(note=>{
@@ -111,7 +111,9 @@ function rankRow({rank:{v,score,base,place,tied,slot}}){
  const badge=tied?'<small>공동</small>':''
  const vintage=v.en.match(/'(64|65|70)$/)
  const meta=[v.make,v.type,vintage&&!v.model.includes('년형')?'19'+vintage[1]+'년형':''].filter(Boolean).join(' · ')
+ const tracker=trackerOf(index.get(v.guide))
  const title='<span class="rank-title"><small>'+e(meta)+'</small><strong>'+e(v.model)+'</strong>'+
+  (tracker?'<small>추적기 '+e(tracker.value)+'</small>':'')+
   '<span class="score-track"><i style="width:'+score*100/limit+'%"></i></span></span>'
  const caption=votes?f(v.votes)+'표':slot?'순정 '+ranks.format(key,base):key==='offroad'?'레이팅':'/ 10'
  const stat='<span class="rank-value"><b>'+(votes?'★ ':'')+ranks.format(key,score)+'</b><small>'+caption+'</small></span>'

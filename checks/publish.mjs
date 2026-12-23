@@ -15,7 +15,7 @@ const cats={vehicles:'이동수단',stats:'능력치',items:'아이템',containe
 const gateNames={need:'먼저 완료',part:'1부까지 완료',during:'진행 중',before:'시작 전 마감',suggest:'시작 전 권장',after:'치트 사용 조건'}
 export function publish(shell){
  const ctx=createContext({window:{},D:{}})
- for(const file of ['routes',...['guides','story','timing','rewards','field','updates','rankings','notes','prices'].map(k=>'data/'+k),'data/armory-art','data/armory-guns','data/armory-shops','armory','weapons','trophies','cheats','playbook','data/atlas','data/world','guide-photos','screen-cars','drift','aim','towing','restoration','world','invites','data/hunting','hunting','data/vehicles','data/real-cars','tuning','vehicle-ranks','data/outings','data/tactical','outings','learn']){
+ for(const file of ['routes',...['guides','story','timing','rewards','field','updates','rankings','notes','prices'].map(k=>'data/'+k),'data/armory-art','data/armory-guns','data/armory-shops','armory','weapons','trophies','cheats','playbook','data/atlas','data/world','guide-photos','screen-cars','drift','aim','towing','restoration','world','invites','data/hunting','hunting','data/vehicles','data/trackers','data/real-cars','tuning','vehicle-ranks','data/outings','data/tactical','outings','learn']){
   runInContext(readFileSync(file+'.js','utf8'),ctx,{filename:file+'.js'})
  }
  const {D,window:{Learn,GTA_UPDATES:news,VehicleRanks:ranks,GUIDE_NOTES,VEHICLE_PRICES}}=ctx
@@ -135,6 +135,19 @@ export function publish(shell){
  const models=new Map(D.vehicles.models.map(v=>[v.en,v]))
  assert(real.byName.size>=400)
  for(const key of real.byName.keys())assert(models.has(key),'알 수 없는 차량명 '+key)
+ const scans=ctx.window.VehicleTrackers
+ assert.equal(scans.byName.size,models.size,'모든 모델에 추적기 조사 상태 필요')
+ for(const key of [...scans.byName.keys(),...Object.keys(scans.examples)])assert(models.has(key),'알 수 없는 추적기 모델 '+key)
+ for(const v of models.values())assert(scans.get(null,v).grades.every(t=>scans.types.includes(t)),v.en+' 추적기 분류')
+ for(const mid of Object.keys(scans.points))assert(D.atlas.some(([id,key])=>id===mid&&key==='vehicle'),'잘못된 차량 위치 '+mid)
+ for(const [mid,key] of D.atlas)if(key==='vehicle')assert(scans.get({id:'map-'+mid,mid,key})?.value,'추적기 표시 누락 '+mid)
+ for(const g of D.guides)if(g.cat==='이동수단')assert(scans.get(g)?.label,g.id+' 추적기 표시 누락')
+ assert.equal(scans.get(items.get('g-advanced-tracker')),null)
+ assert.equal(scans.get(items.get('box-emerus')).value,'없음')
+ assert.equal(scans.get({id:'map-vehicle-spawn-149',mid:'vehicle-spawn-149'}).value,'고급')
+ assert.equal(scans.get({id:'map-vehicle-spawn-286',mid:'vehicle-spawn-286'}).value,'미확인')
+ assert.equal(scans.get({id:'map-vehicle-spawn-237',mid:'vehicle-spawn-237'}).value,'없음')
+ assert.equal(scans.get({key:'vehicle',id:'unmapped'}).value,'미확인')
  const torosRef=models.get('Pegassi Charred Toros')
  for(const term of ['우르스','우루스','urus','람보르기니우루스','lamborghiniurus','아우디q8'])
   assert(real.words(torosRef).includes(term),term)
@@ -377,11 +390,11 @@ export function publish(shell){
   if(g){
    const where=joinLabels([g.chapter&&g.chapter+'챕터',g.who,g.region,g.place])
    const gate=D.timing[id]||{}
-   const prices=VEHICLE_PRICES[id]
+   const prices=VEHICLE_PRICES[id],scan=scans.get(g)
    const cost=prices?joinLabels([['등록비',prices.registration],['미등록 판매가',prices.sale]].filter(([,v])=>Number.isFinite(v)).map(([n,v])=>n+' $'+v.toLocaleString('en-US')+(n==='미등록 판매가'&&prices.saleMax?'~$'+prices.saleMax.toLocaleString('en-US'):''))):''
    title='GTA6 '+g.title+' · '+(g.unknown?'위치와 보상 확인 현황':g.cat+' 공략')
    description=g.summary||joinLabels([where,g.reward||g.mission,g.unknown?'보상 미확인':g.note||gate.hint||g.steps?.[0]])
-   body=para(g.summary)+para(where)+para(g.en)+para(g.mission)+para(g.reward)+para(cost)+para(prices?.note)+para(gate.hint)
+   body=para(g.summary)+para(where)+para(g.en)+para(g.mission)+para(g.reward)+para(cost)+para(scan&&'위치 추적기 · '+scan.value+' — '+scan.detail)+para(scans.priceNote(prices,scan))+para(gate.hint)
    for(const [key,label] of Object.entries(gateNames)){
     if(gate[key]?.length)body+='<h2>'+label+'</h2>'+list(gate[key].map(k=>anchor(k)))
    }

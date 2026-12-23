@@ -4,6 +4,7 @@
  const {boats,spots,hunting}=D.outings
  const P=window.GuidePhotos
  const fleet=D.guides.filter(g=>D.vehicles.models[D.vehicles.index[g.id]]?.type==='선박')
+ const scanLabel=g=>' · 추적기 '+window.VehicleTrackers.get(g).value
  const ships=new Map(fleet.map(g=>[g.id,g]))
  const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
  const link=(id,label)=>`<a href="#${id}">${esc(label)}</a>`
@@ -87,12 +88,12 @@
    P.figure(P.atlas(place==='landmark-024'?'under-the-bridge-166':place),chart?label+' · 수색 지도':caption,chart?'gp-chart':'')
   const animal=guide.startsWith('map-hunting-')&&D.hunting.animals.find(a=>a[8].includes(Number(guide.slice(-3))))
   const price=animal?' · 최상 $'+animal[5].toLocaleString('en-US'):''
-  return `<section data-out-row="${esc(group)}"><div class="out-info"><small>${String(i+1).padStart(2,'0')} &nbsp; / &nbsp; ${esc(label)}${price}</small><h3>${esc(title)}</h3></div>${photo}
+  return `<section data-out-row="${esc(group)}"><div class="out-info"><small>${String(i+1).padStart(2,'0')} &nbsp; / &nbsp; ${esc(label)}${price}${boat?esc(scanLabel(boat)):''}</small><h3>${esc(title)}</h3></div>${photo}
     <p>${esc(text)}</p><div class="out-map">${extra?map(extra,extraLabel):''}${map(guide,mapLabel)}${boat?link(guide,'상세 공략'):''}</div></section>`
  }
  const fleetIndex=`<details class="out-fleet"><summary>선박 공략 전체 보기 · ${fleet.length}건</summary>
   <p>일반형과 특수 도색, 임무 전용 모델을 각각 셌어요. 목격만 확인된 배는 탑승 여부가 아직 알려지지 않았어요.</p>
-  <div>${fleet.map(g=>link(g.id,g.title+(g.ride==='sighting'?' · 목격만':!Number.isFinite(g.x)?' · 위치 미확인':''))).join('')}</div></details>`
+  <div>${fleet.map(g=>link(g.id,g.title+scanLabel(g)+(g.ride==='sighting'?' · 목격만':!Number.isFinite(g.x)?' · 위치 미확인':''))).join('')}</div></details>`
  add('boats','/vehicles/boats','GTA6 카약·보트·선박 찾기',
   '천천히 노를 저을 카약부터 바다를 건널 화물선까지, 타고 싶은 배를 고르고 지도에서 출발점을 확인하세요.',
   '배 종류 수상 이동수단 요트 카약 위치 카약 타는 법 노젓기 물놀이 해양 레저 선착장 보트 종류 일반판 얼티밋 에디션 보너스',

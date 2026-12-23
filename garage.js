@@ -17,7 +17,9 @@ function build(){
  const ranked=new Map(ranks.filter(v=>v.guide).map(v=>[ids[v.guide],v]))
  catalog=models.map((v,i)=>{
   const group=groups[i]
-  const guide=group.find(g=>!g.atlas&&g.cat==='이동수단')||group.find(g=>!g.atlas)||group.find(g=>picFor(g))||group[0]
+  // Prefer a general entry over a scan for one plate when both exist.
+  const guides=group.filter(g=>!g.atlas&&g.cat==='이동수단')
+  const guide=guides.find(g=>!g.tracker)||guides[0]||group.find(g=>!g.atlas)||group.find(g=>picFor(g))||group[0]
   return entry(v,guide,ranked.get(i))
  })
  for(const v of ranks)if(!v.guide)catalog.push(entry(v,null,v))
@@ -25,20 +27,20 @@ function build(){
 }
 
 function entry(v,guide,rank){
- const tunes=Tuning.options(v)
+ const tunes=Tuning.options(v),tracker=window.VehicleTrackers.get(guide,v)
  const pricing=guide?window.VEHICLE_PRICES?.[guide.id]:rank?.profile
  const photo=guide&&(rewardPhotos(guide).find(p=>!p.external)?.url||picFor(guide))
  return {
-  v,guide,pricing:pricing||{},stock:guide?v.stock:rank,scope:guide&&guide.ride!=='sighting'?'linked':'profile',
+  v,guide,tracker,pricing:pricing||{},stock:guide?v.stock:rank,scope:guide&&guide.ride!=='sighting'?'linked':'profile',
   action:guide?'specs:'+guide.id:'rankSpec:'+rank.slug,
   image:rank?.image||(photo&&smallPhoto(photo,true)),
-  tunes,search:norm([v.make,v.model,v.en,v.type,v.year&&v.year+'년',guide?.title,guide?.tags?.join(' '),vehicleAliases(guide),vehicleTracker(guide),companySearch(v),rank?.category==='car'?'자동차':'',Tuning.keywords(tunes)].join(' '))+' '+window.RealCars.words(v)
+  tunes,search:norm([v.make,v.model,v.en,v.type,v.year&&v.year+'년',guide?.title,guide?.tags?.join(' '),vehicleAliases(guide),tracker.words,companySearch(v),rank?.category==='car'?'자동차':'',Tuning.keywords(tunes)].join(' '))+' '+window.RealCars.words(v)
  }
 }
 
 function results(){
  const words=searchWords(S.q)
- const matches=catalog.filter(row=>(!S.gbType||row.v.type===S.gbType)&&words.every(word=>row.search.includes(word)))
+ const matches=catalog.filter(row=>(!S.gbTracker||row.tracker.grades.includes(S.gbTracker))&&(!S.gbType||row.v.type===S.gbType)&&words.every(word=>row.search.includes(word)))
  const rows=S.gbTune?matches.filter(row=>row.tunes[S.gbTune]):matches
  const filtered=S.gbScope?rows.filter(row=>row.scope===S.gbScope):rows
  for(const button of $('vehiclesBook').querySelectorAll('[data-gb-tune]')){
@@ -63,7 +65,7 @@ function results(){
   button.querySelector('b').textContent=f(scope?rows.filter(r=>r.scope===scope).length:rows.length)
  }
  $('garageCount').textContent=f(filtered.length)
- $('garageReset').hidden=!(S.q||S.gbType||S.gbScope||S.gbSort||S.gbTune)
+ $('garageReset').hidden=!(S.q||S.gbTracker||S.gbType||S.gbScope||S.gbSort||S.gbTune)
  return filtered
 }
 
@@ -89,9 +91,10 @@ function comparison(rows){
   }))
  }).join('')
  const columns=rows.map(r=>'<th scope="col"><span>'+e(r.v.make||r.v.type)+'</span>'+e(modelLabel(r))+'</th>').join('')
- return '<table aria-label="차량 두 대의 일반형 기본 성능 및 가격 비교"><thead><tr><th scope="col">일반형</th>'+columns+'</tr></thead><tbody>'+
+ return '<table aria-label="차량 두 대의 기본 성능과 가격, 위치 추적기 비교"><thead><tr><th scope="col">일반형</th>'+columns+'</tr></thead><tbody>'+
   line('분류',rows.map(r=>e(r.v.type||'미확인')))+
   line('연식 · 좌석',rows.map(({v})=>[v.year&&v.year+'년',v.seats&&v.seats+'인승'].filter(Boolean).join(' · ')||'미확인'))+
+  line('위치 추적기',rows.map(r=>e(r.tracker.value)))+
   line('등록비',rows.map(r=>regLabel(r.pricing)))+line('미등록 판매가',rows.map(r=>saleLabel(r.pricing)))+
   values+'</tbody></table><p>튜닝 전 일반형 기준이에요. 청록색은 두 수치 중 높은 값이에요. 속도부터 내구성까지는 10점 만점이며 레이팅은 종합 점수예요.</p>'+
   (rows.some(r=>companyByModel.has(r.v))?'<p>4챕터 법인 차량의 전시 수치는 차량 정보에서 따로 확인하세요.</p>':'')
@@ -136,7 +139,7 @@ function pickCar(key){
  }else if(!selected)toast(pickHint)
  checkpoint()
 }
-function card({v,guide,pricing:p,stock,image,action,tunes}){
+function card({v,guide,tracker,pricing:p,stock,image,action,tunes}){
  const fee=regLabel(p),sale=saleLabel(p)
  const real=window.RealCars.match(v,searchWords(S.q))||window.RealCars.labels(v).split(' · ')[0]
  const meta=[v.make,v.year&&v.year+'년'].filter(Boolean).join(' · ')
@@ -155,7 +158,9 @@ function card({v,guide,pricing:p,stock,image,action,tunes}){
     </div>
    </div>
    <div class="gb-stats" aria-label="기본 성능 10점 만점">${metric('최고 속도',stock?.speed)}${metric('내구성',stock?.strength)}</div>
-   <div class="gb-cost"><div>등록비 <b>${fee}</b></div><div>판매가 <b>${sale}</b></div></div>
+   <div class="gb-cost"><div>등록비 <b>${fee}</b></div><div>판매가 <b>${sale}</b></div>
+    <div class="gb-tracker">위치 추적기 <b data-tracker="${tracker.grade}">${e(tracker.value)}</b></div>
+   </div>
    ${pick?'<div class="gb-gain">'+e(Tuning.change(v,S.gbTune,pick))+(pick.parts.some(Tuning.bar)?'<span>얼티밋</span>':'')+'</div>':''}
    <div class="gb-actions">${details}${guideLink}<button type="button" class="gb-pick" data-gb-pick="${e(action)}" aria-label="${e(companyByModel.get(v)?.model||v.model)} 비교"></button></div>
   </article>`
@@ -169,7 +174,7 @@ function draw(append=false){
  if(!append)list.replaceChildren()
  list.insertAdjacentHTML('beforeend',rows.slice(start,end).map(card).join(''))
  showComparison()
- $('garageTracker').hidden=!trackerQuery(S.q)
+ $('garageTracker').hidden=S.gbTracker!=='고급'&&!trackerQuery(S.q)
  $('garageEmpty').hidden=!!rows.length
  more.hidden=end>=rows.length
  more.innerHTML='더 보기 · '+f(end)+' / '+f(rows.length)+I('ChevronDown',15)
@@ -201,6 +206,7 @@ function render(){
   <div class="gb-filters">
    <label>${I('Search',19)}<input type="search" id="garageQuery" value="${e(S.q)}" placeholder="게임 차량명, 실차 이름, 연식 검색" aria-label="차량 검색" autocomplete="off" enterkeyhint="search"></label>
    ${sel('garageType',types,S.gbType||'','차종')}
+   ${sel('garageTrackerType',[['','추적기 전체'],...window.VehicleTrackers.types.map(t=>[t,'추적기 '+t])],S.gbTracker||'','위치 추적기')}
    ${sel('garageSort',sorts,S.gbSort||'','정렬')}
   </div>
   <div class="gb-tunes" role="group" aria-label="차량별 튜닝 세팅">
@@ -226,6 +232,7 @@ function render(){
    <span role="status">검색 결과 <b id="garageCount"></b>종</span>
    <span>기본 성능 10점 만점 · 판매가는 미등록 차량 기준</span>
   </div>
+  <p class="gb-scan-tip">같은 모델도 추적기가 다를 수 있어요. 탑승 전 WAiNK로 확인하세요.</p>
   <div id="garageTracker" hidden><div class="lineup">${trackerShortcut()}</div></div>
   <div id="garageResults"></div>
   <div id="garageEmpty" hidden>${I('Search',25)}<p>일치하는 차량이 없어요.</p><button>검색·필터 초기화</button></div>
@@ -257,12 +264,13 @@ function render(){
   scheduleCheckpoint()
  }
  $('garageType').onchange=ev=>change({gbType:ev.target.value})
+ $('garageTrackerType').onchange=ev=>change({gbTracker:ev.target.value})
  $('garageSort').onchange=ev=>change({gbSort:ev.target.value})
  for(const b of root.querySelectorAll('[data-gb-tune]'))b.onclick=()=>change({gbTune:S.gbTune===b.dataset.gbTune?'':b.dataset.gbTune})
  for(const button of root.querySelectorAll('[data-gb-scope]'))button.onclick=()=>change({gbScope:button.dataset.gbScope})
  $('garageReset').onclick=$('garageEmpty').querySelector('button').onclick=()=>{
-  $('garageQuery').value=$('garageType').value=$('garageSort').value=''
-  change({q:'',gbType:'',gbSort:'',gbScope:'',gbTune:''})
+  $('garageQuery').value=$('garageType').value=$('garageTrackerType').value=$('garageSort').value=''
+  change({q:'',gbType:'',gbTracker:'',gbSort:'',gbScope:'',gbTune:''})
  }
  $('garageMore').onclick=()=>{
   S.gbLimit=(S.gbLimit||batch)+batch

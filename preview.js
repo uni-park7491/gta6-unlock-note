@@ -17,21 +17,26 @@ function costs(p){
  const sale=p.canSell===false?'판매 불가':!Number.isFinite(p.sale)?'미확인':dollars(p.sale)+(Number.isFinite(p.saleMax)?'~'+dollars(p.saleMax):'')
  return [fee,sale]
 }
+function trackerValue(scan){
+ return `<b data-tracker="${scan.grade}">${e(scan.value)}</b>`
+}
 function costLine(g){
- const p=window.VEHICLE_PRICES?.[g.id]
- if(!p)return ''
- const [fee,sale]=costs(p)
- return `<div class="cost-line"><span>등록비 <b>${fee}</b></span><span>판매가 <b>${sale}</b></span></div>`
+ const p=window.VEHICLE_PRICES?.[g.id],scan=trackerOf(g)
+ if(!p&&!scan)return ''
+ const [fee,sale]=p?costs(p):[]
+ const price=p?`<span>등록비 <b>${fee}</b></span><span>판매가 <b>${sale}</b></span>`:''
+ return `<div class="cost-line">${price}${scan?`<span>추적기 ${trackerValue(scan)}</span>`:''}</div>`
 }
 function vehicle(g){
- const p=window.VEHICLE_PRICES?.[g.id]||g.pricing
- if(!p)return ''
- const [fee,sale]=costs(p)
- return `<section class="car-prices" aria-label="차량 가격">
-  <div><div>등록비<strong>${fee}</strong></div><div>미등록 차량 판매가<strong>${sale}</strong></div></div>
-  ${p.note?`<p>${e(p.note)}</p>`:''}
-  ${vehicleTracker(g)&&!p.note?.includes(vehicleTracker(g))?`<p>${e(g.atlas?g.localName||g.region:g.place)} · ${e(vehicleTracker(g))}</p>`:''}
-  ${Number.isFinite(p.sale)?'<p>실제 판매가는 차량 상태와 판매처에 따라 달라질 수 있어요.</p>':''}
+ const p=window.VEHICLE_PRICES?.[g.id]||g.pricing,scan=trackerOf(g)
+ if(!p&&!scan)return ''
+ const [fee,sale]=p?costs(p):[]
+ const note=window.VehicleTrackers.priceNote(p,scan)
+ return `<section class="car-prices" aria-label="차량 가격과 위치 추적기">
+  ${p?`<div><div>등록비<strong>${fee}</strong></div><div>미등록 차량 판매가<strong>${sale}</strong></div></div>`:''}
+  ${scan?`<p class="scan-label">위치 추적기 ${trackerValue(scan)}</p><p>${e(scan.detail)}</p>`:''}
+  ${note?`<p>${e(note)}</p>`:''}
+  ${Number.isFinite(p?.sale)?'<p>실제 판매가는 차량 상태와 판매처에 따라 달라질 수 있어요.</p>':''}
  </section>`
 }
 const entry=cat=>cat==='마스크'?'<div class="look-links">'+btn('preview:outfit:masks',I('ShoppingBag',16)+'매장 마스크 디자인·가격 보기'+I('ChevronRight',14),'','','style="--tint:#9dbbff"')+'</div>':`<div class="look-links">${(cat==='의상'?['outfit']:['hair','tattoo']).map(k=>btn('preview:'+k,I(kinds[k][2],17)+kinds[k][1]+' 미리보기'+I('ChevronRight',14),'','',`style="--tint:${k==='outfit'?'#9dbbff':k==='hair'?'#cca6ff':'#ff99b8'}"`)).join('')}</div>`

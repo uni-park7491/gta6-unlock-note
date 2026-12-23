@@ -213,8 +213,9 @@ const norm=v=>String(v).toLowerCase().normalize('NFC').replace(/á/g,'a').replac
 // The scan shows “추적기 · 고급”, while guides use “고급 추적기”. Keep the grade with its noun.
 function searchWords(query){
  return query.normalize('NFC').trim()
-  .replace(/추적기[\s·:：]*(고급|일반|군용)/g,'$1추적기')
-  .replace(/(고급|일반|군용)\s+추적기/g,'$1추적기')
+  .replace(/위치\s*추적기/g,'추적기')
+  .replace(/추적기[\s·:：]*(고급|일반|군용|항공기용|없음|미확인)/g,'$1추적기')
+  .replace(/(고급|일반|군용|항공기용|없음|미확인)\s+추적기/g,'$1추적기')
   .split(/\s+/).map(norm).filter(Boolean)
 }
 const moreNames={'loot':'상자 노랑 보관함','card':'수집품','scoop':'스쿱 상자','weapon':'아이템 장비','easteregg':'이스터에그 비밀 숨겨진','flamingo':'플라밍고','vehicle':'자동차 차량','basejump':'점프','package':'숨겨진 보물','magazine':'헤어스타일 문신','treasure':'켄턴 보물','safe':'보관함 암호'}
@@ -449,12 +450,8 @@ function vehicleAliases(g){
  const guides=g?.atlas?byMid[g.mid]||[]:[g]
  return guides.flatMap(item=>[...(item?.aliases||[]),window.ScreenCars.entries.get(item?.id)?.words||'']).join(' ')
 }
-// A scan at one parking spot does not establish the equipment of every spawn of that model.
-function vehicleTracker(g){
- if(!g)return ''
- const local=g.atlas?byMid[g.mid]?.find(x=>x.mapId===g.mid&&x.tracker):g
- return local?.tracker||window.VEHICLE_PRICES?.[g.id]?.note?.match(/(?:일반|고급|군용) 추적기/)?.[0]||''
-}
+const trackerOf=window.VehicleTrackers.get
+const vehicleTracker=g=>trackerOf(g)?.words||''
 function timingSearch(g){
  const c=specOf(g)
  return [D.timing[g.id]?.hint,...gatesFor(g).map(([,m])=>m.title+' '+m.en),c?.make,c?.type,c?.en,c?.model,companySearch(c),vehicleAliases(g),g.showroom?.map(car=>car.model).join(' ')].filter(Boolean).join(' ')
@@ -1115,7 +1112,8 @@ function seek(n,fromMap=false){
  map.setView([-g.y,g.x],Math.max(4.75,map.getZoom()),{animate:false});draw()
  $$('#route button').forEach((b,i)=>b.classList.toggle('on',i===n))
  const url=g.ride?(g.areaOnly?'':point[g.mapId]?.pics?.[0]?.[1]):g.pics?.[0]?.[1]
- $('mapcard').hidden=false;$('mapcard').innerHTML='<div style="display:flex;align-items:center;gap:12px">'+(url?btn('zoompic','<img alt="지점 사진" style="width:82px;height:58px;border-radius:7px;display:block;object-fit:cover" src="'+e(smallPhoto(url,true))+'" onerror="this.parentNode.hidden=true">'):'')+'<div><strong>'+(n+1)+' · '+e(g.rname)+'</strong><p>'+e(name(g))+'</p></div>'+btn('closemap',I('X',15),'icon','닫기')+'</div>'
+ const scan=trackerOf(!n&&g.mapId&&point[g.mapId]?.key==='vehicle'?point[g.mapId]:g)
+ $('mapcard').hidden=false;$('mapcard').innerHTML='<div style="display:flex;align-items:center;gap:12px">'+(url?btn('zoompic','<img alt="지점 사진" style="width:82px;height:58px;border-radius:7px;display:block;object-fit:cover" src="'+e(smallPhoto(url,true))+'" onerror="this.parentNode.hidden=true">'):'')+'<div><strong>'+(n+1)+' · '+e(g.rname)+'</strong><p>'+e(name(g))+(scan?' · 추적기 '+e(scan.value):'')+'</p></div>'+btn('closemap',I('X',15),'icon','닫기')+'</div>'
  currentImageURL=url
  if(!fromMap&&isMobile())mobile(true)
 }
@@ -1368,7 +1366,7 @@ function detail(){
  if(g.id==='g-parrot')group.push(index.get('g-rum'))
  if(g.id==='g-cut')group.push(index.get('story-meet-the-heders'))
  if(g.id==='g-moses')group.push(index.get('story-moses'))
- if(g.id==='g-moses'||vehicleTracker(g)==='고급 추적기')group.push(index.get('g-advanced-tracker'))
+ if(g.id==='g-moses'||trackerOf(g)?.grades.includes('고급'))group.push(index.get('g-advanced-tracker'))
  if(g.id==='g-rum')group.push(index.get('story-steal-the-scooter'))
  if(g.id==='car-ultra-luxe-1')for(let j=1;j<=5;j++)group.push(index.get('car-mural-'+j))
  if(g.id.startsWith('car-mural-'))group.push(index.get('car-ultra-luxe-1'))

@@ -324,8 +324,8 @@ function createFront(){
    const total=matches.length+morePages.length,shown=part.length+morePages.length
    const status=total?'검색 결과 '+f(total)+'건'+(total>shown?' · '+shown+'건 표시':''):'일치하는 공략이 없습니다'
    const guideResult=g=>{
-    const real=window.RealCars.match(specOf(g),words)
-    return a('guideItem:'+g.id,`<span><small>${e(g.cat)}</small>${e(name(g))}${real?'<span class="real-model">닮은 실차 · '+e(real)+'</span>':''}</span>${icon('ChevronRight',16)}`)
+    const real=window.RealCars.match(specOf(g),words),scan=trackerOf(g)
+    return a('guideItem:'+g.id,`<span><small>${e(g.cat)}${scan?' · 추적기 '+e(scan.value):''}</small>${e(name(g))}${real?'<span class="real-model">닮은 실차 · '+e(real)+'</span>':''}</span>${icon('ChevronRight',16)}`)
    }
    const articles=morePages.map(p=>a(p.act||'read:'+p.id,'<span><small>'+e(p.section||'플레이 길잡이')+'</small>'+e(p.title)+'</span>'+icon('ArrowUpRight',16))).join('')
    results.innerHTML='<h3 role="status">'+status+'</h3>'+part.filter(g=>featured.has(g)).map(guideResult).join('')+articles+part.filter(g=>!featured.has(g)).map(guideResult).join('')

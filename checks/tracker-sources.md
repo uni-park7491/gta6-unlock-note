@@ -13,3 +13,16 @@
 - [GTA6Karte](https://gta6karte.de/en/vehicles/progen-emerus/)와 [KPM](https://kpm.gg/gta6/vehicles/progen-emerus)에 일반형 3개 지점과 특수형 5종이 구분돼 있다. 공유 지도에서 파생된 자료가 있어 독립적인 출현 횟수로 세지 않는다.
 - 공개 허락을 받은 두 화면은 베이사이드 주차장 2층 현장과 그 위치를 가리키는 게임 지도다. 현장과 지도는 vehicle-spawn-149에만 연결했다.
 - [오션 비치 창고](https://gtajim.com/locations/place/vehicle-spawn-286/)와 [글로리아나 키 주차장](https://gtajim.com/locations/place/vehicle-spawn-237/)은 각각 다른 차를 찾을 수 있는 지점이다. [일반 도로 출현](https://thegameswiki.com/gta6/wiki/emerus)과 [GTA Playbook](https://gtaplaybook.com/gta6/answers/emerus/)에 나온 경주장·스톡야드·카프리는 무작위 목격 구역으로 분리했다.
+
+## 2026-12-23 이동수단별 추적기 표시
+
+도감은 모델과 파생형 589종, 이동수단 공략은 608건이다. 지도 지점 865곳은 동일 모델이 중복되거나 차종을 식별할 수 없는 표식도 포함한다. 실기 전수조사 결과가 아니다.
+
+- [GTA Boss](https://www.gtaboss.gg/gta-6/vehicles)의 25페이지에서 같은 모델과 연식, 도색에 해당하는 추적기 값 464건을 확인했다. 빈 필드와 명시된 None을 구분했다. 가격, 잠금, 경보, 등록 가능 여부로 등급을 추정하지 않는다.
+- [GTA Registry](https://gtaregistry.com/vehicle), [GTABase](https://www.gtabase.com/vehicles/gta-6/), [Leonida Racing](https://leonidaracing.com/cars/vehicles/bravado-bison-1800/), [GameMapa](https://gamemapa.com/en/gta-6/tools/vehicles-catalog/), 12월 15일 GTA Boss 상세 기록을 보완 자료로 썼다. 여러 도감의 자료가 연관될 수 있으므로 다수결로 판정하지 않는다.
+- 일반적인 모델 기록은 data/trackers.js의 reports, 개체 차이와 범위는 examples, 특정 장소나 의뢰 차량은 points로 구분한다. 같은 차의 여러 공략을 합쳐도 선택한 지점의 스캔을 우선한다. 서로 다른 보고가 있는 차량 중 장소나 개별 사례가 뒷받침되지 않으면 미확인으로 표시한다.
+- 도감 기준 단일 표시 533종(없음 374, 일반 102, 고급 47, 군용 8, 항공기용 2), 복수 보고 14종, 미확인 42종이다. 복수 보고는 해당하는 두 필터에서 모두 검색된다. 택시 5종은 [공통 분류표](https://gtaside.com/games/gta6/vehicles/taxi/)를 근거로 삼았고 차종별 스캔은 미확인이라고 명시했다.
+- [겔혼 경주장 하드톱 코메트 S2](https://rarethief.com/gta-vi-hardtop-pfister-comet-s2-location/)와 일반형을 분리했다. [랜디의 위시리스트](https://rarethief.com/gta-vi-randys-wish-list-guide/)에서 왁스맨 섬 코켓 D10과 선라이즈 전시장 밴시는 모델 공통 기록과 다르다. 일반형 헤르메스와 폐차장 복원 차량도 구분한다.
+- [차드 토로스 일반](https://www.gtaboss.gg/gta-6/vehicles/pegassi-charred-toros)과 [없음 기록](https://gtaregistry.com/vehicle/pegassi-charred-toros)은 서로 다르며 현장 스캔도 다르다. checks/tuning-sources.md 참고. [바이슨 1800](https://gtaside.com/games/gta6/vehicles/bravado-bison/), [덥스타](https://gta6s.gg/transport/benefactor-dubsta/), [비텔로](https://gta6s.gg/transport/pegassi-vitello/), [코메트](https://gta6s.gg/transport/pfister-comet/), [컨텐더](https://gta6s.gg/transport/karin-contender/), [비게로 ZX 컨버터블](https://gta6s.gg/transport/declasse-vigero-zx-convertible/), [스피도](https://gta6s.gg/transport/vapid-speedo/), [PMP 700](https://gta6s.gg/transport/schyster-pmp-700/), [차보스 XS](https://gta6s.gg/transport/dinka-chavos-xs/)도 모델별 제보를 대조했다.
+- [마리아나 카운티 보안관 픽업](https://openleonida.com/guides/gta-vi-police-cars/), [닥터 빌의 트랜지언트](https://allthings.how/gta-6-slam-dunk-walkthrough/), [펠리페의 임페일러](https://rarethief.com/gta-vi-bad-driver-walkthrough/), [구급차](https://allthings.how/gta-6-ambulance-fire-truck-location/), [항공기용 표시](https://gtaregistry.com/vehicle/bottcher-020)는 해당 차량에 한정한다. 경찰·구조용 버전에 일반형 정보를 복제하지 않는다. 비키의 컨버터블은 검색 요약과 현재 본문이 달라 미확인으로 보류했다.
+- 검증은 checks/publish.mjs의 전체 모델과 지도 참조 검사, bot/search.test.mjs의 조건별 검색과 주차장 예외, 브라우저의 도감 필터·검색·비교·지도 위치 전환을 포함한다.

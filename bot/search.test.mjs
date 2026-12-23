@@ -129,3 +129,22 @@ test('real-world makes and model spellings find the corresponding vehicle guides
  }
  assert(!search(catalog,'차량','우라칸').some(g=>g.id==='car-donks-3'))
 })
+
+test('trackers retain the scanned location, edition and uncertainty in vehicle and map searches',()=>{
+ const rows=new Map([...catalog.guides,...catalog.pins].map(r=>[r.id,r]))
+ for(const g of data('guides').filter(g=>g.cat==='이동수단'))assert(rows.get(g.id).tracker,g.id)
+ for(const [id,value] of [
+  ['ride-progen-emerus','추적기 고급 / 없음'],['box-emerus','추적기 없음'],
+  ['map-vehicle-spawn-149','고급 추적기'],['map-vehicle-spawn-286','추적기 미확인'],
+  ['map-vehicle-spawn-237','추적기 없음'],['map-vehicle-spawn-146','고급 추적기'],
+  ['map-vehicle-spawn-491','추적기 없음'],['map-vehicle-spawn-361','추적기 미확인'],
+  ['map-vehicle-request-012','추적기 없음'],['map-vehicle-request-014','고급 추적기']
+ ])assert.equal(rows.get(id).tracker,value,id)
+ assert.match(rows.get('ride-progen-emerus').trackerDetail,/베이사이드.*글로리아나 키.*오션 비치/)
+ assert.equal(rows.get('g-advanced-tracker').tracker,undefined)
+ for(const type of ['없음','일반','고급','군용','미확인','항공기용']){
+  const byGrade=search(catalog,'차량',type+'추적기')
+  assert(byGrade.length&&byGrade.every(r=>r.tracker?.includes(type)),type)
+  assert.deepEqual(search(catalog,'차량','위치 추적기 '+type),byGrade,type)
+ }
+})

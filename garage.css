@@ -17,7 +17,7 @@
 .gb-head svg{color:var(--aqua)}
 .gb-head button:first-child svg{color:var(--pink)}
 .gb-filters{
- display:grid;grid-template-columns:minmax(0,1fr) minmax(164px,18%) minmax(164px,18%);
+ display:grid;grid-template-columns:minmax(0,1fr) repeat(3,minmax(138px,16%));
  margin-top:21px;gap:10px
 }
 .gb-filters label,.gb-filters select{
@@ -70,7 +70,11 @@
  background:linear-gradient(to right,var(--aqua) var(--score),#ffffff15 var(--score))
 }
 .gb-stats>div+div i{--aqua:#b9a4ff}
+.gb-cost{row-gap:9px}
 .gb-cost>div{align-content:start}
+.gb-cost .gb-tracker{grid-column:1/-1;border-top:1px solid var(--line);padding-top:9px}
+#garageTracker:not([hidden]){margin-bottom:12px}
+.gb-scan-tip{font-size:12px;line-height:1.55;margin:-4px 0 14px;color:var(--muted);word-break:keep-all}
 .gb-cost b{overflow-wrap:normal}
 .gb-actions{gap:9px;margin-top:auto}
 .gb-actions button,.gb-missing{
@@ -93,14 +97,19 @@
  #garageResults{grid-template-columns:repeat(2,minmax(0,1fr))}
  .gb-shell{padding:24px 20px calc(45px + env(safe-area-inset-bottom))}
 }
+@media(max-width:850px){
+ .gb-filters{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .gb-filters label{grid-column:1/-1}
+}
 @media(max-width:720px){
  .gb-shell{padding:17px max(14px,env(safe-area-inset-right)) calc(34px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
  .gb-head h1{font-size:22px}
  .gb-head>div{gap:5px}
  .gb-head button{padding-inline:9px;font-size:13px;gap:4px;min-height:38px}
- .gb-filters{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:13px}
+ .gb-filters{grid-template-columns:1fr 1.12fr 1fr;gap:6px;margin-top:13px}
  .gb-filters label{grid-column:1/-1;height:44px}
- .gb-filters select{font-size:16px;height:42px;padding-inline:9px}
+ .gb-filters select{font-size:13px;height:42px;padding-inline:5px}
+ .gb-scan-tip{line-height:1.45}
  .gb-toolbar{margin-top:5px;gap:4px}
  .gb-scopes{gap:13px}
  .gb-scopes button,#garageReset{font-size:13px;gap:4px}

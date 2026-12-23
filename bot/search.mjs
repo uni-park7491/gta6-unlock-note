@@ -4,7 +4,7 @@ const shortcuts={'수퍼카':'슈퍼카','코멧':'코메트','머리스타일':
 const variants=new RegExp(Object.keys(shortcuts).join('|'),'g')
 export function normalize(value){
  return String(value).normalize('NFC').toLowerCase().replace(/á/g,'a').replace(/캘/g,'칼').replace(/[^가-힣ㄱ-ㅎa-z0-9]/g,'')
-  .replace(/추적기(고급|일반|군용)/g,'$1추적기').replace(variants,m=>shortcuts[m])
+  .replace(/위치추적기/g,'추적기').replace(/추적기(고급|일반|군용|없음|미확인|항공기용)/g,'$1추적기').replace(variants,m=>shortcuts[m])
 }
 
 const views={
@@ -29,7 +29,9 @@ export function search(catalog,command,query,limit=5){
  const raw=query.trim().slice(0,100)
  const q=normalize(raw)
  if(!q)return []
- const words=raw.split(/\s+/).slice(0,10).map(normalize).filter(Boolean)
+ const grouped=raw.replace(/위치\s*추적기/g,'추적기').replace(/추적기[\s·:：]*(고급|일반|군용|없음|미확인|항공기용)/g,'$1추적기')
+  .replace(/(고급|일반|군용|없음|미확인|항공기용)\s+추적기/g,'$1추적기')
+ const words=grouped.split(/\s+/).slice(0,10).map(normalize).filter(Boolean)
  const best=[]
  // Retain just the best results. Stable ties follow the site's editorial order.
  for(const rows of command==='지도'?[catalog.guides,catalog.pins]:[catalog.guides]){
@@ -94,6 +96,7 @@ export function answer(catalog,command,query){
    const meta=join([row.cat,row.chapter&&row.chapter+'챕터',row.tracker,row.edition])
    embed.description=clip([meta,row.unknown?'보상 미확인 · 위치 정보만 제공해요.':row.summary].filter(Boolean).map(clean).join('\n'),900)
    field('위치',join([row.region,row.place]))
+   if(row.trackerDetail)field('추적기 확인',row.trackerDetail)
    if(row.price){
     field('차량 거래',costs(row.price))
     field('거래 조건',row.price.note)

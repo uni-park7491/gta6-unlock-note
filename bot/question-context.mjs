@@ -48,8 +48,8 @@ export function questionContext(catalog,query){
  if(first.vehicle){
   const driving=!pricing&&key.includes('드리프트')&&rows.find(r=>r.path==='/tips/drift')
   if(driving)return [driving,first]
-  if(first.tracker&&/등록|추적기|해제|판매/.test(query)){
-   const condition=search(catalog,'공략',first.tracker,3).find(r=>usable(r)&&!r.vehicle&&r.key.includes(normalize(first.tracker)))
+  if(first.tracker?.includes('고급')&&/등록|추적기|해제|판매/.test(query)){
+   const condition=search(catalog,'공략','고급 추적기',3).find(r=>usable(r)&&!r.vehicle&&r.key.includes(normalize('고급 추적기')))
    if(condition)return [first,condition]
   }
   return [first]
@@ -74,7 +74,7 @@ function prices(p){
   p.canSell===false?'판매 불가':'미등록 판매가 '+amount])
 }
 function entry(r,n){
- const title=join([clean(r.title),r.chapter&&clean(r.chapter)+'챕터',clean(r.edition),clean(r.tracker)])
+ const title=join([clean(r.title),r.chapter&&clean(r.chapter)+'챕터',clean(r.edition),clean(r.tracker),clean(r.trackerDetail)])
  const place=r.place?.startsWith(r.region+' · ')?clean(r.place):join([clean(r.region),clean(r.place)])
  const facts=[(n+1)+'. '+title,place,prices(r.price),clean(r.summary),clean(r.hint),clean(r.price?.note)]
  if(r.pin)facts.push('커뮤니티 지도에 표시된 위치예요.')
@@ -82,7 +82,7 @@ function entry(r,n){
 }
 const shortlist=rows=>rows.filter(usable).slice(0,3)
 export function vehiclePriceMessage(row){
- const content=['**'+clean(row.title)+'**',prices(row.price),clean(row.price.note).slice(0,700),
+ const content=['**'+clean(row.title)+'**',prices(row.price),clean(row.tracker),clean(row.trackerDetail),clean(row.price.note).slice(0,700),
   '[차량 공략 보기](<https://gta6kr.com'+row.path+'>)'].filter(Boolean).join('\n')
  return {content,flags:64,allowed_mentions:{parse:[]}}
 }

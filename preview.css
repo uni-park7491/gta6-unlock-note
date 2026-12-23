@@ -1,7 +1,12 @@
 /* Registration and resale are separate from tuning costs. */
 .cost-line{display:flex;align-items:center;flex-wrap:wrap;gap:2px 12px;margin-top:7px;line-height:1.35;font-size:12px;color:#b3b9cb}
 .cost-line b,.car-prices strong{font-variant-numeric:tabular-nums;color:#74e6ec}
-.cost-line span:last-child b,.car-prices>div>div:last-child strong{color:#75e4bc}
+.cost-line span:nth-child(2) b,.car-prices>div>div:last-child strong{color:#75e4bc}
+body b[data-tracker]{color:#c1c5d2}
+body b[data-tracker="없음"]{color:#71ddba}
+body b[data-tracker="일반"]{color:#f5ce75}
+body b[data-tracker="고급"]{color:#ff89a1}
+body b[data-tracker="군용"],body b[data-tracker="항공기용"]{color:#c3adff}
 .car-prices{margin:12px 0 16px;padding:13px 15px;background:#111e29;border:1px solid #5ccbd438;border-radius:14px}
 .car-prices>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);color:#c5ccda;font-size:12px;gap:8px}
 .car-prices>div>div+div{border-left:1px solid var(--line);padding-left:14px}
@@ -9,6 +14,8 @@
 .car-prices p,.garage .car-prices p{font-size:12px;line-height:1.55;color:#bdc6d9;margin:8px 0 0}
 .model-button{margin-top:12px;background:#19333f;color:#98f7fc;font-size:14px;border:1px solid #62d7e346;border-radius:10px;min-height:42px;font-weight:680;gap:8px;width:100%}
 .model-button:hover{background:#244857}
+.car-prices p.scan-label,.garage .car-prices p.scan-label{font-size:14px;font-weight:600;color:#e7e9f1;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:0}
+.car-prices>div+p.scan-label,.garage .car-prices>div+p.scan-label{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
 @media(max-width:410px){.cost-line{font-size:11px;gap:3px 7px}.cost-line span{white-space:nowrap}}
 nav .look-nav{color:#d8b8ff}
 @media(min-width:821px) and (max-width:1250px){
