@@ -800,9 +800,9 @@ function hairSegments(){
 function chooseHairPerson(value,fromSelect=false){
  if(!hairView()||!hairPeople.some(([key])=>key===value))return
  S.tags=hairTagsFor(value)
- S.hairWho=value;S.limit=40;refresh()
- const focus=fromSelect?$('who'):$('list').querySelector('.hair-segments [aria-pressed="true"]')
- focus?.focus({preventScroll:true})
+ S.hairWho=value;S.limit=40;refresh(true,fromSelect)
+ if(fromSelect)return checkpoint()
+ $('list').querySelector('.hair-segments [aria-pressed="true"]')?.focus({preventScroll:true})
 }
 function filtered(who=selectedPerson(),tags=S.tags,group=S.group,ride=S.ride){
  if(Collections.active())return Collections.results()
@@ -846,15 +846,23 @@ function filtered(who=selectedPerson(),tags=S.tags,group=S.group,ride=S.ride){
  else if(qn)r.sort((a,b)=>+b.mainName.includes(qn)-a.mainName.includes(qn))
  return r
 }
-function filters(){
+function filters(keepSelects=false){
  if(Collections.active())return Collections.filters()
  const isguide=page==='guide', isstory=page==='story', isatlas=page==='atlas'
+ const cnt=S.tags.filter(t=>t!=='조건 공략').length+!!selectedPerson()+!!S.district+!!S.status+(isguide&&S.chapter?1:0)
+ const filterButton=btn('filters',I('SlidersHorizontal',15)+'필터'+(cnt?' '+cnt:''),cnt||S.filter?'active':'','필터 열기 또는 닫기')
+ // Native selects already have the new value. Only the count and active tags change.
+ if(keepSelects){
+  $('bar').querySelector('strong b').textContent=f(rows.length)
+  $('bar').querySelector('[data-act="filters"]').outerHTML=filterButton
+  for(const tag of $('filters').querySelectorAll('[data-act^="tag:"]'))tag.classList.toggle('on',S.tags.includes(tag.dataset.act.slice(4)))
+  return
+ }
  const groups=Object.entries(D.groups).sort((a,b)=>a[1].localeCompare(b[1],'ko'))
  let sort=sel('sort',[['default',isstory?'진행순':isguide?'추천순':'기본순'],['name','이름순'],['near','지도 중심순'],...(isguide?[['chapter','챕터순']]:[])],S.sort,'정렬')
  if(isstory)sort=sel('kind',[['','모든 미션'],...['메인','선택','놓칠 수 있음','낯선 사람'].map(a=>[a,a])],S.kind,'미션 분류')
  if(isatlas)sort=Activities.active()?Activities.select():sel('kind',[['','모든 분류'],...groups],S.kind,'지도 분류')
- let cnt=S.tags.filter(t=>t!=='조건 공략').length+!!selectedPerson()+!!S.district+!!S.status+(isguide&&S.chapter?1:0)
- $('bar').innerHTML='<strong>'+(S.q?'검색 결과':isguide?S.cat==='전체'?'전체 공략':outfitView()&&S.group?(S.group==='npc-wear'?'NPC':outfitRoutes[S.group]):S.cat:isatlas?(Activities.active()?Activities.where().name:'지도 지점'):isstory?'미션':'내 기록')+' <b>'+f(rows.length)+'</b></strong><span class="grow"></span>'+(isguide?btn('tag:조건 공략',I(S.tags.includes('조건 공략')?'Check':'KeyRound',14)+'해금 위주',S.tags.includes('조건 공략')?'active fast':'fast','조건이 있는 공략 중심으로 보기','aria-pressed="'+S.tags.includes('조건 공략')+'"'):'')+sort+btn('filters',I('SlidersHorizontal',15)+'필터'+(cnt?' '+cnt:''),cnt||S.filter?'active':'','필터 열기 또는 닫기')
+ $('bar').innerHTML='<strong>'+(S.q?'검색 결과':isguide?S.cat==='전체'?'전체 공략':outfitView()&&S.group?(S.group==='npc-wear'?'NPC':outfitRoutes[S.group]):S.cat:isatlas?(Activities.active()?Activities.where().name:'지도 지점'):isstory?'미션':'내 기록')+' <b>'+f(rows.length)+'</b></strong><span class="grow"></span>'+(isguide?btn('tag:조건 공략',I(S.tags.includes('조건 공략')?'Check':'KeyRound',14)+'해금 위주',S.tags.includes('조건 공략')?'active fast':'fast','조건이 있는 공략 중심으로 보기','aria-pressed="'+S.tags.includes('조건 공략')+'"'):'')+sort+filterButton
  let opts=[]
  if(isguide)opts.push(sel('chapter',[['','모든 챕터'],...[1,2,3,4,5].map(i=>[i,i+'챕터'])],S.chapter,'시작 챕터가 기재된 항목'))
  if(!isatlas)opts.push(sel('who',hairView()?hairPeople:[['','모든 인물'],['제이슨','제이슨'],['루시아','루시아']],selectedPerson(),hairView()?'스타일 적용 인물':'인물'))
@@ -940,11 +948,11 @@ function finishList(list,off){
  for(const el of list.querySelectorAll('.minimap'))el.style.backgroundImage='url("'+D.tiles['night/2,'+el.dataset.tile]+'")'
  list.scrollTop=off
 }
-function refresh(resetScroll=true){
+function refresh(resetScroll=true,keepSelects=false){
  if(current||hubRoot())return
  rows=filtered()
  $('search').querySelector('kbd').hidden=!!S.q;$('search').querySelector('.icon').hidden=!S.q
- updateLayout();displayCats();filters();renderList(resetScroll);tools()
+ updateLayout();displayCats();filters(keepSelects);renderList(resetScroll);tools()
  draw()
 }
 const map=L.map('map',{crs:L.CRS.Simple,minZoom:-.5,maxZoom:6.25,zoomSnap:.25,zoomDelta:.75,zoomControl:false,attributionControl:false,maxBounds:[[-884,70],[-102,742]],maxBoundsViscosity:.8,preferCanvas:true,fadeAnimation:false,zoomAnimation:false})
@@ -1141,27 +1149,41 @@ function rewardBlock(g){
 }
 const smallPhoto=(url,isList=false)=>D.sizes?.[url]?.[isList?0:1]||photo(url)
 const fieldPending='<div class="picture field-pending" role="img" aria-label="현장 사진 준비중">준비중</div>'
+const hasExhibitPicker=g=>g===companyMission||g===showroomSite
+const exhibitValue=(g,i)=>exhibitByPhoto.get(g.pics[i][1])?.guide||''
 function gallery(g){
  if(!g.pics?.length)return ''
+ if(!hasExhibitPicker(g))return galleryMedia(g)
+ const options=displayCars.map(c=>[c.guide,c.model])
+ if(g===showroomSite)options.unshift(['','전시장 위치'])
+ const picker=sel('exhibit-car',options,exhibitValue(g,pagePhoto),'전시차 선택')
+ return '<label class="exhibit-picker">'+I('Car',17)+'4챕터 전시차'+picker+I('ChevronDown',16)+'</label>'+
+  '<div id="exhibit-media">'+galleryMedia(g)+'</div>'
+}
+function selectGalleryPhoto(i){
+ if(!current?.pics?.[i])return
+ pagePhoto=i
+ // Keep the native selector mounted while iOS dismisses its menu.
+ if(hasExhibitPicker(current)){
+  const picker=$('exhibit-car'),value=exhibitValue(current,i)
+  if(picker.value!==value)picker.value=value
+  $('exhibit-media').innerHTML=galleryMedia(current)
+ }else $('gallery').innerHTML=galleryMedia(current)
+}
+function galleryMedia(g){
  const [name,u,description]=g.pics[pagePhoto]
  const car=exhibitByPhoto.get(u)
  const label=car?car.model+' · '+name:name
- const grouped=g===companyMission||g===showroomSite
- let picker=''
- if(grouped){
-  const options=displayCars.map(c=>[c.guide,c.model])
-  if(g===showroomSite)options.unshift(['','전시장 위치'])
-  picker='<label class="exhibit-picker">'+I('Car',17)+'4챕터 전시차'+sel('exhibit-car',options,car?.guide||'','전시차 선택')+I('ChevronDown',16)+'</label>'
- }
+ const grouped=hasExhibitPicker(g)
  const photo=name==='현장'&&!u?fieldPending:'<button class="picture'+(productImage(u)?' item-cutout':'')+'" data-act="light" aria-label="'+e(label)+' 사진 확대"><img alt="'+e(label)+'" referrerpolicy="no-referrer" src="'+e(smallPhoto(u))+'" onload="this.style.maxWidth=this.naturalWidth+\'px\'" onerror="recoverPhoto(this)"><span class="big">'+I('Expand',17)+'</span><span class="cap">'+e(label)+'</span></button>'
  const previews=!grouped&&g.pics.filter(p=>p[1]).length>1
  const buttons=g.pics.flatMap(([title,url],i)=>grouped&&exhibitByPhoto.get(url)!==car?[]:
   [btn('pic:'+i,(previews&&url?'<img loading="lazy" referrerpolicy="no-referrer" alt="" src="'+e(smallPhoto(url,true))+'" onerror="this.hidden=true">':'')+e(title),i===pagePhoto?'on':'','','aria-pressed="'+(i===pagePhoto)+'"')])
  const tabs=buttons.length>1?'<div class="strip'+(previews?' gp-strip':'')+'">'+buttons.join('')+'</div>':''
  if(description)return '<div class="field-capture">'+photo+'</div>'+tabs+'<p class="capture-note">'+e(description)+'</p>'
- if(!car)return picker+photo+tabs
+ if(!car)return photo+tabs
  const caption=grouped?'':'<p class="subtle">4챕터 ‘법인 차량’ 임무에서 전시된 '+e(car.model)+' 사진이에요.</p>'
- return picker+'<div class="company-capture">'+photo+'</div>'+tabs+caption
+ return '<div class="company-capture">'+photo+'</div>'+tabs+caption
 }
 function recoverPhoto(image){
  if(!image.isConnected)return
@@ -1232,7 +1254,7 @@ function paintLight(){
   overlay.n=shotNo
   selectScreenPhoto(overlay.id,shotNo)
  }
- if(mode==='gallery'&&shotNo!==pagePhoto){pagePhoto=shotNo;$('gallery').innerHTML=gallery(current);checkpoint()}
+ if(mode==='gallery'&&shotNo!==pagePhoto){selectGalleryPhoto(shotNo);checkpoint()}
  const field=mode==='gallery'&&label==='현장'
  if(field&&!url){stage.innerHTML=fieldPending;return}
  stage.innerHTML='<span role="status">사진 불러오는 중…</span>'
@@ -1409,8 +1431,9 @@ function toggle(k,id){
 document.addEventListener('change',ev=>{
  const {id,value}=ev.target
  if(id==='exhibit-car'){
-  const i=current.pics.findIndex(([,u])=>(exhibitByPhoto.get(u)?.guide||'')===value)
-  if(i>=0){runAction('pic:'+i);$('exhibit-car').focus({preventScroll:true});checkpoint()}
+  if(!current||!hasExhibitPicker(current))return
+  const i=current.pics.findIndex((_,n)=>exhibitValue(current,n)===value)
+  if(i>=0){selectGalleryPhoto(i);checkpoint()}
   return
  }
  if(id==='activityTarget')return Activities.change(value)
@@ -1423,7 +1446,7 @@ document.addEventListener('change',ev=>{
   else if(value!==''){const a=mapPositions[+value];map.setView([-a.y,a.x],3.5,{animate:false})}
   ev.target.value='';return
  }
- if(['who','status','kind','district','sort','chapter'].includes(id)){S[id]=value;S.limit=40;refresh();checkpoint()}
+ if(['who','status','kind','district','sort','chapter'].includes(id)){S[id]=value;S.limit=40;refresh(true,true);checkpoint()}
 })
 function runAction(raw){
  const [cmd,value]=raw.split(':')
@@ -1483,7 +1506,7 @@ function runAction(raw){
  case 'book':toggle('book',value);break
  case 'complete':toggle('done',value);break
  case 'more':S.limit+=60;renderList(false);break
- case 'pic':pagePhoto=+value;$('gallery').innerHTML=gallery(current);break
+ case 'pic':selectGalleryPhoto(+value);break
  case 'light':showLight();break
  case 'companyPhoto':showLight(null,false,+value);break
  case 'zoompic':showLight(currentImageURL);break
