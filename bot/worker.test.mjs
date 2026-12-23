@@ -76,3 +76,60 @@ test('질문 is guild-only, private and works without a model key',async()=>{
  question.data.options[0].value='가'.repeat(181)
  assert.equal((await issue(question)).status,400)
 })
+
+const openQuestion={type:2,application_id:app,guild_id:guild,data:{name:'질문',type:1}}
+const submitted=value=>({...openQuestion,type:5,data:{custom_id:'gta6kr:question:v1',components:[
+ {type:18,id:1,component:{type:4,id:2,custom_id:'question',value}}
+]}})
+test('질문 without options opens one native text area without asking the model',async()=>{
+ const spec=commands.find(c=>c.name==='질문')
+ assert.equal(spec.options[0].required,false)
+ assert(!spec.options[0].autocomplete)
+ for(const opts of [undefined,[]]){
+  const {type,data}=await (await issue({...openQuestion,data:{...openQuestion.data,options:opts}})).json()
+  assert.equal(type,9)
+  assert.equal(data.custom_id,submitted('').data.custom_id)
+  assert.equal(data.components.length,1)
+  const [{type:label,component:field}]=data.components
+  assert.equal(label,18)
+  assert.equal(field.custom_id,submitted('').data.components[0].component.custom_id)
+  assert.deepEqual([field.type,field.style,field.min_length,field.max_length,field.required],[4,2,2,180,true])
+ }
+ assert.equal((await issue({...openQuestion,type:4})).status,400)
+})
+
+test('native and inline questions preserve Korean prices, registration intent and private replies',async()=>{
+ for(const [text,expected] of [['후토 등록비 얼마야?',/\$4,750/],['4챕터인데 에메루스 등록 안 돼',/guide\/g-advanced-tracker/]]){
+  const inline=command('질문',text)
+  inline.data.options[0].name='내용'
+  const reference=await (await issue(inline)).json()
+  assert.match(reference.data.content,expected)
+  for(const value of [text,text.normalize('NFD'),text.replace('등록','등\u200b록')]){
+   inline.data.options[0].value=value
+   for(const req of [submitted(value),inline]){
+    const result=await (await issue(req)).json()
+    assert.deepEqual(result,reference)
+    assert.equal(result.data.flags,64)
+    assert.deepEqual(result.data.allowed_mentions,{parse:[]})
+   }
+  }
+ }
+})
+
+test('question form rejects foreign and malformed submissions and avoids guessing dropped syllables',async()=>{
+ const good=submitted('후토')
+ for(const bad of [submitted(1),submitted('가'.repeat(181)),{...good,type:2},
+   ...[{custom_id:'other'},{components:[]},{components:[...good.data.components,...good.data.components]},
+     {components:[{type:18,component:{type:4,custom_id:'other',value:'후토'}}]}]
+     .map(fields=>({...good,data:{...good.data,...fields}}))]){
+  assert.equal((await issue(bad)).status,400)
+ }
+ assert.equal((await issue({...good,guild_id:'0'})).status,403)
+ assert.equal((await issue(good,0,' ')).status,401)
+ assert.match((await (await issue(submitted('후토 등록비 얼마야? ㅠㅠ'))).json()).data.content,/\$4,750/)
+ for(const text of ['후토 등ㅗㄱㅣ','ㅎㅜㅌㅗ','\u200b  ','가']){
+  const {data}=await (await issue(submitted(text))).json()
+  assert.match(data.content,/새 창/)
+  assert.equal(data.flags,64)
+ }
+})

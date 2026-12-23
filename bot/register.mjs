@@ -8,13 +8,14 @@ export const commands=[
  {name:'검색어',description:example,type:3,required:true,autocomplete:true,min_length:1,max_length:80}
 ]}))
 
-commands.push({type:1,name:'질문',description:'GTA6 공략에 물어보세요. Claude는 공개 자료와 질문 유형만 받아요. 답은 나만 봐요.',options:[
- {name:'내용',description:'예시  고급 추적기 차량은 어떻게 등록해?  ·  개인 정보는 적지 마세요',type:3,required:true,min_length:2,max_length:180}
+commands.push({type:1,name:'질문',description:'바로 실행하면 질문창이 열려요. GTA6 공략 답변은 나만 볼 수 있어요.',options:[
+ {name:'내용',description:'바로 입력해도 돼요. 한글이 깨지면 이 칸을 비우고 /질문만 실행하세요.',type:3,required:false,min_length:2,max_length:180}
 ]})
 
 function matches(actual,spec){
  return actual?.name===spec.name&&actual.type===spec.type&&actual.description===spec.description&&
-  actual.options?.length===1&&Object.entries(spec.options[0]).every(([k,v])=>actual.options[0]?.[k]===v)
+  actual.options?.length===1&&Object.entries(spec.options[0]).every(([k,v])=>
+   (actual.options[0]?.[k]??(k==='required'?false:undefined))===v)
 }
 
 export async function register(env=process.env,send=fetch){

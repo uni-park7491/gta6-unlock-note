@@ -11,9 +11,12 @@ const facility=/(?:경찰서|소방서|헬스장|체육관|낚시터|정비소|�
 const usable=r=>r&&!r.unknown&&!r.spoiler&&typeof r.title==='string'&&typeof r.path==='string'&&r.path.length<=160&&
  /^\/(?:[\w-]+(?:\/[\w-]+)*|map\?focus=[\w-]+)$/.test(r.path)
 
+// Normalize before extracting intent as well as before searching the index.
+export const questionText=value=>value.replace(/[\u200b-\u200d\u2060\ufeff]/gu,'').normalize('NFC').trim()
 export function questionContext(catalog,query){
  if(typeof query!=='string'||query.length>300||/@|:\/\/|[<>]/.test(query))return []
- const words=query.normalize('NFC').toLowerCase().replace(/\bgta\s*(?:6|vi)?\b/g,' ')
+ query=questionText(query)
+ const words=query.toLowerCase().replace(/\bgta\s*(?:6|vi)?\b/g,' ')
   .replace(/챕터\s*(\d+)|(\d+)\s*(?:챕터|장)/g,(_,a,b)=>(a||b)+'챕터')
   .replace(/저장법/g,'저장')
   .replace(/(?:등록|해제|해금|추천|저장|획득|구매)(?=하나요|해|할까|하는|하려면)/g,'$& ')
@@ -84,7 +87,7 @@ export function evidenceText(rows){
 // Use original guide steps for actionable answers. Select fragments locally
 // and preserve their sequence. Never interpolate raw user text into evidence.
 export function detailsFor(rows,query){
- const terms=query.match(/[가-힣a-z0-9]{2,}/gi)||[]
+ const terms=questionText(query).match(/[가-힣a-z0-9]{2,}/gi)||[]
  const fragments=shortlist(rows).flatMap((r,i)=>
   (r.steps||[]).map(clean).filter(line=>line&&line!==r.summary&&line!==r.hint)
    .map((line,j)=>({line:(i+1)+') '+line,score:terms.filter(t=>line.includes(t)).length,order:1000*i+j})))
