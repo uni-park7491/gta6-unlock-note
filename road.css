@@ -19,18 +19,38 @@
 .sc-card[data-style=like]{--tag:#ffcf80}
 .sc-card .sc-content{display:block;flex:1;color:#f7f6f3;font-weight:400;border-radius:9px}
 .sc-card .sc-content:hover{text-decoration:none}
-.sc-card .sc-content:hover h2{color:var(--tag)}
-.sc-image{position:relative;display:grid;place-items:center;border-radius:10px;overflow:hidden;background:#000;color:#ccc;aspect-ratio:16/9;font-size:14px}
-.sc-image img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.sc-card:is([data-sc-id="ride-vapid-montagne-xl"],[data-sc-id="ride-osprey-journey-78"]) img{object-position:center bottom}
-.sc-image small{position:absolute;top:10px;left:10px;color:var(--tag);border-radius:5px;background:#100f16eb;font-size:12px;font-weight:720;padding:2px 9px}
-.sc-info{padding:15px 0 6px}
-.sc-info p:first-child{color:var(--tag);font-size:14px;font-weight:700;display:flex;justify-content:space-between;gap:8px}
-.sc-info p span{color:#78e1d1}
-.sc-info h2{font-size:22px;margin:3px 0}
+.sc-card .sc-content:hover h3{color:var(--tag)}
+.sc-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;min-height:28px}
+.sc-heading h2{font-size:19px}
+.sc-heading small{flex:none;font-size:12px;font-weight:700;color:var(--tag)}
+.sc-compare{min-width:0;--sc-line:#ffffff21}
+.sc-compare [hidden]{display:none!important}
+.sc-compare .sc-image{position:relative;isolation:isolate;display:grid;place-items:center;aspect-ratio:16/9;width:100%;padding:0;overflow:hidden;border-radius:10px;background:#08080a;color:#ccc;cursor:zoom-in}
+.sc-image span{position:absolute;z-index:-1;font-size:14px}
+.sc-image img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#08080a}
+.sc-image svg{position:absolute;top:8px;right:8px;width:28px;height:28px;padding:6px;border-radius:7px;background:#0909119e;color:#fff}
+.sc-choices{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.sc-choices button{color:#bdbcc7;font-size:13px;letter-spacing:-.03em;font-weight:680;min-height:46px;display:flex;gap:8px;align-items:center;justify-content:center;min-width:0;padding:5px 3px;border:1px solid var(--sc-line);border-radius:8px;background:#ffffff03}
+.sc-choices img{width:31%;max-width:64px;aspect-ratio:16/9;object-fit:cover;border-radius:4px}
+.sc-choices button[aria-pressed="true"]{color:#ff9bb7;border-color:#ff82a58a;background:#ff739817}
+.sc-choices button+button[aria-pressed="true"]{color:#8aeade;border-color:#80edda82;background:#80edda12}
+.sc-choices button:hover{color:white}
+.sc-compare button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.sc-compare .sc-frame,.dmain .sc-compare .sc-frame{margin:12px 0 0;color:#c5c5d0;font-size:14px;line-height:1.62}
+.sc-caption{display:grid}
+.sc-caption .sc-frame{grid-area:1/1}
+.sc-caption [aria-hidden=true]{visibility:hidden}
+.sc-frame:last-child strong{color:#86dacf}
+.sc-frame strong{display:block;color:#ff9fb9;font-size:15px;line-height:1.4;margin-bottom:4px}
+.sc-plan .sc-compare{margin-bottom:19px}
+.sc-plan .sc-compare:last-child{margin-bottom:0}
+.sc-info{padding:12px 0 6px;border-top:1px solid #ffffff19;margin-top:12px}
+.sc-info h3{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:21px;line-height:1.36;letter-spacing:-.04em;margin:0 0 3px;color:#fff}
+.sc-info h3 span{font-size:13px;color:#78e1d1;white-space:nowrap}
 .sc-info b{font-size:15px;font-weight:600;color:#d8d7e5}
-.sc-info .sc-where{margin:14px 0 6px;font-size:14px;color:#fbfaff;font-weight:660}
+.sc-info .sc-where{margin:10px 0 6px;font-size:14px;color:#86dacf;font-weight:660}
 .sc-info div{font-size:15px;color:#bdbcc8;line-height:1.62}
+#published-content .sc-frame+.sc-image{margin-top:16px}
 .sc-actions,.dr-links,.rd-context{display:flex;align-items:center;flex-wrap:wrap;gap:0 15px}
 .sc-actions a,.sc-actions button,.sc-card .sc-spec,.dr-links :is(a,button){display:inline-flex;align-items:center;min-height:42px;font-size:14px;font-weight:650}
 .sc-actions a,.dr-links a{color:#ff98b3}
@@ -136,7 +156,6 @@
  .dr-top .rd-switch button{min-width:68px}
  .gb-road{gap:10px;justify-content:space-between}
  .gb-road button{font-size:13px;gap:5px}
- .sc-info h2{font-size:21px}
 }
 @media(max-width:420px){.ride-links button svg{display:none}.ride-links button{white-space:nowrap;font-size:clamp(11px,3.15vw,13px)}}
 #list .rd-article{width:100%;text-align:left;white-space:normal;font-size:16px;line-height:1.4}

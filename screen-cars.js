@@ -16,11 +16,29 @@
   ['car-ripped-shredded-1','build','존 윅','아나키스트 도미네이터','존 윅의 머스탱 스타일','크로스타운 · 다층 주차장 옥상','노란 L3 표지 앞에 선 검은 차를 찾으세요. 카프리 클래식에서 차콜색 바탕에 어두운 두 줄과 은색 휠을 맞춰 보세요.','John Wick 포드 머스탱 Mustang 키아누 리브스 트윈 스트라이프'],
   ['car-all-terrain-11','build','쥬라기 공원','낸시의 크롤러','공원 관리용 지프 스타일','매니페스트 캐니언 → 그레이슨','통신탑 메시지를 읽고 초록 차고에서 크롤러를 꺼내세요. 회색 차체에 빨간 사선 무늬와 빨간 휠을 조합해 보세요.','Jurassic Park 지프 랭글러 Jeep 공룡 쥐라기'],
   ['car-driveshaft-famous-7','build','분노의 질주','드라이브샤프트 건틀렛','돔의 검은 머슬카 스타일','그레이슨 · 주택 옆','파랑과 노랑이 섞인 차의 보닛 위로 과급기가 솟아 있어요. 과급기를 남기고 검게 칠하면 돔의 차저에 가까워져요.','Fast and Furious 도미닉 토레토 빈 디젤 닷지 차저 Charger'],
-  ['car-ripped-shredded-11','like','분노의 질주','레버넌트 건틀렛','돔의 차저 데이토나','앰브로시아 · 서쪽 헛간','낡은 주황색 차의 옆모습을 확인하세요. 길게 뻗은 앞부분과 트렁크보다 훨씬 높게 솟은 뒷날개가 닮았어요.','Fast and Furious 더 맥시멈 닷지 차저 데이토나 Daytona 도미닉'],
-  ['car-demolition-derby-1','like','매드 맥스','아포칼립스 스탤리언','황무지를 달리는 인터셉터','모로 · 러먹스 카운티 북쪽 차고','거친 타이어와 녹슨 차체, 보닛 위로 튀어나온 흡기구를 보세요. 황무지를 달리는 영화 속 추격차와 비교하기 좋은 차예요.','Mad Max 매드맥스 분노의 도로'],
+  ['car-ripped-shredded-11','like','분노의 질주 더 맥시멈','레버넌트 건틀렛','돔의 차저 데이토나','앰브로시아 · 서쪽 헛간','낡은 주황색 차의 옆모습을 확인하세요. 길게 뻗은 앞부분과 트렁크보다 훨씬 높게 솟은 뒷날개가 닮았어요.','Fast and Furious 더 맥시멈 닷지 차저 데이토나 Daytona 도미닉'],
+  ['car-demolition-derby-1','like','매드 맥스 2','아포칼립스 스탤리언','황무지를 달리는 인터셉터','모로 · 러먹스 카운티 북쪽 차고','거친 타이어와 녹슨 차체, 보닛 위로 튀어나온 흡기구를 보세요. 황무지를 달리는 영화 속 추격차와 비교하기 좋은 차예요.','Mad Max 매드맥스 분노의 도로'],
   ['car-ripped-shredded-12','like','스모키와 밴디트','소어링 피닉스','밴디트의 트랜스 앰','왓슨 베이 · 흰색 차고','쌓인 상자 뒤에서 차고 문 오른쪽 버튼을 찾으세요. 문이 열리면 보닛의 장식과 돌출된 엔진을 확인하고 출구의 상자를 치우세요.','Smokey and the Bandit 스모키 앤 더 밴딧 폰티악 트랜스앰'],
   ['ride-osprey-journey-78','like','브레이킹 배드','저니 ’78','월터와 제시의 캠핑카','포트 겔혼 · 해변','해변에 세워진 각진 캠핑카를 찾아보세요. 베이지색 바탕과 옆으로 길게 이어지는 띠가 드라마 속 차를 떠올리게 해요.','Breaking Bad 월터 화이트 제시 핑크맨 드라마 RV']
  ]
+ // One frame per vehicle. The comparison describes the work, not parts for sale.
+ const stills={
+  'ride-karin-futo':['initial-d','토요타 스프린터 트레노 AE86','흰 문 아래 검은 띠가 앞뒤 범퍼까지 이어져요. 이 장면에선 검은 보닛과 노란 안개등도 눈에 띄어요.','후토는 고정식 사각 전조등을 써요. 사진 속 후토는 문 아래까지 같은 색이고, 옆면에는 두부점 문구가 없어요.'],
+  'ride-annis-90-elegy':['skyline','닛산 스카이라인 GT-R R34','은색 차체 옆면의 파란 사선은 뒷바퀴 쪽으로 갈수록 넓어져요. 바닥에도 파란빛이 퍼져요.','게임 사진은 빨간색 기본형이에요. 영화 속 R34의 느낌을 내려면 밝은 은색 바탕과 파란 조명을 먼저 맞춰 보세요.','002889'],
+  'ride-maibatsu-penumbra-paul-walker-tribute':['eclipse','미쓰비시 이클립스','연두색 차체와 검은 보닛을 먼저 보세요. 옆문에는 파란색과 흰색 무늬가 휠 사이를 가로질러요.','보닛에 흰 그림이 더해져 있어요. 옆문의 청록색 그래픽이 남아 있는지 확인하고 도색을 보존하세요.','008540'],
+  'ride-vapid-montagne-xl':['explorer','포드 익스플로러 XLT','아래는 노란색, 보닛은 초록색이에요. 빨간 줄무늬가 차체 양옆에서 보닛 안쪽을 향해 뻗어요.','지붕은 붉고 보닛은 노란색이에요. 영화와 색 배치가 다르니 옆면에 이어지는 세 가지 색을 확인하세요.','003105'],
+  'car-leonida-man-16':['ecto-1','캐딜락 엑토 1','흰 차체의 창문 아래로 빨간 띠가 이어져요. 앞문에는 유령 마크가, 지붕에는 파란 경광등이 보여요.','파크랜드에는 청록색 유령 무늬가 크게 들어가요. 영화 속 엑토 1의 지붕 장비는 사진에 보이지 않아요.','001936'],
+  'ride-albany-cereza-manana':['scarface','쉐보레 임팔라 컨버터블','지붕을 내린 진한 붉은색 오픈카예요. 앞쪽을 가로지르는 긴 크롬 범퍼와 두 쌍의 원형 전조등을 보세요.','마냐나는 사각 전조등에 검은 휠을 써요. 지붕을 내린 긴 붉은 차체와 밝은색 좌석을 비교해 보세요.','001144'],
+  'car-driveshaft-famous-3':['christine','플리머스 퓨리','붉은 차체의 은색 옆줄과 흰 테가 있는 타이어를 보세요. 전조등은 양쪽에 두 개씩 붙어 있어요.','두 쌍의 둥근 전조등과 흰 지붕이 비슷해요. 옆면 아래쪽에는 넓은 은색 패널이 들어가요.','002477'],
+  'car-street-racer-14':['batman','배트모빌 (1989)','앞쪽 중앙의 터빈부터 뒷바퀴 위로 솟은 날개까지, 검은 차체가 낮고 길게 이어져요.','푸른 조루쏘의 낮은 차체를 바탕으로 삼아요. 뒤쪽의 큼직한 날개 대신 작은 덕테일을 미리 비교해 보세요.','016573'],
+  'car-ripped-shredded-1':['john-wick','포드 머스탱 (1969)','회색 차체에 검은 그릴과 은색 휠이 대비돼요. 지붕에서 트렁크까지 완만하게 내려가는 옆선을 보세요.','보닛의 빨간 두 줄이 먼저 눈에 띄어요. 머스탱처럼 꾸밀 땐 바탕과 줄무늬의 명도 차를 줄여 보세요.','739596'],
+  'car-all-terrain-11':['wrangler','지프 랭글러 사하라 18호','회색 문을 사이에 두고 빨간 사선이 두 줄 들어가요. 휠과 앞유리 테두리도 같은 빨간색이에요.','크롤러는 옆면에 가로 띠가 있어요. 지프처럼 보이려면 이 자리에 빨간 사선을 넣고 휠 색을 맞춰 보세요.','003104'],
+  'car-driveshaft-famous-7':['charger','닷지 차저','왼쪽 검은 차가 돔의 차저예요. 보닛 위로 솟은 은색 과급기와 가로로 긴 검은 그릴을 보세요.','처음엔 파란 차체와 노란 무늬가 보여요. 보닛 위로 솟은 과급기를 그대로 두고 검은색을 미리 보세요.','002077'],
+  'car-ripped-shredded-11':['daytona','닷지 차저 데이토나','영화 속 차는 짙은 붉은색이에요. 앞쪽은 낮고 뾰족하고, 뒷날개는 지붕 높이까지 솟아 있어요.','주황색 차체와 흰색 줄무늬를 찾으세요. 높은 뒷날개가 데이토나의 옆모습을 살려 주는 핵심이에요.','570886'],
+  'car-demolition-derby-1':['interceptor','포드 팰컨 XB GT 인터셉터','검은 보닛 위에 은색 과급기가 튀어나와 있어요. 양쪽의 사각 전조등과 넓은 앞 타이어도 비교해 보세요.','엔진이 훨씬 많이 드러나요. 과급기 높이와 폭이 넓은 타이어를 비교해 보세요.','006900'],
+  'car-ripped-shredded-12':['bandit','폰티악 파이어버드 트랜스 앰','검은 차체에 금빛 휠을 조합했어요. 좌우로 갈라진 그릴과 보닛 가운데 낮게 솟은 흡기구를 보세요.','노란 차체에 검은 휠을 달고 있어요. 보닛 위로 솟은 과급기가 영화의 낮은 흡기구보다 훨씬 커요.','002514'],
+  'ride-osprey-journey-78':['bounder','플리트우드 바운더','두 칸으로 나뉜 넓은 앞유리 아래를 보세요. 베이지색 차체에 적갈색 띠가 앞면부터 옆면까지 이어져요.','해변의 짙은 갈색 캠핑카예요. 지붕 가까이에 나란히 이어지는 옆창과 옆면의 가로줄을 비교해 보세요.','223265']
+ }
  // The same instructions appear on each acquisition page and in the screen-car catalog.
  const shops={
   vice:['vehicle-mod-shop-009','발세로 남동쪽','바이스 오토 커스텀','Vice Auto Customs'],
@@ -44,7 +62,7 @@
     ['휠과 마무리','Wheels → Rim Style에서 가느다란 살이 여덟 개에 가까운 휠을 골라 보세요. Rim Colors에서 검정이나 짙은 회색을 맞추고 큰 날개와 화려한 무늬는 빼는 걸 추천해요.'],
     ['드리프트는 선택','미끄러지는 세팅도 원하면 Pro Builds → Wheel Kits → Drift Setup을 확인하세요. 기본 표시가는 $5,500이고 할인 적용 사례는 $4,950예요. 외형만 맞추려면 구입할 필요가 없어요.']
    ],
-   note:'후토는 고정식 사각 전조등이에요. 원작 트레노의 팝업 라이트와 후지와라 두부점 문구를 그대로 적용할 수 있는 부품은 확인되지 않았어요.'
+   note:'사진처럼 보닛만 검게 바꿀 수 있는지는 확인되지 않았어요. 먼저 흰 차체와 검은 하단을 맞춰 보세요. 후토는 전조등이 사각 고정식이고, 트레노의 팝업 전조등과 두부점 문구를 그대로 넣는 방법도 확인되지 않았어요.'
   },
   'ride-annis-90-elegy':{
    pickup:'vehicle-spawn-162',
@@ -128,51 +146,83 @@
   const scene=['ride-vapid-montagne-xl','ride-osprey-journey-78'].includes(id)
   const image=(scene&&g.pics.find(([t])=>t==='현장')?.[1])||g.pics.find(([t])=>t==='차량')?.[1]
   const plan=plans[id]
-  const words=[work,car,subject,aliases,plan&&[plan.title,'커스텀 튜닝 개조',...plan.shops.map(k=>shops[k].slice(1).join(' '))].join(' ')].join(' ')
-  return {id,kind,work,car,subject,where,tip,image,words,plan,search:norm([words,g.en,g.title,g.region,where,tip,plan?.steps.flat().join(' ')].join(' '))}
+  const [file,model,detail,contrast,imcdb]=stills[id]
+  const photos=[{label:work+' · '+model,url:'photos/screen/'+file+'.jpg',imcdb},{label:'GTA6 · '+car,url:image}]
+  const words=[work,car,subject,model,aliases,plan&&[plan.title,'커스텀 튜닝 개조',...plan.shops.map(k=>shops[k].slice(1).join(' '))].join(' ')].join(' ')
+  return {id,kind,work,car,subject,where,tip,image,model,detail,contrast,photos,words,plan,search:norm([words,detail,g.en,g.title,g.region,where,tip,plan?.steps.flat().join(' ')].join(' '))}
  })
  const entryById=new Map(entries.map(x=>[x.id,x]))
  const book={
   id:'screen-cars',path:'/vehicles/screen-cars',title:'GTA6 영화·애니 속 유명 차량 도감',
-  description:'이니셜 D의 후토부터 분노의 질주에 등장한 차를 닮은 페넘브라까지, 작품별 차량 위치와 꾸미는 법을 찾아보세요.',
+  description:'이니셜 D의 AE86과 후토 ’85, 분노의 질주의 스카이라인과 엘레지 등 작품 속 자동차와 GTA6 차량을 사진으로 비교하고 위치와 커스텀 방법을 확인하세요.',
   keywords:'영화차 유명한 차 드라마 만화 명차 영화 차량 도감 '+entries.map(x=>x.words).join(' '),
-  entries:entryById,planHTML,shops
+  entries:entryById,planHTML,shops,selectPhoto
  }
- function planHTML(id,interactive=true){
-  const plan=plans[id]
-  if(!plan)return ''
+ function comparison(c,interactive){
+  if(!interactive)return '<div class="sc-compare" data-compare="'+c.id+'">'+c.photos.map(({label,url},i)=>
+   '<a class="sc-image" href="'+esc(url)+'" rel="noreferrer"><img loading="lazy" referrerpolicy="no-referrer" src="'+esc(url)+'" alt="'+esc(label)+'"></a>'+
+   '<p class="sc-frame"><strong>'+esc(label)+'</strong>'+esc(i?c.contrast:c.detail)+'</p>'
+  ).join('')+'</div>'
+  const gallery=c.photos.map(({label,url},i)=>
+   '<button type="button" class="sc-image" data-act="screenLight:'+c.id+':'+i+'" aria-label="'+esc(label)+' 확대"'+(i?' hidden':'')+'>'+
+    '<span>사진 준비 중</span><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="'+esc(url)+'" alt="'+esc(label)+'" onerror="this.hidden=true">'+
+    '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button>'
+  ).join('')
+  const choices=c.photos.map(({label,url},i)=>
+   '<button type="button" data-act="screenView:'+c.id+':'+i+'" aria-pressed="'+(i===0)+'" aria-label="'+esc(label)+' 보기">'+
+   '<img alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="'+esc(url)+'" onerror="this.hidden=true">'+(i?'GTA6 차량':'작품 속 차량')+'</button>'
+  ).join('')
+  return '<div class="sc-compare" data-compare="'+c.id+'">'+gallery+
+   '<div class="sc-choices" role="group" aria-label="'+esc(c.car)+' 사진 비교">'+choices+'</div>'+
+   '<div class="sc-caption" aria-live="polite"><p class="sc-frame"><strong>'+esc(c.model)+'</strong>'+esc(c.detail)+'</p>'+
+   '<p class="sc-frame" aria-hidden="true"><strong>GTA6 · '+esc(c.car)+'</strong>'+esc(c.contrast)+'</p></div></div>'
+ }
+ function selectPhoto(root,id,n){
+  const group=root.querySelector('[data-compare="'+id+'"]')
+  if(!group)return
+  group.querySelectorAll('.sc-image').forEach((el,i)=>{el.hidden=i!==n})
+  group.querySelectorAll('.sc-frame').forEach((el,i)=>el.setAttribute('aria-hidden',String(i!==n)))
+  group.querySelectorAll('.sc-choices button').forEach((el,i)=>el.setAttribute('aria-pressed',String(i===n)))
+ }
+ function planHTML(id,interactive=true,inCard=false){
+  const c=entryById.get(id)
+  if(!c)return ''
+  const {plan}=c
+  const intro='<section class="sc-plan"><h3>'+esc(plan?.title||c.work+' · '+c.subject)+'</h3>'+(inCard?'':comparison(c,interactive))
+  if(!plan)return intro+'</section>'
   const locations=plan.shops.map(k=>{
    const [pin,district,name,en]=shops[k]
    const label='<span><strong>'+esc(name)+'</strong><small>'+esc(district+' · '+en)+'</small></span>'
    return interactive?'<button type="button" data-act="guideMap:map-'+pin+'">'+label+'<b>지도 ↗</b></button>':'<p>'+label+'</p>'
   }).join('')
-  return '<section class="sc-plan"><h3>'+esc(plan.title)+'</h3><div class="sc-stops">'+locations+'</div>'+
+  return intro+'<div class="sc-stops">'+locations+'</div>'+
    '<ol>'+plan.steps.map(([name,body])=>'<li><strong>'+esc(name)+'</strong><p>'+esc(body)+'</p></li>').join('')+'</ol>'+
    '<p class="sc-caution">'+esc(plan.note)+'</p></section>'
  }
- function card(c){
+ function card(c,interactive){
   const fee=window.VEHICLE_PRICES[c.id]?.registration
   const extra=c.id==='ride-karin-futo'?'<a href="#drift">드리프트 연습 ↗</a>':c.id==='ride-albany-cereza-manana'?'<a href="#outfit-scarface">셔츠 공략 ↗</a>':''
   return '<article class="sc-card" data-sc-id="'+c.id+'" data-style="'+c.kind+'">'+
-   '<a class="sc-content" href="#'+c.id+'"><div class="sc-image"><span>준비중</span>'+
-   (c.image?'<img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="'+esc(c.image)+'" alt="'+esc(c.car)+' 게임 차종 참고">':'')+
-   '<small>'+labels[c.kind]+'</small></div><div class="sc-info"><p>'+esc(c.work)+'<span hidden>완료</span></p><h2>'+esc(c.car)+'</h2><b>'+esc(c.subject)+'</b>'+
+   '<div class="sc-heading"><h2>'+esc(c.work)+'</h2><small>'+labels[c.kind]+'</small></div>'+comparison(c,interactive)+
+   '<a class="sc-content" href="#'+c.id+'"><div class="sc-info"><h3>'+esc(c.car)+'<span hidden>완료</span></h3><b>'+esc(c.subject)+'</b>'+
    '<p class="sc-where">'+esc(c.where)+'</p><div>'+esc(c.tip)+'</div></div></a>'+
-   (c.plan?'<details class="sc-build"><summary>'+(c.kind==='find'?(c.id==='car-leonida-man-16'?'무늬 해금과 매장':'원래 도색 복원 방법'):'커스텀 순서와 매장')+'</summary>'+planHTML(c.id)+'</details>':'')+
+   (c.plan?'<details class="sc-build"><summary>'+(c.kind==='find'?(c.id==='car-leonida-man-16'?'무늬 해금과 매장':'원래 도색 복원 방법'):'커스텀 순서와 매장')+'</summary>'+planHTML(c.id,interactive,true)+'</details>':'')+
    '<div class="sc-actions"><a href="#'+c.id+'">획득 공략 ↗</a>'+extra+'<button hidden data-sc-map="'+c.id+'">지도 보기</button></div>'+
    '<button type="button" class="sc-spec" hidden data-act="specs:'+c.id+'">차량 정보'+(Number.isFinite(fee)?' · 등록비 $'+fee.toLocaleString('en-US'):'')+'</button></article>'
  }
- book.html='<article class="learn sc-page"><div class="lr-lead"><span>차량 도감　/　영화 · 애니 · 드라마</span><h1>작품 속 유명 차량</h1>'+
-  '<p>작품이나 차 이름으로 찾고, 차 아래에서 매장과 작업 순서를 펼쳐 보세요. 사진은 게임 속 기본 차종이나 발견한 모습이에요.</p></div>'+
+ const catalog=interactive=>'<article class="learn sc-page"><div class="lr-lead"><span>차량 도감　/　영화 · 애니 · 드라마</span><h1>작품 속 유명 차량</h1>'+
+  '<p>작품 속 차량과 GTA6 차량을 번갈아 비교해 보세요. 사진을 누르면 더 크게 볼 수 있어요.</p></div>'+
   '<details class="sc-prep"><summary>튜닝이 처음이라면</summary><div class="lr-body">'+
   '<p>1챕터 <a href="#story-just-a-scratch">살짝 긁혔을 뿐</a>을 마친 뒤 차를 타고 게임 지도에서 Vehicles → Mod Shops를 여세요. 파란 렌치는 지금 탄 차에 맞는 전문점이에요. PS5는 L1·R1, Xbox는 LB·RB로 탭을 바꿔요.</p>'+
   '<p>원래 외형을 보존하려면 먼저 별도 슬롯에 저장하세요. 시동이 안 걸리면 <a href="#towing">견인 후 수리</a>하고, 계속 탈 차는 <a href="#g-moses">개인 차량 등록</a>이 가능한지 확인한 뒤 꾸미세요. 특수 부품을 떼면 되돌리지 못할 수 있어요.</p>'+
   '</div></details><div class="sc-tools" hidden><label>작품이나 차 찾기<input type="search" autocomplete="off" placeholder="이니셜 D, 배트모빌, 분노의 질주"></label>'+
   '<div class="rd-switch" aria-label="차량 분류" role="group">'+Object.entries(labels).map(([kind,t])=>'<button data-sc-filter="'+kind+'">'+t+'</button>').join('')+'</div>'+
   '<div role="status"></div></div><p class="sc-empty" hidden>해당하는 차량이 없어요. <button>전체 보기</button></p>'+
-  '<section class="sc-grid" aria-label="작품별 차종">'+entries.map(card).join('')+'</section>'+
+  '<section class="sc-grid" aria-label="작품별 차종">'+entries.map(c=>card(c,interactive)).join('')+'</section>'+
   '<p class="sc-end">작품과의 연관성은 게임에서 발견한 도색과 소품, 팬들이 시도한 튜닝, 외형의 유사성을 바탕으로 분류했어요. 공식 제휴 여부는 확인되지 않았어요.</p>'+
   '<div class="lr-links"><a href="#garage">차량 도감</a><a href="#vehicles">이동수단 공략</a><a href="#drift">후토 드리프트 연습</a></div></article>'
+ book.html=catalog(true)
+ book.staticHTML=()=>catalog(false)
  book.mount=(root,api)=>{
   const page=root.querySelector('.sc-page'),tools=page.querySelector('.sc-tools'),input=tools.querySelector('input')
   const empty=page.querySelector('.sc-empty')
@@ -180,11 +230,9 @@
   tools.hidden=false
   input.value=api.S.screenTerm||''
   let kind=api.S.screenKind||'all'
-  const onError=img=>{img.hidden=true}
-  page.addEventListener('error',ev=>{if(ev.target.matches('.sc-image img'))onError(ev.target)},true)
   for(const el of cards){
-   const id=el.dataset.scId,img=el.querySelector('img')
-   if(img?.complete&&!img.naturalWidth)onError(img)
+   const id=el.dataset.scId
+   if(api.S.screenGame?.[id])selectPhoto(el,id,1)
    el.querySelector('.sc-info span').hidden=!api.state.done.has(id)
    el.querySelector('[data-sc-map]').hidden=!api.index.get(id)?.hasMap
    el.querySelector('.sc-spec').hidden=false
@@ -213,7 +261,7 @@
     const key=button.dataset.scFilter
     button.setAttribute('aria-pressed',String(key===kind))
    }
-   tools.querySelector('[role=status]').textContent=counts[kind]+'대 · '+({all:'찾는 차를 누르면 공략이 열려요.',find:'독특한 도색이나 소품이 있는 차량이에요.',build:'게임에서 직접 색과 부품을 맞춰 보세요.',like:'작품 속 차와 생김새가 비슷해요.'})[kind]
+   tools.querySelector('[role=status]').textContent=counts[kind]+'대 · '+({all:'게임 속 차 이름을 누르면 획득 공략이 열려요.',find:'독특한 도색이나 소품이 있는 차량이에요.',build:'게임에서 직접 색과 부품을 맞춰 보세요.',like:'작품 속 차와 생김새가 비슷해요.'})[kind]
    empty.hidden=counts[kind]!==0
    api.S.screenKind=kind
    api.S.screenTerm=input.value

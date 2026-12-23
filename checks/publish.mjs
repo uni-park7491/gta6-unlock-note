@@ -4,7 +4,7 @@ import {readFileSync,writeFileSync,mkdirSync} from 'node:fs'
 import {join,dirname} from 'node:path'
 import {createContext,runInContext} from 'node:vm'
 import assert from 'node:assert/strict'
-import {atlasById} from './validate.mjs'
+import {atlasById,screenPhotos} from './validate.mjs'
 
 const domain='https://gta6kr.com'
 const esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
@@ -120,7 +120,16 @@ export function publish(shell){
  }
  assert([...films.values()].filter(c=>c.plan).length>=9,'차량 개조·복원 공략 누락')
  assert.equal(films.size,(ctx.window.ScreenCars.html.match(/data-sc-id=/g)||[]).length,'작품 차량 중복')
+ assert.deepEqual([...films.values()].map(c=>c.photos[0].url).sort(),[...screenPhotos].sort(),'작품별 사진 중복 또는 누락')
  for(const [id,c] of films){
+  const [still,game]=c.photos
+  assert(c.model&&c.detail&&c.contrast&&still.label.includes(c.work)&&game.url===c.image&&game.label.includes(c.car),id+' 작품과 게임 사진 구분')
+  for(const html of [ctx.window.ScreenCars.html,planHTML(id),planHTML(id,false)]){
+   assert(html.includes('data-compare="'+id+'"')&&html.includes('src="'+still.url+'"')&&html.includes('src="'+game.url+'"'),id+' 사진 비교')
+  }
+  if(id!=='ride-karin-futo')assert(/^\d{6}$/.test(still.imcdb),id+' 스틸 확인')
+  const bytes=readFileSync(join('dist',still.url))
+  assert(bytes.length>10000&&bytes.readUInt16BE(0)===0xffd8&&bytes.readUInt16BE(bytes.length-2)===0xffd9,id+' JPEG 검증')
   const car=items.get(id)
   assert(car?.cat==='이동수단'&&car.mapId&&c.image&&VEHICLE_PRICES[id],id+' 차량 도감 연결 누락')
   assert(['find','build','like'].includes(c.kind)&&c.work&&c.subject&&c.tip,id+' 작품 정보 누락')
@@ -169,7 +178,7 @@ export function publish(shell){
  set('updates','GTA6 업데이트 소식','PS5와 Xbox 패치 버전별 변경 사항과 확인된 문제를 정리합니다.',notes(news.patches))
  set('rankings','GTA6 가장 빠른 차와 오토바이 순위','차종별 기본 속도와 내구성 점수를 비교하세요. 게임 내 성능 척도로 실제 주행 속도와 다릅니다.',
  ['car','bike'].map(k=>'<h2>'+(k==='car'?'자동차':'오토바이')+' 기본 속도 점수</h2>'+list(RANK_DATA.vehicles.filter(v=>v.category===k&&Number.isFinite(v.speed)).sort((a,b)=>b.speed-a.speed).slice(0,12).map(v=>(v.guide?anchor(v.guide,v.model):esc(v.model))+' · '+v.speed))).join(''))
- for(const p of Learn.pages)set(p.id,p.title,p.description,p.html.replace(/href="#([a-z0-9_.-]+)"/gi,(_,id)=>'href="'+href(id)+'"'))
+ for(const p of Learn.pages)set(p.id,p.title,p.description,(p.staticHTML?.()||p.html).replace(/href="#([a-z0-9_.-]+)"/gi,(_,id)=>'href="'+href(id)+'"'))
  let indexed=[]
  for(const [id,path] of paths){
   assert(/^\/[a-zA-Z0-9_./-]*$/.test(path)&&!path.includes('..'))

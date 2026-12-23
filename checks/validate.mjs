@@ -80,6 +80,10 @@ for(const g of guides.filter(g=>g.wear&&g.tags.includes('가면')))assert(g.tags
 const allIds=new Set([...items,...missions])
 const chapters=new Map(story.map(g=>[g.id,g.chapter]))
 // Only explicitly approved local images are bundled. Keep showroom validation separate.
+export const screenPhotos=[
+ 'initial-d','skyline','eclipse','explorer','ecto-1','scarface','christine','batman',
+ 'john-wick','wrangler','charger','daytona','interceptor','bandit','bounder'
+].map(name=>'photos/screen/'+name+'.jpg')
 export const showroomPhotos=['photos/company-comet-88.jpg','photos/company-comet-88-stats.jpg']
 export const fieldPhotos=['photos/hunt-bear.jpg','photos/sunset-flight.jpg',...baysidePhotos]
 for(const m of story){

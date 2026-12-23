@@ -36,3 +36,28 @@
 ## 드리프트 참고 영상 추가
 
 2026년 12월 21일 [@wattannajrttv의 원본 릴스](https://www.instagram.com/reel/DhJ4lQiIzEr/)에서 게시 계정과 재생 시간 56.3초를 확인했다. 40초의 주차장 출구와 41~49초 사이 나선형 램프에서 차가 오른쪽으로 돌며 내려가는 모습을 대조했다. 차종과 조작 입력은 단정하지 않았다. 원본 링크만 제공한다.
+
+## 2026-12-23 · 작품 사진과 GTA6 차량 비교
+
+도감 15대의 작품 속 외형을 한 장씩 비교한다. 사진은 작품 장면을 설명하기 위한 자료이며 게임에서 구매 가능한 부품이나 커스텀 결과를 보여 주지 않는다. GTA6 차량은 기존 도감의 차종 이미지 또는 목격 사진을 그대로 사용한다. 작품 사진은 현장, 보상, 지도 사진에 섞지 않는다.
+
+이니셜 D에는 사용자가 제공한 흑백 트레노 사진을 사용했다(690×384, initial-d.jpg). 파일만으로 정확한 회차를 특정하지 않는다. [토요타의 이니셜 D 소개](https://media.toyota.co.uk/toyota-creates-manga-inspired-gt86-initial-d-concept/)와 대조했다. 사진에서 보이는 검은 보닛, 팝업 전조등과 문구를 게임에서 그대로 재현할 수 있다고 안내하지 않는다.
+
+나머지는 IMCDb가 영화·드라마별로 분류한 장면을 대조했다. 같은 시리즈의 판본과 차량을 구분한다. 차저는 장면 왼쪽에 있고 데이토나는 6편, 배트모빌은 1989년판, 인터셉터는 2편이다. 아래 링크는 장면과 모델을 검토한 기록이다. 별도 이용 허락을 받았다는 의미는 없다.
+
+| 작품 | 비교 차량 | IMCDb 차량 페이지 | 장면 |
+|---|---|---|---|
+| 2 Fast 2 Furious (2003) | 브라이언의 닛산 스카이라인 GT-R (R34) | [skyline.jpg](https://www.imcdb.org/v002889.html) | [이미지](https://www.imcdb.org/i002889.jpg) |
+| The Fast and the Furious (2001) | 브라이언의 미쓰비시 이클립스 | [eclipse.jpg](https://www.imcdb.org/vehicle_8540-Mitsubishi-Eclipse-1995.html) | [이미지](https://www.imcdb.org/i008540.jpg) |
+| The Fast and the Furious (2001) | 돔의 닷지 차저 | [charger.jpg](https://www.imcdb.org/v002077.html) | [이미지](https://www.imcdb.org/i002077.jpg) |
+| Fast & Furious 6 (2013) | 돔의 닷지 차저 데이토나 | [daytona.jpg](https://www.imcdb.org/v570886.html) | [이미지](https://www.imcdb.org/i570886.jpg) |
+| 스모키와 밴디트 (1977) | 폰티악 파이어버드 트랜스 앰 | [bandit.jpg](https://www.imcdb.org/v002514.html) | [이미지](https://www.imcdb.org/i002514.jpg) |
+| 스카페이스 (1983) | 1968 쉐보레 임팔라 컨버터블 | [scarface.jpg](https://www.imcdb.org/vehicle_1144-Chevrolet-Impala-Convertible-16467-1968.html) | [이미지](https://www.imcdb.org/i001144.jpg) |
+| 배트맨 (1989) | 배트모빌 | [batman.jpg](https://www.imcdb.org/v016573.html) | [이미지](https://www.imcdb.org/i016573.jpg) |
+| 존 윅 (2014) | 1969 포드 머스탱 | [john-wick.jpg](https://www.imcdb.org/vehicle_739596-Ford-Mustang-1969.html) | [이미지](https://www.imcdb.org/i739596.jpg) |
+| 크리스틴 (1983) | 1958 플리머스 퓨리 | [christine.jpg](https://www.imcdb.org/v002477.html) | [이미지](https://www.imcdb.org/i002477.jpg) |
+| 쥬라기 공원 (1993) | 포드 익스플로러 XLT | [explorer.jpg](https://www.imcdb.org/v003105.html) | [이미지](https://www.imcdb.org/i003105.jpg) |
+| 쥬라기 공원 (1993) | 지프 랭글러 사하라 18호 | [wrangler.jpg](https://www.imcdb.org/v003104.html) | [이미지](https://www.imcdb.org/i003104.jpg) |
+| 고스트버스터즈 (1984) | 캐딜락 엑토 1 | [ecto-1.jpg](https://www.imcdb.org/v001936.html) | [이미지](https://www.imcdb.org/i001936.jpg) |
+| 매드 맥스 2 (1981) | 포드 팰컨 XB GT 인터셉터 | [interceptor.jpg](https://www.imcdb.org/vehicle_6900-Ford-Falcon-GT-XB-1973.html) | [이미지](https://www.imcdb.org/i006900.jpg) |
+| 브레이킹 배드 시즌 1 1화 (2008) | 플리트우드 바운더 | [bounder.jpg](https://www.imcdb.org/v223265.html) | [이미지](https://www.imcdb.org/i223265.jpg) |

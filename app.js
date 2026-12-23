@@ -481,7 +481,7 @@ function drivingLinks(g){
  const drift=['ride-karin-futo','car-street-racer-5'].includes(g.id)
  const towing=window.TowingGuide.related.has(g.id)
  if(!car&&!drift&&!towing)return ''
- return '<div class="rd-context">'+(car?.plan?btn('carPlan',I('MapPin',15)+'매장과 작업 순서 ↓'):'')+
+ return '<div class="rd-context">'+(car?btn('carPlan',I('Expand',15)+(car.plan?'작품 사진과 커스텀 ↓':'작품 사진 비교 ↓')):'')+
   (car?btn('read:screen-cars',e(car.work)+' · 유명 차량 도감 '+I('ChevronRight',14)):'')+
   (towing?btn('read:towing','방치 차량 견인과 등록 '+I('ChevronRight',14)):'')+
   (drift?btn('read:drift','후토 드리프트 연습 '+I('ChevronRight',14)):'')+'</div>'
@@ -1194,7 +1194,7 @@ function setZoom(on,point){
  }else{stage.scrollLeft=0;stage.scrollTop=0}
 }
 function paintLight(){
- const {label,url}=shots[shotNo]
+ const {label,url,imcdb}=shots[shotNo]
  const car=exhibitByPhoto.get(url)
  $('shot-title').textContent=car?car.model+' · '+label:label
  $('shot-no').textContent=shots.length>1?(shotNo+1)+' / '+shots.length:''
@@ -1206,6 +1206,10 @@ function paintLight(){
  zoomed=false
  stage.classList.remove('zoom','canzoom')
  if($('shot-dots'))$('shot-dots').innerHTML=shots.map((_,i)=>'<i class="'+(i===shotNo?'lit':'')+'"></i>').join('')
+ if(mode==='screen'&&overlay){
+  overlay.n=shotNo
+  selectScreenPhoto(overlay.id,shotNo)
+ }
  if(mode==='gallery'&&shotNo!==pagePhoto){pagePhoto=shotNo;$('gallery').innerHTML=gallery(current);checkpoint()}
  const field=mode==='gallery'&&label==='현장'
  if(field&&!url){stage.innerHTML=fieldPending;return}
@@ -1219,6 +1223,7 @@ function paintLight(){
   img.hidden=false
   const w=img.naturalWidth,h=img.naturalHeight
   $('pixels').textContent=w+' × '+h
+  if(imcdb)$('pixels').insertAdjacentHTML('beforeend',' · <a href="https://www.imcdb.org/v'+e(imcdb)+'.html" target="_blank" rel="noreferrer">IMCDb</a>')
   if(w>img.clientWidth+1||h>img.clientHeight+1){
    full.hidden=false
    stage.classList.add('canzoom')
@@ -1333,6 +1338,7 @@ function detail(){
  (['outfit-eris-narcos','outfit-eris-cap'].includes(g.id)?'<div class="lineup">'+btn('atlas:hoop','농구 골대 지도 열기 '+I('ArrowRight',15),'chip on')+'</div>':'')+
  (g.id==='box-kenton'?'<div class="lineup">'+btn('treasures','보물 41점 찾기 '+I('ArrowRight',15),'chip on')+'</div>':g.id==='g-cut'?'<div class="lineup">'+btn('catlink:컨테이너','컨테이너 찾기 '+I('ArrowRight',15),'chip on')+'</div>':'')+related+Unlocks.related(g)+guideVideo(g)+Pulse.panel(g.id)+
  '<button class="primary '+(done?'checked':'')+'" data-act="complete:'+g.id+'">'+I(done?'CheckCheck':'CircleCheck')+(done?'완료됨 · 취소하기':'완료로 표시')+'</button></div>'
+ if(S.screenGame?.[g.id])ScreenCars.selectPhoto($('detail'),g.id,1)
  Pulse.mount($('detail'))
 }
 function showStory(){
@@ -1638,8 +1644,23 @@ function openLinkedGuide(id){
  })
 }
 function openItem(id){if(index.has(id))travel(()=>showItem(id))}
+function selectScreenPhoto(id,n){
+ if(!ScreenCars.entries.get(id)?.photos[n])return
+ S.screenGame??={}
+ S.screenGame[id]=n
+ ScreenCars.selectPhoto($(current?'detail':'library'),id,n)
+ checkpoint()
+}
 function displayPopup(spec){
  overlay=spec
+ if(spec.raw==='screenLight'){
+  const pair=ScreenCars.entries.get(spec.id)?.photos
+  if(!pair?.[spec.n])return
+  mode='screen'
+  shots=pair
+  shotNo=spec.n
+  return openLight()
+ }
  if(spec.raw==='worldLight'&&page.startsWith('world')&&spec.photos?.[spec.n]){
   mode='world'
   shots=spec.photos
@@ -1706,6 +1727,12 @@ function action(raw){
  if(cmd==='navVehicles')return navigate('guide',{cat:'이동수단'})
  if(cmd==='guideItem')return openLinkedGuide(value)
  if(cmd==='guideMap')return openGuideMap(value)
+ if(cmd==='screenLight'||cmd==='screenView'){
+  const n=Number(raw.split(':')[2])
+  if(!ScreenCars.entries.get(value)?.photos[n])return
+  if(cmd==='screenView')return selectScreenPhoto(value,n)
+  return travel(()=>displayPopup({raw:cmd,id:value,n}))
+ }
  if(cmd==='carPlan'){
   const plan=$('detail').querySelector('.sc-plan')
   if(plan){plan.tabIndex=-1;plan.focus({preventScroll:true});plan.scrollIntoView({block:'start'})}
@@ -1848,8 +1875,8 @@ for(const id of ['list','detail','browse','community','vehiclesBook','bulletins'
 map.on('moveend',scheduleCheckpoint)
 window.addEventListener('popstate',ev=>{
  // Closing a guide photo keeps the last slide selected, including after a swipe.
- if(overlay?.raw==='light'&&current&&ev.state?.unlock&&!ev.state.overlay&&
-    ev.state.id===current.id&&ev.state.page===page&&ev.state.depth===depth-1){
+ if((overlay?.raw==='screenLight'||(overlay?.raw==='light'&&current))&&ev.state?.unlock&&!ev.state.overlay&&
+    ev.state.id===current?.id&&ev.state.page===page&&ev.state.depth===depth-1){
   depth=ev.state.depth;dismiss();updateLayout();checkpoint()
  }else if(inMap()&&!overlay&&ev.state?.unlock&&!ev.state.map&&ev.state.depth===depth-1&&
     ev.state.page===page&&ev.state.id===current?.id){
