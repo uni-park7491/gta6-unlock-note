@@ -1,4 +1,3 @@
-window.GTA_DISCORD_INVITE='https://discord.gg/3RJbJQ9KpY'
 // Home edition. All article links point to existing guide records.
 function createFront(){
  const files={
@@ -48,8 +47,8 @@ function createFront(){
   ['플레이 가이드',[['read:beginner','초보자 길잡이'],['read:controller','패드 설정'],['read:aim','총 조준과 스틱 연습'],['read:money','돈 버는 법'],['read:wanted','수배 해제'],['read:next','지금 뭐 하지?'],['read:missables','한정 보상'],['read:supercars','무료 슈퍼카'],['read:homes','거처와 차고']]],
   ['게임 공략',[['cat:전체','전체 공략'],['nav:story','스토리 공략'],['unlocks:chapters','챕터별 해금'],['cat:꿀팁 모음','꿀팁 모음'],['cat:이스터에그','이스터에그'],['nav:bugs','버그·글리치'],['unlocks:packs','유료 콘텐츠']]],
   ['발견과 수집',cats.slice(1).map(k=>['cat:'+k,k]).concat([['preview:hair','매장 미리보기']])],
-  ['지도와 활동',[['nav:atlas','전체 지도'],['nav:garage','차량 도감'],['read:screen-cars','작품 속 유명 차량'],['read:drift','후토 드리프트'],['read:towing','방치 차량 견인'],['navRanks','차량 순위'],['activity:robberies','강도·약탈'],['activity:fishing','낚시'],['activity:hunting','사냥'],['activity:racing','레이싱'],['activity:gyms','헬스장']]],
-  ['둘러보기',[['nav:updates','업데이트 소식'],['nav:community','커뮤니티'],['crew','크루 모집'],['progress','내 진행'],['nav:saved','보관함'],['done','완료한 항목'],['myAccount','내 계정'],['info','이용 안내']]]
+  ['지도와 활동',[['nav:atlas','전체 지도'],['nav:garage','차량 도감'],['read:screen-cars','작품 속 유명 차량'],['read:drift','후토 드리프트'],['read:towing','방치 차량 견인'],['navRanks','차량 순위'],['activity:robberies','강도·약탈'],['activity:fishing','낚시'],['read:hunt-guide','사냥 공략과 판매가'],['activity:hunting','사냥 지도'],['activity:racing','레이싱'],['activity:gyms','헬스장']]],
+  ['둘러보기',[['nav:updates','업데이트 소식'],['nav:community','커뮤니티'],['read:join','카카오톡·디스코드'],['crew','크루 모집'],['progress','내 진행'],['nav:saved','보관함'],['done','완료한 항목'],['myAccount','내 계정'],['info','이용 안내']]]
  ]
  const markButton=(g)=>mark(g)
  let slide=0,el,root,nav
@@ -80,6 +79,10 @@ function createFront(){
     ${a('crew',still(21,960,true)+'<span><small>크루 모집</small><strong>같이 할 사람 찾기</strong></span>'+icon('ArrowUpRight',21),'fk-promo')}
    </div></div>
    <div class="fk-lane"><div class="fk-wrap">${links.map(([act,i,l])=>a(act,icon(i,21)+l)).join('')}</div></div>
+   <section class="fk-wrap fk-join" aria-labelledby="fk-join-heading">
+    <div class="fk-title"><h2 id="fk-join-heading">GTA6 KOREA 채팅방</h2><a href="${urlFor('join')}" data-go="join">참여 안내 ${icon('ChevronRight',15)}</a></div>
+    ${window.CommunityLinks.html()}
+   </section>
    <div class="fk-wrap fk-content">
     <section class="fk-picks"><div class="fk-title"><h2>추천 공략</h2>${a('cat:전체','전체 공략 '+icon('ChevronRight',15))}</div>
      <div class="fk-grid">${picks.map(([id,type,title,meta,src])=>`<article data-record="${id}">
@@ -91,7 +94,7 @@ function createFront(){
      <div class="fk-map">${a('nav:atlas',`<canvas width="800" height="480" aria-hidden="true"></canvas><span class="fk-map-text">${icon('Map',20)}지도 열기 ${icon('ArrowRight',16)}</span>`,'','리오나이다 지도 열기')}
       ${a('credits','지도 출처','fk-credit')}
      </div>
-     <div class="fk-sub">${a('activity:fishing',icon('Fish',18)+'낚시터')}${a('activity:gyms',icon('Weight',18)+'헬스장')}${a('activity:racing',icon('RaceFlag',18)+'레이싱')}</div>
+     <div class="fk-sub">${a('read:hunt-guide',icon('Target',18)+'사냥')}${a('activity:fishing',icon('Fish',18)+'낚시터')}${a('activity:gyms',icon('Weight',18)+'헬스장')}${a('activity:racing',icon('RaceFlag',18)+'레이싱')}</div>
     </section>
    </div>
    <div class="fk-wrap fk-history" hidden></div>
@@ -119,7 +122,7 @@ function createFront(){
     ${window.GTA_UPDATES.patches.map((p,i)=>a('patchNotes:'+p.date,'<time>'+p.date.slice(5).replace('-','.')+'</time><span>'+e(p.title)+'</span>','fk-newsitem')).join('')}</section>
    </div>
    <section class="fk-wrap fk-starter"><div class="fk-title"><h2>플레이 길잡이</h2></div><div class="fk-topics"></div></section>
-   <footer class="fk-wrap fk-end"><a href="${window.GTA_DISCORD_INVITE}" target="_blank" rel="noopener noreferrer">Discord 참여 ↗</a><span>GTA6 KOREA · 비공식 팬 커뮤니티</span>${a('info','이용 안내')}<a href="./privacy.html">개인정보처리방침</a><a href="https://www.rockstargames.com/VI/launch-gallery" target="_blank" rel="noopener noreferrer">이미지 © Rockstar Games</a></footer>
+   <footer class="fk-wrap fk-end"><a href="${urlFor('join')}" data-go="join">채팅방 참여 안내</a><span>GTA6 KOREA · 비공식 팬 커뮤니티</span>${a('info','이용 안내')}<a href="./privacy.html">개인정보처리방침</a><a href="https://www.rockstargames.com/VI/launch-gallery" target="_blank" rel="noopener noreferrer">이미지 © Rockstar Games</a></footer>
    <div class="fk-dock" role="navigation" aria-label="빠른 이동">${[['nav:guide','House','홈'],['cat:전체','BookOpen','공략'],['nav:atlas','Map','전체 지도'],['nav:community','Messages','커뮤니티'],['progress','Gamepad2','내 진행']].map(([act,i,label])=>a(act,icon(i)+label)).join('')}</div>`
   const week=root.querySelector('.fk-week')
   week.textContent=index.get(week.parentElement.dataset.act.split(':')[1]).title

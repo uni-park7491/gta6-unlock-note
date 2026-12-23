@@ -558,7 +558,7 @@ function library(){
   root.innerHTML=libraryPages.get(page).html
   Learn.mount(root,page,api)
   root.querySelector('.learn').insertAdjacentHTML('afterbegin',shareButton(page,true))
-  if(!page.startsWith('world')&&!['pc','mission-help','weapons','cheats','trophies','screen-cars','drift','aim','towing'].includes(page))root.querySelector('.learn').insertAdjacentHTML('beforeend',Pulse.panel(page))
+  if(!page.startsWith('world')&&!['pc','mission-help','weapons','cheats','trophies','screen-cars','drift','aim','towing','hunt-guide','join'].includes(page))root.querySelector('.learn').insertAdjacentHTML('beforeend',Pulse.panel(page))
   Pulse.mount(root)
   for(const a of root.querySelectorAll('a[href^="#"]')){
    const id=a.getAttribute('href').slice(1)
@@ -1639,6 +1639,9 @@ async function shareGuide(id){
 }
 function action(raw){
  const [cmd,value]=raw.split(':')
+ if(cmd==='huntTab')return navigate('hunt-guide',{hnTab:value})
+ if(cmd==='huntAnimal')return navigate('hunt-guide',{hnTerm:D.hunting.animals[+value][0],hnOpen:[+value]})
+ if(cmd==='huntGun')return navigate('weapons',{weapons:{tab:4,item:value}})
  if(cmd==='read')return openRoute(value)
  if(cmd==='trouble')return navigate('mission-help',{helpId:value})
  if(cmd==='sendGuide')return shareGuide(value)

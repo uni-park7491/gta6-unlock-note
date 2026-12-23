@@ -189,26 +189,8 @@ body[data-page=community] #mobile{display:none!important}
  .b-member .b-actions button,.b-answer{min-height:40px}
 }
 
-/* The public server invitation is separate from Discord sign-in. */
-.b-discord-invite{
- display:flex;align-items:center;gap:8px;padding:11px 16px;min-height:48px;margin-top:14px;
- border-radius:11px;border:1px solid #8e96ff55;color:#eef0ff;text-decoration:none;
- background:linear-gradient(105deg,#5865f238,#737bf115);font-size:14px;font-weight:650
-}
-.b-discord-invite strong{font-size:15px;letter-spacing:-.03em}
-.b-discord-invite span{margin-left:auto;color:#c8ccff}
-.b-discord-invite svg:first-child{color:#a7aeff;margin-right:3px}
-.b-discord-invite:hover{background:#5865f24a;border-color:#929bff98}
-.b-discord-invite:focus-visible{outline:2px solid #a7aeff;outline-offset:3px}
-.b-crew-cover .b-discord-invite{
- display:inline-flex;min-height:44px;padding:9px 14px;background:#515be5;color:white;border:0
-}
-.b-crew-cover .b-discord-invite svg:first-child{color:white;width:20px;margin:0}
-.b-crew-cover .b-discord-invite:hover{background:#454dc7}
-@media(max-width:420px){
- .b-discord-invite{gap:5px;padding-inline:12px;margin-top:10px;font-size:13px}
- .b-discord-invite strong{font-size:14px}
-}
+.b-main .ci-invites{margin-top:14px}
+@media(max-width:600px){.b-main .ci-invites{margin-top:10px}}
 
 /* Crew finder */
 .b-tabs [data-board="topic:크루"]{color:#74e9d8;gap:6px}

@@ -15,7 +15,7 @@ const cats={vehicles:'이동수단',stats:'능력치',items:'아이템',containe
 const gateNames={need:'먼저 완료',part:'1부까지 완료',during:'진행 중',before:'시작 전 마감',suggest:'시작 전 권장',after:'치트 사용 조건'}
 export function publish(shell){
  const ctx=createContext({window:{},D:{}})
- for(const file of ['routes',...['guides','story','timing','rewards','field','updates','rankings','notes','prices'].map(k=>'data/'+k),'data/armory-art','data/armory-guns','data/armory-shops','armory','weapons','trophies','cheats','playbook','screen-cars','drift','aim','towing','data/world','world','learn']){
+ for(const file of ['routes',...['guides','story','timing','rewards','field','updates','rankings','notes','prices'].map(k=>'data/'+k),'data/armory-art','data/armory-guns','data/armory-shops','armory','weapons','trophies','cheats','playbook','screen-cars','drift','aim','towing','data/world','world','invites','data/hunting','hunting','learn']){
   runInContext(readFileSync(file+'.js','utf8'),ctx,{filename:file+'.js'})
  }
  const {D,window:{Learn,GTA_UPDATES:news,RANK_DATA,GUIDE_NOTES,VEHICLE_PRICES}}=ctx
@@ -38,6 +38,34 @@ export function publish(shell){
  for(const [key,route] of Object.entries({pc:'/pc',weapons:'/weapons',trophies:'/trophies',cheats:'/cheats','mission-help':'/story/help','screen-cars':'/vehicles/screen-cars',drift:'/tips/drift',aim:'/tips/aim',towing:'/tips/towing'})){
   assert.equal(paths.get(key),route,'공략 주소 확인 '+key)
  }
+ const {CommunityLinks:invites,JoinGuide:joinPage}=ctx.window
+ assert.equal(paths.get(joinPage.id),'/community/join')
+ assert(/^https:\/\/open[.]kakao[.]com\/o\/[a-zA-Z0-9_-]+$/.test(invites.kakao))
+ assert(/^https:\/\/discord[.]gg\/[a-zA-Z0-9_-]+$/.test(invites.discord))
+ for(const url of [invites.discord,invites.kakao])assert(joinPage.html.includes('href="'+url+'" target="_blank" rel="noopener noreferrer"'))
+ const hunt=ctx.window.HuntGuide
+ const animals=D.hunting.animals
+ assert.equal(paths.get(hunt.id),'/guide/hunting')
+ assert.equal(new Set(animals.map(a=>a[1])).size,64,'사냥감 이름 중복')
+ assert.deepEqual(['일반','희귀','고유','별도'].map(g=>animals.filter(a=>a[2]===g).length),[35,18,8,3])
+ for(const [name,en,grade,gun,good,best,area,note,pins,deck] of animals){
+  assert(name&&en&&grade&&area&&note&&['SM-69','Mediator','W-22'].includes(gun),name)
+  const bounds=v=>Array.isArray(v)?v:[v,v]
+  for(const v of [good,best]){
+   if(v===null&&en==='Beaded Leonida Panther'&&v===good)continue
+   const [min,max]=bounds(v)
+   assert(Number.isInteger(min)&&min>0&&Number.isInteger(max)&&min<=max,name)
+  }
+  assert(!good||bounds(good).every((v,i)=>v<=bounds(best)[i]),name)
+  assert(Number.isInteger(deck)&&deck>=0&&deck<=15,name)
+  for(const n of pins)assert(D.field.hunting.points['hunting-'+String(n).padStart(3,'0')],name)
+ }
+ for(let n=1;n<=15;n++)assert.equal(animals.filter(a=>a[9]===n).length,n===1||n>12?1:3,'타겟 덱 '+n)
+ for(const [,id] of hunt.html.matchAll(/data-act="guideMap:map-([^"]+)"/g))assert(D.field.hunting.points[id],'사냥 지도 '+id)
+ for(const [,key] of hunt.html.matchAll(/data-act="huntGun:([^"]+)"/g))assert(armory.some(w=>w.key===key),'사냥 무기 '+key)
+ for(const [,id] of hunt.html.matchAll(/href="#([^"]+)"/g))assert(paths.has(id),'사냥 링크 '+id)
+ assert.equal(hunt.html.match(/class="hn-row"/g)?.length,animals.length)
+ console.log('사냥감 가격·무기',animals.length,'타겟 덱 15개와 목격 지도 연결 확인')
  const world=ctx.window.GTA_WORLD
  for(const p of ctx.window.WorldGuide.pages){
   assert.equal(paths.get(p.id),p.path)
@@ -114,7 +142,8 @@ export function publish(shell){
  const common=Learn.pages.map(p=>anchor(p.id,p.title)).concat(anchor('next','지금 뭐 하지?'),anchor('all','전체 공략'),anchor('story','스토리 미션'),anchor('rankings','차량 순위'),anchor('bugs','버그·글리치'),anchor('updates','업데이트 소식'))
  const groups=Object.entries(cats).map(([id,label])=>anchor(id,label))
  const chapters=D.field.chapters.map((_,i)=>anchor('chapter-'+(i+1),(i+1)+'챕터'))
- set('guide','GTA6 KOREA · 대한민국 GTA6 비공식 팬 커뮤니티','GTA6 한국어 공략과 지도. 무기 위치와 개조, 챕터별 미션, 트로피와 100% 달성 조건, 치트키, PC판 소식을 확인하세요.',
+ set('guide','GTA6 KOREA · 대한민국 GTA6 비공식 팬 커뮤니티','GTA6 한국어 공략과 지도. 무기 개조, 사냥, 챕터별 미션과 트로피를 확인하고 카카오톡 오픈채팅과 디스코드에서 함께할 크루를 찾으세요.',
+ '<h2>GTA6 KOREA 채팅방</h2>'+invites.html()+anchor('join','오픈채팅과 디스코드 참여 안내')+
  '<h2>1챕터에서 놓치기 쉬운 보상 세 가지</h2>'+list(['g-rum','g-ring','outfit-yacht-shades'].map(id=>anchor(id)))+'<h2>추천 공략</h2>'+list(['car-girlypop-16','box-kenton','story-company-cars'].map(id=>anchor(id)))+list([...common,...groups,anchor('tips','꿀팁'),anchor('easter-eggs','이스터에그'),...chapters]))
  set('next','지금 뭐 하지? 내 진행에 맞는 GTA6 공략','진행한 챕터와 완료한 공략, 플레이할 시간과 목표에 따라 다음에 할 일을 찾아보세요.',para('자바스크립트를 켜면 내 진행과 완료 기록에 맞춰 추천받을 수 있어요. 처음이라면 먼저 초보자 길잡이에서 순서를 살펴보세요.')+list(common))
  set('all','GTA6 해금노트 전체 공략','보상, 위치, 해금 순서와 임무 마감 시점을 유형별로 확인하세요.',list(groups)+guides(D.guides))
@@ -147,6 +176,7 @@ export function publish(shell){
   const g=items.get(id)
   let {title,description,body}=meta.get(id)||{}
   const scene={guide:world.stills.find(item=>item.src.includes('/Jason_and_Lucia_19.')),world:world.stills[0],
+   'hunt-guide':world.regions.find(r=>r.url.endsWith('/kalaga')),join:world.stills[21],
    'world-regions':world.regions[1],'world-characters':world.characters[1],'world-videos':world.videos[0],'world-vice-city':world.regions[0]}[id]
   let image=scene?.src?.replace('imwidth=960','imwidth=1280')||domain+'/icon180.png'
   if(g){
@@ -162,6 +192,7 @@ export function publish(shell){
    }
    if(g.steps?.length)body+='<h2>진행 순서</h2><ol>'+g.steps.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol>'
    body+=para(g.note)+ctx.window.ScreenCars.planHTML(id,false)
+   if(['story-veteran-hunted','story-brets-hunting-decks','outfit-bret-camo','car-all-terrain-2'].includes(id))body+=' '+anchor('hunt-guide','사냥감 판매가와 브렛 수거')
    if(towing.related.has(id))body+=' '+anchor('towing','방치 차량 견인과 등록')
    if(ctx.window.ScreenCars.entries.has(id))body+=anchor('screen-cars','작품 속 유명 차량 도감')
    if(id==='ride-karin-futo'||id==='car-street-racer-5')body+=' '+anchor('drift','후토 드리프트 연습')
@@ -189,6 +220,16 @@ export function publish(shell){
     const srcset=[640,960,1280,1920].map(w=>esc(image.replace('imwidth=1280','imwidth='+w))+' '+w+'w').join(',')
     tags+='<link rel="preload" as="image" href="'+esc(image)+'" imagesrcset="'+srcset+'" imagesizes="(max-width: 820px) 100vw, (max-width:1500px) 60vw, 900px" fetchpriority="high">'
    }
+  }
+  if(['guide','join','hunt-guide'].includes(id)){
+   const owner=domain+'/#community-owner',site=domain+'/#website'
+   const graph=[
+    {'@type':'Organization','@id':owner,name:'GTA6 KOREA',url:domain+'/',description:'대한민국 GTA VI 비공식 팬 커뮤니티',logo:domain+'/icon180.png',sameAs:[invites.kakao,invites.discord]},
+    {'@type':'WebSite','@id':site,url:domain+'/',name:'GTA6 KOREA',inLanguage:'ko-KR',publisher:{'@id':owner}},
+    {'@type':'WebPage','@id':url+'#page',url,name:title,description,inLanguage:'ko-KR',isPartOf:{'@id':site},relatedLink:[invites.kakao,invites.discord]}
+   ]
+   if(id!=='guide')graph.push({'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'GTA6 KOREA',item:domain+'/'},{'@type':'ListItem',position:2,name:heading,item:url}]})
+   tags+='<script type="application/ld+json">'+JSON.stringify({'@context':'https://schema.org','@graph':graph}).replaceAll('<','\\u003c')+'</script>'
   }
   if(unconfirmed)tags+='<meta name="robots" content="noindex,follow">'
   for(const [k,v] of Object.entries({title,description,image,url,type:g?'article':'website',site_name:'GTA6 KOREA',locale:'ko_KR'}))tags+='<meta property="og:'+k+'" content="'+esc(v)+'">'

@@ -92,6 +92,7 @@ function change(cmd,value){
  })
 }
 const articleLabels={
+ 'hunt-guide':['Target','사냥','판매가와 사냥터 보기'],
  aim:['Crosshair','조준','패드 조작과 연습 순서'],
  drift:['RaceFlag','레이싱','패드 조작과 연습 순서'],
  towing:['CarFront','견인·복원','폐차장 지도와 장비별 조작법']

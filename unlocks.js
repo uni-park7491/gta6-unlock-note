@@ -62,7 +62,7 @@ const Unlocks=(()=>{
    const bonus=p.items.find(x=>x.links.includes(g.id))
    if(bonus&&!g.edition)html+=btn('unlocks:pack-'+p.id+(bonus.chapter?'-'+bonus.chapter:''),I('PackageOpen',15)+short[p.id]+' 특전 보기','chip')
   }
-  if(['story-veteran-hunted','story-brets-hunting-decks','outfit-bret-camo','car-all-terrain-2'].includes(g.id))html+=btn('activity:hunting-bret','브렛의 타겟 덱 15개 '+I('ArrowRight',14),'chip')
+  if(['story-veteran-hunted','story-brets-hunting-decks','outfit-bret-camo','car-all-terrain-2'].includes(g.id))html+=btn('read:hunt-guide','사냥 공략과 판매가 '+I('ArrowRight',14),'chip')+btn('activity:hunting-bret','브렛의 타겟 덱 15개 '+I('ArrowRight',14),'chip')
   if(g.mid==='race-031')html+=btn('activity:racing-track','겔혼 자동차 경주 '+I('ArrowRight',14),'chip')
   return html?'<div class="lineup unlock-related">'+html+'</div>':''
  }

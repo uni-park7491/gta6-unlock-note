@@ -203,16 +203,9 @@ const Board=(()=>{
    '<p class="b-member-note">'+crewPrivacy+'</p>'+disclosure()+
    '<div class="b-actions">'+button('back','취소','b-quiet')+'<button class="b-primary" type="submit">모집 글 올리기</button></div></form>'
  }
- function discordInvite(compact=false){
-  const url=window.GTA_DISCORD_INVITE
-  if(typeof url!=='string'||!/^https:\/\/(?:discord\.gg\/|discord\.com\/invite\/)[a-zA-Z0-9_-]+\/?$/.test(url))return ''
-  const mark='<svg width="23" height="20" viewBox="0 0 24 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M20.3 2.1A19 19 0 0 0 15.6.6l-.6 1.3a17 17 0 0 0-6 0L8.4.6a19 19 0 0 0-4.7 1.5A19.8 19.8 0 0 0 .3 16.4a19 19 0 0 0 5.8 3l1.2-2.1-1.9-1 .5-.4a13.8 13.8 0 0 0 12.2 0l.5.4-1.9 1 1.2 2.1a19 19 0 0 0 5.8-3 19.8 19.8 0 0 0-3.4-14.3ZM8 8a2.2 2.5 0 1 1 0 5 2.2 2.5 0 0 1 0-5Zm8 0a2.2 2.5 0 1 1 0 5 2.2 2.5 0 0 1 0-5Z"/></svg>'
-  return '<a class="b-discord-invite" href="'+e(url)+'" target="_blank" rel="noopener noreferrer" aria-label="GTA6 KOREA 디스코드 서버 참여하기 (새 탭)">'+mark+
-   (compact?'디스코드 참여하기':'<strong>GTA6 KOREA 디스코드</strong><span>참여하기</span>')+I('ArrowUpRight',16)+'</a>'
- }
  function crewFeed(){
   return '<section class="b-crew-cover"><small>'+I('Radio',16)+'GTA6 온라인 준비</small>'+
-   '<h2>같이 할 사람 찾기</h2><p>접속 시간과 취향이 맞는 크루를 찾아<br>댓글로 인사를 나눠 보세요.</p>'+discordInvite(true)+'</section>'+
+   '<h2>같이 할 사람 찾기</h2><p>접속 시간과 취향이 맞는 크루를 찾아<br>댓글로 인사를 나눠 보세요.</p></section>'+window.CommunityLinks.html(true)+
    '<div class="b-crew-tools"><div role="group" aria-label="기종 선택">'+['',...platforms].map((v,i)=>
     button('platform:'+i,v?(i===1?'PS5':'Xbox'):'전체 기종','',v,'aria-pressed="'+((S.console||'')===v)+'"')).join('')+'</div>'+
    '<select id="boardHours" aria-label="접속 시간대 선택 (한국 시간)"><option value="">전체 시간대</option>'+options(hours,S.hours)+'</select>'+
@@ -249,7 +242,7 @@ const Board=(()=>{
    '<h1>'+(g?'공략 이야기':'커뮤니티')+'</h1>'+(g?button('all','전체 글','b-quiet','전체 게시판'):'')+account()+button('write',I('Plus',18)+(isCrew()?'모집하기':'글쓰기'),'b-primary')+'</div>'+
    (g?place(g.id):'')+
    '<div class="b-tabs" role="group" aria-label="게시판 선택">'+(g?['',...topics]:['','크루',...topics]).map(t=>button('topic:'+t,t==='크루'?I('Gamepad2',16)+'크루 모집':t||'전체','',null,'aria-pressed="'+((S.channel||'')===t)+'"')).join('')+'</div>'+
-   (!g&&!S.channel?discordInvite():'')+
+   (!g&&!S.channel?window.CommunityLinks.html(true):'')+
    (S.channel==='버그'?btn('nav:bugs',I('FileText')+'공식 수정 내역과 이용자 제보 보기'+I('ChevronRight',15),'b-link'):'')+
    (isCrew()?crewFeed():'<form class="b-tools" id="boardSearch"><div>'+I('Search',18)+'<input type="search" value="'+e(S.q)+'" placeholder="제목, 내용 검색" maxlength="80" id="boardQuery" aria-label="게시글 검색">'+
    '<button type="submit">검색</button></div><select id="boardOrder" aria-label="글 정렬"><option value="new">최신순</option><option value="hot" '+(S.order==='hot'?'selected':'')+'>추천순</option></select>'+

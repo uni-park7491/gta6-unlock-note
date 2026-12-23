@@ -1,0 +1,50 @@
+/* Shared by the front page, board and the static participation guide. */
+.ci-invites{container-type:inline-size;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;min-width:0}
+.ci-invites .ci-banner{
+ --ci-accent:#ffe431;--ci-tint:#423720;--ci-edge:#776132;
+ display:flex;align-items:center;gap:16px;min-width:0;padding:18px 22px;
+ border-radius:12px;border:1px solid var(--ci-edge);color:#fff;
+ background:linear-gradient(112deg,var(--ci-tint),#1c1c23 78%);
+ text-decoration:none;line-height:1.35;text-align:left;word-break:keep-all;
+ touch-action:manipulation;transition:border-color .18s ease
+}
+.ci-invites [data-invite="discord"]{--ci-accent:#aab4ff;--ci-tint:#302f66;--ci-edge:#51558b}
+.ci-invites .ci-banner:hover{border-color:var(--ci-accent);text-decoration:none}
+.ci-invites .ci-banner:focus-visible{outline:2px solid var(--ci-accent);outline-offset:3px}
+.ci-invites .ci-mark{width:48px;height:48px;border-radius:15px;background:#fee500;display:grid;place-items:center;color:#351f1d;flex:none}
+.ci-invites [data-invite="discord"] .ci-mark{background:#5865f2;color:white}
+.ci-invites .ci-mark svg{width:61%;height:auto}
+.ci-invites .ci-copy{display:grid;gap:3px;min-width:0}
+.ci-invites .ci-copy strong{font-size:18px;font-weight:760;letter-spacing:-.04em;color:#fff}
+.ci-invites .ci-copy span{font-size:14px;color:#dddde6;letter-spacing:-.025em;font-weight:500}
+.ci-invites .ci-arrow{flex:none;color:var(--ci-accent);margin-left:auto}
+.ci-compact{gap:10px}
+.ci-compact .ci-banner{gap:12px;padding:13px 15px}
+.ci-compact .ci-mark{width:39px;height:39px;border-radius:12px}
+.ci-compact .ci-copy strong{font-size:16px}
+.ci-compact .ci-copy span{font-size:13px}
+@container (max-width:620px){
+ .ci-invites .ci-banner{display:grid;grid-template-columns:1fr auto;gap:9px 0;padding:13px;align-content:start}
+ .ci-invites .ci-copy{grid-column:1/-1;grid-row:2}
+ .ci-invites .ci-arrow{grid-column:2;grid-row:1}
+ .ci-invites .ci-mark{width:32px;height:32px;border-radius:10px}
+ .ci-invites .ci-copy strong{font-size:15px}
+ .ci-invites .ci-copy span{font-size:12px}
+}
+@container (max-width:330px){
+ .ci-invites .ci-banner{padding:10px 8px}
+ .ci-invites .ci-copy strong{font-size:14px}
+}
+@media(max-width:620px){.ci-invites{gap:9px}}
+
+.learn.ci-page .lr-lead{padding:24px 0;clear:both}
+.learn.ci-page h1{font-size:clamp(26px,4.3vw,38px);margin:8px 0 10px}
+.ci-page .ci-local{display:flex;flex-wrap:wrap;gap:12px 22px;padding:20px 0}
+.ci-local a{font-size:15px;font-weight:650;text-decoration:none;color:var(--lr-hot)}
+.ci-page section{border-top:1px solid var(--lr-line);padding:22px 0}
+.ci-page section h2{font-size:clamp(18px,3vw,22px);margin:0 0 10px}
+.ci-page section p{font-size:16px;line-height:1.75;color:#d1d0d5}
+.ci-page{word-break:keep-all;overflow-wrap:anywhere}
+.ci-join-note{border-top:1px solid var(--lr-line);margin-top:30px;padding-top:20px}
+.ci-join-note h2{font-size:20px;margin:0 0 14px}
+.ci-join-note h2 a{text-decoration:none;color:inherit}
