@@ -275,13 +275,7 @@ function createFront(){
    }
    const morePages=[...Learn.pages,{id:'next',title:'지금 뭐 하지?',description:'추천 남은 시간 목표'}].filter(p=>words.every(w=>norm(p.title+' '+p.description+' '+(p.keywords||'')+' '+(extras.find(x=>x[0]===p.id)?.[1]||'')).includes(w)))
    if(words.every(w=>norm('크루 모집 같이 할 사람 찾기 커뮤니티 온라인 디스코드').includes(w)))morePages.unshift({act:'crew',title:'같이 할 사람 찾기',section:'크루 모집'})
-   const reports={'car-meet':'vehicles','tactical-headset':'outfits','bag-crane':'money'}
-   for(const item of window.GTA_UPDATES.glitches){
-    const section=reports[item.id]
-    if(!section)continue
-    const key=norm([item.title,item.text,item.topic,item.terms,item.clip?.account,item.youtube?.channel,item.nearby?.map(i=>i[1])].join(' '))
-    if(words.every(w=>key.includes(w)))morePages.push({id:'bugs-'+section,title:item.title,section:'버그·글리치 · '+(item.status==='제보'?'이용자 제보':'재현 미확인')})
-   }
+   morePages.push(...Bulletins.searchReports(words))
    const matches=all.filter(g=>words.every(w=>g.search.includes(w)))
    const score=g=>Number(!!g.atlas)+(!words.every(w=>g.mainName.includes(w))?2:0)
    // When many cars share the same equipment, show the unlock instructions before model lists.

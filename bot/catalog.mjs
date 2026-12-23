@@ -13,6 +13,8 @@ for(const file of ['routes',...['base','story','guides','atlas','field','fishing
 const {D,Activities}=runInContext('({D,Activities})',ctx)
 const {VEHICLE_PRICES,ScreenCars,EGG_NAMES}=ctx.window
 const domain='https://gta6kr.com'
+runInContext(read('data/updates.js'),ctx,{filename:'data/updates.js'})
+const news=ctx.window.GTA_UPDATES
 const routes=ctx.publicRoutes(D,[])
 const hasLocation=g=>Number.isFinite(g.x)&&Number.isFinite(g.y)
 const terms=(...words)=>[...new Set(words.flat(2).filter(Boolean).map(normalize))].join(' ')
@@ -60,6 +62,13 @@ const topicAliases={
  '/tips/aim':'총 조준 컨트롤러',
  '/tips/towing':'견인차 버려진 차 방치차량',
  '/community/join':'디스코드 카카오톡 오픈채팅'
+}
+for(const [section,topic] of Object.entries(news.sections)){
+ const path='/bugs/'+section
+ // Keep the outfit guide first for general searches such as SWAT.
+ if(path==='/bugs/outfits')continue
+ const reports=news.glitches.filter(g=>g.topic===topic)
+ topicAliases[path]=[topicAliases[path],topic,...reports.map(g=>g.title+' '+g.terms)].join(' ')
 }
 // Only curated articles. Skip page navigation, messages, site accounts and embeds.
 function articleSteps(path){

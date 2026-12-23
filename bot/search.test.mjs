@@ -110,7 +110,8 @@ test('unknown rewards, spoilers, and empty or malicious queries are not presente
 
 test('community reports and editorial guides resolve to their public sections',()=>{
  for(const [q,path] of [
-  ['크레인 돈복사','/bugs/money'],['제이슨 전술 코디','/outfits/tactical'],['SWAT','/outfits/tactical'],
+  ['펜트하우스 조루쏘','/bugs/vehicles'],['트렁크 10칸','/bugs/vehicles'],['애정도','/bugs/progress'],
+  ['킥보드 슈퍼점프','/bugs/physics'],['크레인 돈복사','/bugs/money'],['제이슨 전술 코디','/outfits/tactical'],['SWAT','/outfits/tactical'],
   ['사냥터 추천','/guide/hunting-areas'],['사진 명소','/guide/photo-spots'],['선박','/vehicles/boats'],
   ['PS5 Pro','/tips/ps5'],['DLSS5','/tips/ps5']
  ])assert.equal(first('공략',q)?.path,path,q)

@@ -14,6 +14,17 @@ const read=revision=>revision===revisions[0]?empty():sample()
 const success=()=>Response.json({id:'123'})
 const unexpected=()=>assert.fail('Unexpected call')
 
+test('glitch announcements open the relevant report and keep general bugs on the list',()=>{
+ const next=empty()
+ next.news.sections={vehicles:'차량 획득',progress:'관계·도전'}
+ next.news.glitches=[{id:'trunk-ten',topic:'차량 획득',status:'제보',title:'트렁크 10칸'},
+  {id:'hamlet-drone',topic:'관계·도전',status:'제보',title:'탑 펀'}]
+ next.news.issues=[{id:'unrelated',topic:'기타',status:'제보',title:'기타'}]
+ const field=changes(empty(),next).embeds[0].fields[0].value
+ for(const url of ['/bugs)','/bugs/vehicles?glitch=trunk-ten)','/bugs/progress?glitch=hamlet-drone)'])
+  assert(field.includes('https://gta6kr.com'+url))
+})
+
 test('technical changes, typo fixes, photo hosting and freshness timestamps stay silent',()=>{
  const next=sample()
  next.guides=[{...guide,aliases:['Futo'],steps:['주차장 2층으로 가세요.'],pics:[['현장','2.jpg']]}]

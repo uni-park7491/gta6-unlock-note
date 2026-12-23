@@ -621,6 +621,7 @@ function showPage(next='guide',opts={},restoring=false){
   else if(page==='unlocks')Unlocks.render()
   else Bulletins.render()
   hubRoot().scrollTop=S.boardTop||0
+  if(page==='bugs'&&!restoring&&opts.expanded?.length)requestAnimationFrame(()=>Bulletins.focusReport(opts.expanded[0]))
   return
  }
  const m=meta[page];$('hero').innerHTML='<h1>'+m[2]+'</h1><p>'+m[3]+'</p>'
@@ -717,7 +718,7 @@ function rideNav(){
  }[S.ride]
  return '<div role="group" aria-label="차량 획득 방식" class="ride-tabs">'+tabs+'</div>'+
   (hint?'<p class="ride-hint">'+hint+'</p>':'')+
-  '<div class="ride-links">'+btn('nav:garage',I('CarFront',15)+'차량 도감')+btn('read:boats',I('Compass',15)+'카약·선박')+btn('read:screen-cars',I('Star',15)+'유명 차량')+btn('cat:차량 순위',I('Trophy',15)+'차량 순위')+btn('read:towing',I('CarFront',15)+'견인·복원')+btn('open:g-moses',I('KeyRound',15)+'등록·차고')+btn('bugView:vehicles',I('Bug',15)+'카 미트')+'</div>'
+  '<div class="ride-links">'+btn('nav:garage',I('CarFront',15)+'차량 도감')+btn('read:boats',I('Compass',15)+'카약·선박')+btn('read:screen-cars',I('Star',15)+'유명 차량')+btn('cat:차량 순위',I('Trophy',15)+'차량 순위')+btn('read:towing',I('CarFront',15)+'견인·복원')+btn('open:g-moses',I('KeyRound',15)+'등록·차고')+btn('bugView:vehicles',I('Bug',15)+'차량 글리치')+'</div>'
 }
 function switchRide(key){
  if(!rideView()||key===S.ride||key&&!Object.hasOwn(rideTypes,key))return
@@ -1594,7 +1595,7 @@ function commit(push=false){
  const id=fragment()
  const sharedMap=S.mapFocus&&id===S.mapFocus&&(!isMobile()||inMap())
  const target=sharedMap?(prettyURLs?'/map':'#atlas')+(current?'?focus='+encodeURIComponent(id):''):
-  prettyURLs?urlFor(id)+weaponLink(id):location.pathname+location.search+'#'+id
+  prettyURLs?urlFor(id)+(page==='bugs'?Bulletins.link():weaponLink(id)):location.pathname+location.search+'#'+id
  const label=current?name(current):libraryPages.get(page)?.title||(page==='next'?'지금 뭐 하지?':page==='guide'&&!S.home?S.cat+' 공략':meta[page]?.[1])
  document.title=initialPage&&id===initialPage?initialTitle:isHome()?rootTitle:label?label+' · GTA6 KOREA':rootTitle
  const canonical=document.querySelector('link[rel=canonical]')
@@ -1730,7 +1731,8 @@ function action(raw){
  if(cmd==='navRanks')return navigate('guide',{cat:'차량 순위'})
  if(cmd==='navVehicles')return navigate('guide',{cat:'이동수단'})
  if(cmd==='guideItem')return openLinkedGuide(value)
- if(cmd==='guideMap')return openGuideMap(value)
+ // A map opened from a report should return to that report with one Back on mobile.
+ if(cmd==='guideMap')return page==='bugs'?travel(()=>openGuideMap(value)):openGuideMap(value)
  if(cmd==='screenLight'||cmd==='screenView'){
   const n=Number(raw.split(':')[2])
   if(!ScreenCars.entries.get(value)?.photos[n])return
@@ -1752,6 +1754,7 @@ function action(raw){
  }
  if(cmd==='issueMission')return navigate('bugs',{mission:value})
  if(cmd==='bugView')return navigate('bugs',{section:value})
+ if(cmd==='glitch')return Bulletins.openReport(value)
  if(cmd==='issueReset')return navigate('bugs')
  if(cmd==='patchNotes')return navigate('updates',{patch:value})
  if(cmd==='patchIssues')return navigate('bugs',{patch:value})
@@ -1845,13 +1848,13 @@ function startRoute(){
   }
   if(focus&&!item)toast('해당 위치를 찾을 수 없어 전체 지도를 열었어요.')
   else if(item&&!routePoints.length)toast('지도에 표시할 위치가 없어 공략을 열었어요.')
- }else applyRoute(hash)
+ }else applyRoute(hash,new URLSearchParams(location.search).get('glitch'))
  commit()
 }
-function applyRoute(hash){
+function applyRoute(hash,reportId){
  if(hash==='next'||libraryPages.has(hash))return showPage(hash)
  const item=index.get(hash)
- const bulletin=Bulletins.route(hash)
+ const bulletin=Bulletins.route(hash,reportId)
  if(item){
   if(item.atlas)showPage('atlas',item.activity?{activity:item.activity.theme,target:item.activity.group}:{kind:item.key})
   else if(isStory(item))showPage('story',{chapter:String(item.chapter)})

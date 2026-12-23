@@ -177,27 +177,36 @@ export function publish(shell){
  set('all','GTA6 해금노트 전체 공략','보상, 위치, 해금 순서와 임무 마감 시점을 유형별로 확인하세요.',list(groups)+guides(D.guides))
  set('story','GTA6 스토리 미션 공략','챕터별 스토리와 임무의 시작 위치 및 선행 조건을 확인하세요.',list(chapters)+guides(D.story))
  for(const [key,cat] of Object.entries(cats)){
-  set(key,'GTA6 '+cat+' 공략','게임 속 '+cat+' 위치, 준비물, 챕터별 획득 조건과 시한을 살펴보세요.',(key==='vehicles'?list([anchor('boats','카약·보트·선박'),anchor('screen-cars','작품 속 유명 차량 도감'),anchor('drift','후토 드리프트 연습'),anchor('towing','방치 차량 견인과 등록'),anchor('bugs-vehicles','카 미트 차량 글리치')]):key==='outfits'?list([anchor('tactical','제이슨 전술 복장과 장비 조합'),anchor('bugs-outfits','전술 헤드셋 저장 글리치')]):'')+guides(D.guides.filter(g=>g.cat===cat||key==='outfits'&&g.wear||key==='vehicles'&&g.ride)))
+  set(key,'GTA6 '+cat+' 공략','게임 속 '+cat+' 위치, 준비물, 챕터별 획득 조건과 시한을 살펴보세요.',(key==='vehicles'?list([anchor('boats','카약·보트·선박'),anchor('screen-cars','작품 속 유명 차량 도감'),anchor('drift','후토 드리프트 연습'),anchor('towing','방치 차량 견인과 등록'),anchor('bugs-vehicles','차량 획득과 트렁크 글리치')]):key==='outfits'?list([anchor('tactical','제이슨 전술 복장과 장비 조합'),anchor('bugs-outfits','전술 헤드셋 저장 글리치')]):'')+guides(D.guides.filter(g=>g.cat===cat||key==='outfits'&&g.wear||key==='vehicles'&&g.ride)))
  }
  D.field.chapters.forEach((ch,i)=>set('chapter-'+(i+1),'GTA6 '+(i+1)+'챕터 해금과 한정 보상','다음 챕터 전 챙길 의상, 매장과 놓치기 쉬운 미션을 확인하세요.',ch.map(t=>'<h2>'+esc(t.title)+'</h2>'+para(t.when)+para(t.note)+list((t.links||[]).filter(id=>items.has(id)).map(id=>anchor(id)))).join('')+list(chapters)))
  const notes=rows=>rows.map(n=>'<h2>'+(n.article?anchor(n.article,n.title):items.has(n.guide)?anchor(n.guide,n.title):esc(n.title))+'</h2>'+para(joinLabels([n.status,n.platform,n.date]))+para(n.text||n.summary)+para(n.detail||n.followUp)).join('')
  set('tips','GTA6 꿀팁 모음','조작, 아이템 저장과 활동에 유용한 팁을 확인하세요.',notes(GUIDE_NOTES.tips))
  set('easter-eggs','GTA6 이스터에그 위치','숨겨진 사건과 탐색 장소를 살펴보세요.',notes(GUIDE_NOTES.eggs))
- set('bugs','GTA6 버그와 글리치 확인 현황','이용자 제보와 실제 패치 내용을 구분해 확인하세요.',list([anchor('bugs-money','돈 복사 제보'),anchor('bugs-vehicles','카 미트 차량 글리치'),anchor('bugs-outfits','의상·장비 글리치')])+notes([...news.glitches,...news.issues]))
+ const reportLink=g=>{
+  const section=Object.keys(news.sections).find(k=>news.sections[k]===g.topic)
+  return '<a href="'+esc(href('bugs-'+section)+'?glitch='+g.id)+'">'+esc(g.title)+'</a>'
+ }
+ set('bugs','GTA6 버그와 글리치 확인 현황','이용자 제보와 실제 패치 내용을 구분해 확인하세요.',
+  list(Object.entries(news.sections).map(([key,name])=>anchor('bugs-'+key,name+' 글리치')))+
+  list(news.glitches.map(g=>reportLink(g)+' · '+esc(g.status)))+notes(news.issues))
  const reports=topic=>news.glitches.filter(g=>g.topic===topic).map(g=>{
   const video=(url,by)=>'<p>'+esc(by)+' <a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">영상 보기 ↗</a></p>'
   const clips=(g.clip?video('https://www.instagram.com/reel/'+g.clip.reel+'/','@'+g.clip.account):'')+
-   (g.youtube?video('https://www.youtube.com/watch?v='+g.youtube.id,joinLabels([g.youtube.channel,g.youtube.title])):'')
+   (g.youtube?video('https://www.youtube.com/watch?v='+g.youtube.id+(g.youtube.start?'&t='+g.youtube.start+'s':''),joinLabels([g.youtube.channel,g.youtube.title])):'')
   return '<h2>'+esc(g.title)+'</h2>'+para(joinLabels([g.status,g.platform,g.when]))+para(g.text)+para(g.detail)+
    (g.steps?'<ol>'+g.steps.map(([title,text])=>'<li><strong>'+esc(title)+'</strong>'+para(text)+'</li>').join('')+'</ol>':'')+
    (g.guide?anchor(g.guide,g.guideLabel):'')+(g.article?' '+anchor(g.article,g.articleLabel):'')+
+   (g.related?' '+reportLink(news.glitches.find(t=>t.id===g.related)):'')+
    (g.nearby?'<h3>'+esc(g.nearbyLabel||'관련 위치')+'</h3>'+para(g.nearbyNote)+list(g.nearby.map(([id,label])=>anchor('map-'+id,label))):'')+
    (clips?'<h3>도움이 될 만한 영상</h3>'+clips:'')
  }).join('')
  set('bugs-money','GTA6 돈 복사 버그가 패치됐나요?','루시아의 타워크레인 가방 복사부터 사다리와 동료 방식까지 조작법과 패치 후 재현 여부를 확인하세요.',reports('돈 복사'))
  const meet=news.glitches.find(g=>g.topic==='차량 획득'&&g.id==='car-meet')
  assert(meet?.clip?.account==='dynastygamingtv'&&meet.clip.reel==='Dgky2SwTKUG'&&new Set(meet.nearby.map(([id])=>id)).size===6,'카 미트 제보 원문과 위치 확인')
- set('bugs-vehicles','GTA6 카 미트 차량 획득 글리치','장물 가방과 동료 운전으로 잠긴 차량에 탑승하는 방법과 등록 조건, 재현 여부를 확인하세요.',reports('차량 획득'))
+ set('bugs-vehicles','GTA6 차량 글리치 · 펜트하우스 조루쏘와 트렁크 10칸','조루쏘를 꺼내는 순서, 밴 트렁크 이식, 모제스 첫 등록과 카 미트 차량 획득 조건을 확인하세요. 패치에 따라 결과가 달라질 수 있어요.',reports('차량 획득'))
+ set('bugs-physics','GTA6 이동·물리 글리치','킥보드 슈퍼점프, 밴과 픽업트럭 벽 통과 등 플레이어가 제보한 현상과 주의점을 확인하세요.',reports('이동·물리'))
+ set('bugs-progress','GTA6 관계·도전 글리치 · 애정도와 드론 경주','라 펄과 햄릿의 애정도 제보, 탑 펀 드론 경주와 스턴트 점프의 위치와 주의점을 살펴보세요.',reports('관계·도전'))
  set('bugs-outfits','GTA6 의상·장비 글리치와 전술 헤드셋 저장','3챕터 조종사 헤드셋을 저장하는 순서와 게임 종료 시 필드 펠터가 사라진다는 제보를 확인하세요.',reports('의상·장비'))
  set('updates','GTA6 업데이트 소식','PS5와 Xbox 패치 버전별 변경 사항과 확인된 문제를 정리합니다.',notes(news.patches))
  set('rankings','GTA6 가장 빠른 차와 오토바이 순위','차종별 기본 속도와 내구성 점수를 비교하세요. 게임 내 성능 척도로 실제 주행 속도와 다릅니다.',

@@ -89,7 +89,9 @@ export function changes(before,after){
  for(const item of [...after.news.issues,...after.news.glitches]){
   const old=known.get(item.id)
   if(old&&item.status===old.status&&item.platform===old.platform&&!substantial(item.text,old.text)&&!substantial(item.detail,old.detail))continue
-  const path={'돈 복사':'/bugs/money','차량 획득':'/bugs/vehicles','의상·장비':'/bugs/outfits'}[item.topic]||'/bugs'
+  const sections=after.news.sections||{money:'돈 복사',vehicles:'차량 획득',outfits:'의상·장비'}
+  const key=Object.keys(sections).find(k=>sections[k]===item.topic)
+  const path=key?'/bugs/'+key+(after.news.sections?'?glitch='+item.id:''):'/bugs'
   bugs.push(link(item.status+' · '+item.title,path))
  }
  const fields=[]

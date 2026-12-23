@@ -349,17 +349,26 @@ assert(isDate(news.checked))
 const releases=ids(news.patches.map(p=>p.date))
 ids([...news.issues,...news.glitches].map(i=>i.id))
 const platforms=['PS5','Xbox','PS5 · Xbox','기종 미상']
-const glitchTopics=['돈 복사','차량 획득','의상·장비','이동·물리']
+const glitchTopics=Object.values(news.sections)
+assert.deepEqual(Object.keys(news.sections).sort(),['money','outfits','physics','progress','vehicles'])
+assert.equal(new Set(glitchTopics).size,glitchTopics.length)
 for(const g of news.glitches){
  assert(glitchTopics.includes(g.topic)&&platforms.includes(g.platform),g.id)
  assert(['제보','실패','중단','미확인','재현'].includes(g.status)&&!g.date&&!g.mission,g.id)
  if(g.clip)assert(/^[a-zA-Z0-9_.]{1,30}$/.test(g.clip.account)&&/^[a-zA-Z0-9_-]{11}$/.test(g.clip.reel),g.id)
  if(g.youtube)assert(/^[a-zA-Z0-9_-]{11}$/.test(g.youtube.id)&&g.youtube.channel?.trim()&&g.youtube.title?.trim(),g.id)
+ if(g.youtube?.start!==undefined)assert(Number.isSafeInteger(g.youtube.start)&&g.youtube.start>0,g.id)
+ if(g.related)assert(news.glitches.some(t=>t.id===g.related&&t!==g),g.id+' 연결된 제보')
  if(g.article)assert(guideNotes.tips.some(t=>t.article===g.article)&&g.articleLabel?.trim(),g.id)
  if(g.steps)assert(g.steps.length&&g.steps.every(([name,text])=>name.trim()&&text.trim()),g.id)
  if(g.guide)assert(allIds.has(g.guide)&&g.guideLabel?.trim(),g.id)
  for(const [id,label] of g.nearby||[])assert(pins.has(id)&&label?.trim(),g.id)
  for(const k of ['title','text','detail','terms','when'])assert(g[k]?.trim(),g.id)
+}
+for(const [id,start] of [['penthouse-zorrusso',0],['trunk-ten',154]]){
+ const entry=news.glitches.find(g=>g.id===id)
+ assert(entry?.youtube?.id==='p1sDixJ2nrc'&&(entry.youtube.start||0)===start&&entry.steps?.length>=4,id)
+ assert.equal(news.glitches.find(g=>g.id===entry.related)?.related,id)
 }
 const headset=news.glitches.find(g=>g.id==='tactical-headset')
 assert(headset?.topic==='의상·장비'&&headset.article==='tactical'&&headset.steps?.length&&headset.guide&&headset.youtube?.id==='YzFxmYdXIUg','전술 헤드셋 제보의 임무·단계·영상 확인')

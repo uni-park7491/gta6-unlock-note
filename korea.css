@@ -85,7 +85,7 @@ body[data-page=updates] #bulletins{background:radial-gradient(ellipse at 82% -25
 .issue-action button:hover,.patch-open:hover,.issue-links button:hover,#issueSummary button:hover{background:#ffffff16;color:white}
 .issue-action .issue-new{background:#ff8aad;color:#251120;font-weight:740}
 .issue-action .issue-new:hover{background:#ffa6c4;color:#251120}
-.issue-tabs,.patch-follow>div{display:flex;gap:7px}
+.issue-tabs,.patch-follow>div{display:flex;flex-wrap:wrap;gap:7px}
 .issue-tabs{margin-bottom:14px}
 .issue-tabs button,.patch-follow button{min-height:42px;padding:0 17px;border-radius:11px;border:1px solid #ffffff1a;background:#1c1f2e;color:#cdd1e0;font-size:14px;font-weight:670;gap:5px}
 .issue-tabs button[aria-pressed=true]{color:#ff97b6;background:#ff709b1a;border-color:#ff85a878}
@@ -102,7 +102,7 @@ body[data-page=updates] #bulletins{background:radial-gradient(ellipse at 82% -25
 #issueSummary button{min-height:34px;flex:none;font-size:13px;color:#c9cade;border-radius:8px;padding-inline:10px}
 #issueRows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .issue-card,.patch-block{padding:21px 22px;border:1px solid #ffffff14;background:#191c29;border-radius:16px;min-width:0}
-.issue-card{display:flex;flex-direction:column}
+.issue-card{display:flex;flex-direction:column;scroll-margin-top:14px}
 .issue-card h2,.patch-block h2{margin:13px 0 7px;font-size:19px;line-height:1.4;letter-spacing:-.035em}
 .issue-tag{color:#b5b9ce;font-size:13px;flex-wrap:wrap;gap:8px}
 .issue-tag b{color:#75e3c7;background:#50e2bc15;border-radius:7px;padding:5px 9px}
@@ -125,7 +125,8 @@ body[data-page=updates] #bulletins{background:radial-gradient(ellipse at 82% -25
 .issue-links button:not(.issue-guide){margin-left:auto}
 .issue-links .issue-guide,.discuss-link.issue-link{background:#ff749d10;color:#ffa6c4;border-color:#ff749d30}
 .issue-wrap:has(.issue-tabs :is([data-act="bugView:vehicles"],[data-act="bugView:outfits"])[aria-pressed=true]){max-width:900px}
-.issue-card:only-child:has(.issue-steps){grid-column:1/-1}
+.issue-card:only-child:has(.issue-steps),.issue-card:has(details[open]){grid-column:1/-1}
+.issue-card .issue-links button{height:auto;white-space:normal;padding-block:8px}
 .issue-steps{list-style:none;counter-reset:stage;padding:0;margin:20px 0 4px}
 .issue-steps li{position:relative;counter-increment:stage;padding:0 0 19px 37px}
 .issue-steps li:last-child{padding-bottom:0}
@@ -158,7 +159,9 @@ body[data-page=updates] #bulletins{background:radial-gradient(ellipse at 82% -25
  .issue-action button{flex:1;font-size:13px;padding:0 8px}
  .issue-filters{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
  .issue-filters.compact{grid-template-columns:repeat(2,minmax(0,1fr))}
- .issue-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:10px}
+ .issue-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:10px}
+ .issue-tabs button:last-child{grid-column:span 2}
+ .patch-follow>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
  .issue-tabs button,.patch-follow button{padding:0 3px;font-size:13px;min-height:44px;flex:1}
  .patch-follow{padding:16px}
  .patch-follow p{font-size:14px}

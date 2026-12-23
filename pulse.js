@@ -188,12 +188,7 @@ window.Pulse=(()=>{
     slot.onclick=ev=>{
      const glitch=findGlitch(ev.target.closest('[data-pulse-glitch]')?.dataset.pulseGlitch)
      if(!glitch)return
-     navigate('bugs',{section:Bulletins.sectionFor(glitch),expanded:[glitch.id]})
-     requestAnimationFrame(()=>{
-      const target=Array.from(document.querySelectorAll('details[data-glitch]')).find(d=>d.dataset.glitch===glitch.id)
-      target?.closest('article')?.scrollIntoView({block:'start'})
-      target?.querySelector('summary')?.focus({preventScroll:true})
-     })
+     Bulletins.openReport(glitch.id)
     }
    }
    slot.hidden=!html
