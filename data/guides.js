@@ -43389,6 +43389,36 @@ D.guides = [
     "areaType": "도로·주차",
     "pics": [
       [
+        "흑백 투톤",
+        "photos/futo-two-tone.jpg",
+        "흰색 차체와 검은 하단을 맞춘 모습이에요. 일본어판 재도색 화면에서 초크와 유광이 선택돼 있어요. · @takutakuzero 0:56"
+      ],
+      [
+        "햄릿 지도",
+        "photos/futo-hamlet.jpg",
+        "햄릿 견인 보관소 앞 도로예요. 화면 중앙의 플레이어 표시를 기준으로 울타리 안을 살펴보세요. · @takutakuzero 0:28"
+      ],
+      [
+        "도색 전",
+        "photos/futo-before.jpg",
+        "앞쪽 빨간 후토의 옆문 아래와 범퍼를 보세요. 위쪽을 밝게 칠해도 남길 검은 띠예요. · @takutakuzero 0:47"
+      ],
+      [
+        "정비소 지도",
+        "photos/futo-customs.jpg",
+        "지도 중앙의 렌치 표시가 바이스 오토 커스텀이에요. · @takutakuzero 0:52"
+      ],
+      [
+        "보닛 소재",
+        "photos/futo-hood.jpg",
+        "보닛 소재에서 능직 유광 카본을 적용한 모습이에요. · @takutakuzero 1:00"
+      ],
+      [
+        "휠 모양",
+        "photos/futo-wheel.jpg",
+        "림 스타일의 2피스 탭에서 볼트 클래식, 크기 14를 적용한 예시예요. · @takutakuzero 1:23"
+      ],
+      [
         "차량",
         "https://img.gtaboss.gg/vehicles/gta-6/futo/hero-bfae08f5-render.webp"
       ],
@@ -43406,6 +43436,9 @@ D.guides = [
       "두부 배달",
       "후토 드리프트",
       "투톤",
+      "검은 보닛",
+      "카본 보닛",
+      "볼트 클래식",
       "햄릿 후토",
       "Karin Futo",
       "푸토",
@@ -43424,7 +43457,7 @@ D.guides = [
       "car-leonida-man-19",
       "g-clone"
     ],
-    "reelTitle": "후토 투톤 튜닝 영상",
+    "reelTitle": "@takutakuzero · 후토 투톤 커스텀",
     "reel": "DgzvxTeNYNY"
   },
   {

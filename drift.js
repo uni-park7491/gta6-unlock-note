@@ -74,7 +74,7 @@
   '<div class="dr-pad"><div class="dr-top"><b>기본 조작</b><div class="rd-switch" role="group" aria-label="컨트롤러 선택" hidden><button data-pad="ps" aria-pressed="true">PS5</button><button data-pad="xbox" aria-pressed="false">Xbox</button></div></div>'+
   '<div class="dr-keys">'+controls.map(([t,p,x],i)=>'<div>'+key(i)+'<small> / '+x+'</small><span>'+t+'</span></div>').join('')+'</div><p>방향은 왼쪽 스틱으로 조절해요. 버튼 배치를 바꿨다면 게임 설정에서 차량 조작을 확인하세요.</p></div>'+
   corners+
-  group('연습할 차와 장소 고르기',P.pair([P.atlas('standout-vehicle-092'),'게임 속 카린 ’85 후토'],['photos/screen/initial-d.jpg','이니셜 D · 트레노의 흰색과 검은색 배색'])+'<p>후륜구동인 카린 ’85 후토로 시작해 보세요. 흰색과 검은색을 섞은 투톤 도색은 이니셜 D 분위기를 내고 싶을 때 고르면 돼요.</p>'+
+  group('연습할 차와 장소 고르기',P.pair([P.guide('ride-karin-futo'),'흑백 투톤 후토 ’85 · @takutakuzero 0:56'],['photos/screen/initial-d.jpg','이니셜 D · 트레노의 흰색과 검은색 배색'])+'<p>후륜구동인 카린 ’85 후토로 시작해 보세요. 흰색과 검은색을 섞은 투톤 도색은 이니셜 D 분위기를 내고 싶을 때 고르면 돼요.</p>'+
    '<div class="dr-links">'+linkFuto+link('screen-cars','작품 속 유명 차량')+'</div>'+
    '<p>에버그린 쇼핑몰 주차장이나 겔혼 드래그웨이 관중석 뒤 공터에서 장애물이 적고 넓은 구역을 찾으세요. 지도는 근처 건물을 가리켜요.</p>'+
    '<div class="dr-links">'+pin('landmark-013','에버그린 쇼핑몰')+pin('vehicle-mod-shop-004','겔혼 위슬러 모터스포츠')+'</div>')+

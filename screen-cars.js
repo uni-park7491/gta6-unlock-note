@@ -23,7 +23,7 @@
  ]
  // One frame per vehicle. The comparison describes the work, not parts for sale.
  const stills={
-  'ride-karin-futo':['initial-d','토요타 스프린터 트레노 AE86','흰 문 아래 검은 띠가 앞뒤 범퍼까지 이어져요. 이 장면에선 검은 보닛과 노란 안개등도 눈에 띄어요.','후토는 고정식 사각 전조등을 써요. 사진 속 후토는 문 아래까지 같은 색이고, 옆면에는 두부점 문구가 없어요.'],
+  'ride-karin-futo':['initial-d','토요타 스프린터 트레노 AE86','흰 문 아래 검은 띠가 앞뒤 범퍼까지 이어져요. 이 장면에선 검은 보닛과 노란 안개등도 눈에 띄어요.','흰색 차체 아래 검은 띠와 카본 보닛을 맞춘 후토예요. 전조등은 고정식이고 두부점 문구는 없어요. · @takutakuzero 0:56'],
   'ride-annis-90-elegy':['skyline','닛산 스카이라인 GT-R R34','은색 차체 옆면의 파란 사선은 뒷바퀴 쪽으로 갈수록 넓어져요. 바닥에도 파란빛이 퍼져요.','게임 사진은 빨간색 기본형이에요. 영화 속 R34의 느낌을 내려면 밝은 은색 바탕과 파란 조명을 먼저 맞춰 보세요.','002889'],
   'ride-maibatsu-penumbra-paul-walker-tribute':['eclipse','미쓰비시 이클립스','연두색 차체와 검은 보닛을 먼저 보세요. 옆문에는 파란색과 흰색 무늬가 휠 사이를 가로질러요.','보닛에 흰 그림이 더해져 있어요. 옆문의 청록색 그래픽이 남아 있는지 확인하고 도색을 보존하세요.','008540'],
   'ride-vapid-montagne-xl':['explorer','포드 익스플로러 XLT','아래는 노란색, 보닛은 초록색이에요. 빨간 줄무늬가 차체 양옆에서 보닛 안쪽을 향해 뻗어요.','지붕은 붉고 보닛은 노란색이에요. 영화와 색 배치가 다르니 옆면에 이어지는 세 가지 색을 확인하세요.','003105'],
@@ -56,13 +56,14 @@
    title:'이니셜 D · 타쿠미의 흑백 AE86',shops:['vice'],
    steps:[
     ['기본 차 고르기','획득 공략의 ② 햄릿 경찰서 옆 견인 보관소에서 문 아래와 범퍼가 검은 일반형 ’85 후토를 찾으세요. 위쪽은 빨강이어도 돼요. 단색 후토에 검은 하단만 따로 넣는 방법은 확인되지 않았어요.'],
-    ['매장에 들어가기','내 차로 등록한 후토를 몰고 발세로 남동쪽의 바이스 오토 커스텀으로 들어가세요. PS5는 L1·R1, Xbox는 LB·RB로 상단 탭을 바꿔요.'],
-    ['흰색 차체','Cosmetics → Respray → White에서 흰색을 골라요. 구매 전에 옆모습을 돌려 보고 문 아래의 검은 띠가 앞뒤 범퍼까지 이어지는지 확인하세요. 차 전체가 흰색으로 바뀌면 취소하세요.'],
-    ['검은 미러와 옆면','Bodywork → Mirrors에서 검은색 미러를 맞추세요. Side Skirts는 옆문 아래의 검은 선을 가리지 않는 모양으로 고르고, 기본형이 더 단정하면 그대로 두세요.'],
-    ['휠과 마무리','Wheels → Rim Style에서 가느다란 살이 여덟 개에 가까운 휠을 골라 보세요. Rim Colors에서 검정이나 짙은 회색을 맞추고 큰 날개와 화려한 무늬는 빼는 걸 추천해요.'],
+    ['매장에 들어가기','내 차로 등록한 후토를 몰고 발세로 남동쪽의 바이스 오토 커스텀으로 들어가세요. PS5는 L1·R1, Xbox는 LB·RB로 상단 탭을 바꿔요.','정비소 지도'],
+    ['흰색 차체','Cosmetics → Respray → White에서 초크(チョーク)와 유광(グロス)을 골라 보세요. 옆으로 돌려 문 아래의 검은 띠가 앞뒤 범퍼까지 이어지는지 확인한 뒤 결제하세요.'],
+    ['검은 보닛','보닛 → 소재에서 능직 유광 카본(ツイル織りグロスカーボン)을 고르세요. 사진에서는 두 번째 칸이에요. 흰색 펜더 사이로 보닛만 어둡게 보여요.','보닛 소재'],
+    ['검은 미러와 옆면','Bodywork → Mirrors에서 블랙 플라스틱을 고르세요. Side Skirts는 옆문 아래의 검은 선을 가리지 않는 모양으로 고르고, 기본형이 더 단정하면 그대로 두세요.'],
+    ['휠과 마무리','Wheels → Rim Style → 2피스에서 볼트 클래식(ボルトクラシック)을 찾아 크기 14로 맞춰 보세요. 테두리는 밝고 중앙은 어두운 휠이에요.','휠 모양'],
     ['드리프트는 선택','미끄러지는 세팅도 원하면 Pro Builds → Wheel Kits → Drift Setup을 확인하세요. 기본 표시가는 $5,500이고 할인 적용 사례는 $4,950예요. 외형만 맞추려면 구입할 필요가 없어요.']
    ],
-   note:'사진처럼 보닛만 검게 바꿀 수 있는지는 확인되지 않았어요. 먼저 흰 차체와 검은 하단을 맞춰 보세요. 후토는 전조등이 사각 고정식이고, 트레노의 팝업 전조등과 두부점 문구를 그대로 넣는 방법도 확인되지 않았어요.'
+   note:'일본어판 화면을 기준으로 정리했어요. 한국어판의 메뉴 이름과 순서는 다를 수 있어요. 트레노의 팝업 전조등과 두부점 문구는 재현 방법이 확인되지 않았어요.'
   },
   'ride-annis-90-elegy':{
    pickup:'vehicle-spawn-162',
@@ -144,7 +145,7 @@
  const entries=cars.map(([id,kind,work,car,subject,where,tip,aliases])=>{
   const g=byId.get(id)
   const scene=['ride-vapid-montagne-xl','ride-osprey-journey-78'].includes(id)
-  const image=(scene&&g.pics.find(([t])=>t==='현장')?.[1])||g.pics.find(([t])=>t==='차량')?.[1]
+  const image=(id==='ride-karin-futo'&&g.pics[0][1])||(scene&&g.pics.find(([t])=>t==='현장')?.[1])||g.pics.find(([t])=>t==='차량')?.[1]
   const plan=plans[id]
   const [file,model,detail,contrast,imcdb]=stills[id]
   const photos=[{label:work+' · '+model,url:'photos/screen/'+file+'.jpg',imcdb},{label:'GTA6 · '+car,url:image}]
@@ -196,7 +197,11 @@
    return interactive?'<button type="button" data-act="guideMap:map-'+pin+'">'+label+'<b>지도 ↗</b></button>':'<p>'+label+'</p>'
   }).join('')
   return intro+'<div class="sc-stops">'+locations+'</div>'+
-   '<ol>'+plan.steps.map(([name,body])=>'<li><strong>'+esc(name)+'</strong><p>'+esc(body)+'</p></li>').join('')+'</ol>'+
+   '<ol>'+plan.steps.map(([name,body,shot])=>{
+    const pic=shot&&byId.get(id).pics.find(p=>p[0]===shot)
+    const image=pic&&window.GuidePhotos?window.GuidePhotos.figure(pic[1],pic[2]):''
+    return '<li><strong>'+esc(name)+'</strong><p>'+esc(body)+'</p>'+image+'</li>'
+   }).join('')+'</ol>'+
    '<p class="sc-caution">'+esc(plan.note)+'</p></section>'
  }
  function card(c,interactive){

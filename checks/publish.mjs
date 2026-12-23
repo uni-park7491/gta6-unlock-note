@@ -15,7 +15,7 @@ const cats={vehicles:'이동수단',stats:'능력치',items:'아이템',containe
 const gateNames={need:'먼저 완료',part:'1부까지 완료',during:'진행 중',before:'시작 전 마감',suggest:'시작 전 권장',after:'치트 사용 조건'}
 export function publish(shell){
  const ctx=createContext({window:{},D:{}})
- for(const file of ['routes',...['guides','story','timing','rewards','field','updates','rankings','notes','prices'].map(k=>'data/'+k),'data/armory-art','data/armory-guns','data/armory-shops','armory','weapons','trophies','cheats','playbook','screen-cars','data/atlas','data/world','guide-photos','drift','aim','towing','world','invites','data/hunting','hunting','data/vehicles','tuning','vehicle-ranks','data/outings','data/tactical','outings','learn']){
+ for(const file of ['routes',...['guides','story','timing','rewards','field','updates','rankings','notes','prices'].map(k=>'data/'+k),'data/armory-art','data/armory-guns','data/armory-shops','armory','weapons','trophies','cheats','playbook','data/atlas','data/world','guide-photos','screen-cars','drift','aim','towing','world','invites','data/hunting','hunting','data/vehicles','tuning','vehicle-ranks','data/outings','data/tactical','outings','learn']){
   runInContext(readFileSync(file+'.js','utf8'),ctx,{filename:file+'.js'})
  }
  const {D,window:{Learn,GTA_UPDATES:news,VehicleRanks:ranks,GUIDE_NOTES,VEHICLE_PRICES}}=ctx
@@ -157,6 +157,15 @@ export function publish(shell){
   const bytes=readFileSync(join('dist',still.url))
   assert(bytes.length>10000&&bytes.readUInt16BE(0)===0xffd8&&bytes.readUInt16BE(bytes.length-2)===0xffd9,id+' JPEG 검증')
   const car=items.get(id)
+  if(id==='ride-karin-futo'){
+   assert.equal(game.url,car.pics[0][1])
+   const html=planHTML(id)+car.steps.map((_,i)=>ctx.window.GuidePhotos.step(car,i)).join('')
+   for(const [name,url] of car.pics.slice(0,6)){
+    const jpg=readFileSync(join('dist',url))
+    assert(jpg.length>10000&&jpg.readUInt16BE(0)===0xffd8&&jpg.readUInt16BE(jpg.length-2)===0xffd9,name+' 캡처 확인')
+    assert(html.includes('src="'+url+'"'),name+' 후토 공략 사진 누락')
+   }
+  }
   assert(car?.cat==='이동수단'&&car.mapId&&c.image&&VEHICLE_PRICES[id],id+' 차량 도감 연결 누락')
   assert(['find','build','like'].includes(c.kind)&&c.work&&c.subject&&c.tip,id+' 작품 정보 누락')
   if(c.kind==='build')assert(c.plan,id+' 커스텀 안내 누락')
@@ -365,7 +374,7 @@ export function publish(shell){
    if(/^https:\/\/[^\s"]+\.(jpg|jpeg|webp|png)(\?|$)/i.test(src))image=src
   }
   if(['story-company-cars','ride-pfister-comet-88','vehicles'].includes(id)||ranks.views.has(id))image=domain+'/photos/company-comet-88.jpg'
-  if(id==='ride-progen-emerus')image=domain+'/'+g.pics[0][1]
+  if(id==='ride-progen-emerus'||id==='ride-karin-futo')image=domain+'/'+g.pics[0][1]
   assert(title&&description&&body,'게시 데이터 누락 '+id)
   const url=domain+path
   const heading=title
