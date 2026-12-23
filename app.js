@@ -498,6 +498,7 @@ function drivingLinks(g){
   (drift?btn('read:drift','후토 드리프트 연습 '+I('ChevronRight',14)):'')+'</div>'
 }
 function guideVideo(g){
+ if(g.post)return '<h3>도움이 될 만한 게시물</h3><div class="media-tools">'+e(g.post.author)+link('게시물 보기','https://www.instagram.com/p/'+g.post.id+'/')+'</div>'
  if(g.youtube){
   const {id,author,chapters}=g.youtube
   const times=chapters.map(([s,text])=>link(Math.floor(s/60)+':'+String(s%60).padStart(2,'0')+' '+text,'https://www.youtube.com/watch?v='+id+'&t='+s+'s')).join('')
@@ -911,7 +912,7 @@ function renderList(resetScroll=true){
  if(outfitView())html+=outfitNav()
  if(rideView())html+=rideNav()
  if(rideView()&&trackerQuery(S.q))html+='<div class="lineup">'+trackerShortcut()+'</div>'
- if(outfitView()&&!S.group&&!S.q)html+='<div class="callout">‘시한 주의’는 임무를 넘기면 놓칠 수 있어요. 필터에서 인물과 옷 종류를 고르세요. '+btn('read:tactical','제이슨 택티컬 코디 '+I('ChevronRight',13))+'　'+btn('atlas:clothing','잠수복 포함 의류 지도 '+I('ChevronRight',13))+'</div>'
+ if(outfitView()&&!S.group&&!S.q)html+='<div class="callout">‘시한 주의’는 임무를 넘기면 놓칠 수 있어요. 필터에서 인물과 옷 종류를 고르세요. '+btn('read:street-looks','루시아·제이슨 코디 5종 '+I('ChevronRight',13))+'　'+btn('read:tactical','제이슨 택티컬 코디 '+I('ChevronRight',13))+'　'+btn('atlas:clothing','잠수복 포함 의류 지도 '+I('ChevronRight',13))+'</div>'
  if(page==='guide'&&S.cat==='능력치'&&!S.q)html+='<div class="callout">능력치 보상은 완료한 인물에게만 적용될 수 있습니다. 강화하고 싶은 인물로 시작하고, 시한이 있는 의뢰는 먼저 진행하세요.</div>'
  if(page==='guide'&&S.cat==='컨테이너'&&!S.q)html+='<div class="callout">'+btn('open:g-cut','절단기 얻는 법 '+I('ArrowUpRight',13))+'　SCOOP 제보 370곳과 보물·병 편지 등을 묶었습니다. 보상 미확인 지점은 끝에 표시합니다.</div>'
  if(hairView())html+=hairSegments()
@@ -921,7 +922,8 @@ function renderList(resetScroll=true){
  if(Activities.active())html+=Activities.intro()
  else if(page==='atlas'&&!S.q)html+='<div class="callout">같은 수집품에도 여러 발견 지점이 있을 수 있습니다. 분류에서 금고, 보물, 잡지 등을 고르세요.</div>'
  const tacticalSearch=/택티컬|전술|펠터|헤드셋|스와트|swat/i.test(S.q)
- const recommendations=page==='guide'&&S.q?Unlocks.suggestions(S.q)+(tacticalSearch?'<div class="callout">'+btn('read:tactical','제이슨 전술 코디와 헤드셋 위치 '+I('ChevronRight',13))+'</div>':''):''
+ const looksSearch=/코디|퍼\s*버킷|크롭톱|폴로\s*셔츠|후디|핀스트라이프|트라이하드/i.test(S.q)
+ const recommendations=page==='guide'&&S.q?Unlocks.suggestions(S.q)+(looksSearch?'<div class="callout">'+btn('read:street-looks','루시아·제이슨 코디 5종과 매장 위치 '+I('ChevronRight',13))+'</div>':'')+(tacticalSearch?'<div class="callout">'+btn('read:tactical','제이슨 전술 코디와 헤드셋 위치 '+I('ChevronRight',13))+'</div>':''):''
  if(page==='guide'&&S.q){
   const matchesQuery=queryMatch(S.q)
   let n=atlas.filter(matchesQuery).length,m=story.filter(matchesQuery).length

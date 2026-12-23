@@ -3,7 +3,20 @@
  const {points}=D.field.hunting
  const decks=Object.entries(points).filter(([k,p])=>p.group==='bret'&&k!=='fence-010')
  const pin=n=>'hunting-'+String(n).padStart(3,'0')
- const tabs={prices:'판매가',spots:'사냥터',learn:'사냥법',sell:'브렛 수거',decks:'타겟 덱'}
+ const tabs={prices:'판매가',legend:'전설 동물',spots:'사냥터',learn:'사냥법',sell:'브렛 수거',decks:'타겟 덱'}
+ const legendTerms='전설 동물 11종 전설의 동물 전설 사냥 전설동물 위치 Legendary Animals'
+ const secretRoutes={
+  18:{
+   text:'크랩섁 연구소 침실 바닥에서 줄이 안 그어진 단어 CLEAVES를 찾아 컴퓨터에 입력하세요. 화면을 닫고 습격을 겪은 뒤 남서쪽으로 이동해 낚시 오두막 남쪽 섬을 살펴보세요. 잡은 뒤 촬영 안내가 뜨면 브렛에게 사진을 보내세요.',
+   extra:'연구소 전리품도 챙기려면 뒤뜰 창고의 표본 번호 0036을 두 배로 계산해 금고에 0072를 입력하세요. 안쪽 문서의 0212로 부두 보트 창고를 열 수 있어요.',
+   link:()=>map('weapon-spawn-024','보트 창고')
+  },
+  42:{
+   text:'더 스틸 드롭 바 앞 해안에서 가장 큰 섬으로 건너가세요. 남동쪽 풀밭에서 목에 구슬이 걸린 표범을 찾으세요. 덱 13의 표범과 구별하는 표시예요.',
+   extra:'짐칸을 비운 차량을 먼저 섬으로 가져가세요. 스노클 차량으로 얕은 물을 건넌 사례가 있지만 깊은 곳에서는 시동이 꺼질 수 있어요. 표범을 실어 브렛 상점 뒤 하역장에 직접 납품하세요.',
+   link:()=>map('bar-116','출발지 바')+bret
+  }
+ }
  const gunName=g=>g==='Mediator'?'메디에이터':g
  const cash=v=>v==null?'미확인':'$'+v.toLocaleString('en-US')
  const value=v=>Array.isArray(v)?v.map(cash).join('<wbr>–<wbr>'):cash(v)
@@ -12,7 +25,9 @@
  const animals=D.hunting.animals.map(([name,en,grade,gun,good,best,area,note,pins,deck,alias],i)=>{
   const places=pins.map(n=>points[pin(n)].name+' '+points[pin(n)].hint)
   const keywords=[name,en,grade,gun,gunName(gun),gun==='Mediator'?'미디에이터':'',area,alias,deck?'타겟 덱 '+deck:'',...places].join(' ')
-  return {i,name,en,grade,gun,good,best,area,note,pins,deck,keywords,search:normalize(keywords+' '+note)}
+  const route=secretRoutes[pins[0]]
+  const group=route?'비밀 동물':grade==='고유'||pins.includes(51)?'스냅매틱':''
+  return {i,name,en,grade,gun,good,best,area,note,pins,deck,keywords,route,group,search:normalize(keywords+' '+note+(group?' '+legendTerms+' '+group:''))}
  })
  const map=(k,label)=>`<button type="button" class="hn-map" data-act="guideMap:map-${k}">${label} <span aria-hidden="true">↗</span></button>`
  const change=(tab,label)=>`<button type="button" data-hn-show="${tab}">${label} ›</button>`
@@ -47,6 +62,27 @@
  }
  const part=(title,body)=>`<section class="hn-part"><h2>${title}</h2>${body}</section>`
  const steps=items=>'<ol class="hn-steps">'+items.map(([h,p])=>`<li><h3>${h}</h3><p>${p}</p></li>`).join('')+'</ol>'
+ function legend(){
+  const P=window.GuidePhotos
+  const cards=group=>'<div class="hn-wild" data-photo-group>'+animals.filter(a=>a.group===group).map(a=>{
+   const photo=P?P.image(P.atlas(pin(a.pins[0])),a.name+' · '+a.area):''
+   const locations=a.pins.map((n,i)=>map(pin(n),'지도'+(a.pins.length>1?' '+(i+1):''))).join('')
+   return `<section>${photo}<h3>${a.name}</h3><small>${a.deck?'덱 '+a.deck+' · ':''}최상 ${value(a.best)}</small><p>${a.area}</p>
+    ${a.route?`<p>${a.route.text}</p><p>${a.route.extra}</p>`:''}
+    ${links(locations+(a.route?.link()||'')+`<button type="button" data-hn-find="${a.i}">상세 ›</button>`)}</section>`
+  }).join('')+'</div>'
+  const source=(url,title)=>`<a href="https://${url}" target="_blank" rel="noopener noreferrer">${title} ↗</a>`
+  return part('전설 동물 11종',`<p>커뮤니티에서 전설 동물로 부르는 개체들을 모았어요. 진행 도감의 고유 8종에 골프장 악어와 비밀 동물 2종을 더한 수예요. 11종 모두가 도전 과제에 필요하다고 확인되진 않았어요.</p>
+   <h3>브렛의 단서 없이 찾는 2종</h3><p>플레이 기록을 바탕으로 정리한 추천 동선이에요. 지도는 목격 지점을 가리켜요.</p>${cards('비밀 동물')}`)
+  +part('브렛의 단서를 따라가는 9종',`<p>사진을 눌러 현장을 확대하세요. 상세에서 수색 요령과 권장 총기를 볼 수 있어요. 덱 14의 코요테와 덱 15의 흰여우는 직접 운반하세요.</p>${cards('스냅매틱')}`)
+  +part('참고한 공략',links(
+   source('www.instagram.com/p/Dgc2uTYCEdL/','@legacydou · 전설 동물 지도')+
+   source('sixsourced.com/activities/snapmatic-animals/','SixSourced · 9종과 비밀 2종')+
+   source('www.leonidapedia.wiki/guides/hunting','Leonidapedia · 도감 분류')+
+   source('www.videogameschronicle.com/guide/gta-6-giant-karkinos-crab-walkthrough-secret-unique-animal/','VGC · 연구소 퍼즐')+
+   source('www.magicgameworld.com/gta-6-gang-panther-frampton-islands/','Magic Game World · 표범 운반')
+  ))
+ }
  function spots(){
   const routes=[
    ['첫 수입','칼라가강 · 모로 폐콘크리트 공장','물 마시러 나온 흰꼬리사슴 무리를 강 건너에서 먼저 조사하세요. 덱 1에 필요한 암수 한 쌍은 양호로 팔면 합계 $510, 둘 다 최상이면 $885예요. 트렁크를 비우고 가세요.',zone(1)+map(pin(35),'사슴 목격지')],
@@ -103,7 +139,7 @@
  const book=window.HuntGuide={
   id:'hunt-guide',path:'/guide/hunting',title:'GTA6 사냥 공략 · 동물별 판매가와 브렛 수거',
   description:'사냥감 64개 항목의 양호·최상 가격, 사냥터와 권장 총기를 비교하고 제이슨의 첫 사냥, 브렛 사진 수거와 타겟 덱 15개를 확인하세요.',
-  keywords:'사냥꾼 사냥법 사냥터 동물 도감 사냥감 가격표 돈 버는 법 돈벌이 고액 출몰 위치 잡는법 판매 납품 사체 사냥총 총기 추천 브렐 브랫 브렛 보겔 호출 부르는 법 가공 픽업 사진 수거 킬텔리전스 스냅매틱 Snapmatic Bret Vogel hunting target deck 전설 '+animals.map(a=>a.keywords).join(' '),
+  keywords:legendTerms+' 비밀 동물 크랩섁 CLEAVES 사냥꾼 사냥법 사냥터 동물 도감 사냥감 가격표 돈 버는 법 돈벌이 고액 출몰 위치 잡는법 판매 납품 사체 사냥총 총기 추천 브렐 브랫 브렛 보겔 호출 부르는 법 가공 픽업 사진 수거 킬텔리전스 스냅매틱 Snapmatic Bret Vogel hunting target deck '+animals.map(a=>a.keywords).join(' '),
   html:`<article class="learn hn-page">
    <div class="hn-hero"><div class="hn-intro"><small>스토리 모드　/　제이슨</small><h1>사냥 가이드</h1>
    <p>도감 61종 · 특별 개체 3종 · 타겟 덱 15개</p>${links(change('learn','처음 사냥한다면')+areaGuide+allMap)}</div>
@@ -111,7 +147,7 @@
     <img src="${photo}" width="1280" height="720" alt="숲속에서 사냥한 곰 옆에 있는 두 인물"><span>원본 보기 ↗</span>
    </a></div>
    <nav class="hn-tabs" aria-label="사냥 가이드" hidden>${Object.entries(tabs).map(([id,t])=>`<button type="button" data-hn-tab="${id}">${t}</button>`).join('')}</nav>
-   ${Object.entries({prices,spots,learn,sell,decks:missions}).map(([id,render])=>`<section data-hn-panel="${id}" aria-label="${tabs[id]}">${render()}</section>`).join('')}
+   ${Object.entries({prices,legend,spots,learn,sell,decks:missions}).map(([id,render])=>`<section data-hn-panel="${id}" aria-label="${tabs[id]}">${render()}</section>`).join('')}
    <aside class="ci-join-note"><h2><a href="#join">사냥터가 궁금하면 채팅방에 물어보세요 ›</a></h2>${window.CommunityLinks.html(true)}</aside>
   </article>`
  }
@@ -120,7 +156,7 @@
   if(!byPin.has(pin(n)))byPin.set(pin(n),[])
   byPin.get(pin(n)).push(a)
  }
- book.pinTags=k=>(byPin.get(k)||[]).map(a=>[a.name,a.en,gunName(a.gun),a.gun,maximum(a.best)].join(' ')).join(' ')
+ book.pinTags=k=>(byPin.get(k)||[]).map(a=>[a.name,a.en,gunName(a.gun),a.gun,maximum(a.best),a.group?'전설 동물 '+a.group:''].join(' ')).join(' ')
  book.pinHTML=k=>{
   const matches=byPin.get(k)||[]
   const list=matches.map(a=>`<button type="button" data-act="huntAnimal:${a.i}"><b>${a.name} · ${gunName(a.gun)} ›</b>${priceLine(a)}</button>`).join('')

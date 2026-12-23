@@ -4,7 +4,7 @@ import {readFileSync,writeFileSync,mkdirSync} from 'node:fs'
 import {join,dirname} from 'node:path'
 import {createContext,runInContext} from 'node:vm'
 import assert from 'node:assert/strict'
-import {atlasById,extendedPins,screenPhotos} from './validate.mjs'
+import {atlasById,extendedPins,screenPhotos,wear} from './validate.mjs'
 
 const domain='https://gta6kr.com'
 const esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
@@ -35,7 +35,7 @@ export function publish(shell){
  }
  const paths=ctx.publicRoutes(D,Learn.pages)
  assert.equal(paths.size,new Set(paths.values()).size,'URL 중복')
- for(const [key,route] of Object.entries({pc:'/pc',weapons:'/weapons',trophies:'/trophies',cheats:'/cheats','mission-help':'/story/help','screen-cars':'/vehicles/screen-cars',drift:'/tips/drift',aim:'/tips/aim',towing:'/tips/towing',tactical:'/outfits/tactical','bugs-outfits':'/bugs/outfits'})){
+ for(const [key,route] of Object.entries({pc:'/pc',weapons:'/weapons',trophies:'/trophies',cheats:'/cheats','mission-help':'/story/help','screen-cars':'/vehicles/screen-cars',drift:'/tips/drift',aim:'/tips/aim',towing:'/tips/towing',tactical:'/outfits/tactical','street-looks':'/outfits/looks','bugs-outfits':'/bugs/outfits'})){
   assert.equal(paths.get(key),route,'공략 주소 확인 '+key)
  }
  assert(D.tactical.length,'제이슨 전술 코디 누락')
@@ -69,7 +69,14 @@ export function publish(shell){
   for(const n of pins)assert(D.field.hunting.points['hunting-'+String(n).padStart(3,'0')],name)
  }
  for(let n=1;n<=15;n++)assert.equal(animals.filter(a=>a[9]===n).length,n===1||n>12?1:3,'타겟 덱 '+n)
- for(const [,id] of hunt.html.matchAll(/data-act="guideMap:map-([^"]+)"/g))assert(D.field.hunting.points[id],'사냥 지도 '+id)
+ const landmarks=new Map([['weapon-spawn-024','Crabshack'],['bar-116','The Steel Drop']])
+ for(const [,id] of hunt.html.matchAll(/data-act="guideMap:map-([^"]+)"/g)){
+  if(landmarks.has(id))assert(atlasById.get(id)?.[4].includes(landmarks.get(id)),'비밀 동물 경유지 '+id)
+  else assert(D.field.hunting.points[id],'사냥 지도 '+id)
+ }
+ const legend=hunt.html.split('data-hn-panel="legend"')[1].split('data-hn-panel="spots"')[0]
+ assert.equal(new Set(Array.from(legend.matchAll(/data-hn-find="(\d+)"/g),m=>m[1])).size,11)
+ assert.equal(legend.match(/data-guide-photo/g)?.length,11,'전설 동물 현장 사진')
  for(const [,key] of hunt.html.matchAll(/data-act="huntGun:([^"]+)"/g))assert(armory.some(w=>w.key===key),'사냥 무기 '+key)
  for(const [,id] of hunt.html.matchAll(/href="#([^"]+)"/g))assert(paths.has(id),'사냥 링크 '+id)
  assert.equal(hunt.html.match(/class="hn-row"/g)?.length,animals.length)
@@ -220,7 +227,7 @@ export function publish(shell){
  set('all','GTA6 해금노트 전체 공략','보상, 위치, 해금 순서와 임무 마감 시점을 유형별로 확인하세요.',list(groups)+guides(D.guides))
  set('story','GTA6 스토리 미션 공략','챕터별 스토리와 임무의 시작 위치 및 선행 조건을 확인하세요.',list(chapters)+guides(D.story))
  for(const [key,cat] of Object.entries(cats)){
-  set(key,'GTA6 '+cat+' 공략','게임 속 '+cat+' 위치, 준비물, 챕터별 획득 조건과 시한을 살펴보세요.',(key==='vehicles'?list([anchor('boats','카약·보트·선박'),anchor('screen-cars','작품 속 유명 차량 도감'),anchor('drift','후토 드리프트 연습'),anchor('towing','방치 차량 견인과 등록'),anchor('bugs-vehicles','차량 획득과 트렁크 글리치')]):key==='outfits'?list([anchor('tactical','제이슨 전술 복장과 장비 조합'),anchor('bugs-outfits','전술 헤드셋 저장 글리치')]):'')+guides(D.guides.filter(g=>g.cat===cat||key==='outfits'&&g.wear||key==='vehicles'&&g.ride)))
+  set(key,'GTA6 '+cat+' 공략','게임 속 '+cat+' 위치, 준비물, 챕터별 획득 조건과 시한을 살펴보세요.',(key==='vehicles'?list([anchor('boats','카약·보트·선박'),anchor('screen-cars','작품 속 유명 차량 도감'),anchor('drift','후토 드리프트 연습'),anchor('towing','방치 차량 견인과 등록'),anchor('bugs-vehicles','차량 획득과 트렁크 글리치')]):key==='outfits'?list([anchor('street-looks','루시아와 제이슨 코디 5종'),anchor('tactical','제이슨 전술 복장과 장비 조합'),anchor('bugs-outfits','전술 헤드셋 저장 글리치')]):'')+guides(D.guides.filter(g=>g.cat===cat||key==='outfits'&&g.wear||key==='vehicles'&&g.ride)))
  }
  D.field.chapters.forEach((ch,i)=>set('chapter-'+(i+1),'GTA6 '+(i+1)+'챕터 해금과 한정 보상','다음 챕터 전 챙길 의상, 매장과 놓치기 쉬운 미션을 확인하세요.',ch.map(t=>'<h2>'+esc(t.title)+'</h2>'+para(t.when)+para(t.note)+list((t.links||[]).filter(id=>items.has(id)).map(id=>anchor(id)))).join('')+list(chapters)))
  const notes=rows=>rows.map(n=>'<h2>'+(n.article?anchor(n.article,n.title):items.has(n.guide)?anchor(n.guide,n.title):esc(n.title))+'</h2>'+para(joinLabels([n.status,n.platform,n.date]))+para(n.text||n.summary)+para(n.detail||n.followUp)).join('')
@@ -293,6 +300,14 @@ export function publish(shell){
  for(const p of Learn.pages)set(p.id,p.title,p.description,(p.staticHTML?.()||p.html).replace(/href="#([a-z0-9_.-]+)"/gi,(_,id)=>'href="'+href(id)+'"'))
  // Keep visual instructions intact in both generated and in-app guides.
  const photos=ctx.window.GuidePhotos
+ const looks=Learn.pages.find(p=>p.id==='street-looks').html
+ const products=Array.from(looks.matchAll(/class="gp-image gp-product"[^>]+href="([^"]+)"[^>]+aria-label="([^ ]+) · [^"]+"[\s\S]*?data-out-pin="map-([^"]+)"/g))
+ assert.equal(products.length,19,'코디별 품목 사진과 지도')
+ for(const [,photo,who,pin] of products){
+  const shop=wear.shops.find(s=>(s.mapIds||[s.mapId]).includes(pin))
+  assert(wear.items.some(i=>[who,'공통'].includes(i.who)&&i.shops.includes(shop?.id)&&
+   (i.image===photo||i.variants?.some(v=>v.image===photo))),who+' 의상과 판매처 '+photo+' '+pin)
+ }
  const tactical=Learn.pages.find(p=>p.id==='tactical').html
  assert.equal((tactical.match(/data-fit-jump=/g)||[]).length,D.tactical.length)
  assert.equal((tactical.match(/class="gp-rack"/g)||[]).length,5)
@@ -300,7 +315,7 @@ export function publish(shell){
   if(!p.html?.includes('data-guide-photo'))continue
   assert(!p.html.match(/(?:href|src)="[^"]*(?:undefined|null)"/),p.id+' 사진 주소')
  }
- for(const id of ['tactical','hunt-guide','hunt-areas','boats','ps5-video','sights','aim','drift','towing']){
+ for(const id of ['tactical','street-looks','hunt-guide','hunt-areas','boats','ps5-video','sights','aim','drift','towing']){
   assert(photos.covers[id],id+' 꿀팁 대표 사진')
  }
  for(const id of ['sights','hunt-areas']){
@@ -313,7 +328,7 @@ export function publish(shell){
   const g=items.get(id)
   let {title,description,body}=meta.get(id)||{}
   const scene={guide:world.stills.find(item=>item.src.includes('/Jason_and_Lucia_19.')),world:world.stills[0],
-   tactical:world.videos[1],aim:world.stills[5],drift:{src:ctx.window.GuidePhotos.covers.drift},towing:{src:ctx.window.GuidePhotos.covers.towing},
+   tactical:world.videos[1],'street-looks':world.stills[0],aim:world.stills[5],drift:{src:ctx.window.GuidePhotos.covers.drift},towing:{src:ctx.window.GuidePhotos.covers.towing},
    boats:world.regions.find(r=>r.url.endsWith('/leonida-keys')),sights:{src:domain+'/photos/sunset-flight.jpg'},
    'hunt-areas':{src:domain+'/photos/hunt-bear.jpg'},'ps5-video':world.regions[0],
    'hunt-guide':world.regions.find(r=>r.url.endsWith('/kalaga')),join:{src:domain+'/'+joinPage.photo},
@@ -342,6 +357,7 @@ export function publish(shell){
      '<h2>도움이 될 만한 영상</h2><a rel="noreferrer" href="https://www.youtube.com/shorts/'+esc(clip)+'">'+esc(author)+' · 영상 보기</a>'+
      list(chapters.map(([s,text])=>'<a rel="noreferrer" href="https://www.youtube.com/watch?v='+esc(clip)+'&amp;t='+s+'s">'+esc(text)+'</a>'))
    }
+   if(g.post)body+='<p><a href="https://www.instagram.com/p/'+esc(g.post.id)+'/" rel="noreferrer">'+esc(g.post.author)+' · 게시물 보기</a></p>'
    if(g.reel)body+='<p><a href="https://www.instagram.com/reel/'+esc(g.reel)+'/" rel="noreferrer">'+esc(g.reelTitle)+' · Instagram</a></p>'
    if(g.showroom)body+='<h2>법인 차량 선택지</h2>'+list(g.showroom.map(t=>anchor(t.guide)))
    if(g.related?.length)body+='<h2>관련 공략</h2>'+list(g.related.filter(k=>items.has(k)).map(k=>anchor(k)))

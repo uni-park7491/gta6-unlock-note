@@ -77,6 +77,7 @@ function change(cmd,value){
  })
 }
 const articleLabels={
+ 'street-looks':['Shirt','코디 5종','품목 사진과 매장 위치'],
  tactical:['Gamepad2','전술 코디','의상과 헤드셋 위치'],
  boats:['Compass','선박','종류별 공략과 선착장'],
  sights:['Camera','사진 명소','시간대별 풍경과 지도'],

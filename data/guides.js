@@ -2985,10 +2985,10 @@ D.guides = [
     "title": "80년대 팝 시머 메이크업",
     "en": "80s Pop Shimmer",
     "region": "바이스데일 카운티",
-    "place": "리틀 쿠바 · 원 아웃 웨어하우스",
+    "place": "발세로 남동쪽 · NW 17번가 원 아웃 웨어하우스",
     "who": "루시아",
     "steps": [
-      "리틀 쿠바에서 발세로 방향 고가도로 가까이에 있는 초록색 창고로 가세요.",
+      "발세로 남동쪽 아뮤네이션 근처 NW 17번가에서 초록색 창고(Worn Out Warehouse)를 찾으세요.",
       "창고 안쪽 사무실에서 탁상등이 켜진 책상을 찾으세요. 재봉틀 옆에 잡지가 있어요.",
       "방향키 ↑를 길게 눌러 WAiNK를 여세요. 잡지 표지를 화면 가운데에 맞추고 스캔 완료 알림이 뜰 때까지 PS5는 R1, Xbox는 RB를 누르세요."
     ],
@@ -3000,8 +3000,8 @@ D.guides = [
       "잡지",
       "WAiNK",
       "Vice-Dale County",
-      "Little Cuba",
       "Balsero",
+      "NW 17th St",
       "Worn Out Warehouse",
       "발세로"
     ],
@@ -31893,6 +31893,7 @@ D.guides = [
   },
   {
     "id": "npc-spider-cap",
+    "post": {"id":"DhRtsYVFH8n","author":"@gta6latest"},
     "title": "뒷면에 거미가 그려진 야구 모자",
     "en": "Harsh Souls Cap · Black & Yellow",
     "region": "포트 겔혼",
@@ -31914,7 +31915,10 @@ D.guides = [
       "주워서",
       "드롭",
       "저장",
-      "Found Headwear"
+      "Found Headwear",
+      "Spider Hat",
+      "Wild Hog Point",
+      "와일드 호그 포인트"
     ],
     "cat": "의상",
     "unknown": false,
@@ -31937,6 +31941,7 @@ D.guides = [
   },
   {
     "id": "npc-salon-specs",
+    "post": {"id":"DhRtsYVFH8n","author":"@gta6latest"},
     "saveAt": "② 데코 지구 Nola의 옷걸이 표시 탈의실",
     "title": "루시아의 무테 사각 안경",
     "en": "Rectangle Specs · Clip & Fade",
@@ -31945,7 +31950,7 @@ D.guides = [
     "who": "루시아",
     "mapId": "haircut-013",
     "steps": [
-      "① 루시아로 스톡야드의 Clip & Fade 안에 들어가세요. 미용 메뉴를 열기 전에 가는 다리와 투명한 렌즈의 안경을 쓴 여성 미용사를 찾으세요.",
+      "① 루시아로 스톡야드의 Clip & Fade 안에 들어가세요. 초록색으로 부분 염색한 여성 미용사가 가느다란 직사각 안경을 쓴 모습이 목격됐어요.",
       "미용사 발밑과 의자 사이를 보세요. 안경의 테가 가늘어 바닥 색과 비슷하게 보일 수 있어요."
     ],
     "reward": "루시아의 무테 사각 안경",
@@ -31960,7 +31965,10 @@ D.guides = [
       "드롭",
       "저장",
       "Found Eyewear",
-      "투명 안경"
+      "투명 안경",
+      "클립 앤 페이드",
+      "직사각 안경",
+      "스톡야드"
     ],
     "cat": "의상",
     "unknown": false,
@@ -31983,8 +31991,173 @@ D.guides = [
       "놀라 탈의실"
     ],
     "related": [
+      "npc-fabiola-specs",
+      "npc-dominion-specs",
       "npc-wash-specs",
       "npc-bartender"
+    ]
+  },
+  {
+    "id": "npc-fabiola-specs",
+    "post": {"id":"DhRtsYVFH8n","author":"@gta6latest"},
+    "cat": "의상",
+    "title": "록리지 미용실 앞 사각 안경",
+    "en": "Square Specs · Fabiola’s Unisex Salon",
+    "who": "루시아",
+    "region": "바이스 시티",
+    "place": "록리지 · 파비올라 유니섹스 살롱 앞 인도",
+    "steps": [
+      "게임 시간 낮 12시부터 오후 6시 사이에 루시아로 록리지에 가세요. 길가에서 FABIOLA’S라고 적힌 미용실 간판을 찾으세요.",
+      "매장 앞 인도에서 세 명이 모인 일행을 찾으세요. 이들이 사각테 안경을 쓴 모습이 목격됐어요."
+    ],
+    "reward": "록리지 미용실 앞 사각 안경 착용 제보",
+    "note": "12~18시는 목격 시간대예요. 같은 시간에 가도 일행이나 안경이 달라질 수 있어요.",
+    "tags": [
+      "의상",
+      "옷장",
+      "NPC 착용품",
+      "안경",
+      "NPC",
+      "줍기",
+      "엔피씨",
+      "액세서리",
+      "Found Eyewear",
+      "록리지",
+      "Rockridge",
+      "파비올라",
+      "사각테",
+      "12시",
+      "18시"
+    ],
+    "wear": "NPC 착용품",
+    "action": true,
+    "unknown": false,
+    "pics": [
+      [
+        "파비올라 미용실 앞 인도",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-haircut-011.webp"
+      ]
+    ],
+    "npc": "안경",
+    "saveUnconfirmed": true,
+    "areaOnly": true,
+    "mapId": "haircut-011",
+    "x": 474.3,
+    "y": 476.7,
+    "related": [
+      "npc-salon-specs",
+      "npc-dominion-specs"
+    ]
+  },
+  {
+    "id": "npc-dominion-specs",
+    "post": {"id":"DhRtsYVFH8n","author":"@gta6latest"},
+    "cat": "의상",
+    "title": "도미니언 잉크 타투이스트의 안경",
+    "en": "Clear Eyeglasses · Dominion Ink",
+    "who": "루시아",
+    "region": "바이스 시티",
+    "place": "다운타운 · 도미니언 잉크 타투숍",
+    "steps": [
+      "루시아로 다운타운의 흰색 DOMINION INK 간판을 찾으세요. 입구 위에 보라색 조명이 있어요.",
+      "타투숍 안에서 파란 머리 타투이스트의 얼굴을 확인하세요. 투명한 렌즈의 안경을 쓴 모습이 목격됐어요."
+    ],
+    "reward": "도미니언 잉크 타투이스트의 안경 착용 제보",
+    "note": "제보에서는 둥근 안경(Round Specs)으로 소개됐어요. 정확한 아이템 이름과 출현 시간은 확인되지 않았어요.",
+    "tags": [
+      "의상",
+      "옷장",
+      "NPC 착용품",
+      "안경",
+      "NPC",
+      "줍기",
+      "엔피씨",
+      "액세서리",
+      "Found Eyewear",
+      "도미니언 잉크",
+      "Round Specs",
+      "동그란 안경",
+      "둥근 안경",
+      "투명 안경",
+      "타투이스트",
+      "파란 머리"
+    ],
+    "wear": "NPC 착용품",
+    "action": true,
+    "unknown": false,
+    "pics": [
+      [
+        "도미니언 잉크 입구",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-tattoo-004.webp"
+      ]
+    ],
+    "npc": "안경",
+    "saveUnconfirmed": true,
+    "areaOnly": true,
+    "mapId": "tattoo-004",
+    "x": 487.2,
+    "y": 521.3,
+    "related": [
+      "npc-fabiola-specs",
+      "npc-salon-specs"
+    ]
+  },
+  {
+    "id": "npc-palmer-cowboy",
+    "post": {"id":"DhRtsYVFH8n","author":"@gta6latest"},
+    "cat": "의상",
+    "title": "팔머 수산 창고의 카우보이 모자",
+    "en": "Cowboy Hat · Palmer Fishing Warehouse",
+    "who": "제이슨",
+    "region": "왓슨 베이",
+    "place": "팔머 수산 창고 · 라 폴리야 네그라 단원",
+    "steps": [
+      "제이슨으로 왓슨 베이의 팔머 수산 창고에 가세요. 라 폴리야 네그라 단원 중 챙이 넓은 카우보이 모자를 쓴 사람을 찾으세요.",
+      "창고 부지 안에 있는 집의 위층에서 모자를 쓴 단원을 봤다는 제보가 있어요. 주변에 단원이 여럿 있으니 접근하기 전에 따로 저장하세요."
+    ],
+    "reward": "팔머 수산 창고의 카우보이 모자 착용 제보",
+    "note": "사진은 창고 일대를 찾을 때 참고하세요. 단원의 위치나 모자의 색상과 소재가 매번 같은지는 확인되지 않았어요.",
+    "tags": [
+      "의상",
+      "옷장",
+      "NPC 착용품",
+      "모자",
+      "NPC",
+      "줍기",
+      "엔피씨",
+      "액세서리",
+      "Found Headwear",
+      "왓슨 베이",
+      "Watson Bay",
+      "팔머",
+      "라 폴리야 네그라",
+      "La Polilla Negra",
+      "카우보이",
+      "Palmer Fisher Compound"
+    ],
+    "wear": "NPC 착용품",
+    "action": true,
+    "unknown": false,
+    "pics": [
+      [
+        "팔머 수산 창고 일대 · 실내",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-weapon-spawn-063.webp"
+      ],
+      [
+        "창고 일대 · 천막 옆",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-weapon-spawn-224.webp"
+      ]
+    ],
+    "npc": "모자",
+    "saveUnconfirmed": true,
+    "areaOnly": true,
+    "mapId": "gang-operation-011",
+    "x": 344.6,
+    "y": 610,
+    "related": [
+      "npc-chestnut",
+      "npc-pink-cowboy",
+      "outfit-cowboy"
     ]
   },
   {
@@ -32484,6 +32657,7 @@ D.guides = [
     "y": 603.8,
     "npc": "모자",
     "related": [
+      "npc-palmer-cowboy",
       "npc-pink-cowboy",
       "outfit-cowboy"
     ]

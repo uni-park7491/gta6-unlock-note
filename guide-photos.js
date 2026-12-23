@@ -8,6 +8,7 @@
  const gun=en=>window.ArmoryArt.find(a=>a.en===en)?.image
  const guide=(id,n=0)=>D.guides.find(g=>g.id===id)?.pics?.[n]?.[1]
  const covers={
+  'street-looks':still(0),
   tactical:window.GTA_WORLD.videos[1].src, boats:atlas('vehicle-spawn-370'),
   'hunt-areas':window.GTA_WORLD.regions[5].src, 'hunt-guide':'photos/hunt-bear.jpg',
   sights:'photos/sunset-flight.jpg', 'ps5-video':still(8), aim:still(5),

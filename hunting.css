@@ -47,6 +47,20 @@
 .hn-hero .hn-links button:first-child,.hn-shortcuts button:first-child{background:var(--leaf);color:#132112}
 .hn-part{padding:26px 0;border-bottom:1px solid var(--line)}
 .hn-part h2{margin-bottom:14px;font-size:clamp(21px,3vw,26px)}
+.hn-part>p+h3{margin-top:20px}
+.hn-wild{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 14px;margin-top:16px}
+.hn-wild:first-of-type:has(section:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+.hn-wild section{display:flex;flex-direction:column}
+.hn-wild .gp-image img{object-fit:contain}
+.hn-wild section p{font-size:14px;margin:5px 0}
+.hn-wild .hn-links{margin-top:auto;padding-top:8px;gap:5px}
+.hn-wild .hn-links button{font-size:13px;padding-inline:8px;min-height:40px}
+@container(max-width:620px){
+ .hn-wild{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:10px}
+ .hn-wild:first-of-type:has(section:nth-child(2):last-child){grid-template-columns:1fr}
+ .hn-page .hn-tabs{justify-content:space-between;gap:0}
+ .hn-page .hn-tabs button{font-size:clamp(11px,3.6cqi,14px);white-space:nowrap}
+}
 .hn-routes,.hn-rifles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
 .hn-rifles{grid-template-columns:repeat(3,minmax(0,1fr))}
 .hn-routes section,.hn-rifles section{display:flex;flex-direction:column;border-radius:14px;padding:20px;background:#191a1e;border:1px solid var(--line)}

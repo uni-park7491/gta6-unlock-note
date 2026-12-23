@@ -35,11 +35,12 @@
    }
   }
   const panels=Array.from(root.querySelectorAll('.out-fit'))
+  const fitKey=root.querySelector('.out-street')?'streetFits':'outFits'
   panels.forEach((panel,i)=>{
-   if(S.outFits)panel.open=S.outFits.includes(i)
+   if(S[fitKey])panel.open=S[fitKey].includes(i)
    panel.ontoggle=()=>{
     if(!panel.isConnected)return
-    S.outFits=panels.flatMap((p,k)=>p.open?[k]:[])
+    S[fitKey]=panels.flatMap((p,k)=>p.open?[k]:[])
     checkpoint()
    }
   })
@@ -253,7 +254,7 @@
     ${P.figure(P.covers.tactical,'공식 스틸 · 제이슨과 루시아')}</div>
    <div class="gp-looks" hidden role="group" aria-label="코디 바로가기">${guidebook}</div>
    <section class="lr-group gp-collection"><h2>코디별 구입처</h2><p>사진은 눌러서 확대하고, 매장 이름으로 위치를 확인하세요.</p>${styles}
-    <div class="lr-links">${link('outfits','의상 해금 공략')}${link('weapons','총기와 개조')}${link('hunt-guide','브렛의 사냥 의뢰')}</div></section>
+    <div class="lr-links">${link('street-looks','루시아·제이슨 코디 5종')}${link('outfits','의상 해금 공략')}${link('weapons','총기와 개조')}${link('hunt-guide','브렛의 사냥 의뢰')}</div></section>
    <aside class="out-notice"><strong>필드 펠터는 게임 종료 시 사라진다는 제보가 있어요</strong>
     <p>PS 대기 모드로 같은 게임을 이어갈 때는 남았지만 재시작 뒤에는 사라진 사례가 있어요. 임무에서 얻은 조종사 헤드셋도 현재 패치에서 계속 유지되는지는 확인되지 않았어요.</p></aside>
    <section class="lr-group"><h2 id="headset-title" tabindex="-1">3챕터 임무가 남아 있다면?</h2><p>파파 오다시티의 「사표 내세요, 집을 파세요」에서 조종사 헤드셋을 챙길 수 있다는 제보예요. 옷장에 남기는 과정은 글리치라서 패치에 따라 실패할 수 있어요. 시작 전 별도 슬롯에 수동 저장하세요.</p>
@@ -290,4 +291,73 @@
     ${film(headset.youtube.id,'조종사 헤드셋과 사막 전투복',[['2:31','준비'],['3:10','옥상에서 줍기'],['4:45','옷장 저장'],['8:27','사라졌을 때'],['10:24','사막 전투복']])}
     ${film('FZZCnf91KRA','필드 펠터와 SWAT 코디',[['1:10','빨강'],['2:00','흰색·검정'],['2:32','착용·저장'],['6:05','귀마개']])}
    </section></article>`})
+
+ // Keep each image tied to one character, colour and shop pin from the wardrobe catalogue.
+ const street=[
+  {label:'퍼 버킷햇',title:'루시아 · 검정 크롭톱과 퍼 버킷햇',who:'루시아',
+   intro:'웨이닝 샌즈에서 하이웨이스트 레깅스를 먼저 골라 보세요. 허리선이 높아서 짧은 상의와 잘 어울려요. 스톡 305의 모자·안경·크롭톱은 얼티밋 전용이에요.',
+   pieces:[
+    ['fur-bucket-hat/black','퍼 버킷햇','블랙 대체품','스톡 305','clothing-001'],
+    ['xl-square-shades/black','XL 스퀘어 선글라스','블랙','스톡 305','clothing-001'],
+    ['long-sleeve-crop-top/black','긴팔 크롭톱','블랙','스톡 305','clothing-001'],
+    ['neck-gaiter/black','넥 게이터','블랙','우드해치','ammu-nation-009'],
+    ['high-waist-training-leggings/black','트레이닝 레깅스','블랙 · 하이웨이스트','알파 스포츠','clothing-032'],
+    ['slab-slides/black-raffia','슬랩 슬라이드','블랙 라피아 · 대체품','플립 플롭 하우스','footwear-001']
+   ],note:'회색 털모자와 흰 양말을 신은 털 슬리퍼는 정확한 품목을 확인하지 못했어요. 일반판은 가지고 있는 검정 상의에 레깅스를 입고, 안경은 록리지에서 찾아보세요.',
+   action:link('npc-fabiola-specs','록리지 사각 안경 찾기')},
+  {label:'폴로',title:'제이슨 · 검정 폴로와 밝은 팬츠',who:'제이슨',
+   intro:'웨이닝 샌즈의 페루치오 투치에서 상하의와 로퍼를 골라 보세요. 바지에만 밝은 색을 쓰면 검정 셔츠와 신발이 한 벌처럼 보여요.',
+   pieces:[
+    ['rib-knit-polo-shirt/black','골지 니트 폴로 셔츠','블랙','페루치오 투치','clothing-042'],
+    ['relaxed-pressed-crease-pants/oyster-satin','릴랙스드 주름선 팬츠','오이스터 새틴','페루치오 투치','clothing-042'],
+    ['horsebit-loafers/black-leather-silver','홀스빗 로퍼','블랙 가죽 · 실버','페루치오 투치','clothing-042'],
+    ['takio-digital-watch/silver','Takio 디지털 시계','실버','미드','clothing-021']
+   ],note:'로퍼의 은색 장식과 맞출 시계는 같은 동네 미드에서 찾을 수 있어요.'},
+  {label:'흰 후디',title:'제이슨 · 흰 후디와 카고 반바지',who:'제이슨',
+   intro:'후디와 하이톱을 흰색으로 맞추고, 가운데에 검정 카고 반바지를 넣어 보세요. 회색 레깅스를 더하고 싶다면 반바지가 그대로 남는지 먼저 확인하세요.',
+   pieces:[
+    ['bigness-pullover-hoodie/white-camo-logo','비그니스 풀오버 후디','화이트 · 카모 로고','서버번','clothing-010'],
+    ['regular-cargo-shorts/black','레귤러 카고 반바지','블랙','필 아뮤네이션','ammu-nation-001'],
+    ['eris-origins-leggings/gray-space-dye-melange','에리스 오리진 레깅스','그레이 멜란지 · 선택','에리스','clothing-024'],
+    ['weathered-canvas-high-tops/white','빛바랜 캔버스 하이톱','화이트','니프티 스레드','clothing-066']
+   ],note:'검정 방탄복이나 얼굴 가리개까지 함께 착용할 수 있는지는 확인되지 않았어요. 후디 차림을 먼저 저장해 두세요.'},
+  {label:'수트',title:'제이슨 · 회색 핀스트라이프 수트',who:'제이슨',
+   intro:'디스 / 댓에서 재킷과 바지의 색상 이름을 백랍 핀스트라이프(Pewter Pinstripe)로 맞춰 보세요. 셔츠와 구두는 검정으로 통일하면 가는 줄무늬가 돋보여요.',
+   pieces:[
+    ['peaked-lapel-blazer/pewter-pinstripe','피크드 라펠 블레이저','백랍 핀스트라이프','디스 / 댓','clothing-020'],
+    ['long-sleeve-cuban-shirt/black','긴팔 쿠반 셔츠','블랙','디스 / 댓','clothing-020'],
+    ['loose-linen-pants/pewter-pinstripe','루즈 리넨 팬츠','백랍 핀스트라이프','디스 / 댓','clothing-020']
+   ],note:'검정 폴로에 맞춘 홀스빗 로퍼가 있다면 여기에도 신어 보세요.'},
+  {label:'전술복',title:'제이슨 · 블랙 전술복에 맞는 액세서리',who:'제이슨',
+   intro:'검정 티셔츠와 방탄복, 블랙 카모 바지부터 맞춰 보세요. 기본 SWAT 코디에서 안경만 사각 프레임으로 바꾸고 시계도 무광에 가까운 검정으로 고르면 손목이 덜 튀어요.',
+   pieces:[
+    ['takio-digital-watch/black','Takio 디지털 시계','블랙','햄릿 구제점','clothing-067'],
+    ['slab-square-shades/black','슬랩 스퀘어 선글라스','블랙 프레임 · 청록 렌즈','플립 플롭 하우스','footwear-001']
+   ],action:link('tactical','블랙 SWAT 기본 세트와 헤드셋 구하기')}
+ ]
+ const streetPanels=street.map(({title,who,intro,pieces,note,action},i)=>`<details class="out-fit"${i?'':' open'}>
+   <summary><span><small>코디 0${i+1}</small>${title}</span></summary>
+   <div class="lr-body"><p>${intro}</p><div class="gp-rack" data-photo-group>${pieces.map(([key,name,shade,shop,pin])=>
+    `<div>${P.image(item(key),who+' · '+name+' · '+shade,'gp-product')}<b>${name}</b><small>${shade}</small><div>${map('map-'+pin,shop)}</div></div>`).join('')}</div>
+    ${note?`<p>${note}</p>`:''}${action?`<div class="lr-links">${action}</div>`:''}</div></details>`).join('')
+ const streetLinks=[
+  ['soydarkqueentv','Dg5MVjEiHLn','루시아 코디'],['sr_romerotv','Dg8y9xGkQ8Q','제이슨 코디'],
+  ['gta6latest','DhRtsYVFH8n','NPC 액세서리'],['playstation_world_games_gamers','DgTcFRjgA86','미용실'],['houseofgta6','Dgv5ssIFVfz','잡지 스타일']
+ ]
+ pages.push({id:'street-looks',path:'/outfits/looks',title:'GTA6 루시아와 제이슨 코디 5종 · 의상 사진과 구입처',mount,
+  description:'루시아의 블랙 코디와 제이슨의 폴로, 흰 후디, 회색 수트, 전술복에 어울리는 품목 사진과 매장 위치를 확인하세요.',
+  keywords:['옷 추천 패션 꾸미기 올블랙 버킷햇 후드티 정장 양복 셋업 트라이하드',...street.flatMap(s=>[s.title,...s.pieces.flatMap(([key,name,shade,shop])=>[key.replace(/[-/]/g,' '),name,shade,shop])])].join(' '),
+  html:`<article class="learn outings out-tactical out-street">
+   <div class="lr-lead out-lead"><div><span>의상 &nbsp; / &nbsp; 코디 5종</span><h1>루시아와 제이슨의 옷장</h1><p>사진을 누르면 커지고, 매장 이름을 누르면 지도가 열려요.</p></div>
+    ${P.figure(P.covers['street-looks'],'공식 스틸 · 오픈카에 탄 제이슨과 루시아')}</div>
+   <div class="gp-looks" hidden role="group" aria-label="코디 바로가기">${street.map(({label,pieces},i)=>`<button type="button" data-fit-jump="${i}"><img alt="" src="${item(pieces[0][0])}" referrerpolicy="no-referrer" onerror="this.hidden=true">${label}</button>`).join('')}</div>
+   <section class="lr-group gp-collection"><h2>내 옷장에서 따라 입기</h2><p>의상 도감에서 색과 모양이 비슷한 품목을 골랐어요. 매장별 재고와 겹쳐 입을 수 있는 품목은 게임에서 확인하세요.</p>${streetPanels}</section>
+   <section class="lr-group"><h2>안경과 모자, 헤어까지 맞추려면</h2>
+    <div class="lr-links">${link('npc-fabiola-specs','록리지 사각 안경')}${link('npc-dominion-specs','타투숍 안경')}${link('npc-palmer-cowboy','팔머 카우보이 모자')}</div>
+    <p>헤어·잡지에서 미용실 미리보기를 열고 루시아를 고르세요. 매장별 헤어를 비교하거나, 잡지로 여는 헤어 7종과 메이크업 8종의 위치를 찾을 수 있어요.</p>
+    <div class="lr-links">${link('hair','헤어·잡지')}${link('style-l06','80년대 팝 시머 위치')}${link('outfits','의상 해금 공략')}</div></section>
+   <section class="lr-group"><h2>도움이 될 만한 게시물</h2>
+    <div class="lr-links">${streetLinks.map(([user,id,name])=>`<a href="https://www.instagram.com/p/${id}/" target="_blank" rel="noopener noreferrer">${name} · @${user} ↗</a>`).join('')}</div>
+    <div class="lr-links"><a href="https://gta6help.com/clothing/" rel="noopener noreferrer" target="_blank">품목 사진 · GTA6 Help ↗</a><a href="https://www.rockstargames.com/VI/media/screenshots" rel="noopener noreferrer" target="_blank">스틸 · Rockstar Games ↗</a></div></section>
+   </article>`})
 })()
