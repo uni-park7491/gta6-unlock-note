@@ -4,8 +4,8 @@
  const book={
   id:'towing',path:'/tips/towing',title:'GTA6 방치 차량 견인·수리와 내 차 등록',
   description:'시동이 안 걸리는 차를 어떻게 정비소에 넣을까요? 햄릿 밴시와 바이스 시티 방치 엘레지 위치, 견인차·지게차·트레일러 조작, 수리비와 등록 조건을 확인하세요.',
-  keywords:'고급 추적기 일반 추적기 키 클로너 랜디 데일 맘바 버려진 차 폐차 복원 고장차 고철 폐차장 방치차량 렉카 견인 트럭 견인차 양키 벤슨 지게차 텔레핸들러 평판차 트레일러 윈치 손으로 밀기 수리 차고 등록비 페이 스프레이 페이앤스프레이 햄릿 코메트 밴시 방치 엘레지 션터스 스카이라인 Shunters Skyline Elegy tow truck towing forklift flatbed Pay n Spray',
-  related:new Set(['ride-annis-90-elegy','g-moses','car-wyman-start','car-driveshaft-famous-4','ride-interstate-yankee-80','ride-th42-telehandler','ride-lifta','ride-schyster-deviant','car-ripped-shredded-10','car-ripped-shredded-11','ride-pfister-comet-88','ride-albany-hermes-50'])
+  keywords:'고급 추적기 일반 추적기 키 클로너 랜디 데일 맘바 버려진 차 폐차 복원 고장차 고철 폐차장 방치차량 렉카 견인 트럭 견인차 양키 벤슨 지게차 텔레핸들러 평판차 트레일러 윈치 손으로 밀기 수리 차고 등록비 페이 스프레이 페이앤스프레이 닥 허드슨 헤르메스 크레인 굴착기 햄릿 코메트 밴시 방치 엘레지 션터스 스카이라인 Shunters Skyline Elegy tow truck towing forklift flatbed Pay n Spray',
+  related:new Set(['car-retro-11','car-retro-5','car-driveshaft-famous-7','ride-bravado-youga-74','ride-imponte-77-phoenix','ride-annis-90-elegy','g-moses','car-wyman-start','car-driveshaft-famous-4','ride-interstate-yankee-80','ride-th42-telehandler','ride-lifta','ride-schyster-deviant','car-ripped-shredded-10','car-ripped-shredded-11','ride-pfister-comet-88','ride-albany-hermes-50'])
  }
  const part=(title,body)=>'<section class="lr-group"><h2>'+title+'</h2>'+body+'</section>'
  const qa=(key,title,body)=>'<details data-tw-q="'+key+'"><summary><span>'+title+'</span></summary><div class="lr-body">'+body+'</div></details>'
@@ -15,6 +15,7 @@
  const steps=(...lines)=>'<ol>'+lines.map(line=>'<li>'+line+'</li>').join('')+'</ol>'
  const elegyFee=window.VEHICLE_PRICES['ride-annis-90-elegy']?.registration
  const reels=[
+  ['orignal_456','DhRTqcsg0p6','헤르메스 내리기 0:11 · 집게로 싣기 0:23'],
   ['quxsak.1','DhNlAj5KD3P','견인차로 끌어오기'],
   ['_painx_06','DgVAiARhLv6','엘레지 싣고 내리기']
  ]
@@ -61,11 +62,14 @@
   methods.map(m=>'<div id="tw-'+m.id+'" data-tw-panel="'+m.id+'"><h3>'+m.title+'</h3>'+m.art+m.body+'</div>').join('')+'</div>'
 
  book.html='<article class="learn ag-page tw-page"><div class="lr-lead"><span>꿀팁 모음　/　이동수단</span><h1>버려진 차, 고쳐서 내 차로 만들 수 있나요?</h1>'+
-  '<p>시동이 안 걸려도 <b>운전석에 탈 수 있으면</b> 수리를 시도해 볼 만해요. 견인하기 전에 WAiNK로 추적기와 등록비부터 확인하세요. 계속 타려면 수리 후 <b>소유권 등록</b>까지 마쳐야 해요.</p></div>'+
+  '<p>시동이 안 걸려도 <b>운전석에 탈 수 있으면</b> 수리를 시도해 볼 만해요. 견인하기 전에 WAiNK로 추적기와 등록비부터 확인하세요. 계속 타려면 수리 후 <b>소유권 등록</b>까지 마쳐야 해요.</p>'+links(guide('restoration','차종별 폐차·방치 차량 복원'))+'</div>'+
   '<section class="ag-first"><h2>처음이라면 어디로 가면 돼요?</h2>'+
   '<p>햄릿의 <b>분 스피드웨이 남동쪽</b>으로 가세요. 페이 앤 스프레이(Pay ’n’ Spray) 옆에 <b>Used Auto Parts</b> 간판이 보여요. 마당에서 ROADSIDE ASSISTANCE라고 적힌 파란 견인차와 흰 평판차를 찾아보세요.</p>'+
   '<p>초록색 컨테이너 옆의 주황색 <b>드라이브샤프트 밴시</b>는 시동이 걸리면 직접 몰고 나올 수 있어요. 바로 옆 가게에선 근처에서 가져온 차를 거절할 수 있으니, 밴시는 서쪽 <b>왓슨 베이</b> 지점으로 가세요.</p>'+
   links(pin('map-pay-n-spray-005','햄릿 정비소'),pin('car-driveshaft-famous-4','폐차장 밴시'),pin('map-pay-n-spray-003','왓슨 베이 정비소'))+'</section>'+
+  part('햄릿의 파란 헤르메스',P.pair([P.guide('ride-albany-hermes-50',2),'입구의 노란 컨테이너 위 · @orignal_456 0:11'],[P.guide('ride-albany-hermes-50',5),'트레일러에 실은 모습 · @orignal_456 0:27'])+
+   '<p>분 스피드웨이 남동쪽 폐차장 입구를 올려다보세요. 노란 컨테이너 위에 파란 차가 있다면 크레인 갈고리로 밀어 내리세요. 옆으로 쓰러지면 차체를 밀어 세우고 굴착기 집게로 트레일러에 실어요. 수리 후 주행 사례가 있지만 이 차의 개인 등록 여부는 미확인이에요.</p>'+
+   links(pin('ride-albany-hermes-50','경주장 남쪽 공터'),guide('ride-albany-hermes-50','헤르메스 위치와 복원 사진')))+
   part('바이스 시티 방치 엘레지',P.pair([P.atlas('vehicle-spawn-162'),'트레일러 위의 방치 엘레지'],[P.atlas('pay-n-spray-011'),'수리 장소 · 스톡야드 페이 앤 스프레이'])+
    qa('elegy','스카이라인처럼 꾸밀 수 있는 엘레지는 어디에 있나요?',
     steps('잭 오브 하츠 북쪽 <b>NE 4th Ave – A</b> 정류장에서 북서쪽 고속도로 진입로를 향해 걸어가세요.',

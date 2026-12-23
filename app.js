@@ -491,9 +491,11 @@ function drivingLinks(g){
  const car=window.ScreenCars.entries.get(g.id)
  const drift=['ride-karin-futo','car-street-racer-5'].includes(g.id)
  const towing=window.TowingGuide.related.has(g.id)
- if(!car&&!drift&&!towing)return ''
+ const restore=window.RestorationBook.related.has(g.id)
+ if(!car&&!drift&&!towing&&!restore)return ''
  return '<div class="rd-context">'+(car?btn('carPlan',I('Expand',15)+(car.plan?'작품 사진과 커스텀 ↓':'작품 사진 비교 ↓')):'')+
   (car?btn('read:screen-cars',e(car.work)+' · 유명 차량 도감 '+I('ChevronRight',14)):'')+
+  (restore?btn('read:restoration','폐차·방치 차량 복원 '+I('ChevronRight',14)):'')+
   (towing?btn('read:towing','방치 차량 견인과 등록 '+I('ChevronRight',14)):'')+
   (drift?btn('read:drift','후토 드리프트 연습 '+I('ChevronRight',14)):'')+'</div>'
 }
@@ -504,7 +506,7 @@ function guideVideo(g){
   const times=chapters.map(([s,text])=>link(Math.floor(s/60)+':'+String(s%60).padStart(2,'0')+' '+text,'https://www.youtube.com/watch?v='+id+'&t='+s+'s')).join('')
   return '<h3>도움이 될 만한 영상</h3><div class="media-tools">'+e(author)+link('영상 보기','https://www.youtube.com/shorts/'+id)+'</div><div class="media-tools">'+times+'</div>'
  }
- if(!g.reel)return ''
+ if(!g.reel)return window.RestorationBook.videoFor(g.id)
  return '<h3>도움이 될 만한 영상</h3><div class="media-tools">'+e(g.reelTitle)+link('영상 보기','https://www.instagram.com/reel/'+g.reel+'/')+'</div>'
 }
 function mediaLinks(g){
@@ -602,7 +604,7 @@ function library(){
   root.innerHTML=libraryPages.get(page).html
   Learn.mount(root,page,api)
   root.querySelector('.learn').insertAdjacentHTML('afterbegin',shareButton(page,true))
-  if(!page.startsWith('world')&&!window.OutingGuides.some(p=>p.id===page)&&!['pc','mission-help','weapons','cheats','trophies','screen-cars','drift','aim','towing','hunt-guide','join'].includes(page))root.querySelector('.learn').insertAdjacentHTML('beforeend',Pulse.panel(page))
+  if(!page.startsWith('world')&&!window.OutingGuides.some(p=>p.id===page)&&!['pc','mission-help','weapons','cheats','trophies','screen-cars','drift','aim','towing','restoration','hunt-guide','join'].includes(page))root.querySelector('.learn').insertAdjacentHTML('beforeend',Pulse.panel(page))
   Pulse.mount(root)
   for(const a of root.querySelectorAll('a[href^="#"]')){
    const id=a.getAttribute('href').slice(1)
@@ -736,7 +738,7 @@ function rideNav(){
  }[S.ride]
  return '<div role="group" aria-label="차량 획득 방식" class="ride-tabs">'+tabs+'</div>'+
   (hint?'<p class="ride-hint">'+hint+'</p>':'')+
-  '<div class="ride-links">'+btn('nav:garage',I('CarFront',15)+'차량 도감')+btn('read:boats',I('Compass',15)+'카약·선박')+btn('read:screen-cars',I('Star',15)+'유명 차량')+btn('cat:차량 순위',I('Trophy',15)+'차량 순위')+btn('read:towing',I('CarFront',15)+'견인·복원')+btn('open:g-moses',I('KeyRound',15)+'등록·차고')+btn('bugView:vehicles',I('Bug',15)+'차량 글리치')+'</div>'
+  '<div class="ride-links">'+btn('nav:garage',I('CarFront',15)+'차량 도감')+btn('read:boats',I('Compass',15)+'카약·선박')+btn('read:screen-cars',I('Star',15)+'유명 차량')+btn('cat:차량 순위',I('Trophy',15)+'차량 순위')+btn('read:towing',I('CarFront',15)+'견인 방법')+btn('open:g-moses',I('KeyRound',15)+'등록·차고')+btn('bugView:vehicles',I('Bug',15)+'차량 글리치')+'</div>'
 }
 function switchRide(key){
  if(!rideView()||key===S.ride||key&&!Object.hasOwn(rideTypes,key))return
@@ -909,6 +911,7 @@ function renderList(resetScroll=true){
   list.innerHTML=Collections.list()
   finishList(list,off);return
  }
+ if(rideView()&&(!S.q||/폐차|방치|버려진|견인|복원|헤르메스/.test(S.q)))html+=btn('read:restoration','<img src="photos/hermes-complete.jpg" alt=""><span>폐차·방치 차량 복원</span><small>'+window.RestorationBook.cars.length+'대</small>'+I('ChevronRight',17),'rs-jump')
  if(page==='guide'&&['이동수단','컨테이너'].includes(S.cat))html+=unlockCatalog.render(S.cat,S.group?filtered(selectedPerson(),S.tags,''):rows,S.group)
  if(page==='saved'&&window.Sync)html+=Sync.panel()
  if(page==='saved'&&!shelf.memberId&&!rows.length&&!S.q)html+='<div class="callout">기록이 보이지 않나요? Safari와 홈 화면 앱의 기록은 따로 저장될 수 있어요. '+btn('backup','백업 및 불러오기 '+I('ChevronRight',14))+'</div>'

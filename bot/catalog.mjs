@@ -61,6 +61,7 @@ const topicAliases={
  '/vehicles/screen-cars':'영화차 유명 차량 이니셜 D',
  '/tips/drift':'드리프트 오버스티어 언더스티어',
  '/tips/aim':'총 조준 컨트롤러',
+ '/vehicles/restoration':'폐차 방치 차량 복원 버려진 차 헤르메스 닥 허드슨 크레인 견인 수리 등록',
  '/tips/towing':'견인차 버려진 차 방치차량',
  '/community/join':'디스코드 카카오톡 오픈채팅'
 }

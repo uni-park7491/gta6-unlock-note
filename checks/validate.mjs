@@ -15,6 +15,7 @@ const ids = rows => {
 }
 const pins=ids(atlas.map(p=>p[0])), items=ids(guides.map(g=>g.id)), missions=ids(story.map(g=>g.id))
 ids([...items,...missions,...[...pins].map(id=>'map-'+id)])
+const hermesPhotos=['complete','map','gate','crane','grab','loaded'].map(key=>'photos/hermes-'+key+'.jpg')
 const futoPhotos=['photos/futo-two-tone.jpg','photos/futo-hamlet.jpg','photos/futo-before.jpg','photos/futo-customs.jpg','photos/futo-hood.jpg','photos/futo-wheel.jpg']
 const baysidePhotos=['photos/emerus-bayside.jpg','photos/emerus-bayside-map.jpg']
 const photo=u=>{
@@ -46,6 +47,7 @@ for(const g of guides){
   assert(g.mapId&&g.route?.length&&g.routeLabels?.length===g.route.length+1,g.id+' 릴스 지도 경로 확인')
  }
  for(const [,u] of g.pics||[]){
+  if(g.id==='ride-albany-hermes-50'&&hermesPhotos.includes(u))continue
   if(g.id==='ride-karin-futo'&&futoPhotos.includes(u))continue
   if(g.id==='ride-progen-emerus'&&baysidePhotos.includes(u))continue
   photo(u)
@@ -88,7 +90,9 @@ export const screenPhotos=[
  'john-wick','wrangler','charger','daytona','interceptor','bandit','bounder'
 ].map(name=>'photos/screen/'+name+'.jpg')
 export const showroomPhotos=['photos/company-comet-88.jpg','photos/company-comet-88-stats.jpg']
-export const fieldPhotos=['photos/hunt-bear.jpg','photos/sunset-flight.jpg',...baysidePhotos,...futoPhotos]
+export const fieldPhotos=['photos/hunt-bear.jpg','photos/sunset-flight.jpg',...baysidePhotos,...futoPhotos,...hermesPhotos,
+ ...['marthas-vamos-in-the-shed','marthas-vamos-restored','revenant-gauntlet-rusty-capri-classic','revenant-gauntlet-restored','slamvan-under-the-awning','slamvan-restored-teal'].map(f=>'photos/'+f+'.jpg')]
+assert.deepEqual(guides.find(g=>g.id==='ride-albany-hermes-50').pics.slice(0,6).map(p=>p[1]),hermesPhotos,'헤르메스 복원 사진 순서')
 assert.deepEqual(guides.find(g=>g.id==='ride-karin-futo').pics.slice(0,futoPhotos.length).map(p=>p[1]),futoPhotos,'후토 공략 사진 순서')
 for(const m of story){
  assert(timing[m.id]&&m.mission,m.id)

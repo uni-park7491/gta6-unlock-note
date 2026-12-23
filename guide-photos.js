@@ -12,7 +12,7 @@
   tactical:window.GTA_WORLD.videos[1].src, boats:atlas('vehicle-spawn-370'),
   'hunt-areas':window.GTA_WORLD.regions[5].src, 'hunt-guide':'photos/hunt-bear.jpg',
   sights:'photos/sunset-flight.jpg', 'ps5-video':still(8), aim:still(5),
-  towing:atlas('vehicle-spawn-162'), drift:atlas('standout-vehicle-092'),
+  restoration:'photos/hermes-complete.jpg', towing:atlas('vehicle-spawn-162'), drift:atlas('standout-vehicle-092'),
   'g-advanced-tracker':atlas('vehicle-request-023')
  }
  function image(src,label,kind=''){
@@ -26,6 +26,7 @@
  const pair=(...shots)=>'<div class="gp-pair" data-photo-group>'+shots.map(args=>figure(...args)).join('')+'</div>'
  // Match pictures to specific steps. Unmapped steps stay text-only.
  const sequence={
+  'ride-albany-hermes-50':{0:1,1:2,2:3,3:4,4:5},
   'ride-karin-futo':{0:1,2:2},
   'outfit-bret-camo':{3:0}, 'dslr-camera':{0:0,2:1,4:2,5:3},
   'ride-progen-emerus':{0:1,1:0}, 'npc-wash-specs':{1:1}, 'car-ultra-luxe-1':{0:3,4:2,5:1},
@@ -41,8 +42,12 @@
  }
  function step(g,i){
   if(g.id==='g-advanced-tracker'&&tracker[i])return figure(atlas(tracker[i][0]),tracker[i][1])
+  if(i===g.steps.length-1&&g.cat==='이동수단'){
+   const pairShots=window.RestorationBook?.cars.find(car=>car.id===g.id)?.pair
+   if(pairShots)return pair(...pairShots.map((key,n)=>['photos/'+key+'.jpg',g.title+(n?' · 복원 예시':' · 복원 전')+' · DPJ (CC BY)']))
+  }
   const pic=g.pics?.[sequence[g.id]?.[i]]
-  if(pic?.[2]&&g.id==='ride-karin-futo')return figure(pic[1],pic[2])
+  if(pic?.[2]&&['ride-karin-futo','ride-albany-hermes-50'].includes(g.id))return figure(pic[1],pic[2])
   return pic?figure(pic[1],pic[0]==='현장'?g.title+' · 현장':pic[0]):''
  }
  function mount(root,open){

@@ -23,3 +23,46 @@
 - [Leonida Motor Club](https://leonidamotorclub.com/gta-6/cars/annis-elegy-90/) 정류장, 간판, 철문, 옹벽, 차종, 스톡야드의 수리 예시 $640과 개조소를 대조했다. 원본과 같은 매장이라고 단정하지 않는다.
 - [XGameStore](https://xgamestore.com.br/elegy-90-gta-6-localizacao-tunagem/) 자력 주행 사례, 레오니다 오토 월드 수리 $915, 등록 $14,250, 리버리와 외관 개조를 확인했다. 등록비는 기존 도감 값을 불러온다. [GTABase](https://www.gtabase.com/gta-6/vehicles/elegy-retro-custom)도 참고했다.
 - 기존 일반형의 위치 6곳에 위 지점만 추가했다. 벤투라스 BLVD는 별도 차종이다. 고정 출현, 재생성 시간과 색상은 보장하지 않는다.
+
+## 헤르메스 ’50 · 분 스피드웨이 폐차 복원
+
+- [@orignal_456 원본](https://www.instagram.com/reel/DhRTqcsg0p6/)의 12월 23일 보관 캡처와 연속 장면을 대조했다. 0:03 경주장 간판, 0:11 노란 컨테이너 위 파란 차, 0:11.5 크레인으로 차를 기울이기, 0:18~20 손으로 밀어 바로 세우기, 0:23 굴착기 집게와 CLOSE CLAW R1 표시, 0:27 트레일러 적재, 0:34 정비소, 0:39 주행, 0:41 햄릿 지도와 차명이 보인다. 사진 6장마다 원문 계정과 시간을 표시했다. 컨테이너 위의 차를 미리 올려둔 것인지, 정기적으로 나타나는지, 실제 수리비와 등록 성공 여부는 확인할 수 없다.
+- [The GameTAP](https://thegametap.com/gta-6-albany-50-hermes-doc-hudson-location/)에서 경주장 남동쪽 폐차장 크레인 부근의 복원 사례와 별명을 대조했다. [HotWired](https://hotwired.gg/cars/albany-hermes-50/)의 남쪽 주차장 트레일러 목격담은 별도의 일반형 제보다. 기존 지도 ①은 남쪽 공터, ②는 바이스 시티 벽화 앞의 목격 지점으로 유지했다. 드레이퍼 섬의 쿠반 헤르메스는 별도 차량이다.
+
+## 2026-12-23 방치 차량 복원 4종 검수
+
+게임을 직접 플레이하지 않았다. 공개 공략과 인게임 사진, 원본 게시자의 영상 설명 및 구간 표기, 기존 지도와 가격표를 대조했다. 영상 전체를 시청했다는 의미는 아니다. 등록비와 판매가는 다르다. 아래 네 대 모두 기존 data/prices.js의 등록비와 대조했고 판매가는 상태별 차이로 본문에서 제외했다.
+
+### 공통 영상과 사진 출처
+
+- [DPJ(@dpjsc08) · GTA 6 - 5+ SECRET BARN FINDS You NEED To Restore! (All Car Locations)](https://www.youtube.com/watch?v=IunBm6IVAwM). 공개 YouTube 원본의 라이선스 항목에 ‘크리에이티브 커먼즈 저작자 표시 라이선스(재사용 허용)’ 문구가 있다. [YouTube 라이선스 안내](https://www.youtube.com/t/creative_commons). 구간은 게시자가 적은 시작 시각이다.
+- [GTA 6 Cheats HQ의 해당 플레이 사진 모음](https://gta6cheatshq.com/news/gta-6-barn-find-cars-slamvan-revenant-gauntlet-vamos)에서 개별 사진마다 DPJ · CC BY 문구와 원본 영상 링크를 대조했다. 아래 JPG 14장이 해당된다. 별도 언급한 Koes 사진은 증빙용이다. DPJ CC BY에 포함되지 않는다.
+- 사이트 표기 예시로 “게임 화면 · DPJ (CC BY) / 캡처 · GTA 6 Cheats HQ”에 원본 영상과 수록 글 링크를 연결한다. 편집했다면 변경한 부분도 덧붙인다.
+- [00:50 그래디의 슬램밴](https://www.youtube.com/watch?v=IunBm6IVAwM&t=50s) · [01:59 레버넌트 건틀렛](https://www.youtube.com/watch?v=IunBm6IVAwM&t=119s) · [03:29 마사의 바모스](https://www.youtube.com/watch?v=IunBm6IVAwM&t=209s) · [04:47 드라이브샤프트 밴시](https://www.youtube.com/watch?v=IunBm6IVAwM&t=287s) · [06:08 드라이브샤프트 건틀렛](https://www.youtube.com/watch?v=IunBm6IVAwM&t=368s) · [07:19 우블리에트 코켓](https://www.youtube.com/watch?v=IunBm6IVAwM&t=439s).
+
+### 레버넌트 건틀렛 · car-ripped-shredded-11
+
+- [Leonida Motor Club](https://leonidamotorclub.com/gta-6/cars/revenant-gauntlet/)과 [GTA Lab](https://gtalab.site/articles/gta-6-frogswater-revenant-gauntlet/)에 앰브로시아 서쪽 PILOT WANTED 표지, 빨간 헛간, 파란 통 옆 입구, 나무 칸막이, 직접 운전과 포트 겔혼 등록 경로가 나온다. DPJ 스캔 사진에는 잠김, 경보와 추적기 없음, 등록비 23,750달러가 보인다.
+- [Koes 원본 03:50부터](https://www.youtube.com/watch?v=vMTXaE6imLA&t=230s). Leonida Motor Club이 제공하는 [03:51 확인 화면](https://leonidamotorclub.com/vehicles/revenant-watkins-register-name.webp)과 [03:52 결제 화면](https://leonidamotorclub.com/vehicles/revenant-registered-gauntlet-custom.webp)을 열어 읽었다. 왓킨스에 수리 체크, 이름 변경 경고와 23,750달러가 뜬다. 결제 후 잔고 46,520 → 22,770, Purchased, ’69 Gauntlet Custom active, This vehicle is registered가 보이며 녹슨 주황 차체와 높은 날개는 유지된다. 카프리 클래식은 외관을 바꾸려는 경우에만 안내한다.
+
+### 드라이브샤프트 건틀렛 · car-driveshaft-famous-7
+
+- [All Things How](https://allthings.how/gta-6-doms-car-location/)와 [Leonida Motor Club](https://leonidamotorclub.com/gta-6/cars/driveshaft-gauntlet/)의 그레이슨 시드 톰슨 목조 주택 뒤 열린 차고, 그레이슨 수리 후 포트 겔혼 등록 경로를 대조했다. [Mapheist](https://mapheist.com/en/case/veh-driveshaft-gauntlet/)에서 차를 직접 등록해 보관했다고 밝혔으며 등록 23,750달러, 카프리 클래식의 검정 도색 후 노란 줄 유지, 순정 엔진 교체 미리보기에서 속도와 가속 감소를 설명한다. 같은 ’69 건틀렛 커스텀 바탕인 레버넌트와 구별한다.
+
+### 마사의 바모스 · car-ripped-shredded-10
+
+- [GTABase](https://www.gtabase.com/gta-6/vehicles/marthas-vamos)와 [GTA6 Guides](https://gta6.tours/collectibles/standout_vehicle/mg-1091156-declasse-martha-s-vamos)의 등록비는 1,800달러다. DPJ의 스캔 사진에서 미잠금 및 경보·추적기 없음, 1,800달러를 확인했다. 복원한 사진에서 LUCIA'S ’74 VAMOS를 확인했다. [Leonida Motor Club](https://leonidamotorclub.com/gta-6/cars/marthas-vamos/)에 빈집 옆 헛간과 진입로가 나온다.
+- GTABase 이용자의 페이 앤 스프레이 견인·밀기·수리·등록 후기와 직접 몰고 나올 수 있었다는 후기가 공존한다. 시동이 안 걸릴 때 견인을 안내한다. 그레이슨 지점은 지도에 있는 인근 수리점이며 후기 속 매장으로 확인되지는 않아 구분했다. 초록색 일반형과 다른 변형이다.
+
+### 그래디의 슬램밴 · car-retro-5
+
+- [GTABase](https://www.gtabase.com/gta-6/vehicles/gradys-slamvan), [GTA Registry](https://gtaregistry.com/vehicle/vapid-gradys-slamvan), [Vice HQ](https://vicehq.gg/vehicles/slamvan/)에서 모로의 록레지 로드, 폐점 상점 옆 차양, 추적기 없음, 등록비 17,500달러와 스톡야드 스피드숍을 대조했다. 경보 여부는 출처가 엇갈려 제외했다. DPJ 사진에서 차양 아래 트랙터와 물탱크, 개조소 LUCIA'S ’56 SLAMVAN 표기를 확인했다. 모제스는 추적기 없는 차를 등록하는 일반 경로다. 이 차를 특정 매장에서 결제하는 장면까지 확인한 것은 아니다.
+- [상점 글씨 유지](https://www.hotcars.com/this-rusty-grocery-truck-better-gta-6-find-than-christine/)와 [그래디 등록 금액](https://gtaregistry.com/vehicle/vapid-gradys-slamvan)을 교차 대조했다. 스캔과 개조 화면만으로 등록 완료를 추정하지 않는다.
+
+### 추가 차량과 사진 구분
+
+- 우블리에트 코켓은 [MapHeist](https://mapheist.com/en/case/veh-oubliette-coquette/), [Player Manual](https://playermanual.com/news/gta-6-oubliette-coquette-64-la-perle-scoop-container/), [ChazSG](https://www.youtube.com/watch?v=FDy2NkkwIZw)에서 SCOOP 개봉과 일반 추적기, 라 펄 등록 $29,150 및 카프리 클래식 차체 복원 $200 사례를 대조했다. 차량 도감 사진 대신 현장용 컨테이너 103 캡처를 연결했다.
+- [피닉스의 해변 주택](https://gtaafterdark.com/guides/standout-vehicle-099/)과 [사용 제보](https://www.reddit.com/r/GTACars/comments/1y9j3vp/comment/19thj1f313mqo/)는 포트 겔혼 핀 099에 해당한다. 일반형 가격과 구분했다.
+- [EverythingGaming](https://www.youtube.com/watch?v=tgzUIkcU6Ws)과 [같은 플레이의 짧은 소개](https://www.youtube.com/watch?v=BEYyyh4Tu_I), [현장 단서](https://gta6.wxza.net/map/secret-spots/bravado-youga-abandoned-van/)에서 ’74 유가 운반·복원을 확인했다. 두 편을 독립된 성공 사례로 세지 않았다. 미확인 폐차장에 일반형 위치 123을 연결하지 않는다.
+- DPJ 게임 화면 3쌍은 위 GTA 6 Cheats HQ 글에서 원본 JPG와 같은 파일명 및 바이트를 유지했다. 모든 사진의 화면 확대 및 해당 글·원본 영상·저작자 표시 안내를 제공한다. 헤르메스 6장은 앞서 확인한 원본 영상에서 확보한 현장 사진이다. 건틀렛과 밴시는 각각 [GTA Culture](https://gtaculture.com/guides/gta-6-dom-toretto-charger), [Rare Thief](https://rarethief.com/gta-vi-bravado-driveshaft-banshee-location/)의 외부 이미지와 원문 링크를 사용한다. 유가는 원본 영상 표지로 표시한다.
+- 등록 사례는 차주명 표시·결제 화면·구체적인 등록 후기를 확인한 차, 등록 견적은 스캔·매장의 가격만 확인한 차, 복원 제보는 해당 폐차의 개인 등록 여부를 확인하지 못한 차다. 일반형 가격은 기존 자료를 유지한다. 차량의 고정 출현과 기기별 재현은 보장하지 않는다.
