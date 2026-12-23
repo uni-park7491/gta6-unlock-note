@@ -67,7 +67,7 @@ export class QuestionBudget {
    if(!r.ok){
     // No retries. Back off on exhaustion, a rejected key or a service outage.
     pause([400,401,402,403].includes(r.status)?3_600_000:60_000)
-    return Response.json({status:'unavailable'})
+    return Response.json({status:'rejected',code:r.status})
    }
    const message=await r.json()
    const cost=charge(message)

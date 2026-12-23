@@ -46,9 +46,18 @@ function render(result,rows,fallback,context){
   const links=rows.map(r=>'['+r.title.replace(/[\[\]@<>\\]/g,'').slice(0,75)+'](<https://gta6kr.com'+r.path+'>)')
   return '**GTA6 KOREA · Claude 답변**\n'+text+'\n\n**관련 공략**\n'+links.join('\n')
  }
- const notice=result?.status==='limit'?'AI 사용 한도에 도달했어요.':
-  result?.status==='ok'?'AI 답변을 공략과 대조하기 어려워요.':
-  result?.status==='cooldown'?'AI 답변은 잠시 후 다시 이용해 주세요.':'AI 답변을 지금 이용할 수 없어요.'
+ const notices={
+  limit:'AI 사용 한도에 도달했어요.',
+  cooldown:'AI 답변은 잠시 후 다시 이용해 주세요.',
+  paused:'AI 요청이 일시 중지됐어요.',
+  invalid:'참고할 공략이 너무 길어요.',
+  ok:'AI 답변을 공략과 대조하기 어려워요.',
+  incomplete:'AI 답변이 끝까지 도착하지 않았어요.',
+  unavailable:'AI 서비스 연결이 끊어졌어요.',
+  rejected:'AI 서비스가 요청을 받지 못했어요. ('+result?.code+')',
+  off:'AI 요약이 꺼져 있어요.'
+ }
+ const notice=notices[result?.status]||'AI 사용 한도를 확인하지 못했어요.'
  return notice+' 대신 관련 공략을 보여드릴게요.\n\n'+fallback.content
 }
 async function finish(env,{id,member,application_id,token},context,rows,fallback){
