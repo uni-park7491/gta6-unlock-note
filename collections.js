@@ -6,46 +6,30 @@ const active=()=>page==='guide'&&sections.some(([n])=>S.cat===n)
 const isRank=()=>S.cat==='차량 순위'
 const isEgg=()=>S.cat==='이스터에그'
 const eggMap=()=>isEgg()&&S.eggMap
+const ranks=window.VehicleRanks
+const {types,modes,metrics:scores,vehicles:cars,minVotes}=ranks
 const family=()=>S.family||'car'
-const metric=()=>S.metric||'speed'
-const types={car:'자동차',bike:'오토바이'}
-const scores={rating:'선호도',speed:'최고 속도',strength:'튼튼함'}
-const scale=k=>k==='rating'?5:10
-const {period:ratingPeriod,vehicles:cars}=window.RANK_DATA
-const minVotes=10
-const tables={}
-for(const type in types){
- const models=cars.filter(v=>v.category===type)
- tables[type]={}
- for(const key in scores){
-  const list=models.filter(v=>Number.isFinite(v[key])&&(key!=='rating'||v.votes>=minVotes))
-  list.sort((a,b)=>b[key]-a[key]||(key==='rating'?b.votes-a.votes:key==='strength'?b.speed-a.speed:0)||a.model.localeCompare(b.model,'ko'))
-  const counts=new Map()
-  for(const v of list)counts.set(v[key],(counts.get(v[key])||0)+1)
-  let place=0
-  tables[type][key]=list.map((v,i)=>{
-   if(!i||list[i-1][key]!==v[key])place=i+1
-   return {v,place,tied:counts.get(v[key])>1}
-  })
- }
-}
+// Older browser history stored the fan ranking as a performance metric.
+const mode=()=>S.rankMode||(S.metric==='rating'?'rating':'stock')
+const metric=()=>mode()==='rating'?'rating':Object.hasOwn(scores,S.metric)?S.metric:'speed'
+const currentTable=()=>ranks.view(family(),mode(),metric())
 function links(){
  if(page!=='guide'||(isMobile()&&!isHome()))return ''
  return sections.map(([title,icon,tint])=>btn('cat:'+title,I(icon,18)+title,'',title,
   'style="--tint:'+tint+'" aria-pressed="'+(S.cat===title)+'"')).join('')
 }
 function route(hash){
- const path=/^rankings-(car|bike)-(speed|rating|strength)$/.exec(hash)
- if(path)return {cat:labels.rankings,family:path[1],metric:path[2]}
+ const view=ranks.views.get(hash==='rankings-car-speed'?'rankings':hash)
+ if(view)return {cat:labels.rankings,family:view.type,rankMode:view.mode,metric:view.mode==='rating'?'speed':view.key}
  if(hash==='easter-eggs-map')return {cat:labels['easter-eggs'],eggMap:true}
 }
 function fragment(){
  if(eggMap())return 'easter-eggs-map'
- if(isRank())return family()==='car'&&metric()==='speed'?'rankings':'rankings-'+family()+'-'+metric()
+ if(isRank())return currentTable().code
  return isEgg()?'easter-eggs':'tips'
 }
 function contents(){
- if(isRank())return tables[family()][metric()].map(rank=>{
+ if(isRank())return currentTable().rows.map(rank=>{
   const v=rank.v,g=index.get(v.guide)
   return {...g,rank,search:norm([v.model,v.en,v.type,v.make,types[family()],g?.title,vehicleAliases(g)].join(' '))}
  })
@@ -71,7 +55,8 @@ function filters(){
  const area=S.area?btn('area','이 지역 해제 '+I('X',13),'area-release'):''
  const range=isRank()?segment('family',types,family(),'차량 종류'):isEgg()?segment('eggs',{stories:'추천 공략',map:'지도 지점'},eggMap()?'map':'stories','이스터에그 보기'):''
  let options=''
- if(isRank())options=segment('metric',scores,metric(),'순위 기준')
+ if(isRank())options=segment('rankMode',modes,mode(),'차량 상태와 선호도')+
+  (mode()==='rating'?'':segment('metric',scores,metric(),'순위 기준'))
  else{
   const topics=[...new Set(contents().map(g=>eggMap()?g.region:g.summary.tag))].sort((a,b)=>a.localeCompare(b,'ko'))
   const each=eggMap()?'지역':'주제'
@@ -83,7 +68,7 @@ function filters(){
  $('filters').replaceChildren()
 }
 function change(cmd,value){
- if((cmd==='metric'&&value===metric())||(cmd==='family'&&value===family())||(cmd==='eggs'&&!!S.eggMap===(value==='map')))return
+ if((cmd==='rankMode'&&value===mode())||(cmd==='metric'&&value===metric())||(cmd==='family'&&value===family())||(cmd==='eggs'&&!!S.eggMap===(value==='map')))return
  travel(()=>{
   if(cmd==='eggs'){S.eggMap=value==='map';S.topic=''}
   else S[cmd]=value
@@ -117,29 +102,31 @@ function noteCard(g){
   '<h3>'+btn('open:'+g.id,e(n.title),'entry-open')+'</h3></div>'+mark(g)+'</div>'+
   '<p>'+e(n.text)+'</p><div class="note-more">'+I('MapPin',15)+e(g.atlas?'사진과 위치 보기':'자세한 공략 보기')+I('ChevronRight',14)+'</div></article>'
 }
-function rankRow({rank:{v,place,tied}}){
- const key=metric(),score=v[key],votes=key==='rating'
+function rankRow({rank:{v,score,base,place,tied,slot}}){
+ const key=metric(),votes=key==='rating'
+ const limit=votes?5:key==='offroad'?ranks.offroadMax:10
  const medal=place<=3&&!(key==='strength'&&v.category==='bike')?' medal-'+place:''
  const pic=v.image?'<img alt="" loading="lazy" referrerpolicy="no-referrer" src="'+e(v.image)+'" onerror="fallback.call(this)">':''
  const badge=tied?'<small>공동</small>':''
  const vintage=v.en.match(/'(64|65|70)$/)
  const meta=[v.make,v.type,vintage&&!v.model.includes('년형')?'19'+vintage[1]+'년형':''].filter(Boolean).join(' · ')
  const title='<span class="rank-title"><small>'+e(meta)+'</small><strong>'+e(v.model)+'</strong>'+
-  '<span class="score-track"><i style="width:'+score*100/scale(key)+'%"></i></span></span>'
- const stat='<span class="rank-value"><b>'+(votes?'★ ':'')+score.toFixed(1)+'</b><small>'+(votes?f(v.votes)+'표':'/ 10')+'</small></span>'
+  '<span class="score-track"><i style="width:'+score*100/limit+'%"></i></span></span>'
+ const caption=votes?f(v.votes)+'표':slot?'순정 '+ranks.format(key,base):key==='offroad'?'레이팅':'/ 10'
+ const stat='<span class="rank-value"><b>'+(votes?'★ ':'')+ranks.format(key,score)+'</b><small>'+caption+'</small></span>'
  return btn('rankSpec:'+v.slug,'<span class="rank-place">'+badge+place+'<small>위</small></span>'+
   '<span class="thumb">'+I('Gauge',22)+pic+'</span>'+title+stat+I('ChevronRight',14),'rank-row'+medal)
 }
 function intro(){
  if(!isRank())return isEgg()?(eggMap()?'지도에 제보된 위치예요. 위치를 누르면 등록된 현장 사진도 볼 수 있어요.':'숨겨진 장면과 오마주를 찾는 방법이에요. 전체 위치는 ‘지도 지점’에서 지역별로 볼 수 있어요.'):''
- const key=metric(),all=tables[family()][key],title=types[family()]
- if(key==='rating')return '팬 사이트 이용자 평점 5점 만점 · '+minVotes+'표 이상 '+f(all.length)+'종 · '+ratingPeriod+' 기준. 동점은 공동 순위예요.'
- if(key==='strength'&&all.length&&all[0].v.strength===all.at(-1).v.strength)return title+' '+all.length+'종 모두 기본 내구성 '+all[0].v.strength.toFixed(1)+'점으로 공동 1위예요. 같은 점수에서는 최고 속도가 높은 순으로 보여 줘요.'
- return '튜닝 전 '+title+' '+all.length+'종 · '+(key==='speed'?'게임의 속도 점수 기준이에요. 실제 주행 속도는 도로와 주행 방식에 따라 달라져요.':'게임의 내구성 점수 기준이에요. 방탄 여부와 견딜 수 있는 폭발 횟수는 따로 확인해야 해요.')
+ return ranks.intro(currentTable())
 }
 function list(){
  const message=intro()
  let html=message?'<p class="collection-info">'+e(message)+'</p>':''
+ if(!rows.length&&isRank()&&mode()==='full')return html+'<div class="empty">'+I('Search',28)+
+  '<h3>이 조건에 맞는 풀튜닝 기록이 없어요</h3>'+btn('rankMode:stock','순정 순위에서 찾기','chip on')+
+  btn('clearSection','검색·필터 초기화','chip')+'</div>'
  if(!rows.length)return html+'<div class="empty">'+I('Search',28)+'<h3>일치하는 항목이 없습니다</h3>'+
   btn('clearSection','검색·필터 초기화','chip on')+'</div>'
  html+=rows.slice(0,S.limit).map(isRank()?rankRow:eggMap()?record:noteCard).join('')
@@ -150,15 +137,23 @@ function specs(slug){
  const v=cars.find(r=>r.slug===slug)
  if(!v)return
  const g=index.get(v.guide)
- const cards=Object.entries(scores).map(([key,title])=>{
-  const item=tables[v.category][key].find(r=>r.v===v)
-  const score=Number.isFinite(v[key])?v[key].toFixed(1)+' / '+scale(key):'평가 없음'
-  return '<div><small>'+title+'</small><b>'+(item?(item.tied?'공동 ':'')+item.place+'위':'집계 제외')+'</b><span>'+score+(key==='rating'&&v.votes?' · '+f(v.votes)+'표':'')+'</span></div>'
+ const position=row=>(row.tied?'공동 ':'')+row.place+'위'
+ const compare=Object.entries(scores).map(([key,title])=>{
+  const cells=['stock','full'].map(state=>{
+   const table=ranks.view(v.category,state,key),row=table.bySlug.get(slug)
+   if(!row)return '<td>미확인</td>'
+   const selected=mode()===state&&key===metric()
+   return '<td'+(selected?' class="rank-focus"':'')+'><b>'+ranks.format(key,row.score)+'</b> <small>'+position(row)+' / '+table.rows.length+'종</small></td>'
+  }).join('')
+  return '<tr><th scope="row">'+title+'</th>'+cells+'</tr>'
  }).join('')
- const summary='<div class="rank-summary">'+cards+'</div>'+
-  '<small class="rank-foot">'+types[v.category]+' 기준 · 선호도는 이용자 평점 '+minVotes+'표부터 집계</small>'+
+ const fan=ranks.view(v.category,'rating').bySlug.get(slug)
+ const rating=fan?'선호도 '+position(fan)+' · ★ '+ranks.format('rating',v.rating)+' ('+f(v.votes)+'표)':
+  (v.votes?'★ '+ranks.format('rating',v.rating)+' ('+f(v.votes)+'표) · ':'')+'선호도는 '+minVotes+'표부터 집계'
+ const summary='<table class="rank-comparison"><thead><tr><th>'+types[v.category]+'</th><th>순정</th><th>풀튜닝</th></tr></thead><tbody>'+compare+'</tbody></table>'+
+  '<small class="rank-foot">'+rating+'</small>'+
   (g?btn('open:'+g.id,I('MapPin',17)+(g.atlas?'발견 위치 보기':'획득 공략 보기')+I('ChevronRight',16),'rank-link'):'')
- if(g)return showSpecs(g,summary)
+ if(g)return showSpecs(g,summary,undefined,'stock',{slot:currentTable().bySlug.get(slug)?.slot,builds:ranks.builds.get(slug)})
  const pic=v.image?'<img class="rank-photo" alt="'+e(v.model)+'" src="'+e(v.image)+'" referrerpolicy="no-referrer" onerror="this.hidden=true">':''
  const {model,en,make,type,profile}=v
  showSpecs({id:'rank-'+v.slug,pricing:profile},summary+pic,{model,en,make,type,...profile,stock:v})

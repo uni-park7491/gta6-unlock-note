@@ -50,15 +50,15 @@ window.Tuning=(()=>{
    '차체에서 해당 범퍼의 스타일을 여세요. 스플리터나 디퓨저처럼 함께 쓸 수 없는 부품이 있는지 확인하세요.'
   return {strength,parts,cost,sellers:{[shop]:parts},note,partial:true,label:'GTA 6 Player Tools',url:'https://gta6playertools.com/guides/bash-bars'}
  }
+ function verified(v,build){
+  if(!v.tuningSlug||build?.estimated!==false||build.performanceOnly||!build.parts?.length)return
+  return {...build,label:'GTA Boss',url:'https://www.gtaboss.gg/gta-6/vehicles/'+v.tuningSlug}
+ }
  function options(v){
   const picks={}
   if(!v?.stock)return picks
-  const verified=build=>{
-   if(!v.tuningSlug||build?.estimated!==false||!build.parts?.length)return
-   return {...build,label:'GTA Boss',url:'https://www.gtaboss.gg/gta-6/vehicles/'+v.tuningSlug}
-  }
-  const road=verified(v.road)
-  const dirt=v.en==='Pegassi Charred Toros'?offToros:verified(v.offroad)
+  const road=verified(v,v.road)
+  const dirt=v.en==='Pegassi Charred Toros'?offToros:verified(v,v.offroad)
   if(road?.speed>v.stock.speed)picks.speed=road
   if(dirt?.offroadRating>v.stock.offroadRating&&dirt.offroad>=v.stock.offroad)picks.offroad=dirt
   const guard=armor(v)||[road,dirt].filter(b=>b?.strength>v.stock.strength&&b.parts.some(s=>/Bash Bar|Cage|Bumper/.test(s))).sort((a,b)=>b.strength-a.strength)[0]
@@ -76,5 +76,5 @@ window.Tuning=(()=>{
   const parts=new Set(Object.values(picks).flatMap(p=>p.parts))
   return ['차량 튜닝 개조 세팅',...keys.map(k=>goals[k][0]),...[...parts].map(p=>names[p]+' '+p)].join(' ')
  }
- return {goals,shops,names,options,change,bar,keywords}
+ return {goals,shops,names,verified,options,change,bar,keywords}
 })()

@@ -19,6 +19,9 @@ body[data-page=guide] #cats{padding-bottom:8px;border:0}
 #bar .collection-tabs button{flex:1;height:33px;padding:0 10px;white-space:nowrap;color:#bfc4db;border-radius:8px;font-size:14px;font-weight:650}
 #bar .collection-tabs [aria-pressed=true]{color:#161825;background:var(--highlight)}
 #bar .collection-head .collection-tabs [aria-pressed=true]{background:#343447;color:white}
+#bar .collection-tabs+.collection-tabs{background:none;border:0;border-radius:0;border-bottom:1px solid var(--line);padding:0}
+#bar .collection-tabs+.collection-tabs button{background:none;border-radius:0;height:36px}
+#bar .collection-tabs+.collection-tabs [aria-pressed=true]{color:var(--highlight);box-shadow:inset 0 -2px var(--highlight)}
 #bar .area-release{font-size:12px;justify-self:start;color:var(--pink)}
 .collection-info{color:#babed0;font-size:13px;line-height:1.53;margin:2px 0 6px;word-break:keep-all}
 .field-note.record{display:block;padding:16px 0}
@@ -35,10 +38,10 @@ body[data-page=guide] #cats{padding-bottom:8px;border:0}
 .note-more svg:last-child{margin-left:auto}
 .rank-row{display:grid;grid-template-columns:32px 22% minmax(0,1fr) auto 13px;align-items:center;gap:10px;width:100%;padding:15px 0;border-bottom:1px solid var(--line);text-align:left;--c:var(--highlight)}
 .rank-row:hover{background:#ffffff06}
-.rank-row>svg{color:#9298ac}
+.rank-row>svg{color:#9298ac;width:100%;max-width:14px}
 .rank-row .thumb{width:100%;height:auto;aspect-ratio:1.45}
 .rank-row .thumb img{object-fit:contain;background:#161922}
-.rank-row small,.rank-summary small,.rank-summary span{font-size:12px;line-height:1.3;color:#acb3c9;font-weight:550}
+.rank-row small{font-size:12px;line-height:1.3;color:#acb3c9;font-weight:550}
 .rank-place{font-size:16px;text-align:center;font-weight:800;color:#c8cbdc;font-variant-numeric:tabular-nums}
 .rank-place small{font-size:10px;color:inherit}
 .rank-place small:first-child:not(:only-child){display:block}
@@ -52,10 +55,13 @@ body[data-page=guide] #cats{padding-bottom:8px;border:0}
 .score-track i{background:var(--c);display:block;height:100%;border-radius:inherit}
 .rank-value{text-align:right;white-space:nowrap}
 .rank-value b{color:var(--c);font-size:17px;line-height:1;font-variant-numeric:tabular-nums}
-.rank-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:16px}
-.rank-summary>div{display:grid;gap:5px;text-align:center;padding:12px 2px;background:#ffffff07;border:1px solid var(--line);border-radius:10px}
-.rank-summary b{font-size:16px;color:#70e6dc;letter-spacing:-.03em}
-.rank-summary span{font-size:11px}
+.rank-comparison{width:100%;margin-top:14px;border-collapse:collapse;table-layout:fixed;line-height:1.4;color:#bbbfd2;text-align:center;font-size:13px;font-variant-numeric:tabular-nums}
+.rank-comparison th,.rank-comparison td{padding:8px 1px;border-bottom:1px solid var(--line)}
+.rank-comparison th:first-child{width:24%;text-align:left}
+.rank-comparison b{color:#f6f7fc;font-size:15px}
+.rank-comparison small{display:block;white-space:nowrap;font-size:12px}
+.rank-comparison .rank-focus{background:#75d5ca12}
+.rank-comparison .rank-focus b,.rank-comparison .rank-focus small{color:#70e6dc}
 .rank-foot{display:block;color:#aaaec2;margin:8px auto 14px;line-height:1.5;font-size:12px}
 .rank-link{width:100%;border:1px solid #78ebdc4f;background:#75d5ca15;color:#7ae9dc;border-radius:10px;margin:0 0 14px;padding:12px;gap:6px;font-weight:680;font-size:14px}
 .rank-photo{width:100%;border-radius:12px;max-height:280px;object-fit:contain;margin-bottom:10px}
@@ -74,8 +80,8 @@ body[data-page=guide] #cats{padding-bottom:8px;border:0}
  .rank-row{grid-template-columns:28px 22% minmax(0,1fr) auto;gap:6px}
  .rank-row>svg{display:none}
  .rank-title strong{font-size:14px}
- .rank-title small,.rank-summary span{font-size:10px}
- .rank-summary b{font-size:14px}
+ .rank-title small{font-size:10px}
+ .rank-comparison small{font-size:11px}
  .landing #collections button{font-size:13px}
  #bar .collection-tabs button{font-size:13px;padding-inline:7px}
 }

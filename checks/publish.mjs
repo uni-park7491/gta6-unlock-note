@@ -15,10 +15,10 @@ const cats={vehicles:'이동수단',stats:'능력치',items:'아이템',containe
 const gateNames={need:'먼저 완료',part:'1부까지 완료',during:'진행 중',before:'시작 전 마감',suggest:'시작 전 권장',after:'치트 사용 조건'}
 export function publish(shell){
  const ctx=createContext({window:{},D:{}})
- for(const file of ['routes',...['guides','story','timing','rewards','field','updates','rankings','notes','prices'].map(k=>'data/'+k),'data/armory-art','data/armory-guns','data/armory-shops','armory','weapons','trophies','cheats','playbook','screen-cars','drift','aim','towing','data/world','world','invites','data/hunting','hunting','data/vehicles','tuning','data/outings','data/tactical','outings','learn']){
+ for(const file of ['routes',...['guides','story','timing','rewards','field','updates','rankings','notes','prices'].map(k=>'data/'+k),'data/armory-art','data/armory-guns','data/armory-shops','armory','weapons','trophies','cheats','playbook','screen-cars','drift','aim','towing','data/world','world','invites','data/hunting','hunting','data/vehicles','tuning','vehicle-ranks','data/outings','data/tactical','outings','learn']){
   runInContext(readFileSync(file+'.js','utf8'),ctx,{filename:file+'.js'})
  }
- const {D,window:{Learn,GTA_UPDATES:news,RANK_DATA,GUIDE_NOTES,VEHICLE_PRICES}}=ctx
+ const {D,window:{Learn,GTA_UPDATES:news,VehicleRanks:ranks,GUIDE_NOTES,VEHICLE_PRICES}}=ctx
  const armory=ctx.window.Armory.build([]).items
  const names=new Set(armory.map(w=>w.en))
  assert.equal(new Set(armory.map(w=>w.key)).size,armory.length,'무기 상세 주소 중복')
@@ -252,8 +252,44 @@ export function publish(shell){
  set('bugs-progress','GTA6 관계·도전 글리치 · 애정도와 드론 경주','라 펄과 햄릿의 애정도 제보, 탑 펀 드론 경주와 스턴트 점프의 위치와 주의점을 살펴보세요.',reports('관계·도전'))
  set('bugs-outfits','GTA6 의상·장비 글리치와 전술 헤드셋 저장','3챕터 조종사 헤드셋을 저장하는 순서와 게임 종료 시 필드 펠터가 사라진다는 제보를 확인하세요.',reports('의상·장비'))
  set('updates','GTA6 업데이트 소식','PS5와 Xbox 패치 버전별 변경 사항과 확인된 문제를 정리합니다.',notes(news.patches))
- set('rankings','GTA6 가장 빠른 차와 오토바이 순위','차종별 기본 속도와 내구성 점수를 비교하세요. 게임 내 성능 척도로 실제 주행 속도와 다릅니다.',
- ['car','bike'].map(k=>'<h2>'+(k==='car'?'자동차':'오토바이')+' 기본 속도 점수</h2>'+list(RANK_DATA.vehicles.filter(v=>v.category===k&&Number.isFinite(v.speed)).sort((a,b)=>b.speed-a.speed).slice(0,12).map(v=>(v.guide?anchor(v.guide,v.model):esc(v.model))+' · '+v.speed))).join(''))
+ const tables=Array.from(ranks.views.values())
+ assert.equal(tables.length,14)
+ for(const type of ['car','bike']){
+  for(const [key,field] of Object.entries({speed:'speed',offroad:'offroadRating',strength:'strength'})){
+   const stock=ranks.view(type,'stock',key),full=ranks.view(type,'full',key)
+   assert.equal(stock.rows.length,stock.total)
+   for(const {v,score} of stock.rows){
+    const model=D.vehicles.models[D.vehicles.index[v.guide]]
+    assert.equal(score,model.stock[field],v.en)
+    const row=full.bySlug.get(v.slug)
+    const values=(key==='speed'?['road']:key==='offroad'?['offroad']:['road','offroad'])
+     .map(slot=>model[slot]).filter(b=>b?.estimated===false&&!b.performanceOnly&&Number.isFinite(b[field]))
+    if(!values.length){assert(!row,v.en+' 미확인 풀튜닝');continue}
+    assert.equal(row?.score,Math.max(...values.map(b=>b[field])),v.en+' '+key)
+    assert.equal(row.base,score)
+    assert.equal(model.tuningSlug,v.slug)
+    assert(row.build.parts.length&&row.build.parts.every(p=>tuning.names[p]),v.en+' 순위 부품')
+   }
+   console.log(full.title,full.rows.length+'/'+full.total+'종')
+  }
+ }
+ for(const table of tables){
+  const {code,title,rows,key,mode}=table
+  assert(rows.length&&rows.length===table.bySlug.size,code)
+  rows.forEach((row,i)=>{
+   const prev=rows[i-1]
+   assert(!prev||prev.score>=row.score,code)
+   assert.equal(row.place,prev?.score===row.score?prev.place:i+1,code)
+   assert.equal(row.tied,prev?.score===row.score||rows[i+1]?.score===row.score,code)
+  })
+  const top=rows.slice(0,12).map(({v,place,tied,score,slot,base,build})=>
+   (tied?'공동 ':'')+place+'위 '+anchor(v.guide,v.model)+' · '+ranks.format(key,score)+
+   (slot?' (순정 '+ranks.format(key,base)+') · <a rel="noreferrer" href="'+esc(build.url)+'">'+ranks.slots[slot]+' 부품</a>':''))
+  const links=tables.filter(t=>t.code!==code).map(t=>anchor(t.code,t.title))
+  const lead=rows[0].v.model+' '+ranks.format(key,rows[0].score)+(rows[0].tied?' 공동':'')+' 1위'
+  set(code,'GTA6 '+title,ranks.intro(table)+' '+lead+' · 차종별 순정과 풀튜닝 성능을 비교하세요.',
+   list(top)+'<h2>차종별 순위</h2>'+list(links)+anchor('garage','차량별 튜닝 세팅'))
+ }
  for(const p of Learn.pages)set(p.id,p.title,p.description,(p.staticHTML?.()||p.html).replace(/href="#([a-z0-9_.-]+)"/gi,(_,id)=>'href="'+href(id)+'"'))
  let indexed=[]
  for(const [id,path] of paths){
@@ -295,7 +331,7 @@ export function publish(shell){
    let src=D.rewards[id]?.find(t=>!t.external)?.url||g.pics?.[0]?.[1]
    if(/^https:\/\/[^\s"]+\.(jpg|jpeg|webp|png)(\?|$)/i.test(src))image=src
   }
-  if(['story-company-cars','ride-pfister-comet-88','rankings','vehicles'].includes(id))image=domain+'/photos/company-comet-88.jpg'
+  if(['story-company-cars','ride-pfister-comet-88','vehicles'].includes(id)||ranks.views.has(id))image=domain+'/photos/company-comet-88.jpg'
   if(id==='ride-progen-emerus')image=domain+'/'+g.pics[0][1]
   assert(title&&description&&body,'게시 데이터 누락 '+id)
   const url=domain+path

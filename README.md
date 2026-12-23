@@ -25,7 +25,7 @@
 - 홈의 **매장 미리보기**에서 [미용실](https://gta6kr.com/#preview-hair), [타투숍](https://gta6kr.com/#preview-tattoo), [의류점](https://gta6kr.com/#preview-outfit)을 엽니다. 인물·매장·종류를 골라 가격과 사진을 보고 지점 위치로 이동할 수 있습니다. 의상은 브랜드별 취급 상품이며 지점별 재고는 다를 수 있습니다. 일부 이름은 설명용 번역입니다.
 - 매장에서 헤어 디자인을 골라 정면과 옆모습 사진을 한 장씩 넘겨 볼 수 있습니다. 의상은 색상·무늬, 타투는 도안과 적용 모습을 확인하세요. **착용 가능**을 켜면 인물의 정면 착용 미리보기를 지원하는 상품만 나옵니다.
 - [꿀팁 모음](https://gta6kr.com/#tips)에서 주제별 요령과 관련 공략을 확인하세요. [이스터에그](https://gta6kr.com/#easter-eggs)는 추천 공략과 [지역별 지도 지점](https://gta6kr.com/#easter-eggs-map)으로 나눴습니다. 같은 공략이나 지점은 기존 목록과 보관·완료 기록을 공유합니다.
-- [차량 순위](https://gta6kr.com/#rankings)에서 자동차와 [오토바이](https://gta6kr.com/#rankings-bike-speed)를 나눠 최고 속도, 내구성, 선호도를 비교하세요. 검색해도 전체 순위가 유지됩니다. 차량을 누르면 기본 성능과 확인된 가격을 볼 수 있습니다.
+- [차량 순위](https://gta6kr.com/rankings)에서 자동차와 [오토바이](https://gta6kr.com/rankings/bike/stock/speed)의 순정·풀튜닝 속도, 오프로드 레이팅, 내구성을 비교하세요. 검색해도 전체 순위가 유지됩니다. 차량을 누르면 두 상태의 점수와 순위, 확인된 부품 조합을 나란히 볼 수 있습니다.
 - [이동수단](https://gta6kr.com/#vehicles)은 차종으로, [컨테이너](https://gta6kr.com/#containers)는 지역으로 좁힐 수 있습니다. 위치가 넓은 권역으로만 알려진 항목은 ‘리오나이다 (기타)’로 분류했습니다.
 - [마스크](https://gta6kr.com/#masks)는 [발견·보상](https://gta6kr.com/#masks-found)과 [매장 구매](https://gta6kr.com/#masks-shops)로 나뉩니다. [매장 미리보기](https://gta6kr.com/#preview-masks)에서 인물별 가격과 무늬를 비교하세요. [황금 가면](https://gta6kr.com/#box-treasure-026)은 켄턴에게 파는 보물입니다.
 - [모자·헬멧](https://gta6kr.com/#hats)과 [시계](https://gta6kr.com/#watches)에서 지도와 획득 순서를 볼 수 있습니다. [액세서리](https://gta6kr.com/#accessories)에서는 [헤드셋·이어폰](https://gta6kr.com/#headsets), [안경](https://gta6kr.com/#eyewear), [장갑과 휴대폰 케이스](https://gta6kr.com/#extras)를 골라 보세요. 임무 복장 저장 제보는 게임 버전에 따라 결과가 다를 수 있습니다.
@@ -47,7 +47,8 @@
 
 2026년 12월 17일 자료를 기준으로 12월 23일에 8종의 순정 성능을 갱신했습니다. 같은 모델의 여러 등장 위치는 한 번만 셉니다. 두 차종은 각각 따로 순위를 매기며 점수가 같으면 공동 순위입니다.
 
-- [GTABoss](https://www.gtaboss.gg/gta-6/vehicles)의 자동차 탭 334종과 오토바이 분류 65종을 대상으로 튜닝 전 Speed와 Strength 점수(10점 만점)를 비교합니다. 실측 최고 속도나 피격 횟수, 방탄 여부는 이 점수로 판단할 수 없습니다. 오토바이는 모두 내구성이 4.0점이라 공동 1위 안에서 속도순으로 표시합니다.
+- [GTA Boss](https://www.gtaboss.gg/gta-6/vehicles)의 자동차 334종과 오토바이 65종을 비교합니다. 속도와 내구성은 10점 척도이며 오프로드는 비포장 종합 레이팅입니다. 실측 최고 속도, 피격 횟수, 방탄 여부는 이 점수로 판단할 수 없습니다.
+- 풀튜닝은 모델과 변형이 일치하고 부품 구성이 확인된 도로·비포장 최대 성능 조합만 집계합니다. 속도는 [도로 세팅](https://gta6kr.com/rankings/car/full/speed), 오프로드는 [비포장 세팅](https://gta6kr.com/rankings/car/full/offroad), 내구성은 두 조합 중 확인된 높은 값을 사용합니다. 차량 도감의 부분 보강, 개인 세팅, 추정치와 누락된 값은 제외합니다. 순정과 풀튜닝의 집계 대수가 달라 순위 변화만으로 개선 폭을 판단할 수 없습니다.
 - 선호도는 [GTABase](https://www.gtabase.com/gta-6/vehicles/) 방문자의 5점 만점 평점입니다. 적은 평가가 순위에 미치는 영향을 줄이기 위해 해금노트에서 10표를 최소 기준으로 정했습니다. 자동차 226종, 오토바이 30종이 해당하며 동점 안에서는 평가 수가 많은 순으로 표시합니다. 전체 플레이어의 이용률과는 차이가 있을 수 있습니다. 평점과 평가 수는 자료를 갱신할 때 반영합니다.
 
 ## 업데이트
@@ -62,7 +63,7 @@
 | [story.js](data/story.js) | 미션과 챕터 |
 | [timing.js](data/timing.js) | 먼저 완료할 임무, 1부 완료, 진행 중, 시작 전 마감·권장 시점, 엔딩 후 사용 조건 |
 | [notes.js](data/notes.js), [eggs.js](data/eggs.js) | 꿀팁·추천 이스터에그와 기존 공략·지도 ID, 지도 지점의 한국어 이름 |
-| [rankings.js](data/rankings.js), [collections.js](collections.js) | 차종별 기본 제원·평점·평가 수와 순위 계산 및 탐색 화면 |
+| [rankings.js](data/rankings.js), [vehicle-ranks.js](vehicle-ranks.js), [collections.js](collections.js) | 차종별 기본 제원·평점·평가 수와 순위 계산 및 탐색 화면 |
 | [vehicles.js](data/vehicles.js) | 차량별 사양과 부품 변화량. 공개된 조합만 연결하고 예상 수치는 `estimated`로 구분 |
 | [prices.js](data/prices.js) | 공략과 지도 ID별 등록비, 미등록 판매가, 범위와 거래 제한 |
 | [salons.js](data/salons.js), [wardrobe.js](data/wardrobe.js) | 매장, 인물, 적용 부위, 사진과 옵션별 가격. 목록을 열 때 로드 |

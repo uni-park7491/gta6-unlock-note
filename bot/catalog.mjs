@@ -7,7 +7,7 @@ import {normalize} from './search.mjs'
 
 const read=file=>readFileSync(new URL('../dist/'+file,import.meta.url),'utf8')
 const ctx=createContext({window:{}})
-for(const file of ['routes',...['base','story','guides','atlas','field','fishing','robberies','vehicles','prices','eggs','timing','hunting'].map(n=>'data/'+n),'screen-cars','invites','hunting','activities']){
+for(const file of ['routes',...['base','story','guides','atlas','field','fishing','robberies','vehicles','prices','eggs','timing','hunting','rankings'].map(n=>'data/'+n),'tuning','vehicle-ranks','screen-cars','invites','hunting','activities']){
  runInContext(read(file+'.js'),ctx,{filename:file+'.js'})
 }
 const {D,Activities}=runInContext('({D,Activities})',ctx)

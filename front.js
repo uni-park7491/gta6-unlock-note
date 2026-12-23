@@ -279,6 +279,14 @@ function createFront(){
     const goal=Object.keys(Tuning.goals).find(key=>words.includes(Tuning.goals[key][0]))
     morePages.unshift({act:goal?'garageTune:'+goal:'nav:garage',title:goal?Tuning.goals[goal][0]+' 튜닝 세팅':'차량별 튜닝 세팅',section:'차량 도감'})
    }
+   const query=words.join('')
+   if(/순위|랭킹|풀튜닝|선호도/.test(query)&&!query.replace(/자동차|오토바이|최고|속도|오프로드|비포장|내구성|튼튼함|레이팅|선호도|순정|풀튜닝|순위|랭킹|차/g,'')){
+    const type=query.includes('오토바이')?'bike':'car'
+    const mode=query.includes('선호도')?'rating':query.includes('풀튜닝')?'full':'stock'
+    const key=/오프로드|비포장/.test(query)?'offroad':/내구성|튼튼함/.test(query)?'strength':'speed'
+    const table=window.VehicleRanks.view(type,mode,key)
+    morePages.unshift({id:table.code,title:table.title,section:'차량 순위'})
+   }
    morePages.push(...Bulletins.searchReports(words))
    const matches=all.filter(g=>words.every(w=>g.search.includes(w)))
    const score=g=>Number(!!g.atlas)+(!words.every(w=>g.mainName.includes(w))?2:0)
