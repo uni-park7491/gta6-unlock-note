@@ -14,7 +14,7 @@
 - 운영 환경인 `gta6kr-production`의 변수는 `DISCORD_APPLICATION_ID`, `DISCORD_PUBLIC_KEY`, `DISCORD_GUILD_ID`, `DISCORD_CHANNEL_ID`다. 마지막 값은 공략 업데이트 채널이다. `DISCORD_BOT_TOKEN`은 이 환경의 비밀값에만 넣는다. 로그인용 Client Secret과 구분한다.
 - 서버 설치에는 bot과 applications.commands 범위, 채널 보기·메시지 보내기·링크 첨부만 요청한다. 웹 배포 후 Discord Developer Portal에서 Interactions Endpoint URL을 https://gta6kr.com/api/discord/interactions 로 저장한다.
 - GitHub Actions의 **Configure GTA6 KOREA commands**를 main에서 실행한다. 해당 서버의 세 명령어만 등록하고 다시 조회한다. 최초 사용 안내가 필요할 때만 알림 옵션을 선택한다. 채널에서 실제 명령어와 지도 버튼까지 확인한다.
-- main에 공략 데이터 변경을 푸시하면 사이트 배포 검증 후 새 공략·주요 공략 수정·패치·버그 변경을 한 메시지에 모은다. 수동 배포, 재실행, 그림 호스트나 UI만 바꾼 커밋은 알리지 않는다. 비교 대상은 `announce.mjs`의 snapshot에서 읽는 자료다. 자동 발송을 중단하려면 환경의 알림 채널 변수를 비운다. 봇 토큰은 검색 서버에 전달되지 않는다.
+- main에 공략 데이터 변경을 푸시하면 사이트 배포 검증 후 새 공략·주요 공략 수정·패치·버그 변경을 한 메시지에 모은다. 수동 배포, 재실행, 그림 호스트나 UI만 바꾼 커밋은 알리지 않는다. 비교 대상은 `announce.mjs`의 snapshot에서 읽는 자료다. 알림은 전용 웹훅을 사용하며 전송 전후에 채널을 대조한다. 웹훅 주소는 같은 환경의 비밀값 `DISCORD_WEBHOOK_URL`에만 넣고, 자동 발송을 중단하려면 해당 비밀값을 지운다. 봇 토큰은 검색 서버에 전달되지 않는다.
 
 ## 로컬 검사
 

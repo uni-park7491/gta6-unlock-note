@@ -61,6 +61,7 @@ export function changes(before,after){
  const added=[],edited=[],patches=[],bugs=[]
  const link=(name,path)=>'• ['+(safeText(name)||'공략 보기')+']('+site+path+')'
  const guides=byId(before.guides)
+ const locations=byId(after.guides.filter(g=>!g.spoiler&&idPattern.test(g.id)&&Number.isFinite(g.x)&&Number.isFinite(g.y)))
  for(const g of after.guides){
   if(!g.id||!idPattern.test(g.id))continue
   const old=guides.get(g.id)
@@ -75,7 +76,8 @@ export function changes(before,after){
    const old=prior.get(key(n))
    if(old&&!substantial(old.text,n.text))continue
    const article={'hunt-guide':'/guide/hunting',towing:'/tips/towing',drift:'/tips/drift',aim:'/tips/aim'}[n.article]
-   ;(old?edited:added).push(link(n.title,article||path))
+   const map=!article&&locations.has(n.guide)?' · [지도 보기]('+site+'/map?focus='+n.guide+')':''
+   ;(old?edited:added).push(link(n.title,article||path)+map)
   }
  }
  for(const p of after.news.patches){
@@ -130,6 +132,16 @@ export async function announce(args,env=process.env,send=fetch,read=snapshot){
  let url
  if(hook){
   if(!/^https:\/\/discord\.com\/api\/(?:v10\/)?webhooks\/\d{16,20}\/[\w.-]{20,}$/.test(hook))throw new Error('Invalid webhook')
+  if(!test){
+   if(!/^\d{16,20}$/.test(channel))throw new Error('Invalid channel')
+   let target
+   try{
+    const check=await send(hook,{method:'GET',redirect:'error',signal:AbortSignal.timeout(10000)})
+    if(check.ok)target=await check.json()
+   }catch{throw new Error('Discord network failure')}
+   if(target?.channel_id!==channel)throw new Error('Discord channel mismatch')
+  }
+  body.avatar_url=site+'/icon180.png'
   url=hook+'?wait=true'
  }else{
   if(!/^\d{16,20}$/.test(channel))throw new Error('Invalid channel')
@@ -147,7 +159,9 @@ export async function announce(args,env=process.env,send=fetch,read=snapshot){
    const seconds=Number(res.headers.get('Retry-After')||(await res.json().catch(()=>null))?.retry_after)
    if(seconds>0&&seconds<=20){await delay(Math.ceil(seconds*1000));continue}
   }
-  if(!res.ok||!(await res.json().catch(()=>null))?.id)throw new Error('Discord rejected request')
+  const receipt=res.ok&&await res.json().catch(()=>null)
+  if(!receipt?.id)throw new Error('Discord rejected request')
+  if(hook&&!test&&receipt.channel_id!==channel)throw new Error('Discord channel mismatch')
   return test?'Discord 연결 확인 메시지를 보냈습니다.':'Discord에 배포 소식을 한 번 보냈습니다.'
  }
 }

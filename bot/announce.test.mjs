@@ -143,3 +143,35 @@ test('current public datasets parse without executing repository JavaScript',()=
  assert.ok(data.guides.length>0)
  assert.equal(changes(data,structuredClone(data)),null)
 })
+
+test('production webhook checks channel before sending a single digest and verifies the receipt',async()=>{
+ const env={...bot,DISCORD_WEBHOOK_URL:hook}
+ const calls=[]
+ const send=async(url,options)=>{
+  assert.ok(!options.headers?.Authorization)
+  assert.equal(options.redirect,'error')
+  calls.push([url,options.method])
+  if(options.method==='GET')return Response.json({channel_id:channel})
+  const data=JSON.parse(options.body)
+  assert.equal(data.embeds.length,1)
+  assert.deepEqual(data.allowed_mentions,{parse:[]})
+  return Response.json({id:'123',channel_id:channel})
+ }
+ await announce(revisions,env,send,read)
+ assert.deepEqual(calls,[[hook,'GET'],[hook+'?wait=true','POST']])
+ await assert.rejects(announce(revisions,{...env,DISCORD_CHANNEL_ID:'987654321012345678'},send,read),/channel mismatch/)
+ assert.deepEqual(calls.slice(2),[[hook,'GET']])
+ await assert.rejects(announce(revisions,env,async(url,options)=>options.method==='GET'?Response.json({channel_id:channel}):success(),read),/channel mismatch/)
+ assert.match(await announce(revisions,env,unexpected,sample),/변경/)
+})
+
+test('tips link to a map only for public guides with coordinates',()=>{
+ const next=sample()
+ next.notes={tips:[{guide:guide.id,title:'차량 등록'}]}
+ const digest=()=>changes(sample(),next).embeds[0].fields[0].value
+ assert.doesNotMatch(digest(),/focus=/)
+ next.guides=[{...guide,x:0,y:31}]
+ assert.match(digest(),/지도 보기.*map\?focus=ride-karin-futo/)
+ next.guides[0].spoiler=true
+ assert.doesNotMatch(digest(),/focus=/)
+})

@@ -74,6 +74,6 @@ jobs:
         if: github.event_name == 'push' && github.run_attempt == '1'
         env:
           BEFORE: ${{ github.event.before }}
-          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           DISCORD_CHANNEL_ID: ${{ vars.DISCORD_CHANNEL_ID }}
         run: node bot/announce.mjs "$BEFORE" "$GITHUB_SHA"
