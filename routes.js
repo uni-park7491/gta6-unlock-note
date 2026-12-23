@@ -1,7 +1,7 @@
 // Shared by the static publisher and pushState router. IDs in existing saves never change.
 function publicRoutes(data, pages) {
  const paths=new Map([['guide','/'],['all','/guides'],['story','/story'],['rankings','/rankings'],
-  ['bugs-money','/bugs/money'],['bugs-vehicles','/bugs/vehicles'],['bugs','/bugs'],['updates','/updates'],['tips','/tips'],
+  ['bugs-money','/bugs/money'],['bugs-vehicles','/bugs/vehicles'],['bugs-outfits','/bugs/outfits'],['bugs','/bugs'],['updates','/updates'],['tips','/tips'],
   ['next','/next'],['vehicles','/vehicles'],['outfits','/outfits'],['items','/items'],['hair','/hair'],
   ['containers','/containers'],['collectibles','/collectibles'],['stats','/stats'],['easter-eggs','/easter-eggs'],
   ...pages.map(p=>[p.id,p.path])])

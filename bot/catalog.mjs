@@ -45,6 +45,13 @@ const guides=[...D.guides,...D.story].map(g=>{
 
 // Editorial guides without an individual guide record are indexed by the site's sitemap.
 const topicAliases={
+ '/bugs/money':'돈복사 돈버그 글리치 루시아 타워크레인 크레인 가방 복사 은닉물 사다리 머니제이 MONEYJAYJAY',
+ '/outfits/tactical':'제이슨 전술 코디 택티컬 복장 군복 전투복 블랙 SWAT 스와트 특공대 사막 전투복 위장복 빅 샷 아이언 앤 오크 헤드셋 펠터 위치',
+ '/bugs/outfits':'의상 장비 글리치 복장 저장 제이슨 조종사 헤드셋 파일럿 헤드폰 마이크 펠터 사라짐 파파 오다시티 오대시티 itsAsa',
+ '/vehicles/boats':'카약 제트스키 에어보트 낚싯배 스피드보트 요트 화물선 배 종류',
+ '/guide/photo-spots':'관광 명소 일출 노을 풍경 야경 스팟 포토스팟 인생샷 사진 찍기',
+ '/guide/hunting-areas':'추천 사냥터 사냥 지역 사냥하기 좋은 곳 사냥터 추천',
+ '/tips/ps5':'플스5 플스5프로 PS5 Pro DLSS5 4K HDR FPS 60fps PSSR 캡처카드 베이라',
  '/guide/hunting':'사냥터 동물 가격 브렛 사냥감 곰',
  '/rankings':'차량 순위 자동차 순위 최고 속도',
  '/vehicles/screen-cars':'영화차 유명 차량 이니셜 D',

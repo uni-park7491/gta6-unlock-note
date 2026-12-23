@@ -51,7 +51,7 @@ function contents(){
  })
  if(eggMap())return atlas.filter(g=>g.key==='easteregg')
  return (isEgg()?window.GUIDE_NOTES.eggs:window.GUIDE_NOTES.tips).map(note=>{
-  const g=index.get(note.guide)
+  const g=note.guide?index.get(note.guide):{id:note.article,title:note.title,search:'',hasMap:false}
   return {...g,summary:note,search:norm([note.title,note.tag,note.text,note.article&&window.Learn.pages.find(p=>p.id===note.article)?.keywords].join(' '))+g.search}
  })
 }
@@ -92,13 +92,18 @@ function change(cmd,value){
  })
 }
 const articleLabels={
+ tactical:['Gamepad2','전술 코디','의상과 헤드셋 위치'],
+ boats:['Compass','선박','종류별 공략과 선착장'],
+ sights:['Camera','사진 명소','시간대별 풍경과 지도'],
+ 'hunt-areas':['Target','사냥','동물별 추천 장소'],
+ 'ps5-video':['Gamepad2','PS5','기종별 비교와 연결 방법'],
  'hunt-guide':['Target','사냥','판매가와 사냥터 보기'],
  aim:['Crosshair','조준','패드 조작과 연습 순서'],
  drift:['RaceFlag','레이싱','패드 조작과 연습 순서'],
  towing:['CarFront','견인·복원','폐차장 지도와 장비별 조작법']
 }
 function noteCard(g){
- const n=g.summary,done=state.done.has(g.id),pic=picFor(g)
+ const n=g.summary,done=state.done.has(g.id),pic=n.article&&n.article!=='drift'?'':picFor(g)
  const meta=[g.chapter&&g.chapter+'챕터',g.region].filter(Boolean).join(' · ')
  const image=pic?'<img alt="" loading="lazy" referrerpolicy="no-referrer" src="'+e(smallPhoto(pic,true))+'" onerror="fallback.call(this)">':''
  const article=articleLabels[n.article]

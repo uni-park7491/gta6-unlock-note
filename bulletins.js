@@ -5,7 +5,7 @@ const Bulletins=(()=>{
  const date=d=>d.replaceAll('-','.')
  const patchFor=i=>['수정','개선'].includes(i.status)?patches.find(p=>p.date===i.date):null
  const labels={수정:'수정 완료',개선:'개선',제보:'이용자 제보',중단:'중단 제보',실패:'패치 후 실패',재현:'매체 재현',미확인:'재현 미확인'}
- const sections={money:'돈 복사',vehicles:'차량 획득',physics:'이동·물리',issues:'일반 버그'}
+ const sections={money:'돈 복사',vehicles:'차량 획득',outfits:'의상·장비',physics:'이동·물리',issues:'일반 버그'}
  const sectionFor=i=>Object.keys(sections).find(key=>sections[key]===i.topic)
  const groups=Object.fromEntries(Object.entries(sections).map(([key,topic])=>[key,key==='issues'?issues:glitches.filter(i=>i.topic===topic)]))
  const topics=['미션','저장','지도·화면','차량','기타']
@@ -28,16 +28,26 @@ const Bulletins=(()=>{
   if(target==='bugs'&&Object.hasOwn(sections,key))return {target,section:key}
   if(target==='bugs'&&key.startsWith('mission-')&&issues.some(i=>i.mission===key.slice(8)))return {target,mission:key.slice(8)}
  }
+ function videos({clip,youtube}){
+  const watch=(href,label)=>'<a href="'+e(href)+'" target="_blank" rel="noopener noreferrer" aria-label="'+e(label)+' 영상 보기 (새 탭)">영상 보기 <span aria-hidden="true">↗</span></a>'
+  const reel=clip?'<div class="dr-reel"><strong>@'+e(clip.account)+'</strong>'+
+   watch('https://www.instagram.com/reel/'+clip.reel+'/','@'+clip.account+' 인스타그램')+'</div>':''
+  const yt=youtube?.channel&&/^[\w-]{11}$/.test(youtube.id||'')?'<div class="dr-reel"><div><strong>'+e(youtube.channel)+'</strong>'+
+   '<small>YouTube'+(youtube.title?' · '+e(youtube.title):'')+'</small></div>'+
+   watch('https://www.youtube.com/watch?v='+youtube.id,[youtube.channel,'유튜브',youtube.title].filter(Boolean).join(' '))+'</div>':''
+  return reel||yt?'<footer class="issue-video"><h3 class="issue-sub">도움이 될 만한 영상</h3>'+reel+yt+'</footer>':''
+ }
  function reportDetails(i){
-  if(!i.detail)return ''
-  const steps=i.steps?'<ol class="issue-steps">'+i.steps.map(([title,text])=>'<li><h3>'+e(title)+'</h3><p>'+e(text)+'</p></li>').join('')+'</ol>':''
-  const guide=i.guide?'<div class="issue-links">'+btn('guideItem:'+i.guide,I('KeyRound',15)+e(i.guideLabel)+I('ChevronRight',14),'issue-guide')+'</div>':''
+  const video=videos(i)
+  const steps=i.steps?.length?'<ol class="issue-steps">'+i.steps.map(([title,text])=>'<li><h3>'+e(title)+'</h3><p>'+e(text)+'</p></li>').join('')+'</ol>':''
+  const article=i.article==='tactical'?btn('read:tactical',I('BookOpen',15)+e(i.articleLabel||'전술 장비 공략')+I('ChevronRight',14),'issue-guide'):''
+  if(!i.detail&&!steps&&!video&&!article)return ''
+  const guide=i.guide?btn('guideItem:'+i.guide,I('KeyRound',15)+e(i.guideLabel)+I('ChevronRight',14),'issue-guide'):''
+  const links=guide||article?'<div class="issue-links">'+guide+article+'</div>':''
   const heading=i.nearbyLabel?'<h3 class="issue-sub">'+e(i.nearbyLabel)+'</h3><p>'+e(i.nearbyNote)+'</p>':''
   const nearby=i.nearby?'<div class="issue-links">'+i.nearby.map(([id,label])=>btn((i.nearbyLabel?'guideMap:':'guideItem:')+'map-'+id,I('MapPin',15)+e(label),'issue-guide')).join('')+'</div>':''
-  const reel=i.clip?'<footer class="issue-video"><h3 class="issue-sub">도움이 될 만한 영상</h3><div class="dr-reel"><strong>@'+e(i.clip.account)+'</strong>'+
-   '<a href="https://www.instagram.com/reel/'+e(i.clip.reel)+'/" target="_blank" rel="noopener noreferrer" aria-label="@'+e(i.clip.account)+' 인스타그램 영상 보기 (새 탭)">영상 보기 <span aria-hidden="true">↗</span></a></div></footer>':''
-  return '<details data-glitch="'+e(i.id)+'"'+(S.expanded?.includes(i.id)?' open':'')+'><summary>'+(steps?'준비물과 진행 순서':'상황과 확인 방법')+I('ChevronDown',16)+'</summary><p>'+e(i.detail)+'</p>'+
-   steps+guide+heading+nearby+Pulse.panel('glitch-'+i.id)+reel+'</details>'
+  return '<details data-glitch="'+e(i.id)+'"'+(S.expanded?.includes(i.id)?' open':'')+'><summary>'+(steps?'준비물과 진행 순서':'상황과 확인 방법')+I('ChevronDown',16)+'</summary>'+
+   (i.detail?'<p>'+e(i.detail)+'</p>':'')+steps+links+heading+nearby+Pulse.panel('glitch-'+i.id)+video+'</details>'
  }
  function card(i){
   const p=patchFor(i)
@@ -45,7 +55,7 @@ const Bulletins=(()=>{
   const detail=reportDetails(i)
   return '<article class="issue-card"><div class="issue-tag"><b data-state="'+i.status+'">'+labels[i.status]+'</b><span>'+e(i.topic)+'</span><span>'+e(i.platform)+'</span>'+tag+'</div>'+
    '<h2>'+e(i.title)+'</h2><p>'+e(i.text)+'</p>'+
-   (detail?'<small>'+I('Clock3',13)+e(i.when)+'</small>'+detail:'')+
+   (detail&&i.when?'<small>'+I('Clock3',13)+e(i.when)+'</small>':'')+detail+
    (p?'<div class="issue-links">'+guideLink(i)+btn('patchNotes:'+p.date,'패치 내용'+I('ChevronRight',14))+'</div>':'')+'</article>'
  }
  function matches(i){
@@ -53,7 +63,7 @@ const Bulletins=(()=>{
   if(!S.q)return true
   const p=patchFor(i)
   const extra=i.topic==='지도·화면'?'지도 화면 맵 그래픽':''
-  const searchable=[i.title,i.text,i.platform,i.topic,i.date,labels[i.status],p?.ps,p?.xbox,extra,i.when,i.detail,i.terms,i.steps?.flat(),i.clip?.account,i.nearby?.map(a=>a[1]),i.detail?'글리치':'',i.topic===sections.money?'돈복사버그 돈버그 가방복사 가방복제':''].join(' ')
+  const searchable=[i.title,i.text,i.platform,i.topic,i.date,labels[i.status],p?.ps,p?.xbox,extra,i.when,i.detail,i.terms,i.steps?.flat(),i.clip?.account,i.youtube?.channel,i.youtube?.title,i.articleLabel,i.nearby?.map(a=>a[1]),i.detail?'글리치':'',i.topic===sections.money?'돈복사버그 돈버그 가방복사 가방복제':''].join(' ')
   const text=norm(searchable+(/깜박|번쩍/.test(searchable)?' 깜박임':''))
   return S.q.split(/\s+/).every(t=>text.includes(norm(t.replace(/플리커링|플리커|플리킹|깜빡임/g,'깜박임'))))
  }
@@ -85,6 +95,7 @@ const Bulletins=(()=>{
   const platforms=['PS5','Xbox','기종 미상'].filter(k=>rows.some(i=>i.platform.includes(k)))
   const info=scoped()||S.section==='issues'?'수정·개선은 공식 패치에 나온 내용입니다. 이용자 제보는 원인이나 해결 여부가 확인되지 않았습니다.':
    S.section==='vehicles'?'기종과 버전에 따라 결과가 달라질 수 있어요. 탑승과 소유 등록은 각각 확인하세요.':
+   S.section==='outfits'?'필드에서 주운 펠터는 복장에 저장해도 게임을 종료하면 사라진다는 제보가 있어요. 임무용 헤드셋도 재실행 후 유지될지는 확인되지 않았어요. 시도하기 전에 별도 슬롯에 저장하세요.':
    S.section==='physics'?'같은 상황에서도 결과가 달라질 수 있습니다. 추락하거나 건물 안에 갇힐 수 있으니 별도 슬롯에 저장하세요.':
    '‘매체 재현’은 기자가 직접 시험한 당시의 결과입니다. 시도하기 전에 별도 슬롯에 저장하세요.'
   return '<div class="issue-intro"><div><h1>버그·글리치</h1><p>'+info+'</p></div>'+
@@ -120,7 +131,7 @@ const Bulletins=(()=>{
   if(page==='bugs'){
    $('issueQuery').oninput=ev=>{S.q=ev.target.value;results();scheduleCheckpoint()}
    for(const select of root().querySelectorAll('.issue-filters select'))select.onchange=()=>{S[select.id.slice(5).toLowerCase()]=select.value;results();checkpoint()}
-   if(S.section==='vehicles'&&groups.vehicles.length===1)S.expanded??=[groups.vehicles[0].id]
+   if(['vehicles','outfits'].includes(S.section)&&groups[S.section].length===1)S.expanded??=[groups[S.section][0].id]
    results()
   }
  }

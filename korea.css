@@ -124,7 +124,7 @@ body[data-page=updates] #bulletins{background:radial-gradient(ellipse at 82% -25
 .issue-links button{gap:4px;border-radius:8px;min-height:36px;font-size:13px;padding-inline:8px;color:#ced2e3}
 .issue-links button:not(.issue-guide){margin-left:auto}
 .issue-links .issue-guide,.discuss-link.issue-link{background:#ff749d10;color:#ffa6c4;border-color:#ff749d30}
-.issue-wrap:has(.issue-tabs [data-act="bugView:vehicles"][aria-pressed=true]){max-width:900px}
+.issue-wrap:has(.issue-tabs :is([data-act="bugView:vehicles"],[data-act="bugView:outfits"])[aria-pressed=true]){max-width:900px}
 .issue-card:only-child:has(.issue-steps){grid-column:1/-1}
 .issue-steps{list-style:none;counter-reset:stage;padding:0;margin:20px 0 4px}
 .issue-steps li{position:relative;counter-increment:stage;padding:0 0 19px 37px}
@@ -158,7 +158,7 @@ body[data-page=updates] #bulletins{background:radial-gradient(ellipse at 82% -25
  .issue-action button{flex:1;font-size:13px;padding:0 8px}
  .issue-filters{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
  .issue-filters.compact{grid-template-columns:repeat(2,minmax(0,1fr))}
- .issue-tabs{display:grid;grid-template-columns:.67fr .95fr 1.15fr 1.12fr 1.12fr;gap:4px;margin-bottom:10px}
+ .issue-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:10px}
  .issue-tabs button,.patch-follow button{padding:0 3px;font-size:13px;min-height:44px;flex:1}
  .patch-follow{padding:16px}
  .patch-follow p{font-size:14px}

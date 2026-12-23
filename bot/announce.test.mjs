@@ -175,3 +175,11 @@ test('tips link to a map only for public guides with coordinates',()=>{
  next.guides[0].spoiler=true
  assert.doesNotMatch(digest(),/focus=/)
 })
+
+test('equipment and money reports link to separate tabs from the outfit guide',()=>{
+ const next=empty()
+ next.notes={tips:[{title:'의상 조합',article:'tactical'}]}
+ next.news.glitches=[{id:'a',title:'펠터',topic:'의상·장비',status:'미확인'},{id:'b',title:'크레인',topic:'돈 복사',status:'제보'}]
+ const digest=changes(empty(),next).embeds[0].fields.map(f=>f.value).join(' ')
+ for(const url of ['/outfits/tactical','/bugs/outfits','/bugs/money'])assert(digest.includes('https://gta6kr.com'+url+')'),url)
+})

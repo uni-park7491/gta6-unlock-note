@@ -308,9 +308,10 @@ assert.deepEqual(Object.keys(eggNames).sort(),atlas.filter(r=>r[1]==='easteregg'
 for(const [id,title] of Object.entries(eggNames))assert(/[가-힣]/.test(title),id)
 for(const list of [guideNotes.tips,guideNotes.eggs]){
  assert(list.length)
- ids(list.map(n=>n.guide))
+ ids(list.map(n=>n.guide||n.article))
  for(const n of list){
-  assert(items.has(n.guide)||n.guide.startsWith('map-')&&(Object.hasOwn(eggNames,n.guide.slice(4))||list===guideNotes.tips&&n.article&&pins.has(n.guide.slice(4))),n.guide)
+  const articleOnly=list===guideNotes.tips&&n.article&&n.guide===undefined
+  assert(articleOnly||items.has(n.guide)||n.guide?.startsWith('map-')&&(Object.hasOwn(eggNames,n.guide.slice(4))||list===guideNotes.tips&&n.article&&pins.has(n.guide.slice(4))),n.guide)
   assert(n.title&&n.text&&n.tag,n.guide)
  }
 }
@@ -348,16 +349,20 @@ assert(isDate(news.checked))
 const releases=ids(news.patches.map(p=>p.date))
 ids([...news.issues,...news.glitches].map(i=>i.id))
 const platforms=['PS5','Xbox','PS5 · Xbox','기종 미상']
-const glitchTopics=['돈 복사','차량 획득','이동·물리']
+const glitchTopics=['돈 복사','차량 획득','의상·장비','이동·물리']
 for(const g of news.glitches){
  assert(glitchTopics.includes(g.topic)&&platforms.includes(g.platform),g.id)
  assert(['제보','실패','중단','미확인','재현'].includes(g.status)&&!g.date&&!g.mission,g.id)
  if(g.clip)assert(/^[a-zA-Z0-9_.]{1,30}$/.test(g.clip.account)&&/^[a-zA-Z0-9_-]{11}$/.test(g.clip.reel),g.id)
+ if(g.youtube)assert(/^[a-zA-Z0-9_-]{11}$/.test(g.youtube.id)&&g.youtube.channel?.trim()&&g.youtube.title?.trim(),g.id)
+ if(g.article)assert(guideNotes.tips.some(t=>t.article===g.article)&&g.articleLabel?.trim(),g.id)
  if(g.steps)assert(g.steps.length&&g.steps.every(([name,text])=>name.trim()&&text.trim()),g.id)
  if(g.guide)assert(allIds.has(g.guide)&&g.guideLabel?.trim(),g.id)
  for(const [id,label] of g.nearby||[])assert(pins.has(id)&&label?.trim(),g.id)
  for(const k of ['title','text','detail','terms','when'])assert(g[k]?.trim(),g.id)
 }
+const headset=news.glitches.find(g=>g.id==='tactical-headset')
+assert(headset?.topic==='의상·장비'&&headset.article==='tactical'&&headset.steps?.length&&headset.guide&&headset.youtube?.id==='YzFxmYdXIUg','전술 헤드셋 제보의 임무·단계·영상 확인')
 for(const rows of [news.patches,news.issues]){
  let previous=news.checked
  for(const r of rows){
@@ -413,7 +418,7 @@ assert.equal(Object.values(fishing.points).filter(x=>x.group==='cal').length,5)
 
 // A course may share a start point. Pin IDs and links must remain unambiguous.
 const field=data('field'), themes=['hunting','racing','gyms'].map(k=>field[k])
-const extendedPins=ids([...locations.keys(),...themes.flatMap(t=>t.extra.map(r=>r[0]))])
+export const extendedPins=ids([...locations.keys(),...themes.flatMap(t=>t.extra.map(r=>r[0]))])
 const targets=ids([...allIds,...Array.from(extendedPins,id=>'map-'+id)])
 ids([fishing,robberies,...themes].flatMap(t=>Object.keys(t.points)))
 const checkLinks=({links=[]})=>{

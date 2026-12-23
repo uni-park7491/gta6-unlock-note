@@ -48,6 +48,7 @@
  const shot = (file,caption) => '<figure><img src="https://static.beebom.com/wp-content/uploads/2026/11/gta-6-'+file+'.jpg?w=1024" alt="'+caption+'" loading="lazy" referrerpolicy="no-referrer"><figcaption>'+caption+'</figcaption></figure>'
  const settings = rows => '<div class="lr-values"><div><b>설정 항목</b><b>기본</b><b>추천 시작값</b></div>'+rows.map(([key,base,rec,why])=>'<div><strong>'+key+'</strong><span>'+base+'</span><b>'+rec+'</b><p>'+why+'</p></div>').join('')+'</div>'
  add('controller','/settings/controller','GTA6 PS5 패드 추천 설정','달리기부터 운전까지 기본 버튼을 확인하고, 조이스틱 감도와 데드존을 내 듀얼센스에 맞춰 보세요.',
+  more(['ps5-video','PS5·Pro 화질과 프레임 설정'])+
   group('기본 버튼 한눈에 보기',
    '<p>Options → 설정(Settings) → 조작 방식(Control Scheme)에서 기본(Default)을 선택한 PS5 기준이에요. 버튼을 길게 누르거나 상황이 바뀌면 동작도 달라져요.</p>'+
    fold('걸을 때 · 달리기와 상호작용',pairs([
@@ -152,7 +153,7 @@
   '챕터가 끝나기 전에도 특정 미션을 시작하면 사라지는 보상이 있어요. 다음 임무를 시작하기 전에 확인하세요.',
   group('1챕터 · 시한이 있는 세 가지',misses.map(([t,p,id,label])=>fold(t,'<p>'+p+'</p>'+more([id,label]))).join(''))+
   group('내가 있는 챕터부터 확인하기','<p>한정 보상과 신규 매장, 활동을 순서대로 살펴보세요. 내 진행을 저장했다면 ‘지금 뭐 하지?’에서 ‘시한 주의’를 선택하세요.</p>'+more(...[1,2,3,4,5].map(n=>['chapter-'+n,n+'챕터']),['next','지금 뭐 하지?'])))
- const books=[window.WeaponBook,window.TrophyBook,window.CheatBook,...window.FieldGuides,window.ScreenCars,window.DriftGuide,window.AimGuide,window.TowingGuide,window.HuntGuide,window.JoinGuide]
+ const books=[window.WeaponBook,window.TrophyBook,window.CheatBook,...window.FieldGuides,window.ScreenCars,window.DriftGuide,window.AimGuide,window.TowingGuide,window.HuntGuide,window.JoinGuide,...window.OutingGuides]
  pages.push(...books,...window.WorldGuide.pages)
  function mount(root,id,api){
   if(id.startsWith('world'))return window.WorldGuide.mount(root,id,api)

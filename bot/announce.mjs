@@ -75,7 +75,7 @@ export function changes(before,after){
   for(const n of after.notes?.[kind]||[]){
    const old=prior.get(key(n))
    if(old&&!substantial(old.text,n.text))continue
-   const article={'hunt-guide':'/guide/hunting',towing:'/tips/towing',drift:'/tips/drift',aim:'/tips/aim'}[n.article]
+   const article={tactical:'/outfits/tactical',boats:'/vehicles/boats',sights:'/guide/photo-spots','hunt-areas':'/guide/hunting-areas','ps5-video':'/tips/ps5','hunt-guide':'/guide/hunting',towing:'/tips/towing',drift:'/tips/drift',aim:'/tips/aim'}[n.article]
    const map=!article&&locations.has(n.guide)?' · [지도 보기]('+site+'/map?focus='+n.guide+')':''
    ;(old?edited:added).push(link(n.title,article||path)+map)
   }
@@ -89,7 +89,7 @@ export function changes(before,after){
  for(const item of [...after.news.issues,...after.news.glitches]){
   const old=known.get(item.id)
   if(old&&item.status===old.status&&item.platform===old.platform&&!substantial(item.text,old.text)&&!substantial(item.detail,old.detail))continue
-  const path=item.topic==='돈 복사'?'/bugs/money':item.topic==='차량 획득'?'/bugs/vehicles':'/bugs'
+  const path={'돈 복사':'/bugs/money','차량 획득':'/bugs/vehicles','의상·장비':'/bugs/outfits'}[item.topic]||'/bugs'
   bugs.push(link(item.status+' · '+item.title,path))
  }
  const fields=[]

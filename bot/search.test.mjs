@@ -107,3 +107,13 @@ test('unknown rewards, spoilers, and empty or malicious queries are not presente
  assert.deepEqual(suggest(catalog,'constructor',''),[])
  assert.deepEqual(search(catalog,'지도','헬스장',0),[])
 })
+
+test('community reports and editorial guides resolve to their public sections',()=>{
+ for(const [q,path] of [
+  ['크레인 돈복사','/bugs/money'],['제이슨 전술 코디','/outfits/tactical'],['SWAT','/outfits/tactical'],
+  ['사냥터 추천','/guide/hunting-areas'],['사진 명소','/guide/photo-spots'],['선박','/vehicles/boats'],
+  ['PS5 Pro','/tips/ps5'],['DLSS5','/tips/ps5']
+ ])assert.equal(first('공략',q)?.path,path,q)
+ const headsets=search(catalog,'공략','펠터').map(row=>row.path)
+ for(const path of ['/bugs/outfits','/outfits/tactical'])assert(headsets.includes(path))
+})

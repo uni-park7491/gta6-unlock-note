@@ -1,0 +1,164 @@
+// These guides render both in the static publisher and in the in-app reader.
+;(() => {
+ 'use strict'
+ const {boats,spots,hunting}=D.outings
+ const fleet=D.guides.filter(g=>D.vehicles.models[D.vehicles.index[g.id]]?.type==='선박')
+ const ships=new Map(fleet.map(g=>[g.id,g]))
+ const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+ const link=(id,label)=>`<a href="#${id}">${esc(label)}</a>`
+ const map=(id,label='지도 보기')=>`<a href="/map?focus=${id}" data-out-pin="${id}">${esc(label)} <span aria-hidden="true">↗</span></a>`
+ const tabs={boats:'카약·선박','hunt-areas':'사냥터',sights:'사진 명소','ps5-video':'PS5 화질'}
+ const pages=window.OutingGuides=[]
+ function add(id,path,title,description,words,body,rows=[],photo,alt){
+  const nav=Object.entries(tabs).map(([k,t])=>k===id?`<strong aria-current="page">${t}</strong>`:link(k,t)).join('')
+  const keywords=[words,...rows.flatMap(r=>[r.label,r.title,r.group,...r.keywords])].join(' ')
+  const cover=photo?`<img alt="${esc(alt)}" src="${esc(photo)}" referrerpolicy="no-referrer" onerror="this.hidden=true">`:''
+  pages.push({id,path,title,description,keywords,mount,html:`<article class="learn outings out-${id}">
+   <div class="lr-nav" role="navigation" aria-label="탐방과 설정">${nav}</div>
+   <div class="lr-lead out-lead">${cover}<div><span>GTA6 KOREA &nbsp; / &nbsp; ${tabs[id]}</span><h1>${esc(title.replace(/^GTA6 /,''))}</h1><p>${esc(description)}</p></div></div>
+   ${body}</article>`})
+ }
+ function mount(root,{openMap,S,checkpoint}){
+  const buttons=Array.from(root.querySelectorAll('[data-out-group]'))
+  function select(group){
+   for(const b of buttons)b.setAttribute('aria-pressed',String(group===b.dataset.outGroup))
+   for(const row of root.querySelectorAll('[data-out-row]'))row.hidden=!!group&&row.dataset.outRow!==group
+  }
+  for(const b of buttons)b.onclick=()=>{select(S.outGroup=b.dataset.outGroup);checkpoint()}
+  select(S.outGroup||'')
+  for(const a of root.querySelectorAll('[data-out-pin]')){
+   a.onclick=e=>{
+    if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
+    e.preventDefault()
+    openMap(a.dataset.outPin)
+   }
+  }
+  const panels=Array.from(root.querySelectorAll('.out-fit'))
+  panels.forEach((panel,i)=>{
+   if(S.outFits)panel.open=S.outFits.includes(i)
+   panel.ontoggle=()=>{
+    if(!panel.isConnected)return
+    S.outFits=panels.flatMap((p,k)=>p.open?[k]:[])
+    checkpoint()
+   }
+  })
+  const details=root.querySelector('.out-fleet')
+  if(details){
+   details.open=!!S.outFleet
+   details.ontoggle=()=>{S.outFleet=details.open;checkpoint()}
+  }
+ }
+ function list(rows,heading,help){
+  const groups=['',...new Set(rows.map(r=>r.group))]
+  const choices=groups.map(group=>`<button type="button" data-out-group="${esc(group)}" aria-pressed="${!group}">${group||'전체'} <small>${rows.filter(r=>!group||r.group===group).length}</small></button>`).join('')
+  return `<section class="lr-group out-list"><h2>${heading}</h2><p>${help}</p>
+   <div class="out-choices" role="group" aria-label="${heading} 분류">${choices}</div>
+   <div class="out-grid">${rows.map(card).join('')}</div></section>`
+ }
+ function card({label,title,text,guide,group,extra,extraLabel,mapLabel},i){
+  const boat=ships.get(guide)
+  const picture=boat?.pics?.find(([type])=>type==='차량')?.[1]
+  const photo=picture?`<img class="out-vessel" loading="lazy" referrerpolicy="no-referrer" src="${esc(picture)}" alt="${esc(title)} 외형" onerror="this.hidden=true">`:''
+  const animal=guide.startsWith('map-hunting-')&&D.hunting.animals.find(a=>a[8].includes(Number(guide.slice(-3))))
+  const price=animal?' · 최상 $'+animal[5].toLocaleString('en-US'):''
+  return `<section data-out-row="${esc(group)}"><div class="out-info"><small>${String(i+1).padStart(2,'0')} &nbsp; / &nbsp; ${esc(label)}${price}</small><h3>${esc(title)}</h3></div>${photo}
+    <p>${esc(text)}</p><div class="out-map">${extra?map(extra,extraLabel):''}${map(guide,mapLabel)}${boat?link(guide,'상세 공략'):''}</div></section>`
+ }
+ const fleetIndex=`<details class="out-fleet"><summary>선박 공략 전체 보기 · ${fleet.length}건</summary>
+  <p>일반형과 특수 도색, 임무 전용 모델을 각각 셌어요. 목격만 확인된 배는 탑승 여부가 아직 알려지지 않았어요.</p>
+  <div>${fleet.map(g=>link(g.id,g.title+(g.ride==='sighting'?' · 목격만':!Number.isFinite(g.x)?' · 위치 미확인':''))).join('')}</div></details>`
+ add('boats','/vehicles/boats','GTA6 카약·보트·선박 찾기',
+  '천천히 노를 저을 카약부터 바다를 건널 화물선까지, 타고 싶은 배를 고르고 지도에서 출발점을 확인하세요.',
+  '배 종류 수상 이동수단 요트 카약 위치 카약 타는 법 노젓기 물놀이 해양 레저 선착장 보트 종류 일반판 얼티밋 에디션 보너스',
+  list(boats,'어떤 배를 타고 싶나요?', '정박한 배는 방문할 때마다 달라질 수 있어요. 임무용 배와 이동 중인 배는 만나러 갈 지점을 표시했어요.')+
+  fleetIndex+`<div class="lr-links">${link('vehicles','이동수단 전체')}${link('sights','물가에서 사진 찍기')}</div>`,boats,window.GTA_WORLD.regions.find(r=>r.url.endsWith('/leonida-keys')).src,'리오나이다 키스의 바다')
+ add('hunt-areas','/guide/hunting-areas','GTA6 추천 사냥터 8곳',
+  '처음이라면 빅 파인 숲에서 일반 흑곰을, 브렛의 단서를 받았다면 햄릿 남쪽에서 마취 화살이 꽂힌 곰을 찾아보세요.',
+  '사냥터 추천 사냥 지역 동물 위치 사냥하기 좋은 곳 사냥감 판매 가격 고가 돈벌이 브렐 브렛 총기 수거 사냥 지도',
+  `<div class="lr-links">${link('hunt-guide','동물별 가격·브렛 수거 방법')}${link('story-veteran-hunted','첫 사냥 임무')}</div>`+
+  list(hunting,'어떤 사냥감을 찾나요?', '지도 핀은 수색을 시작할 곳이에요. 덱 의뢰는 게임에 표시된 보라색 구역을 먼저 확인하세요. 판매가는 최상 등급 기준이며 개체의 상태에 따라 달라져요.')+
+  `<section class="lr-group"><h2>한 번에 여러 종을 만나려면</h2><p>포트 겔혼 들판에서 멧돼지와 칠면조를 먼저 찾고, 숲 가장자리로 옮겨 검은여우를 찾아보세요. 물가가 좋다면 벅스킨 늪으로 가세요. 둑과 얕은 물을 번갈아 살피면 W-22 한 자루로 뉴트리아와 나일왕도마뱀을 노릴 수 있어요.</p>
+   <div class="out-map">${map('map-hunting-005','겔혼 들판')}${map('map-hunting-001','벅스킨 늪')}</div></section>`,
+   hunting,'photos/hunt-bear.jpg','숲속에서 사냥한 흑곰')
+ add('sights','/guide/photo-spots','GTA6 사진 찍기 좋은 곳 8선',
+  '해 뜨는 산에서 시작해 네온사인이 켜진 바이스 비치까지. 가볍게 드라이브하거나 경비행기로 노을을 보러 갈 때 들러 보세요.',
+  '관광 여행 가볼만한곳 가볼 만한 곳 구경 스팟 포토스팟 포토존 사진 명소 풍경 경치 일출 일몰 노을 야경 셀카 드라이브 코스 인생샷 촬영',
+  list(spots,'어떤 풍경을 담을까요?', '핀을 출발점으로 삼고 주변에서 시야가 트이는 곳을 찾아보세요. 시간과 날씨는 사진 구도를 위한 추천이에요.')+
+   `<div class="lr-links">${link('dslr-camera','DSLR 카메라 얻기')}${link('world-regions','지역별 배경 이야기')}${link('boats','수로를 따라 보트 타기')}</div>`,
+  spots,'photos/sunset-flight.jpg','경비행기에서 바라본 리오나이다의 노을')
+
+ add('ps5-video','/tips/ps5','GTA6 PS5와 PS5 Pro 화질·FPS 비교',
+  '두 기종 모두 목표는 30fps예요. 기본 PS5도 먼저 TV의 4K 출력과 HDR을 확인하세요. PC로 화면을 보정할 때는 조작 지연도 함께 비교해 보세요.',
+  '플스 플스5 플스5프로 플레이스테이션5 프로 프레임 그래픽 고화질 실사 업스케일링 4K 60fps DLSS 5 DLSS5 PSSR 베이라 Veyra 캡쳐카드 캡처카드 프레임 생성 120Hz TV HDR 설정',
+  `<section class="lr-group"><h2>Pro로 바꾸면 더 부드러워질까요?</h2>
+   <table class="out-compare"><thead><tr><th scope="col">비교 항목</th><th scope="col">PS5</th><th scope="col">PS5 Pro</th></tr></thead><tbody>
+    <tr><th scope="row">목표</th><td>30fps</td><td>30fps</td></tr>
+    <tr><th scope="row">도심 주행</th><td>일부 구간에서 30fps 아래로 하락</td><td>대체로 30fps 유지</td></tr>
+    <tr><th scope="row">4K 화면</th><td>공간 업스케일링</td><td>PSSR로 세부 묘사 개선</td></tr>
+    <tr><th scope="row">그림자</th><td>기본 그림자</td><td>레이 트레이싱 그림자 추가</td></tr>
+   </tbody></table>
+   <p class="lr-note">출시판 비교 기준이에요. 두 기종의 내부 렌더링 해상도는 약 1440p로 추정돼요. Pro도 폭발이 겹치는 장면에선 프레임이 떨어질 수 있어요.</p>
+   <p>간판의 가는 글씨, 멀리 있는 전선, 차 밑 그림자를 보고 싶다면 Pro의 차이가 잘 보여요. 60fps 플레이가 목적이라면 GTA6 때문에 기기를 바꿀 이유는 적어요.</p></section>
+   <section class="lr-group"><h2>TV와 PS5만으로 먼저 맞추기</h2>
+    <ol><li><b>TV와 바로 연결하세요.</b> PS5 동봉 HDMI 케이블을 TV의 4K 지원 단자에 꽂고 해당 입력에서 게임 모드를 켜세요. 중간에 리시버나 분배기가 있다면 일단 빼고 비교하세요.</li>
+     <li><b>실제 출력 신호를 확인하세요.</b> 설정 → 화면 및 영상 → 영상 출력에서 해상도를 자동으로 고르세요. 4K TV라면 ‘현재 영상 출력 신호’가 3840 × 2160인지 확인하세요. 1080p로 나오면 TV의 HDMI 확장 입력 설정과 연결 단자를 먼저 점검하세요.</li>
+     <li><b>노을과 어두운 골목을 번갈아 보세요.</b> HDR 지원 화면은 HDR을 ‘지원할 때 켜기’로 놓고 ‘HDR 조정하기’의 안내를 따르세요. 밝은 구름의 윤곽과 어두운 골목의 경계가 모두 남는지 보세요.</li>
+     <li><b>움직일 때 생기는 번짐을 확인하세요.</b> TV의 모션 보간을 끄고 천천히 시점을 돌려 보세요. 글자 둘레에 흰 테두리가 보이면 선명도를 조금씩 내려 보세요. TV에 뜨는 60Hz나 120Hz는 화면 갱신 주기예요. 게임이 그만큼의 프레임을 그린다는 뜻은 아니에요.</li></ol>
+    <div class="lr-links"><a href="https://www.playstation.com/ko-kr/support/hardware/ps5-4k-resolution-guide/" target="_blank" rel="noopener noreferrer">PS5 영상 출력 안내</a>${link('controller','패드 설정')}</div>
+   </section>
+   <section class="lr-group"><h2>영상에 보이는 ‘4K DLSS 5’는 어떻게 하나요?</h2>
+    <p>PS5와 Pro의 GTA6 메뉴에는 DLSS 5 설정이 없어요. 영상에서 볼 수 있는 방법 중 하나는 <b>Windows 11 PC에서 Veyra로 콘솔 화면을 보정</b>하는 거예요. 이 앱의 신경망 보정(NR)은 NVIDIA가 게임에 직접 통합하는 DLSS 5와 동작 방식이 달라요.</p>
+    <div class="out-wire">PS5 HDMI 출력 → 캡처카드 HDMI IN → USB로 PC 연결 → PC 화면에서 보기</div>
+    <p>Veyra는 무료예요. 위 연결에는 외장형 캡처카드와 보정 기능을 지원하는 그래픽 카드가 필요해요. 지원 기능은 그래픽 카드와 드라이버에 따라 달라요. 제품의 ‘4K 패스스루’와 ‘4K 캡처’ 사양을 각각 확인하세요. 캡처카드의 HDMI OUT을 TV에 연결하면 보정 전 화면이 나와요.</p>
+    <ol><li>Veyra에서 캡처카드를 영상·소리 입력으로 고르세요. 캡처카드를 사용 중인 다른 프로그램을 닫고, 먼저 보정을 모두 끈 채 영상과 소리가 맞는지 확인하세요. 4K 입력이 끊기면 1080p부터 시험하세요.</li>
+     <li><b>선명도가 목표라면</b> 낮은 해상도로 들어온 영상에 Super Resolution을 먼저 적용해 보세요. 조명과 질감을 바꾸는 NR은 따로 켜서 같은 장소를 비교하세요. 얼굴이나 간판이 달라 보이면 NR을 끄세요.</li>
+     <li><b>부드러운 움직임이 목표라면</b> 실제 게임이 30fps이고 입력 신호가 60Hz일 때만 Remove duplicate frames를 60→30으로 설정하세요. Frame generation에서 지원되는 엔진을 선택하고 2X부터 시험하세요.</li></ol>
+    <p>화면에 60장이 보여도 새 조작을 반영하는 게임 속도는 여전히 30fps 기준이에요. 미니맵과 차 지붕에 잔상이 남거나 조준이 늦게 느껴지면 보간을 끄세요. 경주와 전투에는 TV 직접 연결을 추천해요.</p>
+    <div class="lr-links"><a href="https://www.elgato.com/us/en/explorer/products/capture/what-is-veyra/" target="_blank" rel="noopener noreferrer">Veyra 설정 화면</a>${link('sights','비교하기 좋은 풍경')}</div>
+   </section>
+   <section class="lr-group"><h2>도움이 될 만한 영상</h2><p>Digital Foundry · 출시판 분석</p>
+    <div class="lr-links"><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=lhx-NZmGAdQ&amp;t=43s">00:43 기본 PS5</a><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=lhx-NZmGAdQ&amp;t=476s">07:56 PS5 Pro</a><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=lhx-NZmGAdQ&amp;t=1003s">16:43 기종별 비교</a></div>
+   </section>`)
+
+ const headset=window.GTA_UPDATES.glitches.find(g=>g.id==='tactical-headset')
+ const styles=D.tactical.map(({title,text,items},i)=>`<details class="out-fit"${i===0?' open':''}>
+  <summary><span><small>코디 0${i+1}</small>${esc(title)}</span></summary>
+  <div class="lr-body"><p>${esc(text)}</p><dl>${items.map(({label,text,guide})=>{
+   const dest=!guide?'':guide.startsWith('map-')?map(guide):link(guide,guide==='weapons'?'무기 도감':'관련 공략')
+   return `<div><dt>${esc(label)}</dt><dd>${esc(text)}${dest?'<br>'+dest:''}</dd></div>`
+  }).join('')}</dl></div></details>`).join('')
+ const film=(id,name,chapters)=>`<div class="out-film"><p><b>${esc(name)}</b> · 에이사 @itsAsa</p>
+  <div class="lr-links">${chapters.map(([time,label])=>{
+   const [m,s]=time.split(':').map(Number)
+   return `<a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=${id}&amp;t=${60*m+s}s">${time} ${esc(label)}</a>`
+  }).join('')}</div></div>`
+ const description='제이슨의 SWAT 세트부터 사막 전투복까지 5가지 코디를 매장별로 맞춰 보세요. 전술 헤드셋은 3챕터 임무와 필드에서 얻는 방법이 달라요.'
+ pages.push({id:'tactical',path:'/outfits/tactical',title:'GTA6 제이슨 택티컬 의상과 전술 헤드셋',description,mount,
+  keywords:[headset.terms,'총기 밀리터리 특공대 스와트 군복 전술복 앙상블 이어머프 귀마개 분 스피드웨이 에어보트 그리핀 겔혼',...D.tactical.flatMap(t=>[t.title,...t.items.flatMap(r=>[r.label,r.text])])].join(' '),
+  html:`<article class="learn outings out-tactical">
+   <div class="lr-lead out-lead"><div><span>GTA6 KOREA &nbsp; / &nbsp; 제이슨 꾸미기</span><h1>택티컬 의상과 전술 헤드셋</h1><p>${description}</p></div></div>
+   <aside class="out-notice"><strong>필드 펠터는 게임 종료 시 사라진다는 제보가 있어요</strong>
+    <p>옷장에 저장해도 게임을 다시 켜면 없어졌다고 해요. PS를 대기 모드로 전환해 같은 게임을 이어 할 때는 계속 쓸 수 있었어요. 파파 오다시티 임무에서 얻는 조종사 헤드셋은 재실행 후에도 남았다는 제보가 있지만, 현재 패치에서 유지될지는 확인되지 않았어요.</p></aside>
+   <section class="lr-group"><h2>어떤 순서로 맞출까요?</h2><p>먼저 옷과 신발을 맞춰 기본 코디를 저장하세요. 헤드셋을 주운 뒤에는 매장을 옮겨 다니거나 차에 타면서 잃어버릴 수 있어요. 옷만 입고 싶다면 아래 코디에서 멈춰도 돼요.</p>
+    <p>총기는 색과 분위기에 맞춰 고른 추천 조합이에요. 의상 세트와 총기는 따로 구해야 해요.</p>${styles}
+    <div class="lr-links">${link('outfits','의상 해금 공략')}${link('weapons','총기와 개조')}${link('hunt-guide','브렛의 사냥 의뢰')}</div></section>
+   <section class="lr-group"><h2>3챕터 임무가 남아 있다면?</h2><p>파파 오다시티의 「사표 내세요, 집을 파세요」에서 조종사 헤드셋을 챙길 수 있다는 제보예요. 옷장에 남기는 과정은 글리치라서 패치에 따라 실패할 수 있어요. 시작 전 별도 슬롯에 수동 저장하세요.</p>
+    <div class="lr-links">${link(headset.guide,'선행 임무 확인')}${link('bugs-outfits','의상·장비 글리치 현황')}</div>
+    <ol>${headset.steps.map(([title,text])=>`<li><b>${esc(title)}</b><br>${esc(text)}</li>`).join('')}</ol></section>
+   <section class="lr-group"><h2>임무를 끝냈다면 어디로 갈까요?</h2>
+    <p>제이슨으로 아래 장소에서 헤드셋을 쓴 NPC를 찾으세요. 게임에서 NPC를 쳤을 때 바닥에 떨어진 장비를 주워 착용하는 방식이에요. 착용한 NPC가 항상 나타나거나 매번 장비를 떨어뜨리진 않아요. 루시아로도 같은 방법이 통하는지는 확인되지 않았어요.</p>
+    <dl><div><dt>빨강 · 마이크 있음</dt><dd>햄릿의 분 스피드웨이에서 경기장 직원을 찾아보세요. 지도는 경기장 기준점이에요.<div class="out-map">${map('map-race-052','분 스피드웨이')}</div></dd></div>
+     <div><dt>흰색·검정 · 마이크 있음</dt><dd>왓슨 베이에서 햄릿으로 가는 길에 스틸워터 패스 쪽 남쪽 갈림길로 들어가세요. <b>THORPE Adventures Airboat Rides</b> 간판이 있는 나무 매표소와 선착장 사이에서 조종사를 찾으세요. 매표소에 흰색이 없으면 물가까지 내려가 보세요. 영상 2분 5초에 지도가 나와요.</dd></div>
+     <div><dt>블랙 & 그레이 · 마이크 없음</dt><dd>그리핀 사격장에서 빨간 STAFF 티셔츠를 입은 직원의 귀마개를 확인하세요.<div class="out-map">${map('map-shooting-range-014','그리핀 사격장')}</div></dd></div>
+     <div><dt>블랙 & 블루, 실버 · 마이크 없음</dt><dd>겔혼 레이스트랙 관중석 옆에서 일하는 직원을 확인하세요.<div class="out-map">${map('map-landmark-004','겔혼 레이스트랙')}</div></dd></div></dl>
+    <details><summary>필드 펠터를 같은 게임에서 돌려 쓰려면?</summary><div class="lr-body"><ol>
+     <li>주운 뒤 운전석에 타기 전에 개인 차량 트렁크를 여세요. 다른 부위가 겹치지 않는 여벌 복장으로 바꾸고 원래 차림이 남아 있는지 확인하세요.</li>
+     <li>여벌 옷을 입고 옷걸이 표시가 있는 의류 매장으로 이동하세요. 가게 앞에서 차에서 내린 뒤 트렁크의 원래 복장이나 ‘저장하지 않은 의상’을 골라 펠터를 다시 쓰세요.</li>
+     <li>NPC에게 말을 걸거나 차에 타지 않고 걸어서 탈의실로 가세요. 저장 버튼이 비활성화됐다면 신발이나 액세서리 하나를 바꿔 보세요. 펠터를 쓴 모습이 보일 때 빈 슬롯에 저장하세요.</li>
+     <li>착용용 복장을 한 칸 더 만들어 두세요. 차에 타거나 대화하기 전에는 다른 옷으로 갈아입고, 나중에 필요할 때 다시 꺼내 쓰세요. 두 칸에 저장해도 게임 종료 후에는 사라질 수 있어요.</li>
+    </ol></div></details></section>
+   <section class="lr-group"><h2>도움이 될 만한 영상</h2>
+    ${film(headset.youtube.id,'조종사 헤드셋과 사막 전투복',[['2:31','준비'],['3:10','옥상에서 줍기'],['4:45','옷장 저장'],['8:27','사라졌을 때'],['10:24','사막 전투복']])}
+    ${film('FZZCnf91KRA','필드 펠터와 SWAT 코디',[['1:10','빨강'],['2:00','흰색·검정'],['2:32','착용·저장'],['6:05','귀마개']])}
+   </section></article>`})
+})()

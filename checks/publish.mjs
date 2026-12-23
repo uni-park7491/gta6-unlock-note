@@ -4,7 +4,7 @@ import {readFileSync,writeFileSync,mkdirSync} from 'node:fs'
 import {join,dirname} from 'node:path'
 import {createContext,runInContext} from 'node:vm'
 import assert from 'node:assert/strict'
-import {atlasById,screenPhotos} from './validate.mjs'
+import {atlasById,extendedPins,screenPhotos} from './validate.mjs'
 
 const domain='https://gta6kr.com'
 const esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
@@ -15,7 +15,7 @@ const cats={vehicles:'이동수단',stats:'능력치',items:'아이템',containe
 const gateNames={need:'먼저 완료',part:'1부까지 완료',during:'진행 중',before:'시작 전 마감',suggest:'시작 전 권장',after:'치트 사용 조건'}
 export function publish(shell){
  const ctx=createContext({window:{},D:{}})
- for(const file of ['routes',...['guides','story','timing','rewards','field','updates','rankings','notes','prices'].map(k=>'data/'+k),'data/armory-art','data/armory-guns','data/armory-shops','armory','weapons','trophies','cheats','playbook','screen-cars','drift','aim','towing','data/world','world','invites','data/hunting','hunting','learn']){
+ for(const file of ['routes',...['guides','story','timing','rewards','field','updates','rankings','notes','prices'].map(k=>'data/'+k),'data/armory-art','data/armory-guns','data/armory-shops','armory','weapons','trophies','cheats','playbook','screen-cars','drift','aim','towing','data/world','world','invites','data/hunting','hunting','data/vehicles','data/outings','data/tactical','outings','learn']){
   runInContext(readFileSync(file+'.js','utf8'),ctx,{filename:file+'.js'})
  }
  const {D,window:{Learn,GTA_UPDATES:news,RANK_DATA,GUIDE_NOTES,VEHICLE_PRICES}}=ctx
@@ -35,8 +35,16 @@ export function publish(shell){
  }
  const paths=ctx.publicRoutes(D,Learn.pages)
  assert.equal(paths.size,new Set(paths.values()).size,'URL 중복')
- for(const [key,route] of Object.entries({pc:'/pc',weapons:'/weapons',trophies:'/trophies',cheats:'/cheats','mission-help':'/story/help','screen-cars':'/vehicles/screen-cars',drift:'/tips/drift',aim:'/tips/aim',towing:'/tips/towing'})){
+ for(const [key,route] of Object.entries({pc:'/pc',weapons:'/weapons',trophies:'/trophies',cheats:'/cheats','mission-help':'/story/help','screen-cars':'/vehicles/screen-cars',drift:'/tips/drift',aim:'/tips/aim',towing:'/tips/towing',tactical:'/outfits/tactical','bugs-outfits':'/bugs/outfits'})){
   assert.equal(paths.get(key),route,'공략 주소 확인 '+key)
+ }
+ assert(D.tactical.length,'제이슨 전술 코디 누락')
+ for(const outfit of D.tactical){
+  assert(outfit.title?.trim()&&outfit.text?.trim()&&outfit.items?.length,'전술 코디 구성 확인')
+  for(const item of outfit.items){
+   assert(item.label?.trim()&&item.text?.trim(),outfit.title)
+   if(item.guide)assert(paths.has(item.guide)||item.guide.startsWith('map-')&&atlasById.has(item.guide.slice(4)),outfit.title+' 연결 누락 '+item.guide)
+  }
  }
  const {CommunityLinks:invites,JoinGuide:joinPage}=ctx.window
  assert.equal(paths.get(joinPage.id),'/community/join')
@@ -76,6 +84,17 @@ export function publish(shell){
   for(const item of group)assert(item.src.startsWith('https://')&&item.url.startsWith('https://'),item.name+' 이미지와 링크')
  }
  const items=new Map([...D.guides,...D.story].map(g=>[g.id,g]))
+ for(const page of ctx.window.OutingGuides){
+  for(const [,id] of page.html.matchAll(/href="#([^"]+)"/g))assert(paths.has(id),page.id+' 공략 링크 '+id)
+  for(const [,id] of page.html.matchAll(/data-out-pin="([^"]+)"/g)){
+   const record=items.get(id)
+   const hasPin=id.startsWith('map-')?extendedPins.has(id.slice(4)):Number.isFinite(record?.x)&&Number.isFinite(record?.y)
+   assert(hasPin,page.id+' 지도 연결 '+id)
+  }
+ }
+ for(const r of D.outings.hunting){
+  assert.equal(animals.filter(a=>a[8].includes(Number(r.guide.slice(-3)))).length,1,'사냥터별 판매가 확인 '+r.guide)
+ }
  const drift=ctx.window.DriftGuide.html
  const lastSection=drift.lastIndexOf('<section')
  assert(['언더스티어','오버스티어','카운터 스티어링'].every(t=>drift.slice(0,lastSection).includes(t)),'드리프트 코너별 조작')
@@ -158,23 +177,28 @@ export function publish(shell){
  set('all','GTA6 해금노트 전체 공략','보상, 위치, 해금 순서와 임무 마감 시점을 유형별로 확인하세요.',list(groups)+guides(D.guides))
  set('story','GTA6 스토리 미션 공략','챕터별 스토리와 임무의 시작 위치 및 선행 조건을 확인하세요.',list(chapters)+guides(D.story))
  for(const [key,cat] of Object.entries(cats)){
-  set(key,'GTA6 '+cat+' 공략','게임 속 '+cat+' 위치, 준비물, 챕터별 획득 조건과 시한을 살펴보세요.',(key==='vehicles'?list([anchor('screen-cars','작품 속 유명 차량 도감'),anchor('drift','후토 드리프트 연습'),anchor('towing','방치 차량 견인과 등록'),anchor('bugs-vehicles','카 미트 차량 글리치')]):'')+guides(D.guides.filter(g=>g.cat===cat||key==='outfits'&&g.wear||key==='vehicles'&&g.ride)))
+  set(key,'GTA6 '+cat+' 공략','게임 속 '+cat+' 위치, 준비물, 챕터별 획득 조건과 시한을 살펴보세요.',(key==='vehicles'?list([anchor('boats','카약·보트·선박'),anchor('screen-cars','작품 속 유명 차량 도감'),anchor('drift','후토 드리프트 연습'),anchor('towing','방치 차량 견인과 등록'),anchor('bugs-vehicles','카 미트 차량 글리치')]):key==='outfits'?list([anchor('tactical','제이슨 전술 복장과 장비 조합'),anchor('bugs-outfits','전술 헤드셋 저장 글리치')]):'')+guides(D.guides.filter(g=>g.cat===cat||key==='outfits'&&g.wear||key==='vehicles'&&g.ride)))
  }
  D.field.chapters.forEach((ch,i)=>set('chapter-'+(i+1),'GTA6 '+(i+1)+'챕터 해금과 한정 보상','다음 챕터 전 챙길 의상, 매장과 놓치기 쉬운 미션을 확인하세요.',ch.map(t=>'<h2>'+esc(t.title)+'</h2>'+para(t.when)+para(t.note)+list((t.links||[]).filter(id=>items.has(id)).map(id=>anchor(id)))).join('')+list(chapters)))
  const notes=rows=>rows.map(n=>'<h2>'+(n.article?anchor(n.article,n.title):items.has(n.guide)?anchor(n.guide,n.title):esc(n.title))+'</h2>'+para(joinLabels([n.status,n.platform,n.date]))+para(n.text||n.summary)+para(n.detail||n.followUp)).join('')
  set('tips','GTA6 꿀팁 모음','조작, 아이템 저장과 활동에 유용한 팁을 확인하세요.',notes(GUIDE_NOTES.tips))
  set('easter-eggs','GTA6 이스터에그 위치','숨겨진 사건과 탐색 장소를 살펴보세요.',notes(GUIDE_NOTES.eggs))
- set('bugs','GTA6 버그와 글리치 확인 현황','이용자 제보와 실제 패치 내용을 구분해 확인하세요.',list([anchor('bugs-money','돈 복사 제보'),anchor('bugs-vehicles','카 미트 차량 글리치')])+notes([...news.glitches,...news.issues]))
- set('bugs-money','GTA6 돈 복사 버그가 패치됐나요?','가방 복사와 금액 변화에 관한 플랫폼별 제보와 패치 후 재현 여부를 확인하세요.',notes(news.glitches.filter(g=>g.topic==='돈 복사')))
- const vehicleReports=news.glitches.filter(g=>g.topic==='차량 획득')
- const meet=vehicleReports.find(g=>g.id==='car-meet')
- assert(meet?.clip?.account==='dynastygamingtv'&&meet.clip.reel==='Dgky2SwTKUG'&&new Set(meet.nearby.map(([id])=>id)).size===6,'카 미트 제보 원문과 위치 확인')
- set('bugs-vehicles','GTA6 카 미트 차량 획득 글리치','장물 가방과 동료 운전으로 잠긴 차량에 탑승하는 방법과 등록 조건, 재현 여부를 확인하세요.',
-  vehicleReports.map(g=>notes([g])+para(g.when)+
+ set('bugs','GTA6 버그와 글리치 확인 현황','이용자 제보와 실제 패치 내용을 구분해 확인하세요.',list([anchor('bugs-money','돈 복사 제보'),anchor('bugs-vehicles','카 미트 차량 글리치'),anchor('bugs-outfits','의상·장비 글리치')])+notes([...news.glitches,...news.issues]))
+ const reports=topic=>news.glitches.filter(g=>g.topic===topic).map(g=>{
+  const video=(url,by)=>'<p>'+esc(by)+' <a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">영상 보기 ↗</a></p>'
+  const clips=(g.clip?video('https://www.instagram.com/reel/'+g.clip.reel+'/','@'+g.clip.account):'')+
+   (g.youtube?video('https://www.youtube.com/watch?v='+g.youtube.id,joinLabels([g.youtube.channel,g.youtube.title])):'')
+  return '<h2>'+esc(g.title)+'</h2>'+para(joinLabels([g.status,g.platform,g.when]))+para(g.text)+para(g.detail)+
    (g.steps?'<ol>'+g.steps.map(([title,text])=>'<li><strong>'+esc(title)+'</strong>'+para(text)+'</li>').join('')+'</ol>':'')+
-   (g.guide?anchor(g.guide,g.guideLabel):'')+
+   (g.guide?anchor(g.guide,g.guideLabel):'')+(g.article?' '+anchor(g.article,g.articleLabel):'')+
    (g.nearby?'<h3>'+esc(g.nearbyLabel||'관련 위치')+'</h3>'+para(g.nearbyNote)+list(g.nearby.map(([id,label])=>anchor('map-'+id,label))):'')+
-   (g.clip?'<h3>도움이 될 만한 영상</h3><p>@'+esc(g.clip.account)+' <a href="https://www.instagram.com/reel/'+esc(g.clip.reel)+'/" target="_blank" rel="noopener noreferrer">영상 보기 ↗</a></p>':'')).join(''))
+   (clips?'<h3>도움이 될 만한 영상</h3>'+clips:'')
+ }).join('')
+ set('bugs-money','GTA6 돈 복사 버그가 패치됐나요?','루시아의 타워크레인 가방 복사부터 사다리와 동료 방식까지 조작법과 패치 후 재현 여부를 확인하세요.',reports('돈 복사'))
+ const meet=news.glitches.find(g=>g.topic==='차량 획득'&&g.id==='car-meet')
+ assert(meet?.clip?.account==='dynastygamingtv'&&meet.clip.reel==='Dgky2SwTKUG'&&new Set(meet.nearby.map(([id])=>id)).size===6,'카 미트 제보 원문과 위치 확인')
+ set('bugs-vehicles','GTA6 카 미트 차량 획득 글리치','장물 가방과 동료 운전으로 잠긴 차량에 탑승하는 방법과 등록 조건, 재현 여부를 확인하세요.',reports('차량 획득'))
+ set('bugs-outfits','GTA6 의상·장비 글리치와 전술 헤드셋 저장','3챕터 조종사 헤드셋을 저장하는 순서와 게임 종료 시 필드 펠터가 사라진다는 제보를 확인하세요.',reports('의상·장비'))
  set('updates','GTA6 업데이트 소식','PS5와 Xbox 패치 버전별 변경 사항과 확인된 문제를 정리합니다.',notes(news.patches))
  set('rankings','GTA6 가장 빠른 차와 오토바이 순위','차종별 기본 속도와 내구성 점수를 비교하세요. 게임 내 성능 척도로 실제 주행 속도와 다릅니다.',
  ['car','bike'].map(k=>'<h2>'+(k==='car'?'자동차':'오토바이')+' 기본 속도 점수</h2>'+list(RANK_DATA.vehicles.filter(v=>v.category===k&&Number.isFinite(v.speed)).sort((a,b)=>b.speed-a.speed).slice(0,12).map(v=>(v.guide?anchor(v.guide,v.model):esc(v.model))+' · '+v.speed))).join(''))
@@ -185,6 +209,8 @@ export function publish(shell){
   const g=items.get(id)
   let {title,description,body}=meta.get(id)||{}
   const scene={guide:world.stills.find(item=>item.src.includes('/Jason_and_Lucia_19.')),world:world.stills[0],
+   boats:world.regions.find(r=>r.url.endsWith('/leonida-keys')),sights:{src:domain+'/photos/sunset-flight.jpg'},
+   'hunt-areas':{src:domain+'/photos/hunt-bear.jpg'},'ps5-video':world.regions[0],
    'hunt-guide':world.regions.find(r=>r.url.endsWith('/kalaga')),join:{src:domain+'/'+joinPage.photo},
    'world-regions':world.regions[1],'world-characters':world.characters[1],'world-videos':world.videos[0],'world-vice-city':world.regions[0]}[id]
   let image=scene?.src?.replace('imwidth=960','imwidth=1280')||domain+'/icon180.png'

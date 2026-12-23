@@ -17,6 +17,7 @@
  const map=(k,label)=>`<button type="button" class="hn-map" data-act="guideMap:map-${k}">${label} <span aria-hidden="true">↗</span></button>`
  const change=(tab,label)=>`<button type="button" data-hn-show="${tab}">${label} ›</button>`
  const bret=map('fence-010','브렛 상점 지도')
+ const areaGuide='<a href="#hunt-areas">추천 사냥터 8곳 ›</a>'
  const allMap='<button type="button" data-act="activity:hunting">전체 사냥 지도 ↗</button>'
  const zone=d=>map(decks[d-1][0],'덱 '+d+(d<=12?' 수색 구역':' 목격지'))
  const links=html=>'<div class="hn-links">'+html+'</div>'
@@ -56,7 +57,7 @@
    ['골프장 단서','리프 링크스 4번 홀','브렛이 골프장을 언급하면 남쪽 그린 옆 연못을 먼저 보세요. 골프장 개체의 최상가는 $25,000이에요. 덱 10의 알비노 앨리게이터는 최상 $3,650으로, 의뢰에 표시된 습지에서 따로 찾으세요.',map(pin(51),'골프장 연못')+zone(10)]
   ]
   return part('어디서 많이 만날 수 있나요?',`<p>무리가 보이거나 가까운 곳에서 여러 종을 찾을 수 있는 동선이에요. 핀은 목격 사례와 수색 구역을 뜻해요. 개체 수와 재출현 시간은 일정하지 않고, 고가 개체는 단서나 선행 의뢰가 필요할 수 있어요.</p>
-   ${links(allMap+change('prices','판매가 비교'))}<div class="hn-routes">${routes.map(([tag,h,p,m])=>`<section><small>${tag}</small><h3>${h}</h3><p>${p}</p>${links(m)}</section>`).join('')}</div>`)
+   ${links(areaGuide+allMap+change('prices','판매가 비교'))}<div class="hn-routes">${routes.map(([tag,h,p,m])=>`<section><small>${tag}</small><h3>${h}</h3><p>${p}</p>${links(m)}</section>`).join('')}</div>`)
  }
  const rifles=[
   ['shrewsbury-sm-69','SM-69','흰꼬리사슴 · 흑곰 · 악어','첫 사냥 의뢰 도중 킬텔리전스 SM-69를 받아요. 덱 1까지 이 총으로 시작하세요.'],
@@ -102,7 +103,7 @@
   keywords:'사냥꾼 사냥법 사냥터 동물 도감 사냥감 가격표 돈 버는 법 돈벌이 고액 출몰 위치 잡는법 판매 납품 사체 사냥총 총기 추천 브렐 브랫 브렛 보겔 호출 부르는 법 가공 픽업 사진 수거 킬텔리전스 스냅매틱 Snapmatic Bret Vogel hunting target deck 전설 '+animals.map(a=>a.keywords).join(' '),
   html:`<article class="learn hn-page">
    <div class="hn-hero"><div class="hn-intro"><small>스토리 모드　/　제이슨</small><h1>사냥 가이드</h1>
-   <p>도감 61종 · 특별 개체 3종 · 타겟 덱 15개</p>${links(change('learn','처음 사냥한다면')+allMap)}</div>
+   <p>도감 61종 · 특별 개체 3종 · 타겟 덱 15개</p>${links(change('learn','처음 사냥한다면')+areaGuide+allMap)}</div>
    <a class="lr-capture" href="${photo}" target="_blank" rel="noopener noreferrer" aria-label="숲속 곰 사냥 현장 사진 원본 보기 (새 탭)">
     <img src="${photo}" width="1280" height="720" alt="숲속에서 사냥한 곰 옆에 있는 두 인물"><span>원본 보기 ↗</span>
    </a></div>
