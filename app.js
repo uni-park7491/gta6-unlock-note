@@ -491,9 +491,11 @@ function drivingLinks(g){
  const drift=['ride-karin-futo','car-street-racer-5'].includes(g.id)
  const towing=window.TowingGuide.related.has(g.id)
  const restore=window.RestorationBook.related.has(g.id)
- if(!car&&!drift&&!towing&&!restore)return ''
+ const race=window.RaceGuide.related.get(g.id)|| (window.RaceGuide.entries.has(g.mid)&&!g.activity?g.mid:'')
+ if(!car&&!drift&&!towing&&!restore&&!race)return ''
  return '<div class="rd-context">'+(car?btn('carPlan',I('Expand',15)+(car.plan?'작품 사진과 커스텀 ↓':'작품 사진 비교 ↓')):'')+
   (car?btn('read:screen-cars',e(car.work)+' · 유명 차량 도감 '+I('ChevronRight',14)):'')+
+  (race?btn('racePick:'+race,'추천 레이스와 튜닝 '+I('ChevronRight',14)):'')+
   (restore?btn('read:restoration','폐차·방치 차량 복원 '+I('ChevronRight',14)):'')+
   (towing?btn('read:towing','방치 차량 견인과 등록 '+I('ChevronRight',14)):'')+
   (drift?btn('read:drift','후토 드리프트 연습 '+I('ChevronRight',14)):'')+'</div>'
@@ -597,13 +599,13 @@ function library(){
  const root=$('library')
  root.hidden=false
  root.replaceChildren()
- const api={D,index,state,I,picFor,route,S,checkpoint,navigate,action,openRoute,openMap:openGuideMap,travel,worldLight:(photos,n)=>travel(()=>displayPopup({raw:'worldLight',photos,n}))}
+ const api={D,index,state,I,picFor,route,S,checkpoint,navigate,action,openRoute,urlFor,openMap:openGuideMap,travel,worldLight:(photos,n)=>travel(()=>displayPopup({raw:'worldLight',photos,n}))}
  if(page==='next')NextUp.mount(root,api)
  else{
   root.innerHTML=libraryPages.get(page).html
   Learn.mount(root,page,api)
   root.querySelector('.learn').insertAdjacentHTML('afterbegin',shareButton(page,true))
-  if(!page.startsWith('world')&&!window.OutingGuides.some(p=>p.id===page)&&!['pc','mission-help','weapons','cheats','trophies','screen-cars','drift','aim','towing','restoration','hunt-guide','join'].includes(page))root.querySelector('.learn').insertAdjacentHTML('beforeend',Pulse.panel(page))
+  if(!page.startsWith('world')&&!window.OutingGuides.some(p=>p.id===page)&&!['pc','mission-help','weapons','cheats','trophies','screen-cars','drift','aim','towing','restoration','hunt-guide','racing-guide','join'].includes(page))root.querySelector('.learn').insertAdjacentHTML('beforeend',Pulse.panel(page))
   Pulse.mount(root)
   for(const a of root.querySelectorAll('a[href^="#"]')){
    const id=a.getAttribute('href').slice(1)
@@ -1632,8 +1634,9 @@ function capture(){
   scroll:current?$('detail').scrollTop:0,pic:pagePhoto,route:routeIndex,
   map:inMap(),view:mapView(),origin:current&&lastMap,card:!$('mapcard').hidden,hidden:hideMapLabels}
 }
-// Only link a known model. Part selections, account details and progress remain private.
-function weaponLink(id){
+// Share only known model or course IDs. Selections of parts and progress remain private.
+function guideQuery(id){
+ if(id==='racing-guide'&&window.RaceGuide.entries.has(S.rcRace))return '?race='+S.rcRace
  const w=id==='weapons'&&S.weapons?.tab===4&&window.WeaponBook.lookup(S.weapons.item)
  return w?'?weapon='+encodeURIComponent(w.key):''
 }
@@ -1642,7 +1645,7 @@ function commit(push=false){
  const id=fragment()
  const sharedMap=S.mapFocus&&id===S.mapFocus&&(!isMobile()||inMap())
  const target=sharedMap?(prettyURLs?'/map':'#atlas')+(current?'?focus='+encodeURIComponent(id):''):
-  prettyURLs?urlFor(id)+(page==='bugs'?Bulletins.link():weaponLink(id)):location.pathname+location.search+'#'+id
+  prettyURLs?urlFor(id)+(page==='bugs'?Bulletins.link():guideQuery(id)):location.pathname+location.search+'#'+id
  const label=current?name(current):window.VehicleRanks.views.get(id)?.title||libraryPages.get(page)?.title||(page==='next'?'지금 뭐 하지?':page==='guide'&&!S.home?S.cat+' 공략':meta[page]?.[1])
  document.title=initialPage&&id===initialPage?initialTitle:isHome()?rootTitle:label?label+' · GTA6 KOREA':rootTitle
  const canonical=document.querySelector('link[rel=canonical]')
@@ -1670,10 +1673,10 @@ function dismiss(){
  if($('modal').open)$('modal').close()
  overlay=null
 }
-function travel(fn,stack=false){
+function travel(fn,stack=false,saveCurrent=true){
  if(writing||restoring){fn();return}
  const replace=!!overlay&&!stack
- if(!replace)checkpoint()
+ if(!replace&&saveCurrent)checkpoint()
  writing=true
  try{
   if(replace)dismiss()
@@ -1736,7 +1739,7 @@ async function shareGuide(id){
  const g=index.get(id),article=libraryPages.get(id),path=publicPaths.get(id)
  if(!path||(!g&&!article))return
  // Never copy arbitrary URL parameters, local progress, session URLs or personal notes.
- const url='https://gta6kr.com'+path+weaponLink(id)
+ const url='https://gta6kr.com'+path+guideQuery(id)
  const title=(article?.title||'GTA6 '+g.title)+' | GTA6 KOREA'
  const hint=article?.description||g.summary||D.timing[g.id]?.hint||[g.region,g.place].filter(Boolean).join(' · ')
  const text=[title,hint].filter(Boolean).join('\n')
@@ -1749,6 +1752,7 @@ async function shareGuide(id){
 }
 function action(raw){
  const [cmd,value]=raw.split(':')
+ if(cmd==='racePick'&&window.RaceGuide.entries.has(value))return navigate('racing-guide',{rcRace:value})
  if(cmd==='huntTab')return navigate('hunt-guide',{hnTab:value})
  if(cmd==='huntAnimal')return navigate('hunt-guide',{hnTerm:D.hunting.animals[+value][0],hnOpen:[+value]})
  if(cmd==='huntGun')return navigate('weapons',{weapons:{tab:4,item:value}})
@@ -1897,6 +1901,9 @@ function startRoute(){
   }
   if(focus&&!item)toast('해당 위치를 찾을 수 없어 전체 지도를 열었어요.')
   else if(item&&!routePoints.length)toast('지도에 표시할 위치가 없어 공략을 열었어요.')
+ }else if(hash==='racing-guide'){
+  const rcRace=new URLSearchParams(location.search).get('race')
+  showPage(hash,window.RaceGuide.entries.has(rcRace)?{rcRace}:{})
  }else if(hash==='garage'){
   const q=new URLSearchParams(location.search).get('q')?.trim().slice(0,80)||''
   showPage('garage',{q})

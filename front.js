@@ -47,7 +47,7 @@ function createFront(){
   ['플레이 가이드',[['read:beginner','초보자 길잡이'],['read:controller','패드 설정'],['read:ps5-video','PS5·Pro 화질'],['read:aim','총 조준과 스틱 연습'],['read:money','돈 버는 법'],['read:wanted','수배 해제'],['read:next','지금 뭐 하지?'],['read:missables','한정 보상'],['read:supercars','무료 슈퍼카'],['read:homes','거처와 차고']]],
   ['게임 공략',[['cat:전체','전체 공략'],['nav:story','스토리 공략'],['unlocks:chapters','챕터별 해금'],['cat:꿀팁 모음','꿀팁 모음'],['cat:이스터에그','이스터에그'],['nav:bugs','버그·글리치'],['unlocks:packs','유료 콘텐츠']]],
   ['발견과 수집',cats.slice(1).map(k=>['cat:'+k,k]).concat([['preview:hair','매장 미리보기'],['read:tactical','제이슨 택티컬 코디']])],
-  ['지도와 활동',[['nav:atlas','전체 지도'],['nav:garage','차량 도감'],['read:screen-cars','작품 속 유명 차량'],['read:drift','후토 드리프트'],['read:restoration','폐차·방치 차량 복원'],['read:towing','견인과 등록 방법'],['navRanks','차량 순위'],['activity:robberies','강도·약탈'],['activity:fishing','낚시'],['read:boats','카약·보트·선박'],['read:sights','풍경·사진 명소'],['read:hunt-areas','추천 사냥터'],['read:hunt-guide','사냥 공략과 판매가'],['activity:hunting','사냥 지도'],['activity:racing','레이싱'],['activity:gyms','헬스장']]],
+  ['지도와 활동',[['nav:atlas','전체 지도'],['nav:garage','차량 도감'],['read:screen-cars','작품 속 유명 차량'],['read:racing-guide','코스별 레이싱 추천'],['read:drift','후토 드리프트'],['read:restoration','폐차·방치 차량 복원'],['read:towing','견인과 등록 방법'],['navRanks','차량 순위'],['activity:robberies','강도·약탈'],['activity:fishing','낚시'],['read:boats','카약·보트·선박'],['read:sights','풍경·사진 명소'],['read:hunt-areas','추천 사냥터'],['read:hunt-guide','사냥 공략과 판매가'],['activity:hunting','사냥 지도'],['activity:racing','레이싱'],['activity:gyms','헬스장']]],
   ['둘러보기',[['nav:updates','업데이트 소식'],['nav:community','커뮤니티'],['read:join','카카오톡·디스코드'],['crew','크루 모집'],['progress','내 진행'],['nav:saved','보관함'],['done','완료한 항목'],['myAccount','내 계정'],['info','이용 안내']]]
  ]
  const markButton=(g)=>mark(g)
@@ -297,6 +297,8 @@ function createFront(){
     const table=window.VehicleRanks.view(type,mode,key)
     morePages.unshift({id:table.code,title:table.title,section:'차량 순위'})
    }
+   const raceMatch=[...window.RaceGuide.entries.values()].find(r=>norm(r.name)===query)
+   if(raceMatch)morePages.unshift({act:'racePick:'+raceMatch.id,title:raceMatch.name+' · '+(raceMatch.target?'목표와 도전 방법':'추천 차량과 튜닝'),section:'레이싱'})
    morePages.push(...Bulletins.searchReports(words))
    let matches=all.filter(g=>words.every(w=>g.search.includes(w)))
    const score=g=>Number(!!g.atlas)+(!words.every(w=>g.mainName.includes(w))?2:0)

@@ -201,6 +201,7 @@ function render(){
   <div class="gb-road">
    ${btn('read:screen-cars',I('CarFront',17)+'작품 속 유명 차량 '+I('ChevronRight',14))}
    ${btn('read:restoration',I('MapPin',17)+'폐차·방치 차량 복원 '+I('ChevronRight',14))}
+   ${btn('read:racing-guide',I('RaceFlag',17)+'레이싱 추천 차량과 튜닝 '+I('ChevronRight',14))}
    ${btn('read:drift',I('RaceFlag',17)+'후토 드리프트 '+I('ChevronRight',14))}
   </div>
   <div class="gb-filters">

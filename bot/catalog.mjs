@@ -65,6 +65,7 @@ const topicAliases={
  '/guide/hunting':'사냥터 동물 가격 브렛 사냥감 곰 전설 동물 11종 스냅매틱 비밀 동물 카르키노스 갱단 표범',
  '/rankings':'차량 순위 자동차 순위 최고 속도',
  '/vehicles/screen-cars':'영화차 유명 차량 이니셜 D',
+ '/tips/racing':'레이싱 추천 차량 경주 튜닝 레이스 서킷 머드 클럽 슈퍼바이크 오프로드 겔혼 랠리크로스 파괴전',
  '/tips/drift':'드리프트 오버스티어 언더스티어',
  '/tips/aim':'총 조준 컨트롤러',
  '/vehicles/restoration':'폐차 방치 차량 복원 버려진 차 헤르메스 닥 허드슨 크레인 견인 수리 등록',

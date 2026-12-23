@@ -85,6 +85,7 @@ const articleLabels={
  'ps5-video':['Gamepad2','PS5','기종별 비교와 연결 방법'],
  'hunt-guide':['Target','사냥','판매가와 사냥터 보기'],
  aim:['Crosshair','조준','패드 조작과 연습 순서'],
+ 'racing-guide':['RaceFlag','레이싱','코스별 추천 차와 튜닝 보기'],
  drift:['RaceFlag','레이싱','패드 조작과 연습 순서'],
  towing:['CarFront','견인·복원','폐차장 지도와 장비별 조작법']
 }

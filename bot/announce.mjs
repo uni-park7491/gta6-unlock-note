@@ -75,7 +75,7 @@ export function changes(before,after){
   for(const n of after.notes?.[kind]||[]){
    const old=prior.get(key(n))
    if(old&&!substantial(old.text,n.text))continue
-   const article={tactical:'/outfits/tactical',boats:'/vehicles/boats',sights:'/guide/photo-spots','hunt-areas':'/guide/hunting-areas','ps5-video':'/tips/ps5','hunt-guide':'/guide/hunting',towing:'/tips/towing',drift:'/tips/drift',aim:'/tips/aim'}[n.article]
+   const article={tactical:'/outfits/tactical',boats:'/vehicles/boats',sights:'/guide/photo-spots','hunt-areas':'/guide/hunting-areas','ps5-video':'/tips/ps5','hunt-guide':'/guide/hunting',towing:'/tips/towing','racing-guide':'/tips/racing',drift:'/tips/drift',aim:'/tips/aim'}[n.article]
    const map=!article&&locations.has(n.guide)?' · [지도 보기]('+site+'/map?focus='+n.guide+')':''
    ;(old?edited:added).push(link(n.title,article||path)+map)
   }

@@ -13,6 +13,7 @@
   'hunt-areas':window.GTA_WORLD.regions[5].src, 'hunt-guide':'photos/hunt-bear.jpg',
   sights:'photos/sunset-flight.jpg', 'ps5-video':still(8), aim:still(5),
   restoration:'photos/hermes-complete.jpg', towing:atlas('vehicle-spawn-162'), drift:atlas('standout-vehicle-092'),
+  'racing-guide':atlas('race-045'),
   'g-advanced-tracker':atlas('vehicle-request-023')
  }
  function image(src,label,kind=''){

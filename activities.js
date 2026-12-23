@@ -74,7 +74,7 @@ const Activities=(()=>{
   const p=g.activity
   if(!p)return ''
   const same=active()&&S.target===p.group
-  const links=guideLinks([...new Set([...(p.links||[]),...(p.info.links||[])])].filter(id=>id!==g.id))+(same?'':btn('activity:'+p.theme+'-'+p.group,e(p.info.label)+' 지도 '+I('ArrowRight',13),'chip'))
+  const links=(p.theme==='racing'?btn('racePick:'+g.mid,'추천 차량과 튜닝 '+I('ChevronRight',13),'chip'):'')+guideLinks([...new Set([...(p.links||[]),...(p.info.links||[])])].filter(id=>id!==g.id))+(same?'':btn('activity:'+p.theme+'-'+p.group,e(p.info.label)+' 지도 '+I('ArrowRight',13),'chip'))
   return '<div class="activity-note">'+[...new Set([p.hint,p.note,p.group==='cal'?'핀은 대략적인 위치예요. 캘의 문자에 표시된 구역을 기준으로 찾으세요.':p.info.note].filter(Boolean))].map(s=>'<p>'+e(s)+'</p>').join('')+(p.theme==='hunting'?window.HuntGuide.pinHTML(g.mid):'')+'<div class="lineup">'+links+'</div></div>'
  }
  function intro(){
@@ -94,10 +94,11 @@ const Activities=(()=>{
   const extra=S.activity==='robberies'&&!group?btn('atlas:safe','금고 위치 '+I('ChevronRight',13),'chip')+btn('atlas:doubloon','금화 위치 '+I('ChevronRight',13),'chip'):''
   const related=guideLinks((group||t).links)+extra
   const top=group?btn('target:',I('ChevronLeft',14)+'전체 분류','activity-all'):''
+  const racing=S.activity==='racing'?btn('racePick:'+window.RaceGuide.firstFor(S.target||'street'),I('RaceFlag',17)+'코스별 추천 차량과 튜닝 '+I('ArrowRight',16),'rd-racing'):''
   const driving=S.activity==='racing'&&(!S.target||['street','track','cross','mud','supercar'].includes(S.target))
    ?btn('read:drift',I('RaceFlag',17)+'후토로 드리프트 하는 법 '+I('ArrowRight',16),'rd-racing'):''
   const hunting=S.activity==='hunting'?'<div class="hn-shortcuts">'+btn('read:hunt-guide',I('Target',17)+'동물별 판매가와 사냥 공략 '+I('ArrowRight',16))+btn('huntTab:sell','브렛 수거 요청')+'</div>':''
-  return hunting+driving+html+'<div class="callout activity-intro">'+top+e(desc)+(related?'<div class="lineup">'+related+'</div>':'')+'</div>'
+  return hunting+racing+driving+html+'<div class="callout activity-intro">'+top+e(desc)+(related?'<div class="lineup">'+related+'</div>':'')+'</div>'
  }
  const extra=Object.values(themes).flatMap(t=>t.extra||[])
  return {extra,decorate,links,active,route,fragment,select,matches,change,intro,note,where}
