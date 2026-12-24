@@ -145,7 +145,8 @@ test('trackers retain the scanned location, edition and uncertainty in vehicle a
   ['ride-progen-emerus','추적기 고급 / 없음'],['box-emerus','추적기 없음'],
   ['map-vehicle-spawn-149','고급 추적기'],['map-vehicle-spawn-286','추적기 미확인'],
   ['map-vehicle-spawn-237','추적기 없음'],['map-vehicle-spawn-146','고급 추적기'],
-  ['map-vehicle-spawn-491','추적기 없음'],['map-vehicle-spawn-361','추적기 미확인'],
+  ['ride-pfister-comet-s2-hardtop','추적기 없음'],['ride-pfister-comet-s2-cabrio-street','고급 추적기'],
+  ['ride-pegassi-infernus-96','추적기 고급 / 없음'],['map-vehicle-spawn-491','추적기 미확인'],['map-vehicle-spawn-361','추적기 미확인'],
   ['map-vehicle-request-012','추적기 없음'],['map-vehicle-request-014','고급 추적기']
  ])assert.equal(rows.get(id).tracker,value,id)
  assert.match(rows.get('ride-progen-emerus').trackerDetail,/베이사이드.*글로리아나 키.*오션 비치/)

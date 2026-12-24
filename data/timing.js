@@ -3910,6 +3910,12 @@ D.timing = {
       "story-steal-the-zorrusso-for-randy"
     ]
   },
+  "ride-pfister-comet-s2-hardtop": {
+    "hint": "슈퍼카 경주 초대 문자를 확인하세요. 29번 차량에는 3챕터 랜디 의뢰에서 얻는 키 클로너가 필요해요.",
+    "need": [
+      "story-steal-the-zorrusso-for-randy"
+    ]
+  },
   "ride-pfister-comet-s2-cabrio-street": {
     "hint": "목격 사례를 바탕으로 한 탐색 위치예요. 방문할 때마다 같은 차가 있지는 않아요."
   },

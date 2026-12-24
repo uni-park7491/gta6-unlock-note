@@ -67,7 +67,7 @@ const Bulletins=(()=>{
   const heading=i.nearbyLabel?'<h3 class="issue-sub">'+e(i.nearbyLabel)+'</h3><p>'+e(i.nearbyNote)+'</p>':''
   const nearby=i.nearby?'<div class="issue-links">'+i.nearby.map(([id,label])=>btn((i.nearbyLabel?'guideMap:':'guideItem:')+'map-'+id,I('MapPin',15)+e(label),'issue-guide')).join('')+'</div>':''
   return '<details data-glitch="'+e(i.id)+'"'+(S.expanded?.includes(i.id)?' open':'')+'><summary>'+(steps?'준비물과 진행 순서':'상황과 확인 방법')+I('ChevronDown',16)+'</summary>'+
-   (i.detail?'<p>'+e(i.detail)+'</p>':'')+steps+links+heading+nearby+Pulse.panel('glitch-'+i.id)+video+'</details>'
+   (i.detail?'<p>'+e(i.detail)+'</p>':'')+window.GuidePhotos.report(i)+steps+links+heading+nearby+Pulse.panel('glitch-'+i.id)+video+'</details>'
  }
  function card(i){
   const p=patchFor(i)

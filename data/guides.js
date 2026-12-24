@@ -34804,7 +34804,7 @@ D.guides = [
       "문이 잠겼다면 키 클로너가 필요한지 확인하세요. 차량명과 추적기 유무를 스캔으로 확인한 뒤, 보관하려면 정비소에서 소유 등록하세요."
     ],
     "reward": "코메트 S2",
-    "note": "일반형은 소유 등록 가능해요.",
+    "note": "겔혼 북쪽의 지붕 있는 주차장은 일반형 목격 지점이에요. 노란 29번 하드톱은 아래 관련 공략에서 남쪽 피트 위치를 확인하세요.",
     "tags": [
       "코메트 S2",
       "피스터",
@@ -34826,7 +34826,7 @@ D.guides = [
     "routeLabels": [
       "탐색 시작점",
       "브라이언 선착장 앞 도로변 · 키 클로너 필요",
-      "겔혼 레이스웨이 지붕 있는 주차장"
+      "겔혼 북쪽 지붕 주차장 · 일반형"
     ],
     "route": [
       "vehicle-spawn-433",
@@ -34845,8 +34845,84 @@ D.guides = [
       ]
     ],
     "related": [
+      "ride-pfister-comet-s2-hardtop",
       "ride-pfister-comet-s2-cabrio"
     ]
+  },
+  {
+    "id": "ride-pfister-comet-s2-hardtop",
+    "cat": "이동수단",
+    "title": "코메트 S2 하드톱 · 겔혼 29번",
+    "en": "Pfister Comet S2",
+    "region": "포트 겔혼",
+    "place": "겔혼 레이스웨이 · 피트 차고 뒤 남쪽, FUPO 트레일러 옆",
+    "who": "공통",
+    "summary": "겔혼에서 슈퍼카 경주를 열었다면 피트 차고 뒤로 가세요. 노란 29번 코메트 S2는 차체와 같은 색의 접이식 지붕이 달려 있어요.",
+    "steps": [
+      "겔혼 경주장에서 안내 주행을 마치고 웨이드의 Keep It PG 경주를 진행하세요. 슈퍼바이크 세 코스에서 각각 3위 안에 든 뒤 웨이드의 슈퍼카 초대 문자를 확인하세요.",
+      "지도 핀은 슈퍼카 경주 시작 지점이에요. 피트 차고 뒤편에서 경주팀 트럭이 주차된 구역 남쪽 끝으로 가세요. FUPO Auto Parts 트레일러와 타이어 거치대가 보이면 맞게 온 거예요.",
+      "노란 HANSON 29번을 찾으세요. 파란 120번도 목격됐어요. 드래그 코스에 다른 차급만 보이면 잠을 자고 다음 날 다시 들러 보세요.",
+      "WAiNK에는 일반형과 똑같이 Pfister Comet S2로 떠요. 사진 속 29번은 키 클로너가 필요하고 경보와 추적기는 없어요. 문이 안 열리면 지붕이 열린 차에 올라서서 운전석 위에서 탑승을 시도해 보세요. PS5는 △, Xbox는 Y예요.",
+      "운전석에서 방향키 ←를 누른 채 오른쪽 스틱을 위로 밀고 Vehicle → Convertible Roof → Close Roof를 선택하세요. 지붕을 닫았을 때 검은 천 대신 차체 색 패널이 보이는지 확인하세요.",
+      "보관하려면 차에서 내리지 말고 페이 앤 스프레이로 가세요. 등록 메뉴에서 비용을 확인하고 등록한 뒤 차고 목록을 확인하세요."
+    ],
+    "reward": "피스터 코메트 S2 하드톱",
+    "note": "등록비 $31,250와 판매 가치 $15,000는 29번 차량 스캔 기준이에요. 직접 운전해 정비소로 간 사례도 있어요.",
+    "tags": [
+      "피스터",
+      "코메트 S2",
+      "코멧 S2",
+      "하드톱",
+      "하드탑",
+      "29번",
+      "120번",
+      "HANSON",
+      "FUPO",
+      "겔혼 레이스웨이",
+      "포르쉐 911 GT3 RS",
+      "GT3RS",
+      "스포츠카",
+      "숨은 차량",
+      "희귀",
+      "자동차"
+    ],
+    "ride": "hidden",
+    "action": true,
+    "unknown": false,
+    "areaOnly": true,
+    "mapId": "race-038",
+    "x": 297.9,
+    "y": 443.1,
+    "route": [
+      "vehicle-mod-shop-005"
+    ],
+    "routeLabels": [
+      "탐색 시작점 · 슈퍼카 경주",
+      "외형 참고 · 유로폼 오토모티브"
+    ],
+    "pics": [
+      [
+        "29번 외관",
+        "https://rarethief.com/wp-content/uploads/2026/12/grand-theft-auto-vi-hardtop-pfister-comet-s2-1024x576.png",
+        "노란 29번과 타이어 거치대 · Rare Thief"
+      ],
+      [
+        "지도 위치",
+        "https://rarethief.com/wp-content/uploads/2026/12/grand-theft-auto-vi-hardtop-pfister-comet-s2-map-zoomed-in-1024x576.png",
+        "피트 차고 뒤편 남쪽 끝의 플레이어 표시 · Rare Thief"
+      ],
+      [
+        "WAiNK",
+        "https://rarethief.com/wp-content/uploads/2026/12/grand-theft-auto-vi-hardtop-pfister-comet-s2-waink-1024x576.png",
+        "키 클로너 필요 · 경보와 추적기 없음 · Rare Thief"
+      ]
+    ],
+    "related": [
+      "ride-pfister-comet-s2-cabrio-street",
+      "ride-pfister-comet-s2-cabrio"
+    ],
+    "reel": "DgxiNpvEVMG",
+    "reelTitle": "@raglarak"
   },
   {
     "id": "ride-albany-v-str",
@@ -36144,7 +36220,7 @@ D.guides = [
   {
     "id": "ride-declasse-mamba-gt",
     "cat": "이동수단",
-    "title": "1964년형 맘바 GT · 정비소 옆 트레일러",
+    "title": "1964년형 맘바 GT · 트레일러와 해골 전시차",
     "en": "Declasse Mamba GT '64",
     "region": "포트 겔혼",
     "place": "포트 겔혼 · 모제스 정비소와 북쪽 오프로드 정비소",
@@ -36153,10 +36229,11 @@ D.guides = [
       "포트 겔혼의 모제스 정비소 주변에서 1964년형 맘바 GT를 찾으세요. 매번 나타나지 않는 차량이에요.",
       "차가 없다면 북쪽 웨이스트랜드 오프로드 정비소 근처에서 픽업에 연결된 차량 운반 트레일러를 찾아보세요.",
       "실려 있는 차종이 매번 달라질 수 있어요. 맘바 GT라면 트레일러를 낮춘 뒤 차에 타고 분리 안내를 따라 내려오세요.",
-      "랜디의 목록에 맘바 GT가 떴다면 바이스 비치에 표시한 별도 의뢰 지점도 확인하세요."
+      "랜디의 목록에 맘바 GT가 떴다면 바이스 비치에 표시한 별도 의뢰 지점도 확인하세요.",
+      "흰 해골 무늬가 목적이라면 바이스 시티 스톡야드의 바이스 바이닐 안을 먼저 확인하세요. 매장 안에 차가 있을 때만 아래 글리치 제보에서 지게차 위치와 동료 전환 순서를 확인하세요."
     ],
     "reward": "맘바 GT",
-    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "note": "가격과 추적기는 일반형 기준이에요. 해골 전시차는 매장 밖에서 운전한 사례가 있지만 등록 후 다시 불러와도 남는지는 확인되지 않았어요.",
     "tags": [
       "맘바 GT",
       "디클라스",
@@ -36165,7 +36242,15 @@ D.guides = [
       "숨겨진",
       "희귀",
       "자동차",
-      "위치 제보"
+      "위치 제보",
+      "해골 맘바",
+      "해골 무늬",
+      "바이스 바이닐",
+      "스톡야드",
+      "지게차",
+      "전시차",
+      "Vice Vinyl",
+      "스컬"
     ],
     "ride": "hidden",
     "action": false,
@@ -36175,19 +36260,29 @@ D.guides = [
     "y": 409.28125,
     "route": [
       "vehicle-mod-shop-014",
-      "vehicle-request-023"
+      "vehicle-request-023",
+      "vehicle-mod-shop-011"
     ],
     "routeLabels": [
       "모제스 정비소 옆",
       "오프로드 정비소",
-      "랜디 의뢰 지점"
+      "랜디 의뢰 지점",
+      "해골 무늬 전시차 · 바이스 바이닐"
     ],
     "pics": [
       [
         "차량",
         "https://img.gtaboss.gg/vehicles/gta-6/gta6_mambagt/hero-e7c5a8c5-render.webp"
+      ],
+      [
+        "바이스 바이닐 입구",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-vehicle-mod-shop-011.webp",
+        "스톡야드 매장 입구 · Open GTA 6 Map"
       ]
-    ]
+    ],
+    "summary": "일반 맘바 GT를 찾을 땐 포트 겔혼으로, 검은 차체에 흰 해골 무늬가 있는 전시차를 찾을 땐 스톡야드의 바이스 바이닐로 가세요.",
+    "reel": "DhTqHAVCmx-",
+    "reelTitle": "@raglarak"
   },
   {
     "id": "ride-hauners-brigade",
@@ -43464,15 +43559,16 @@ D.guides = [
     "title": "1996년형 인퍼너스",
     "en": "Pegassi Infernus '96",
     "region": "카프리",
-    "place": "1990년대 인페르누스",
+    "place": "카프리 일반형 목격 지점 · 라 펄 제로 주유소 트레일러",
     "who": "공통",
     "steps": [
-      "카프리의 지도 핀으로 이동하세요. ‘1990년대 인페르누스’가 이 지점에서 차량을 찾을 단서예요.",
+      "일반형은 카프리의 주차 지점부터 둘러보세요. 아래 위치 목록의 첫 세 곳이 일반형 목격 지점이에요.",
       "WAiNK로 인퍼너스 모델인지 스캔하세요. 잠긴 차에 키 클로너 표시가 뜨면 3챕터 랜디의 「열쇠도 복사, 돈도 복사」에서 도구를 얻은 뒤 돌아오세요.",
-      "차가 보이지 않으면 아래 위치 목록에서 다른 지점을 선택하세요. 같은 모델이라도 색상과 잠금 상태가 다를 수 있어요."
+      "차가 보이지 않으면 아래 위치 목록에서 다른 지점을 선택하세요. 같은 모델이라도 색상과 잠금 상태가 다를 수 있어요.",
+      "노랑에서 주황으로 이어지는 도색을 찾는다면 라 펄 제로(Xero) 주유소로 가세요. 빨간 픽업에 연결된 트레일러 위를 확인한 뒤 아래 글리치 제보에서 지게차로 내리는 순서를 보세요."
     ],
     "reward": "인퍼너스",
-    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "note": "라 펄 차량은 Xbox Series X 스토리 모드 4챕터에서 $34,750에 등록한 뒤 본체를 재시작해도 남았다는 제보가 있어요. 4챕터가 필수 조건인지는 확인되지 않았어요.",
     "tags": [
       "인퍼너스",
       "페가시",
@@ -43482,7 +43578,17 @@ D.guides = [
       "필드",
       "길거리",
       "길바닥",
-      "자동차"
+      "자동차",
+      "인페르누스",
+      "인퍼너스 96",
+      "디아블로 SV",
+      "람보르기니 디아블로",
+      "라 펄",
+      "제로 주유소",
+      "Xero",
+      "트레일러",
+      "지게차",
+      "그라데이션"
     ],
     "ride": "street",
     "action": false,
@@ -43492,12 +43598,14 @@ D.guides = [
     "y": 491.2812,
     "route": [
       "vehicle-spawn-197",
-      "vehicle-spawn-349"
+      "vehicle-spawn-349",
+      "gas-station-034"
     ],
     "routeLabels": [
-      "1990년대 인페르누스",
+      "카프리 · 일반형",
       "동부 목격 지점",
-      "카프리 목격 지점"
+      "카프리 목격 지점",
+      "노랑·주황 트레일러 차량 · 라 펄 제로 주유소"
     ],
     "areas": [
       "테퀘스타",
@@ -43509,8 +43617,16 @@ D.guides = [
       [
         "차량",
         "https://img.gtaboss.gg/vehicles/gta-6/gta6_infernus96/hero-2f8b80d6-render.webp"
+      ],
+      [
+        "제로 주유소",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-gas-station-034.webp",
+        "라 펄 주유소 앞마당 · Open GTA 6 Map"
       ]
-    ]
+    ],
+    "summary": "카프리에서는 일반형을, 라 펄 제로 주유소에서는 뒤로 갈수록 주황색이 짙어지는 트레일러 위 인퍼너스를 찾을 수 있어요.",
+    "reel": "DhQil0rGzxU",
+    "reelTitle": "@raglarak"
   },
   {
     "id": "ride-invetero-coquette-d10",

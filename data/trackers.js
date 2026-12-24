@@ -219,6 +219,12 @@ window.VehicleTrackers=(()=>{
  }
  for(const name of ['Karin Allander Taxi','Karin Vivanite Taxi','Vapid Taxi','Declasse Granger Taxi','Bravado Sojourn Taxi'])
   examples[name]=['없음','택시 5종의 공통 자료 기준이에요. 차종별 스캔은 아직 확인되지 않았어요.']
+ const variants={
+  'ride-pfister-comet-s2-hardtop':['없음','피트 차고 뒤 노란 29번을 스캔한 결과예요.'],
+  'ride-pfister-comet-s2-cabrio-street':['고급','일반형 기준이에요. 경주장 남쪽의 29번 하드톱은 추적기가 없어요.'],
+  'ride-declasse-mamba-gt':['고급','일반형 기준이에요. 바이스 바이닐 전시차의 등급은 미확인이에요.'],
+  'ride-pegassi-infernus-96':['고급 / 없음','일반형은 고급이에요. 라 펄 트레일러 차량은 추적기가 없다는 제보가 있어요.']
+ }
  const points={
   'vehicle-spawn-241':['없음','택시 공통 자료 기준이에요. 차종별 스캔은 아직 확인되지 않았어요.'],
   'vehicle-spawn-335':['없음','펠리페의 1980년형 임페일러 기준이에요.'],
@@ -226,7 +232,7 @@ window.VehicleTrackers=(()=>{
   'vehicle-spawn-286':['미확인','오션 비치 창고 차량의 추적기는 아직 확인되지 않았어요.'],
   'vehicle-spawn-237':['없음','글로리아나 키 주차장에서 추적기가 없는 차량이 목격됐어요.'],
   'vehicle-spawn-146':['고급','웨이닝 샌즈의 SO SALTY 번호판 차량 기준이에요.'],
-  'vehicle-spawn-491':['없음','겔혼 레이스웨이의 하드톱 한정이에요. 일반 코메트 S2는 고급이에요.'],
+  'vehicle-spawn-491':['미확인','경주장 북쪽 주차장의 일반형 목격 지점이에요. 남쪽 피트의 29번과 위치가 달라요.'],
   'vehicle-spawn-279':['없음','겔혼 경주장 13번 레이스 도색 차량의 목격 기록이에요.'],
   'vehicle-spawn-067':['없음','이 지점에서 추적기가 없는 메사가 목격됐어요.'],
   'vehicle-spawn-439':['없음','야영지에서 추적기가 없는 리클레이머가 목격됐어요.'],
@@ -252,7 +258,7 @@ window.VehicleTrackers=(()=>{
   if(!v&&g?.key!=='vehicle'&&g?.cat!=='이동수단')return null
   const name=v?.en,report=byName.get(name)
   const pin=points[g?.mid]||(g?.tracker&&!g.route?.length&&points[g.mapId])
-  const example=pin||examples[name]
+  const example=variants[g?.id]||pin||examples[name]
   let [value,detail]=example||[report||'미확인']
   if(!example&&value.includes(' / ')){
    detail='공개 자료마다 표시가 달라요('+value+').'

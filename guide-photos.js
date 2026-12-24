@@ -32,6 +32,8 @@
   'car-ripped-shredded-10':{2:2,3:3}, 'ride-coil-raiden':{3:1,5:2},
   'ride-albany-hermes-50':{0:1,1:2,2:3,3:4,4:5},
   'ride-karin-futo':{0:1,2:2},
+  'ride-pfister-comet-s2-hardtop':{1:1,2:0,3:2},
+  'ride-declasse-mamba-gt':{4:1}, 'ride-pegassi-infernus-96':{3:1},
   'outfit-bret-camo':{3:0}, 'dslr-camera':{0:0,2:1,4:2,5:3},
   'ride-progen-emerus':{0:1,1:0}, 'npc-wash-specs':{1:1}, 'car-ultra-luxe-1':{0:3,4:2,5:1},
   'g-snap':{1:1}, 'collect-peewees':{0:0,6:1}, 'collect-kitty':{0:0,1:1},
@@ -51,7 +53,7 @@
    if(pairShots)return pair(...pairShots.map((key,n)=>['photos/'+key+'.jpg',g.title+(n?' · 복원 예시':' · 복원 전')+' · DPJ (CC BY)']))
   }
   const pic=g.pics?.[sequence[g.id]?.[i]]
-  if(pic?.[2]&&['ride-karin-futo','ride-albany-hermes-50'].includes(g.id))return figure(pic[1],pic[2])
+  if(pic?.[2]&&g.ride)return figure(pic[1],pic[2])
   return pic?figure(pic[1],pic[0]==='현장'?g.title+' · 현장':pic[0]):''
  }
  function mount(root,open){
@@ -67,5 +69,10 @@
    }
   }
  }
- window.GuidePhotos={atlas,still,gun,guide,covers,image,figure,pair,step,mount}
+ function report({locationPhoto}){
+  if(!locationPhoto)return ''
+  const [pin,caption]=locationPhoto
+  return figure(atlas(pin),caption+' · Open GTA 6 Map')
+ }
+ window.GuidePhotos={report,atlas,still,gun,guide,covers,image,figure,pair,step,mount}
 })()

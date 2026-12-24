@@ -229,7 +229,19 @@ export function publish(shell){
  const films=ctx.window.ScreenCars.entries
  const {shops,planHTML}=ctx.window.ScreenCars
  const {Customs,CustomRecords,CustomLabels}=ctx.window
- assert.equal(CustomRecords.size,38,'튜닝 사례 수')
+ assert.equal(CustomRecords.size,41,'튜닝 사례 수')
+ const hardtop='ride-pfister-comet-s2-hardtop'
+ assert.equal(CustomRecords.get(hardtop).kind,'find')
+ assert.equal(items.get(hardtop).mapId,'race-038')
+ assert.equal(items.get(hardtop).reel,'DgxiNpvEVMG')
+ for(const [id,pin] of [['ride-declasse-mamba-gt','vehicle-mod-shop-011'],['ride-pegassi-infernus-96','gas-station-034']]){
+  const report=news.glitches.find(g=>g.id===CustomRecords.get(id).glitch)
+  assert.equal(report.guide,id)
+  assert.equal(report.locationPhoto[0],pin)
+  assert(ctx.window.GuidePhotos.report(report).includes(CustomRecords.get(id).photo))
+  assert.equal(report.clip.reel,items.get(id).reel)
+  assert(items.get(id).route.includes(pin)&&report.nearby.some(([key])=>key===pin),id+' 전용 도색 위치')
+ }
  assert.equal(Customs.lookup.get('ride-pfister-comet-88').kind,'edit')
  assert.equal(Customs.lookup.get('ride-karin-futo').kind,'shop')
  assert.equal(Customs.lookup.get('box-emerus'),CustomRecords.get('car-street-racer-2'))
@@ -363,7 +375,7 @@ export function publish(shell){
   const video=(url,by)=>'<p>'+esc(by)+' <a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">영상 보기 ↗</a></p>'
   const clips=(g.clip?video('https://www.instagram.com/reel/'+g.clip.reel+'/','@'+g.clip.account):'')+
    (g.youtube?video('https://www.youtube.com/watch?v='+g.youtube.id+(g.youtube.start?'&t='+g.youtube.start+'s':''),joinLabels([g.youtube.channel,g.youtube.title])):'')
-  return '<h2>'+esc(g.title)+'</h2>'+para(joinLabels([g.status,g.platform,g.when]))+para(g.text)+para(g.detail)+
+  return '<h2>'+esc(g.title)+'</h2>'+para(joinLabels([g.status,g.platform,g.when]))+para(g.text)+para(g.detail)+ctx.window.GuidePhotos.report(g)+
    (g.steps?'<ol>'+g.steps.map(([title,text])=>'<li><strong>'+esc(title)+'</strong>'+para(text)+'</li>').join('')+'</ol>':'')+
    (g.guide?anchor(g.guide,g.guideLabel):'')+(g.article?' '+anchor(g.article,g.articleLabel):'')+
    (g.related?' '+reportLink(news.glitches.find(t=>t.id===g.related)):'')+
@@ -373,7 +385,7 @@ export function publish(shell){
  set('bugs-money','GTA6 돈 복사 버그가 패치됐나요?','루시아의 타워크레인 가방 복사부터 사다리와 동료 방식까지 조작법과 패치 후 재현 여부를 확인하세요.',reports('돈 복사'))
  const meet=news.glitches.find(g=>g.topic==='차량 획득'&&g.id==='car-meet')
  assert(meet?.clip?.account==='dynastygamingtv'&&meet.clip.reel==='Dgky2SwTKUG'&&new Set(meet.nearby.map(([id])=>id)).size===6,'카 미트 제보 원문과 위치 확인')
- set('bugs-vehicles','GTA6 차량 글리치 · 펜트하우스 조루쏘와 트렁크 10칸','조루쏘를 꺼내는 순서, 밴 트렁크 이식, 모제스 첫 등록과 카 미트 차량 획득 조건을 확인하세요. 패치에 따라 결과가 달라질 수 있어요.',anchor('customs','특수 튜닝과 글리치 차량 비교')+reports('차량 획득'))
+ set('bugs-vehicles','GTA6 차량 글리치 · 맘바 GT, 인퍼너스와 펜트하우스 조루쏘','바이스 바이닐 전시차와 라 펄 주유소 트레일러 위치, 지게차 사용법, 등록 사례와 밴 트렁크 이식 조건을 확인하세요. 패치에 따라 결과가 달라질 수 있어요.',anchor('customs','특수 튜닝과 글리치 차량 비교')+reports('차량 획득'))
  set('bugs-physics','GTA6 이동·물리 글리치','킥보드 슈퍼점프, 밴과 픽업트럭 벽 통과 등 플레이어가 제보한 현상과 주의점을 확인하세요.',reports('이동·물리'))
  set('bugs-progress','GTA6 관계·도전 글리치 · 애정도와 드론 경주','라 펄과 햄릿의 애정도 제보, 탑 펀 드론 경주와 스턴트 점프의 위치와 주의점을 살펴보세요.',reports('관계·도전'))
  set('bugs-outfits','GTA6 의상·장비 글리치와 NPC 외형 교체 사례','주인공 외형 변경 시연에서 확인된 내용과 주의점, 3챕터 조종사 헤드셋 저장 방법과 게임 종료 시 필드 펠터가 사라진다는 제보를 확인하세요.',Customs.npc+reports('의상·장비'))

@@ -19,6 +19,18 @@
    words:'RWB 포르쉐911RWB 88코메트 피스터88코메트 88코멧 코메트88 와이드바디 와이드보디 widebody Pisswasser 일반튜닝 특수튜닝 법인차량 세이브편집',
    photo:'photos/company-comet-88.jpg',caption:'4챕터 전시차 · 개조 전',
    evidence:'https://www.reddit.com/r/GTACars/comments/1ygagg5/pfister_88_comet_widebody_pisswasser_first_look/',shop:'vice'})
+ add('ride-pfister-comet-s2-hardtop','find','코메트 S2 하드톱 · 29번과 GT3 RS 스타일',
+  '겔혼 피트에서 29번을 구한 뒤 지붕을 닫아 보세요. 유로폼 오토모티브에서 외형을 맞출 땐 흰 차체, 검은 보닛 통풍구 두 개, 옆면 Comet S2 줄무늬와 PFISTER 윙을 비교해 보세요.',
+  'GT3 RS는 외형을 설명하는 별칭이에요. 정확한 부품명과 일반형 천 지붕을 하드톱으로 교체하는 방법은 미확인이에요.',
+  'https://rarethief.com/gta-vi-hardtop-pfister-comet-s2-location/',{shop:'euro',words:'29번 120번 겔혼 하드탑 포르쉐 911 GT3RS',photo:'https://rarethief.com/wp-content/uploads/2026/12/grand-theft-auto-vi-hardtop-pfister-comet-s2-1024x576.png',caption:'겔혼 29번 · 개조 전 · Rare Thief'})
+ add('ride-declasse-mamba-gt','glitch','맘바 GT ’64 · 흰 해골 무늬',
+  '스톡야드 바이스 바이닐 안에 있는 검은 전시차를 찾으세요. 오토바이로 셔터를 받치고 지게차로 꺼낸 뒤 동료로 전환하는 방법이에요.',
+  '일반형에 같은 무늬를 구매해 붙일 수 있는지, 전시차가 재접속 후에도 남는지는 미확인이에요.',
+  'https://www.reddit.com/r/GTA6/comments/1yjoiib/in_case_you_didnt_know_it_is_possible_to_get_the/',{glitch:'vice-vinyl-mamba',shop:'vinyl',words:'해골 맘바 지게차 바이스 바이닐 전시차',photo:'https://fbritoferreira.github.io/gta6/screenshots/gta6-vehicle-mod-shop-011.webp',caption:'바이스 바이닐 입구 · Open GTA 6 Map'})
+ add('ride-pegassi-infernus-96','glitch','인퍼너스 ’96 · 노랑과 주황 그라데이션',
+  '라 펄 제로 주유소 트레일러에서 찾는 도색이에요. 지게차로 트레일러를 뒤집어 차를 분리한 뒤 동료가 탈 때 인물을 전환하세요.',
+  'Xbox Series X 이용자가 등록과 재시작 후 보존을 보고했어요. 일반형 재도색 메뉴에서 같은 색을 만드는 조합은 확인되지 않았어요.',
+  'https://www.reddit.com/r/GTACars/comments/1yj9jvv/gta_vi_i_finally_stole_and_permanently_registered/',{glitch:'xero-infernus',words:'제로 주유소 라 펄 디아블로 SV 트레일러 지게차',photo:'https://fbritoferreira.github.io/gta6/screenshots/gta6-gas-station-034.webp',caption:'라 펄 제로 주유소 · Open GTA 6 Map'})
  add('ride-karin-futo','shop','후토 ’85 · 흑백 투톤',
   '하단이 검은 투톤 차를 구해 바이스 오토 커스텀에서 흰 차체, 카본 보닛, 검은 미러와 크기 14 휠을 맞춰요.',
   '단색 차에 검은 하단만 추가하는 방법과 팝업 전조등, 두부점 문구는 미확인이에요. 외형만 꾸밀 때 드리프트 키트는 필요 없어요.',
