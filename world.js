@@ -3,7 +3,7 @@
  'use strict'
  const {characters,regions,videos,history,stills}=window.GTA_WORLD
  const pages=[]
- const nav={world:'둘러보기','world-characters':'등장인물','world-regions':'지역','world-vice-city':'바이스 시티','world-videos':'영상'}
+ const nav={world:'둘러보기','world-characters':'등장인물','world-relations':'관계도','world-regions':'지역','world-vice-city':'바이스 시티','world-videos':'영상'}
  const external=' target="_blank" rel="noopener noreferrer"'
  const esc=value=>value.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;')
  const large=src=>src.replace(/imwidth=\d+/,'imwidth=1920')
@@ -19,7 +19,6 @@
    '<footer class="wg-footer"><span>Rockstar Games 공식 미디어</span><a href="https://www.rockstargames.com/VI/media/screenshots"'+external+'>스크린샷 전체 보기'+arrow+'</a></footer></article>'
   const terms={
    world:'세계관 공식 스틸컷 스크린샷 갤러리 사진',
-   'world-characters':characters.map(x=>x.name+' '+x.en).join(' '),
    'world-regions':regions.map(x=>x.name+' '+x.en).join(' '),
    'world-videos':'예고편 공식 영상 트레일러 게임플레이 유튜브',
    'world-vice-city':'바이스 시티 역사 세계관 1984 1986 토미 빅 밴스'
@@ -39,30 +38,15 @@
   '<div class="wg-cover">'+image(cover,true)+'<div><h1>'+title+'</h1><p>'+intro+'</p><a data-world-photo href="'+esc(large(cover.src))+'"'+external+'>공식 스틸컷 '+stills.length+'장 보기<span aria-hidden="true">→</span></a></div></div>'+
   '<div class="wg-highlights">'+highlights.map(([id,line,item])=>'<a href="#'+id+'"><span class="wg-image">'+image(item)+'</span><span><strong>'+nav[id]+'</strong><small>'+line+'</small></span></a>').join('')+'</div>'+
   '<section class="wg-gallery"><h2>GTA6 공식 스틸컷</h2><div>'+stills.slice(1).map((item,i)=>photo(item,i+1)).join('')+'</div></section>')
- // Use the guide IDs so the public document and in-app navigation agree.
- const missions={
-  'Cal Hampton':['story-unwanted-attention','1챕터 · 관심은 꺼 줘'],
-  'Boobie Ike':['story-boobie-time','3챕터 · 부비 타임'],
-  'Dre’Quan Priest':['story-dealers-choice','3챕터 · 딜러의 선택'],
-  'Real Dimez':['story-cooties','3챕터 · 쿠티스'],
-  'Raul Bautista':['story-first-impressions','3챕터 · 첫인상'],
-  'Brian Heder':['story-lab-fees','1챕터 · 제조실 비용']
- }
- const related=item=>{
-  const mission=missions[item.en]
-  if(mission)return '<a class="wg-quest" href="#'+mission[0]+'">'+mission[1]+' →</a>'
-  const person={'Jason Duval':'제이슨','Lucia Caminos':'루시아'}[item.en]
-  return person?'<button type="button" data-act="worldStyle:'+person+'" hidden>'+person+' 스타일 보기</button>':''
- }
- function profiles(items,places=false){
+ function profiles(items){
   return '<div class="wg-grid">'+items.map((item,i)=>{
    const zone=item.name==='마운트 칼라가 내셔널 파크'?'칼라가산':item.name
    return '<section class="wg-entry">'+photo(item,i)+'<div class="wg-copy"><span class="wg-en" lang="en">'+item.en+'</span><h2>'+item.name+'</h2><p>'+item.summary+'</p><div class="wg-links">'+
-    (places?mapButton(zone):related(item))+official(item,places?'공식 지역 소개':'공식 인물 소개')+'</div></div></section>'
+    mapButton(zone)+official(item,'공식 지역 소개')+'</div></div></section>'
   }).join('')+'</div>'
  }
- add('world-characters','GTA6 등장인물','제이슨과 브라이언은 왜 함께 일할까요? 키스의 조선소와 바이스 시티의 음악계를 오가며 인물들의 관계를 살펴보세요.',profiles(characters))
- add('world-regions','리오나이다의 여섯 지역','여행을 시작하고 싶은 곳을 골라 보세요. 지도에서 주변 공략과 수집품 위치를 바로 확인할 수 있어요.',profiles(regions,true))
+ pages.push(...window.CastBook.pages(subnav,photo))
+ add('world-regions','리오나이다의 여섯 지역','여행을 시작하고 싶은 곳을 골라 보세요. 지도에서 주변 공략과 수집품 위치를 바로 확인할 수 있어요.',profiles(regions))
  const eras=['2006년 출시','2002년 출시','2026년 출시']
  add('world-vice-city','바이스 시티의 어제와 오늘','게임 속 시간을 따라 세 작품을 살펴보세요. 1980년대 두 작품은 이야기가 이어져요. GTA VI는 같은 이름의 도시를 새로운 세계관에서 다시 그렸어요.',
   '<div class="wg-history">'+history.map((item,i)=>{
@@ -76,6 +60,7 @@
  function mount(root,id,api){
   const article=root.querySelector('.world-guide')
   if(!article)return
+  if(article.classList.contains('cb-book'))window.CastBook.mount(article,api)
   for(const b of article.querySelectorAll('button[data-act^="world"]'))b.hidden=false
   for(const img of article.querySelectorAll('img')){
    const failed=()=>{

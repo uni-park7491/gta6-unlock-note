@@ -156,3 +156,12 @@ test('trackers retain the scanned location, edition and uncertainty in vehicle a
   assert.deepEqual(search(catalog,'차량','위치 추적기 '+type),byGrade,type)
  }
 })
+
+test('character profiles and chart use localized names without combining unrelated words',()=>{
+ for(const q of ['멘데즈','Mendez','Aldo Méndez','Chris McKinney']){
+  assert.equal(first('공략',q)?.path,'/world/characters/mendez',q)
+ }
+ assert.equal(first('공략','인물 관계도')?.path,'/world/relationships')
+ assert.equal(first('공략','Moses Watkins')?.path,'/world/characters/moses')
+ assert(!search(catalog,'공략','SWAT').some(r=>r.path==='/world/characters/moses'))
+})

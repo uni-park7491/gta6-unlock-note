@@ -209,7 +209,7 @@ const mapCat=k=>({equipment:'아이템',vehicle:'이동수단',weapon:'아이템
 const pinType=k=>({equipment:'Camera',vehicle:'CarFront',easteregg:'Puzzle',event:'Sparkles',scoop:'Box',weapon:'Backpack',magazine:'BookOpen',loot:'PackageOpen',safe:'LockKeyhole',store:'ShoppingBag',transport:'Navigation',food:'Utensils',safehouse:'House',meditation:'Heart',underwater:'Anchor',card:'Ticket',treasure:'Gem',clothing:'Shirt'})[k]||sty[mapCat(k)][0]
 const asString=o=>[o.title,o.alias,o.summary,o.en,o.localName,o.region,o.place,o.who,o.cat,o.wear,o.areas?.join(' '),o.routeLabels?.join(' '),o.reward,o.note,o.tags?.join(' '),o.steps?.join(' '),o.type,o.giver,o.kind,o.mission,o.id,o.chapter?o.chapter+'챕터 '+o.chapter+'장 챕터'+o.chapter:''].join(' ')
 const aliases={'코멧':'코메트','카니스':'캐니스','악세사리':'액세서리','헤드셋':'헤드폰','헤드세트':'헤드폰','이어버드':'이어폰','썬글라스':'선글라스','트랙스':'스랙스','레오니다':'리오나이다','레오니더':'리오나이다','루목스':'루먹스','럼목스':'루먹스','모세스':'모제스','모지스':'모제스','겔호른':'겔혼','바이스시티':'vicecity','vicecity':'vicecity','스탈릿':'스타렛','스탈렛':'스타렛','차량':'자동차','바이크':'오토바이','이륜차':'오토바이','피스톨':'권총','머리스타일':'헤어','헤어스타일':'헤어','스태미나':'기력','스테미나':'기력','소총':'라이플','무기들':'무기','체력증가':'체력','오브젝트':'아이템','스쿱':'scoop','이동수단':'자동차','특수차':'자동차','탈것':'자동차','문신':'타투','캘':'칼','커피타임':'커피브레이크','히든':'숨겨진','유에프오':'ufo','바이스비치':'vicebeach','헤어컷':'헤어','권총류':'권총','퍼즐':'퍼즐'}
-const norm=v=>String(v).toLowerCase().normalize('NFC').replace(/á/g,'a').replace(/[^가-힣ㄱ-ㅎa-z0-9]/g,'').replace(new RegExp(Object.keys(aliases).join('|'),'g'),s=>aliases[s])
+const norm=v=>String(v).toLowerCase().normalize('NFC').replace(/á/g,'a').replace(/é/g,'e').replace(/[^가-힣ㄱ-ㅎa-z0-9]/g,'').replace(new RegExp(Object.keys(aliases).join('|'),'g'),s=>aliases[s])
 // The scan shows “추적기 · 고급”, while guides use “고급 추적기”. Keep the grade with its noun.
 function searchWords(query){
  return query.normalize('NFC').trim()
@@ -883,6 +883,7 @@ function filters(keepSelects=false){
 function mark(g){const yes=state.book.has(g.id);return btn('book:'+g.id,I('Bookmark',19),'mark '+(yes?'is':''),yes?'저장 해제':'보관함에 저장','aria-pressed="'+yes+'"')}
 function fallback(){this.hidden=true;this.parentNode.classList.add('broken')}
 function picFor(g){
+ if(isStory(g))return window.StoryPhotos.get(g.id)?.src||''
  if(guideCat(g)==='의상'&&rewardPhotos(g)[0]?.url)return rewardPhotos(g)[0].url
  if(['car-girlypop-16','car-ultra-luxe-1'].includes(g.id))return rewardPhotos(g).find(p=>p.url.includes('data.mappulse.gg'))?.url||g.pics[0][1]
  if(!hasPhotos(g))return rewardPhotos(g).find(p=>!p.external)?.url||''
@@ -906,7 +907,7 @@ function record(g){
   let tx=Math.floor(g.x/64),ty=Math.floor(g.y/64)
   if(D.tiles['night/2,'+ty+','+tx])mini='<div class="minimap" data-tile="'+ty+','+tx+'" style="--x:'+((g.x%64)*7.5)+'px;--y:'+((g.y%64)*7.5)+'px"></div><span class="flag">지도</span>'
  }
- let thumb=isStory(g)?'<div class="chno">'+(has?I('CircleCheck',22):g.num?String(g.num).padStart(2,'0'):I('BookOpen'))+'</div>':'<div class="thumb'+(productImage(img)?' item-cutout':'')+'">'+(mini||I(icon(g),29))+(img?'<img alt="" loading="lazy" decoding="async" src="'+e(smallPhoto(img,true))+'" onerror="fallback.call(this)" referrerpolicy="no-referrer">':'')+(has?'<span class="tick">'+I('Check',15)+'</span>':'')+(img&&img===g.pics?.[0]?.[1]&&g.pics[0][0].includes('지도')&&!g.atlas?'<span class="flag">지도</span>':'')+'</div>'
+ let thumb=isStory(g)&&!img?'<div class="chno">'+(has?I('CircleCheck',22):g.num?String(g.num).padStart(2,'0'):I('BookOpen'))+'</div>':'<div class="thumb'+(productImage(img)?' item-cutout':'')+'">'+(mini||I(icon(g),29))+(img?'<img alt="" loading="lazy" decoding="async" src="'+e(smallPhoto(img,true))+'" onerror="fallback.call(this)" referrerpolicy="no-referrer">':'')+(isStory(g)&&g.num?'<span class="flag">'+String(g.num).padStart(2,'0')+'</span>':'')+(has?'<span class="tick">'+I('Check',15)+'</span>':'')+(img&&img===g.pics?.[0]?.[1]&&g.pics[0][0].includes('지도')&&!g.atlas?'<span class="flag">지도</span>':'')+'</div>'
  return '<div class="record '+(isStory(g)?'story':'')+'" data-id="'+g.id+'" style="--c:'+color(g)+'">'+thumb+'<div class="rowtext"><div class="kicker">'+e(label)+(extra?'<span>· &nbsp;'+e(extra)+'</span>':'')+(isLimited(g)&&!isStory(g)?'<span class="alert">'+I('Clock3',12)+' 시한 주의</span>':'')+'</div><div class="item-title"><h3>'+btn('open:'+g.id,e(name(g)),'entry-open')+'</h3>'+gauge(g)+'</div><button class="loc" tabindex="-1" data-act="open:'+g.id+'">'+(isStory(g)?'':I('MapPin',14))+'<span>'+e(line)+'</span></button>'+Preview.costLine(g)+'</div>'+mark(g)+'</div>'
 }
 function renderList(resetScroll=true){
@@ -922,7 +923,7 @@ function renderList(resetScroll=true){
  if(page==='saved'&&!shelf.memberId&&!rows.length&&!S.q)html+='<div class="callout">기록이 보이지 않나요? Safari와 홈 화면 앱의 기록은 따로 저장될 수 있어요. '+btn('backup','백업 및 불러오기 '+I('ChevronRight',14))+'</div>'
  if(page==='story'&&!S.q){
   const c=+S.chapter
-  html='<div class="chapter"><h3>'+(c?c+'챕터 · '+chapters[c]:'제이슨과 루시아의 이야기')+'</h3><p>'+(c?overview[c-1]:'키 렌토에서 시작한 두 사람이 주 전역의 범죄 사건에 휘말린다. 메인 109개와 선택·시한 의뢰 26개, 낯선 사람 63개를 찾을 수 있다. 번호는 미션 식별용이며 실제 진행 순서는 달라질 수 있다.')+'</p>'+'<div class="unlock-story">'+btn('unlocks:chapter-'+(c||1),'챕터별 해금 '+I('ChevronRight',15))+btn('storyGuide','줄거리와 주요 시점 '+I('ChevronRight',15))+'</div>'+'</div>'
+  html='<div class="chapter"><h3>'+(c?c+'챕터 · '+chapters[c]:'제이슨과 루시아의 이야기')+'</h3><p>'+(c?overview[c-1]:'키 렌토에서 시작한 두 사람이 주 전역의 범죄 사건에 휘말린다. 메인 109개와 선택·시한 의뢰 26개, 낯선 사람 63개를 찾을 수 있다. 번호는 미션 식별용이며 실제 진행 순서는 달라질 수 있다.')+'</p>'+'<div class="unlock-story">'+btn('unlocks:chapter-'+(c||1),'챕터별 해금 '+I('ChevronRight',15))+btn('storyGuide','줄거리와 주요 시점 '+I('ChevronRight',15))+btn('read:world-characters','등장인물 '+I('ChevronRight',15))+btn('read:world-relations','인물 관계도 '+I('ChevronRight',15))+'</div>'+'</div>'
  }
  if(hairView())html+=Preview.entry(S.cat)
  if(outfitView())html+=outfitNav()
@@ -1161,7 +1162,7 @@ const fieldPending='<div class="picture field-pending" role="img" aria-label="�
 const hasExhibitPicker=g=>g===companyMission||g===showroomSite
 const exhibitValue=(g,i)=>exhibitByPhoto.get(g.pics[i][1])?.guide||''
 function gallery(g){
- if(!g.pics?.length)return ''
+ if(!g.pics?.length)return isStory(g)?window.CastBook.scene(g):''
  if(!hasExhibitPicker(g))return galleryMedia(g)
  const options=displayCars.map(c=>[c.guide,c.model])
  if(g===showroomSite)options.unshift(['','전시장 위치'])
@@ -1352,7 +1353,7 @@ function showroomList(g){
 }
 function storyText(g){
  let c=g.chapter
- return (g.mission?'<div class="reward"><strong>'+I('Flag',16)+'미션 포인트</strong>'+e(g.mission)+'</div>':'')+showroomList(g)+followUps(g)+'<div class="detail-place">'+I('UserRound',16)+e([g.giver&&'의뢰인 '+g.giver,g.who&&'진행 '+g.who].filter(Boolean).join(' · ')||c+'챕터')+'</div><div class="chapter"><h3>'+c+'챕터 · '+chapters[c]+'</h3><p>'+overview[c-1]+'</p></div><h3>이 챕터에서 놓치기 쉬운 것</h3><p>'+milestones[c-1]+'</p>'+(g.kind==='놓칠 수 있음'?'<div class="callout"><strong>시한 주의</strong>　모래시계가 보이면 다른 메인 의뢰보다 먼저 진행하세요.</div>':'')+btn('chapterlinks:'+c,'시작 챕터가 같은 공략 '+I('ArrowRight',15),'chip on')+(c===5?endings():'')
+ return (g.mission?'<div class="reward"><strong>'+I('Flag',16)+'미션 포인트</strong>'+e(g.mission)+'</div>':'')+showroomList(g)+followUps(g)+window.CastBook.inStory(g,(id,html)=>btn('read:'+id,html))+(g.pics?.length&&g!==companyMission?window.CastBook.scene(g):'')+'<div class="detail-place">'+I('UserRound',16)+e([g.giver&&'의뢰인 '+g.giver,g.who&&'진행 '+g.who].filter(Boolean).join(' · ')||c+'챕터')+'</div><div class="chapter"><h3>'+c+'챕터 · '+chapters[c]+'</h3><p>'+overview[c-1]+'</p></div><h3>이 챕터에서 놓치기 쉬운 것</h3><p>'+milestones[c-1]+'</p>'+(g.kind==='놓칠 수 있음'?'<div class="callout"><strong>시한 주의</strong>　모래시계가 보이면 다른 메인 의뢰보다 먼저 진행하세요.</div>':'')+btn('chapterlinks:'+c,'시작 챕터가 같은 공략 '+I('ArrowRight',15),'chip on')+(c===5?endings():'')
 }
 function detail(){
  let g=current,st=isStory(g),a=g.atlas,done=state.done.has(g.id),saved=state.book.has(g.id)
@@ -1398,7 +1399,7 @@ function detail(){
  Pulse.mount($('detail'))
 }
 function showStory(){
- dialog('<h2>제이슨과 루시아의 이야기</h2><p>바이스 시티가 있는 리오나이다 주. 출소한 루시아 카미노와 제이슨 듀발은 둘만의 생활을 꾸리려 하지만, 작은 일 하나가 어긋나면서 주 전역의 범죄에 얽힌다.</p><div class="callout">게임 내 분홍색 바탕의 표식은 주요 임무다. 모래시계가 뜨는 선택 의뢰는 미루지 않는 편이 좋다.</div>'+chapters.slice(1).map((s,i)=>'<details '+(String(i+1)===S.chapter?'open':'')+'><summary>'+(i+1)+'챕터 · '+s+'</summary><p>'+overview[i]+'</p><p>'+milestones[i]+'</p>'+btn('chapterlinks:'+(i+1),'이 챕터의 해금 공략 '+I('ArrowRight',14),'chip on')+'</details>').join('')+endings())
+ dialog('<h2>제이슨과 루시아의 이야기</h2><p>바이스 시티가 있는 리오나이다 주. 출소한 루시아 카미노와 제이슨 듀발은 둘만의 생활을 꾸리려 하지만, 작은 일 하나가 어긋나면서 주 전역의 범죄에 얽힌다.</p><div class="callout">게임 내 분홍색 바탕의 표식은 주요 임무다. 모래시계가 뜨는 선택 의뢰는 미루지 않는 편이 좋다.</div>'+chapters.slice(1).map((s,i)=>'<details '+(String(i+1)===S.chapter?'open':'')+'><summary>'+(i+1)+'챕터 · '+s+'</summary>'+window.CastBook.summary(i+1)+'<p>'+overview[i]+'</p><p>'+milestones[i]+'</p>'+btn('chapterlinks:'+(i+1),'이 챕터의 해금 공략 '+I('ArrowRight',14),'chip on')+'</details>').join('')+endings())
 }
 function info(){
  dialog('<h2>이용 안내</h2><p>GTA6 KOREA는 대한민국 GTA6 비공식 팬 커뮤니티입니다. Rockstar Games와 제휴 관계가 없습니다. <a href="./privacy.html">개인정보처리방침</a></p><div class="popup-nav">'+btn('progress',I('Gamepad2')+'내 진행')+btn('storyGuide',I('BookOpen')+'스토리 안내')+btn('catalog',I('Backpack')+'게임 장비 도감')+btn('backup',I('Download')+'저장·백업')+'</div>'+
@@ -1721,7 +1722,7 @@ function displayPopup(spec){
   shotNo=spec.n
   return openLight()
  }
- if(spec.raw==='worldLight'&&(libraryPages.has(page)||current)&&spec.photos?.[spec.n]){
+ if(spec.raw==='worldLight'&&(libraryPages.has(page)||current||page==='unlocks')&&spec.photos?.[spec.n]){
   mode='world'
   shots=spec.photos
   shotNo=spec.n

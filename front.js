@@ -41,7 +41,7 @@ function createFront(){
   ['activity:robberies','돈벌이','목표별 강도·약탈 준비하기',9]
  ]
  const directory=[
-  ['세계관',[['read:world','공식 스틸컷'],['read:world-videos','공식 영상'],['read:world-characters','등장인물'],['read:world-regions','지역 소개'],['read:world-vice-city','바이스 시티의 역사']]],
+  ['세계관',[['read:world','공식 스틸컷'],['read:world-videos','공식 영상'],['read:world-characters','등장인물'],['read:world-relations','인물 관계도'],['read:world-regions','지역 소개'],['read:world-vice-city','바이스 시티의 역사']]],
 
   ['공략 도구',extras.map(([id,title])=>['read:'+id,title])],
   ['플레이 가이드',[['read:beginner','초보자 길잡이'],['read:controller','패드 설정'],['read:ps5-video','PS5·Pro 화질'],['read:aim','총 조준과 스틱 연습'],['read:money','돈 버는 법'],['read:wanted','수배 해제'],['read:next','지금 뭐 하지?'],['read:missables','한정 보상'],['read:supercars','무료 슈퍼카'],['read:homes','거처와 차고']]],
@@ -270,12 +270,13 @@ function createFront(){
    results.scrollTop=0
    const words=searchWords(q.value)
    if(!words.length){
-    results.innerHTML='<h3>추천 검색어</h3>'+['세계관','크루 모집','드리프트','무기 도감','트로피','미션이 안 뜰 때','치트키','PC판','돈 버는 법','법인 차량'].map(x=>`<button type="button" data-fill="${x}">${x}${icon('ArrowUpRight',16)}</button>`).join('')
+    results.innerHTML='<h3>추천 검색어</h3>'+['세계관','인물 관계도','크루 모집','드리프트','무기 도감','트로피','미션이 안 뜰 때','치트키','PC판','돈 버는 법','법인 차량'].map(x=>`<button type="button" data-fill="${x}">${x}${icon('ArrowUpRight',16)}</button>`).join('')
     return
    }
    const query=words.join('')
    const byRealName=window.RealCars.isAlias(query)
    const morePages=[...Learn.pages,{id:'next',title:'지금 뭐 하지?',description:'추천 남은 시간 목표'}].filter(p=>{
+    if(p.id.startsWith('world-person-'))return window.CastBook.matches(p.id,words,norm)
     const text=norm(p.title+' '+p.description+' '+(extras.find(x=>x[0]===p.id)?.[1]||''))
     // A model name can occur inside an unrelated keyword, e.g. 우루스 in 분토사우루스.
     if(byRealName){
@@ -285,6 +286,9 @@ function createFront(){
     const full=text+norm(p.keywords||'')
     return words.every(w=>full.includes(w))
    })
+   // A person's own article should precede pages which merely mention the name.
+   const own=morePages.findIndex(p=>p.id?.startsWith('world-person-')&&norm(p.title).includes(query))
+   if(own>0)morePages.unshift(...morePages.splice(own,1))
    if(words.every(w=>norm('크루 모집 같이 할 사람 찾기 커뮤니티 온라인 디스코드').includes(w)))morePages.unshift({act:'crew',title:'같이 할 사람 찾기',section:'크루 모집'})
    if(words.every(w=>norm('차량 도감 자동차 이동수단 개조 튜닝 세팅 속도형 오프로드형 내구성형').includes(w))){
     const goal=Object.keys(Tuning.goals).find(key=>words.includes(Tuning.goals[key][0]))

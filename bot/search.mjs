@@ -3,7 +3,7 @@ const site='https://gta6kr.com'
 const shortcuts={'수퍼카':'슈퍼카','코멧':'코메트','머리스타일':'헤어','헤어스타일':'헤어','악세사리':'액세서리','헤드셋':'헤드폰','썬글라스':'선글라스','문신':'타투','스쿱':'scoop','바이크':'오토바이','이륜차':'오토바이','소총':'라이플','피스톨':'권총','카니스':'캐니스','레오니다':'리오나이다','브렐':'브렛','바이스씨티':'바이스시티','페이앤스프레이':'paynspray','페이스프레이':'paynspray'}
 const variants=new RegExp(Object.keys(shortcuts).join('|'),'g')
 export function normalize(value){
- return String(value).normalize('NFC').toLowerCase().replace(/á/g,'a').replace(/캘/g,'칼').replace(/[^가-힣ㄱ-ㅎa-z0-9]/g,'')
+ return String(value).normalize('NFC').toLowerCase().replace(/á/g,'a').replace(/é/g,'e').replace(/캘/g,'칼').replace(/[^가-힣ㄱ-ㅎa-z0-9]/g,'')
   .replace(/위치추적기/g,'추적기').replace(/추적기(고급|일반|군용|없음|미확인|항공기용)/g,'$1추적기').replace(variants,m=>shortcuts[m])
 }
 

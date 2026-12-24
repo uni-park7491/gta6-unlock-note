@@ -7,7 +7,7 @@ import {normalize} from './search.mjs'
 
 const read=file=>readFileSync(new URL('../dist/'+file,import.meta.url),'utf8')
 const ctx=createContext({window:{}})
-for(const file of ['routes',...['base','story','guides','atlas','field','fishing','robberies','vehicles','trackers','real-cars','prices','eggs','timing','hunting','rankings'].map(n=>'data/'+n),'tuning','vehicle-ranks','data/customs','screen-cars','invites','hunting','activities']){
+for(const file of ['routes',...['base','story','guides','atlas','field','fishing','robberies','vehicles','trackers','real-cars','prices','eggs','timing','hunting','rankings'].map(n=>'data/'+n),'tuning','vehicle-ranks','data/customs','screen-cars','data/world','data/cast','invites','hunting','activities']){
  runInContext(read(file+'.js'),ctx,{filename:file+'.js'})
 }
 const {D,Activities}=runInContext('({D,Activities})',ctx)
@@ -53,7 +53,10 @@ const guides=[...D.guides,...D.story].map(g=>{
 })
 
 // Editorial guides without an individual guide record are indexed by the site's sitemap.
+const characters=new Map(ctx.window.GTACast.people.map(p=>['/world/characters/'+p.id,p]))
 const topicAliases={
+ '/world/characters':'캐릭터 등장인물 도감 성우 배우',
+ '/world/relationships':'인물 관계도 캐릭터 관계도',
  '/bugs/money':'돈복사 돈버그 글리치 루시아 타워크레인 크레인 가방 복사 은닉물 사다리 머니제이 MONEYJAYJAY',
  '/outfits/looks':'의상 옷 코디 루시아 퍼 버킷햇 레깅스 크롭톱 제이슨 검정 폴로 흰 후디 회색 수트 정장 액세서리 구입처',
  '/outfits/tactical':'제이슨 전술 코디 택티컬 복장 군복 전투복 블랙 SWAT 스와트 특공대 사막 전투복 위장복 빅 샷 아이언 앤 오크 헤드셋 펠터 위치',
@@ -92,8 +95,13 @@ for(const [,path] of read('sitemap.xml').matchAll(/<loc>https:\/\/gta6kr\.com(\/
  if(path==='/'||path==='/map'||pages.has(path))continue
  const meta=metadata(path)
  const title=meta.title.replace(/^GTA6 /,'').replace(/ \| GTA6 KOREA$/,'')
+ const cast=characters.get(path)
+ // Separate name tokens so that Moses Watkins cannot turn up under SWAT.
+ const character=cast?{cat:'등장인물',image:meta.image,key:normalize(cast.name),
+  names:terms(...[cast.en,cast.actor,cast.name].filter(Boolean).flatMap(v=>v.split(/\s+/))),
+  terms:terms(cast.intro,cast.actor,cast.role,cast.aliases.split(/\s+/))}:{}
  guides.push({id:'page-'+path.slice(1).replaceAll('/','-'),path,title,cat:'길잡이',topic:true,
-  summary:meta.description,steps:articleSteps(path),key:normalize(title),terms:terms(meta.description,topicAliases[path])})
+  summary:meta.description,steps:articleSteps(path),key:normalize(title),terms:terms(meta.description,topicAliases[path]),...character})
 }
 
 const pinAliases={

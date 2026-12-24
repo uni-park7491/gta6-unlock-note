@@ -81,7 +81,7 @@ const Unlocks=(()=>{
  }
  function card(c){
   const kind=c.kind||'특전'
-  return '<article data-kind="'+kind+'"><div class="u-when"><b>'+kind+'</b>'+e(c.when)+'</div><h3>'+e(c.title)+'</h3>'+
+  return '<article data-kind="'+kind+'">'+window.ChapterArt.card(c)+'<div class="u-when"><b>'+kind+'</b>'+e(c.when)+'</div><h3>'+e(c.title)+'</h3>'+
     (c.steps?'<ol>'+c.steps.map(s=>'<li>'+e(s)+'</li>').join('')+'</ol>':'<p>'+e(c.note)+'</p>')+links(c.links)+'</article>'
  }
  function chapterView(n){
@@ -135,6 +135,7 @@ const Unlocks=(()=>{
   $('unlocks').innerHTML='<div class="u-shell"><div class="u-head"><h1>'+I(paid?'PackageOpen':'KeyRound',25)+(paid?'유료 콘텐츠':'챕터별 해금')+'</h1>'+
    btn('unlocks:'+(paid?'chapters':'packs'),(paid?'챕터별 해금':'유료 콘텐츠')+I('ArrowRight',16))+'</div>'+
    (paid?packView(S.pack,S.unlockChapter):chapterView(S.unlockChapter))+'</div>'
+  window.GuidePhotos.mount($('unlocks'),(photos,n)=>travel(()=>displayPopup({raw:'worldLight',photos,n})))
  }
  return {route,fragment,go,shortcuts,edition,locationNote,related,render,suggestions}
 })()

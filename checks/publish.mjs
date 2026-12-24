@@ -15,7 +15,7 @@ const cats={vehicles:'이동수단',stats:'능력치',items:'아이템',containe
 const gateNames={need:'먼저 완료',part:'1부까지 완료',during:'진행 중',before:'시작 전 마감',suggest:'시작 전 권장',after:'치트 사용 조건'}
 export function publish(shell){
  const ctx=createContext({window:{},D:{}})
- for(const file of ['routes',...['guides','story','timing','rewards','field','updates','rankings','notes','prices'].map(k=>'data/'+k),'data/armory-art','data/armory-guns','data/armory-shops','armory','weapons','trophies','cheats','playbook','data/atlas','data/world','guide-photos','data/customs','screen-cars','drift','aim','towing','restoration','world','invites','data/hunting','hunting','data/vehicles','data/trackers','data/real-cars','tuning','vehicle-ranks','data/outings','data/tactical','outings','data/racing','racing','customs','learn']){
+ for(const file of ['routes',...['guides','story','timing','rewards','field','updates','rankings','notes','prices'].map(k=>'data/'+k),'data/armory-art','data/armory-guns','data/armory-shops','armory','weapons','trophies','cheats','playbook','data/atlas','data/world','guide-photos','data/customs','screen-cars','drift','aim','towing','restoration','data/story-photos','chapter-art','data/cast','cast','world','invites','data/hunting','hunting','data/vehicles','data/trackers','data/real-cars','tuning','vehicle-ranks','data/outings','data/tactical','outings','data/racing','racing','customs','learn']){
   runInContext(readFileSync(file+'.js','utf8'),ctx,{filename:file+'.js'})
  }
  const {D,window:{Learn,GTA_UPDATES:news,VehicleRanks:ranks,GUIDE_NOTES,VEHICLE_PRICES}}=ctx
@@ -106,6 +106,26 @@ export function publish(shell){
  assert.equal(hunt.html.match(/class="hn-row"/g)?.length,animals.length)
  console.log('사냥감 가격·무기',animals.length,'타겟 덱 15개와 목격 지도 연결 확인')
  const world=ctx.window.GTA_WORLD
+ const {CastBook,GTACast,ChapterArt,StoryPhotos}=ctx.window
+ assert.equal(StoryPhotos.size,D.story.length)
+ assert.equal(new Set([...StoryPhotos.values()].map(v=>v.src)).size,D.story.length,'스토리 사진 중복')
+ for(const g of D.story){
+  const v=StoryPhotos.get(g.id)
+  assert(v?.src.startsWith('https://')&&v.url.startsWith('https://')&&v.caption.includes(g.title)&&v.exact,'스토리 사진 확인 '+g.id)
+ }
+ for(const c of D.field.chapters.flat())assert(ChapterArt.card(c).includes('data-guide-photo'),c.title+' 해금 사진')
+ const people=CastBook.byId
+ assert.equal(people.size,GTACast.people.length,'인물 ID 중복')
+ assert(people.has('mendez'))
+ for(const p of people.values()){
+  assert(p.src.startsWith('https://')&&p.name&&p.en&&p.intro&&p.personality&&p.story&&p.sources.length&&p.sources.every(x=>x[1].startsWith('https://')),p.id+' 인물 소개')
+  assert(p.missions.length&&p.missions.every(id=>StoryPhotos.has(id)),p.id+' 관련 임무')
+  assert(GTACast.links.some(([a,b])=>a===p.id||b===p.id),p.id+' 연결 누락')
+ }
+ for(const [a,b,label,context,n] of GTACast.links){
+  assert(people.has(a)&&people.has(b)&&a!==b&&label&&context&&Number.isInteger(n)&&n>=0&&n<=5,'관계도 '+a+' / '+b)
+ }
+ console.log('스토리 장면',StoryPhotos.size,'등장인물',people.size,'관계',GTACast.links.length)
  for(const p of ctx.window.WorldGuide.pages){
   assert.equal(paths.get(p.id),p.path)
   for(const [,id] of p.html.matchAll(/href="#([^"]+)"/g))assert(paths.has(id),'세계관 연결 확인 '+id)
@@ -311,7 +331,7 @@ export function publish(shell){
     '<a rel="noreferrer" href="'+esc(pick.url)+'">'+esc(pick.label)+'</a>'
   }).join('')+' '+anchor('garage','전체 차량 도감')
  }
- const common=Learn.pages.map(p=>anchor(p.id,p.title)).concat(anchor('next','지금 뭐 하지?'),anchor('all','전체 공략'),anchor('story','스토리 미션'),anchor('rankings','차량 순위'),anchor('garage','차량 도감'),anchor('bugs','버그·글리치'),anchor('updates','업데이트 소식'))
+ const common=Learn.pages.filter(p=>!p.id.startsWith('world-person-')).map(p=>anchor(p.id,p.title)).concat(anchor('next','지금 뭐 하지?'),anchor('all','전체 공략'),anchor('story','스토리 미션'),anchor('rankings','차량 순위'),anchor('garage','차량 도감'),anchor('bugs','버그·글리치'),anchor('updates','업데이트 소식'))
  const groups=Object.entries(cats).map(([id,label])=>anchor(id,label))
  const chapters=D.field.chapters.map((_,i)=>anchor('chapter-'+(i+1),(i+1)+'챕터'))
  set('guide','GTA6 KOREA · 대한민국 GTA6 비공식 팬 커뮤니티','GTA6 한국어 공략과 지도. 무기 개조, 사냥, 챕터별 미션과 트로피를 확인하고 카카오톡 오픈채팅과 디스코드에서 함께할 크루를 찾으세요.',
@@ -319,11 +339,11 @@ export function publish(shell){
  '<h2>1챕터에서 놓치기 쉬운 보상 세 가지</h2>'+list(['g-rum','g-ring','outfit-yacht-shades'].map(id=>anchor(id)))+'<h2>추천 공략</h2>'+list(['car-girlypop-16','box-kenton','story-company-cars'].map(id=>anchor(id)))+list([...common,...groups,anchor('tips','꿀팁'),anchor('easter-eggs','이스터에그'),...chapters]))
  set('next','지금 뭐 하지? 내 진행에 맞는 GTA6 공략','진행한 챕터와 완료한 공략, 플레이할 시간과 목표에 따라 다음에 할 일을 찾아보세요.',para('자바스크립트를 켜면 내 진행과 완료 기록에 맞춰 추천받을 수 있어요. 처음이라면 먼저 초보자 길잡이에서 순서를 살펴보세요.')+list(common))
  set('all','GTA6 해금노트 전체 공략','보상, 위치, 해금 순서와 임무 마감 시점을 유형별로 확인하세요.',list(groups)+guides(D.guides))
- set('story','GTA6 스토리 미션 공략','챕터별 스토리와 임무의 시작 위치 및 선행 조건을 확인하세요.',list(chapters)+guides(D.story))
+ set('story','GTA6 스토리 미션 공략','챕터별 스토리와 임무의 시작 위치 및 선행 조건을 확인하세요.',list([anchor('world-characters','등장인물'),anchor('world-relations','인물 관계도'),...chapters])+guides(D.story))
  for(const [key,cat] of Object.entries(cats)){
   set(key,'GTA6 '+cat+' 공략','게임 속 '+cat+' 위치, 준비물, 챕터별 획득 조건과 시한을 살펴보세요.',(key==='vehicles'?list([anchor('customs','특수 튜닝과 개조 범위'),anchor('restoration','폐차·방치 차량 복원'),anchor('boats','카약·보트·선박'),anchor('screen-cars','작품 속 유명 차량 도감'),anchor('racing-guide','레이싱 추천 차량과 튜닝'),anchor('drift','후토 드리프트 연습'),anchor('towing','방치 차량 견인과 등록'),anchor('bugs-vehicles','차량 획득과 트렁크 글리치')]):key==='outfits'?list([anchor('street-looks','루시아와 제이슨 코디 5종'),anchor('tactical','제이슨 전술 복장과 장비 조합'),anchor('bugs-outfits','전술 헤드셋 저장 글리치')]):'')+guides(D.guides.filter(g=>g.cat===cat||key==='outfits'&&g.wear||key==='vehicles'&&g.ride)))
  }
- D.field.chapters.forEach((ch,i)=>set('chapter-'+(i+1),'GTA6 '+(i+1)+'챕터 해금과 한정 보상','다음 챕터 전 챙길 의상, 매장과 놓치기 쉬운 미션을 확인하세요.',ch.map(t=>'<h2>'+esc(t.title)+'</h2>'+para(t.when)+para(t.note)+list((t.links||[]).filter(id=>items.has(id)).map(id=>anchor(id)))).join('')+list(chapters)))
+ D.field.chapters.forEach((ch,i)=>set('chapter-'+(i+1),'GTA6 '+(i+1)+'챕터 해금과 한정 보상','다음 챕터 전 챙길 의상, 매장과 놓치기 쉬운 미션을 확인하세요.',ch.map(t=>'<h2>'+esc(t.title)+'</h2>'+ChapterArt.card(t)+para(t.when)+para(t.note)+list((t.links||[]).filter(id=>items.has(id)).map(id=>anchor(id)))).join('')+list(chapters)))
  const notes=rows=>rows.map(n=>'<h2>'+(n.article?anchor(n.article,n.title):items.has(n.guide)?anchor(n.guide,n.title):esc(n.title))+'</h2>'+para(joinLabels([n.status,n.platform,n.date]))+para(n.text||n.summary)+para(n.detail||n.followUp)).join('')
  set('tips','GTA6 꿀팁 모음','조작, 아이템 저장과 활동에 유용한 팁을 확인하세요.',notes(GUIDE_NOTES.tips))
  set('easter-eggs','GTA6 이스터에그 위치','숨겨진 사건과 탐색 장소를 살펴보세요.',notes(GUIDE_NOTES.eggs))
@@ -426,8 +446,9 @@ export function publish(shell){
    boats:world.regions.find(r=>r.url.endsWith('/leonida-keys')),sights:{src:domain+'/photos/sunset-flight.jpg'},
    'hunt-areas':{src:domain+'/photos/hunt-bear.jpg'},'ps5-video':world.regions[0],
    'hunt-guide':world.regions.find(r=>r.url.endsWith('/kalaga')),join:{src:domain+'/'+joinPage.photo},
-   'world-regions':world.regions[1],'world-characters':world.characters[1],'world-videos':world.videos[0],'world-vice-city':world.regions[0]}[id]
+   'world-regions':world.regions[1],'world-characters':world.characters[1],'world-relations':world.stills[0],'world-videos':world.videos[0],'world-vice-city':world.regions[0]}[id]
   let image=scene?.src?.replace('imwidth=960','imwidth=1280')||domain+'/icon180.png'
+  if(id.startsWith('world-person-'))image=people.get(id.slice(13)).src
   if(g){
    const where=joinLabels([g.chapter&&g.chapter+'챕터',g.who,g.region,g.place])
    const gate=D.timing[id]||{}
@@ -462,6 +483,10 @@ export function publish(shell){
    if(!g.youtube)body+=restore.videoFor(id,!!g.reel)
    if(g.showroom)body+='<h2>법인 차량 선택지</h2>'+list(g.showroom.map(t=>anchor(t.guide)))
    if(g.related?.length)body+='<h2>관련 공략</h2>'+list(g.related.filter(k=>items.has(k)).map(k=>anchor(k)))
+   if(StoryPhotos.has(id)){
+    body=CastBook.scene(g)+body+CastBook.inStory(g,(key,content)=>anchor(key,people.get(key.slice(13)).name))
+    image=StoryPhotos.get(id).src
+   }
    let src=D.rewards[id]?.find(t=>!t.external)?.url||g.pics?.[0]?.[1]
    if(/^https:\/\/[^\s"]+\.(jpg|jpeg|webp|png)(\?|$)/i.test(src))image=src
   }
