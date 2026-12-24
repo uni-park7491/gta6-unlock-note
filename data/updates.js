@@ -1,5 +1,5 @@
 window.GTA_UPDATES = {
-  "checked": "2026-12-23",
+  "checked": "2026-12-25",
   "sections": {
     "money": "돈 복사",
     "vehicles": "차량 획득",

@@ -372,7 +372,9 @@ export function publish(shell){
  set('bugs-physics','GTA6 이동·물리 글리치','킥보드 슈퍼점프, 밴과 픽업트럭 벽 통과 등 플레이어가 제보한 현상과 주의점을 확인하세요.',reports('이동·물리'))
  set('bugs-progress','GTA6 관계·도전 글리치 · 애정도와 드론 경주','라 펄과 햄릿의 애정도 제보, 탑 펀 드론 경주와 스턴트 점프의 위치와 주의점을 살펴보세요.',reports('관계·도전'))
  set('bugs-outfits','GTA6 의상·장비 글리치와 NPC 외형 교체 사례','주인공 외형 변경 시연에서 확인된 내용과 주의점, 3챕터 조종사 헤드셋 저장 방법과 게임 종료 시 필드 펠터가 사라진다는 제보를 확인하세요.',Customs.npc+reports('의상·장비'))
- set('updates','GTA6 업데이트 소식','PS5와 Xbox 패치 버전별 변경 사항과 확인된 문제를 정리합니다.',notes(news.patches))
+ const holiday=runInContext(readFileSync('bulletins.js','utf8')+'\nBulletins.holiday',ctx,{filename:'bulletins.js'})
+ assert(atlasById.has('waink-curiosity-031')&&paths.get('car-leonida-man-26')==='/vehicles/car-leonida-man-26','크리스마스 하우스와 보트 경로')
+ set('updates','GTA6 업데이트 소식 · 크리스마스 미션과 눈 영상 사실 확인','산타 미션 보상과 바이스 시티 설경의 출처, 키 렌토 크리스마스 하우스 위치와 PS5·Xbox 공식 패치 내역을 확인하세요.',holiday.html()+notes(news.patches))
  const tables=Array.from(ranks.views.values())
  assert.equal(tables.length,14)
  for(const type of ['car','bike']){

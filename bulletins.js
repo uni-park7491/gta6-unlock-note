@@ -94,9 +94,40 @@ const Bulletins=(()=>{
   }
   return hits.concat(others)
  }
+ // This is an editorial check, separate from versioned releases and their issue counts.
+ const holiday={
+  date:'2026-12-25',
+  title:'크리스마스 미션의 10만 달러, 실제 보상인가요?',
+  terms:'GTA6 GTA VI 크리스마스 업데이트 크리스마스 패치 성탄절 눈 내리는 바이스 시티 폭설 겨울 이벤트 산타 미션 산타 공장 선물 10만 달러 $100,000 의상 보상 futglenn 크리스마스 하우스 키 렌토 선셋 드라이브 루돌프 타오 축제 푸들 Christmas House snow',
+  html(interactive=false){
+   const source=(url,text)=>'<a href="'+url+'" target="_blank" rel="noopener noreferrer">'+text+' ↗</a>'
+   const map=interactive?btn('guideMap:map-waink-curiosity-031',I('MapPin',16)+'집 위치 보기'):'<a href="/map?focus=map-waink-curiosity-031">집 위치 보기</a>'
+   const boat=interactive?btn('guideItem:car-leonida-man-26','루돌프 타오 공략'+I('ChevronRight',15)):'<a href="/vehicles/car-leonida-man-26">루돌프 타오 공략</a>'
+   return `<article class="holiday-check">
+    <div class="holiday-kicker">스토리 모드 · 사실 확인 <time datetime="${this.date}">${date(this.date)}</time></div>
+    <h2>${this.title}</h2>
+    <p><strong>팬이 구상한 미션이에요.</strong> 선물을 모아 산타 공장에 가면 10만 달러와 제이슨·루시아 전용 의상을 받는다는 설정은 작성자가 직접 아이디어라고 밝혔어요. ${source('https://www.instagram.com/p/Dg5okffgOMW/','@futglenn 원문')}</p>
+    <p>GTA6 스토리 모드에 눈이 내린다는 공식 발표는 아직 확인되지 않았어요. 최근 보도된 바이스 시티 설경 영상에서는 모드로 눈 효과를 켰어요. 록스타가 발표한 연말 이벤트는 ${source('https://www.rockstargames.com/newswire/article/5175ak3855oa57/enjoy-the-holidays-in-gta-online-with-a-free-maibatsu-monstrociti','GTA 온라인')}에서 열려요.</p>
+    <div class="holiday-walk">
+     <figure><img src="https://fbritoferreira.github.io/gta6/screenshots/waink-curiosity-031.webp" loading="lazy" decoding="async" alt="키 렌토 크리스마스 하우스" referrerpolicy="no-referrer"><figcaption>${source('https://github.com/fbritoferreira/gta6','Open GTA 6 Map')} · ${source('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0')}</figcaption></figure>
+     <div><h3>밤에 가볼 곳 · 키 렌토 크리스마스 하우스</h3>
+      <p>제이슨의 첫 집에서 남서쪽으로 약 800m, 배저 R&amp;D 타워를 조금 지나 선셋 드라이브 물가를 보세요. 지붕에 순록이 있는 집은 일 년 내내 해가 지면 불이 켜져요.</p>
+      <ol><li>길에서 <strong>집 정면</strong>이 다 보이게 서세요. 방향키 ↑를 길게 눌러 WAiNK를 열고 R1(PS5) 또는 RB(Xbox)로 스캔하세요. 보트가 가리면 옆으로 비켜 보세요.</li>
+       <li>트레일러 위 보트 <strong>루돌프 타오</strong>도 따로 스캔하세요.</li>
+       <li>마당의 <strong>축제 푸들</strong>은 가까이 가서 관찰(Study)하면 동물 도감에 기록돼요.</li></ol>
+      <div class="holiday-links">${map}${boat}</div>
+     </div>
+    </div>
+    <footer>${source('https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s','GTA6 패치 노트')}
+     ${source('https://www.gtabuddy.com/verify/gta-6-christmas-update/','눈 영상 확인')}
+     ${source('https://insider-gaming.com/christmas-house-gta-6/','집 위치와 사진')}
+     ${source('https://vicecitypedia.com/en/guides/christmas-house/','도감 등록 방법')}</footer>
+   </article>`
+  }
+ }
  let reportIndex
  function searchReports(words){
-  reportIndex??=glitches.map(i=>({key:searchKey(i),title:i.title,act:'glitch:'+i.id,section:'버그·글리치 · '+labels[i.status]}))
+  reportIndex??=[{key:norm(holiday.title+' '+holiday.terms),title:holiday.title,act:'nav:updates',section:'업데이트 소식'},...glitches.map(i=>({key:searchKey(i),title:i.title,act:'glitch:'+i.id,section:'버그·글리치 · '+labels[i.status]}))]
   return titleFirst(reportIndex.filter(r=>words.every(w=>r.key.includes(w))),words)
  }
  function matches(i){
@@ -160,8 +191,9 @@ const Bulletins=(()=>{
     btn('bugView:physics','이동·물리 '+groups.physics.length+'건'+I('ChevronRight',15))+'</div></aside>':'')
  }
  function updates(){
-  return '<div class="issue-intro"><div><h1>업데이트 소식</h1><p>공식 패치의 주요 변경 사항을 날짜별로 정리했어요. 기종별 버전과 관련 공략을 함께 확인하세요.</p></div>'+
+  return '<div class="issue-intro"><div><h1>업데이트 소식</h1><p>화제가 된 소식과 공식 패치의 기종별 변경 사항을 확인하세요.</p></div>'+
    '<div class="issue-action">'+(S.patch?btn('nav:updates',I('List',17)+'모든 업데이트'):btn('nav:bugs',I('Bug',17)+'버그·글리치 검색'))+'</div></div>'+
+   (S.patch?'':holiday.html(true))+
    patches.filter(p=>!S.patch||p.date===S.patch).map(patch).join('')
  }
  function leave(){
@@ -178,5 +210,5 @@ const Bulletins=(()=>{
    results()
   }
  }
- return {render,leave,route,fragment,missionLink,openReport,focusReport,link,searchReports}
+ return {render,leave,route,fragment,missionLink,openReport,focusReport,link,searchReports,holiday}
 })()

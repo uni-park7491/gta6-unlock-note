@@ -33,3 +33,8 @@
 - [루시아](https://www.instagram.com/p/Dg5MVjEiHLn/)와 [제이슨](https://www.instagram.com/p/Dg8y9xGkQ8Q/)의 코디는 색과 실루엣을 참고했다. [품목 예시](https://gta6help.com/clothing/fur-bucket-hat/)와 기존 의상 도감에서 인물, 색상, 매장과 지도 핀을 확인한다. 게시물의 가격과 겹쳐 입기, 지점별 재고는 확정하지 않는다.
 - [@legacydou](https://www.instagram.com/p/Dgc2uTYCEdL/)의 11종은 [스냅매틱 9종과 비밀 동물 2종](https://sixsourced.com/activities/snapmatic-animals/)이다. [연구소와 보트 창고](https://www.videogameschronicle.com/guide/gta-6-giant-karkinos-crab-walkthrough-secret-unique-animal/)와 [구슬 목걸이 표범의 운반](https://www.magicgameworld.com/gta-6-gang-panther-frampton-islands/)은 기존 동물과 지도에 연결한다.
 - [루시아 미용실](https://www.instagram.com/p/DgTcFRjgA86/) 16장 중 중복을 제외한 14곳은 모두 매장 미리보기에 있다. [루시아 잡지](https://www.instagram.com/p/Dgv5ssIFVfz/) 15종 중 80년대 팝 시머의 위치 설명을 [Push Square](https://www.pushsquare.com/guides/gta-6-magazine-style-locations)와 [Beebom](https://beebom.com/gta-6-lucia-magazine-styles-locations/)에 따라 수정했다.
+
+## 2026-12-25 루시아 잡지 스타일 15종
+
+- [@hollywoodhadden의 일곱 번째 사진](https://www.instagram.com/p/DhD0M3EH7iW/?img_index=7)은 오션 비치의 네온 캣 아이를 가리킨다. 인스타그램의 AI 콘텐츠 표시를 안내하고 원문만 연결했다. 외형 사진은 도감에 이미 연결된 [ActuGaming의 해금 화면](https://www.actugaming.net/emplacement-styles-de-magazine-lucia-gta-6-841288/)을 쓴다.
+- [Beebom](https://beebom.com/gta-6-lucia-magazine-styles-locations/)에서 헤어 7종과 메이크업 8종의 영문명·지역, 두 인물의 스캔 가능 여부와 루시아의 미용실 적용을 대조했다. [Push Square](https://www.pushsquare.com/guides/gta-6-magazine-style-locations)와 함께 오션 비치 코코 대로의 럭스 아르테미스 하이츠 펜트하우스 위치를 확인했다. 해당 공략은 기존 `style-l11`이다.

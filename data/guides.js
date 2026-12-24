@@ -3223,7 +3223,9 @@ D.guides = [
       "Ocean Beach",
       "Luxx Artemis Heights",
       "Koko Boulevard",
-      "오렌지 퍼플"
+      "오렌지 퍼플",
+      "네온 캣 아이",
+      "Neon Cat Eye"
     ],
     "mapId": "style-magazine-002",
     "x": 557.65625,

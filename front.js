@@ -119,7 +119,7 @@ function createFront(){
      <div class="fk-categories">${cats.map((n,i)=>a('cat:'+n,icon(sty[n][0],19)+(i?short[i]:'전체')+'<small>'+f(categoryCounts[i])+'</small>')).join('')}</div>
     </section>
     <section class="fk-news"><div class="fk-title"><h2>업데이트 소식</h2>${a('nav:updates',icon('ArrowUpRight',22),'','업데이트 전체 보기')}</div>
-    ${window.GTA_UPDATES.patches.map((p,i)=>a('patchNotes:'+p.date,'<time>'+p.date.slice(5).replace('-','.')+'</time><span>'+e(p.title)+'</span>','fk-newsitem')).join('')}</section>
+    ${[...window.GTA_UPDATES.patches,Bulletins.holiday].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,3).map(p=>a(p===Bulletins.holiday?'nav:updates':'patchNotes:'+p.date,'<time>'+p.date.slice(5).replace('-','.')+'</time><span>'+e(p.title)+'</span>','fk-newsitem')).join('')}</section>
    </div>
    <section class="fk-wrap fk-starter"><div class="fk-title"><h2>플레이 길잡이</h2></div><div class="fk-topics"></div></section>
    <footer class="fk-wrap fk-end"><a href="${urlFor('join')}" data-go="join">채팅방 참여 안내</a><span>GTA6 KOREA · 비공식 팬 커뮤니티</span>${a('info','이용 안내')}<a href="./privacy.html">개인정보처리방침</a><a href="https://www.rockstargames.com/VI/launch-gallery" target="_blank" rel="noopener noreferrer">이미지 © Rockstar Games</a></footer>

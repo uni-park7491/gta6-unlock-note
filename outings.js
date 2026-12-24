@@ -341,23 +341,36 @@
    <div class="lr-body"><p>${intro}</p><div class="gp-rack" data-photo-group>${pieces.map(([key,name,shade,shop,pin])=>
     `<div>${P.image(item(key),who+' · '+name+' · '+shade,'gp-product')}<b>${name}</b><small>${shade}</small><div>${map('map-'+pin,shop)}</div></div>`).join('')}</div>
     ${note?`<p>${note}</p>`:''}${action?`<div class="lr-links">${action}</div>`:''}</div></details>`).join('')
+ const luciaStyles=D.guides.filter(g=>g.cat==='헤어·잡지'&&g.who==='루시아'&&g.tags.includes('잡지'))
+ const stylePanels=['헤어스타일','메이크업'].map(kind=>{
+  const styles=luciaStyles.filter(g=>g.tags.includes(kind))
+  return `<details class="out-fit"><summary>${kind} ${styles.length}종</summary>
+   <div class="gp-rack" data-photo-group>${styles.map(g=>`<div>
+    ${P.image(g.pics.find(([label])=>label==='해금 모습')?.[1],g.title+' · '+g.place)}
+    <b>${esc(g.title)}</b><small>${esc(g.place)}</small><div>${link(g.id,'잡지 위치 보기 ↗')}</div>
+   </div>`).join('')}</div></details>`
+ }).join('')
  const streetLinks=[
   ['soydarkqueentv','Dg5MVjEiHLn','루시아 코디'],['sr_romerotv','Dg8y9xGkQ8Q','제이슨 코디'],
   ['gta6latest','DhRtsYVFH8n','NPC 액세서리'],['playstation_world_games_gamers','DgTcFRjgA86','미용실'],['houseofgta6','Dgv5ssIFVfz','잡지 스타일']
  ]
  pages.push({id:'street-looks',path:'/outfits/looks',title:'GTA6 루시아와 제이슨 코디 5종 · 의상 사진과 구입처',mount,
   description:'루시아의 블랙 코디와 제이슨의 폴로, 흰 후디, 회색 수트, 전술복에 어울리는 품목 사진과 매장 위치를 확인하세요.',
-  keywords:['옷 추천 패션 꾸미기 올블랙 버킷햇 후드티 정장 양복 셋업 트라이하드',...street.flatMap(s=>[s.title,...s.pieces.flatMap(([key,name,shade,shop])=>[key.replace(/[-/]/g,' '),name,shade,shop])])].join(' '),
+  keywords:['옷 추천 패션 꾸미기 올블랙 버킷햇 후드티 정장 양복 셋업 트라이하드 루시아 잡지 스타일 15종 헤어스타일 메이크업 네온 캣 아이 Neon Cat Eye',...street.flatMap(s=>[s.title,...s.pieces.flatMap(([key,name,shade,shop])=>[key.replace(/[-/]/g,' '),name,shade,shop])])].join(' '),
   html:`<article class="learn outings out-tactical out-street">
    <div class="lr-lead out-lead"><div><span>의상 &nbsp; / &nbsp; 코디 5종</span><h1>루시아와 제이슨의 옷장</h1><p>사진을 누르면 커지고, 매장 이름을 누르면 지도가 열려요.</p></div>
     ${P.figure(P.covers['street-looks'],'공식 스틸 · 오픈카에 탄 제이슨과 루시아')}</div>
    <div class="gp-looks" hidden role="group" aria-label="코디 바로가기">${street.map(({label,pieces},i)=>`<button type="button" data-fit-jump="${i}"><img alt="" src="${item(pieces[0][0])}" referrerpolicy="no-referrer" onerror="this.hidden=true">${label}</button>`).join('')}</div>
    <section class="lr-group gp-collection"><h2>내 옷장에서 따라 입기</h2><p>의상 도감에서 색과 모양이 비슷한 품목을 골랐어요. 매장별 재고와 겹쳐 입을 수 있는 품목은 게임에서 확인하세요.</p>${streetPanels}</section>
    <section class="lr-group"><h2>안경과 모자, 헤어까지 맞추려면</h2>
-    <div class="lr-links">${link('npc-fabiola-specs','록리지 사각 안경')}${link('npc-dominion-specs','타투숍 안경')}${link('npc-palmer-cowboy','팔머 카우보이 모자')}</div>
-    <p>헤어·잡지에서 미용실 미리보기를 열고 루시아를 고르세요. 매장별 헤어를 비교하거나, 잡지로 여는 헤어 7종과 메이크업 8종의 위치를 찾을 수 있어요.</p>
-    <div class="lr-links">${link('hair','헤어·잡지')}${link('style-l06','80년대 팝 시머 위치')}${link('outfits','의상 해금 공략')}</div></section>
+    <div class="lr-links">${link('npc-fabiola-specs','록리지 사각 안경')}${link('npc-dominion-specs','타투숍 안경')}${link('npc-palmer-cowboy','팔머 카우보이 모자')}${link('hair','헤어·잡지')}${link('outfits','의상 해금 공략')}</div></section>
+   <section class="lr-group"><h2>루시아 잡지 스타일 ${luciaStyles.length}종</h2>
+    <p>사진을 눌러 스타일을 비교해 보세요. 제이슨과 루시아 모두 WAiNK로 잡지를 스캔할 수 있어요. 스캔한 스타일은 루시아로 미용실에 가서 비용을 내고 적용하세요.</p>
+    ${stylePanels}
+    <p class="lr-note">${link('style-l11','오렌지 네온·보라 캣 아이')}는 오션 비치의 럭스 아르테미스 하이츠에 있어요. 건물 동쪽 엘리베이터로 펜트하우스에 올라가 안쪽 나무 수납장 위를 확인하세요.</p></section>
    <section class="lr-group"><h2>도움이 될 만한 게시물</h2>
+    <p><a href="https://www.instagram.com/p/DhD0M3EH7iW/?img_index=7" target="_blank" rel="noopener noreferrer">@hollywoodhadden · 7번째 사진에서 네온 캣 아이 보기 ↗</a></p>
+    <p class="lr-note">인스타그램에 AI 콘텐츠로 표시된 게시물이에요. 게임에서 적용한 모습은 위의 <a href="https://www.actugaming.net/emplacement-styles-de-magazine-lucia-gta-6-841288/" rel="noopener noreferrer" target="_blank">ActuGaming 사진</a>으로 비교하세요.</p>
     <div class="lr-links">${streetLinks.map(([user,id,name])=>`<a href="https://www.instagram.com/p/${id}/" target="_blank" rel="noopener noreferrer">${name} · @${user} ↗</a>`).join('')}</div>
     <div class="lr-links"><a href="https://gta6help.com/clothing/" rel="noopener noreferrer" target="_blank">품목 사진 · GTA6 Help ↗</a><a href="https://www.rockstargames.com/VI/media/screenshots" rel="noopener noreferrer" target="_blank">스틸 · Rockstar Games ↗</a></div></section>
    </article>`})
