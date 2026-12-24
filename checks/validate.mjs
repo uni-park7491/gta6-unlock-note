@@ -73,6 +73,15 @@ for(const g of guides){
   for(const other of g.related||[])assert(items.has(other)&&other!==g.id,g.id)
  }
 }
+// Keep both wreck pickups distinct from the dancer's hat and its approximate street marker.
+for(const [id,mid,tag] of [['hat-gabriella','clothing-pickups-052','모자'],['bracelet-bancroft','clothing-pickups-073','액세서리'],['npc-ivory-uniform','clothing-037','모자']]){
+ const g=guides.find(item=>item.id===id)
+ assert(g?.tags.includes(tag)&&g.mapId===mid&&g.pics.length>=2&&g.reel==='DhTAKy_h0Zy',id)
+ assert.deepEqual([g.x,g.y],atlas.find(p=>p[0]===mid).slice(2,4))
+ if(id==='npc-ivory-uniform')assert(g.areaOnly&&g.npc==='모자'&&!timing[id].need,id)
+ else assert(g.chapter===3&&timing[id].need.includes('story-maritime-disputes')&&!g.npc,id)
+ if(id==='bracelet-bancroft')assert(g.who==='제이슨'&&g.summary.includes('0521'),id)
+}
 // An NPC pin marks a search area. A second pin can be a changing room.
 for(const g of guides.filter(g=>g.npc)){
  assert(g.cat==='의상'&&g.wear==='NPC 착용품'&&['모자','선글라스','안경'].includes(g.npc),g.id)

@@ -1028,6 +1028,10 @@ D.guides = [
         "https://fbritoferreira.github.io/gta6/screenshots/gta6-fence-014.webp"
       ]
     ],
+    "related": [
+      "hat-gabriella",
+      "bracelet-bancroft"
+    ],
     "action": true
   },
   {
@@ -17492,7 +17496,9 @@ D.guides = [
     "who": "공통",
     "steps": [
       "보난자에서 록레지 로드(Rockledge Rd)를 벗어나 샛길 끝까지 가세요. 절벽 위 빈집 옆 낡은 헛간의 옆문으로 들어가세요.",
-      "녹슨 초록색 차를 WAiNK로 스캔하세요. 마사의 바모스는 문이 잠겨 있지 않고 경보와 추적기도 없어요. 차가 안 보이면 나중에 다시 들러 보세요.",
+      "헛간이 비어 있다면 안쪽 작업대의 낡은 스크랩북(Old Scrapbook)을 읽으세요. 헛간 밖에서 별도 슬롯에 수동 저장한 뒤 그 슬롯을 불러와 보세요. 이렇게 돌아왔을 때 차가 나타난 사례가 있어요.",
+      "녹슨 초록색 차를 WAiNK로 스캔하세요. 마사의 바모스는 문이 잠겨 있지 않고 경보와 추적기도 없어요. 헛간에서 스캔한 차의 판매 가치는 500달러였어요. 도감 기준 판매가인 1,600달러와 차이가 있으니 현장 금액을 확인하세요.",
+      "차를 옮기기 전에 트렁크부터 여세요. 라일의 H&L .38 리볼버를 챙기면 화면 오른쪽에 무기 이름이 떠요.",
       "시동부터 걸어 보세요. 움직이지 않으면 견인차로 페이 앤 스프레이까지 옮기세요. 입구에서 견인을 풀고 바모스에 탔다가 셔터가 열리면 내려서 차를 안으로 미세요.",
       "정비소 안에서 다시 탑승해 수리한 뒤 등록을 선택하세요. 등록비는 1,800달러이고 수리비는 별도예요.",
       "녹이 남았다면 카프리 클래식에서 차체와 도색 복원 옵션을 확인하세요. 복원 후 차량 목록에서는 ’74 바모스를 찾아보세요."
@@ -17513,7 +17519,11 @@ D.guides = [
       "74 바모스",
       "마사와 라일",
       "보난자 헛간",
-      "방치차 견인"
+      "방치차 견인",
+      "낡은 스크랩북",
+      "Old Scrapbook",
+      "라일의 H&L .38",
+      "라일의 리볼버"
     ],
     "tags": [
       "자동차",
@@ -17538,6 +17548,16 @@ D.guides = [
       [
         "현장",
         "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-001.webp"
+      ],
+      [
+        "헛간 스캔",
+        "https://media.gtaboom.com/variants/1920/media/images/06/fc/scan-54841c1cc4b322cc.jpg",
+        "보난자 헛간에서 스캔한 차는 추적기 없음, 판매 가치 $500, 등록 비용 $1,800으로 표시돼요. · GTA BOOM"
+      ],
+      [
+        "트렁크",
+        "https://media.gtaboom.com/variants/1920/media/images/a4/52/trunk3-d82f1140daa45f60.jpg",
+        "트렁크를 연 뒤 오른쪽에 라일의 H&L .38 획득 알림이 떠요. · GTA BOOM"
       ]
     ],
     "action": false
@@ -30370,6 +30390,255 @@ D.guides = [
     "action": false
   },
   {
+    "id": "hat-gabriella",
+    "cat": "의상",
+    "title": "가브리엘라호의 흰색 선장 모자",
+    "en": "Uniform Hat · Captain’s Hat",
+    "who": "공통",
+    "unknown": false,
+    "action": true,
+    "reel": "DhTAKy_h0Zy",
+    "reelTitle": "@aj2k_.ig · 선장 모자 두 가지와 금팔찌",
+    "wear": "현장 발견",
+    "region": "마리아나 카운티",
+    "chapter": 3,
+    "mapId": "clothing-pickups-052",
+    "x": 307.8438,
+    "y": 649.7969,
+    "route": [
+      "marina-012"
+    ],
+    "routeLabels": [
+      "조타실의 흰 모자",
+      "왓슨 베이 선착장"
+    ],
+    "place": "왓슨 베이 남서쪽 · 가브리엘라호 조타실",
+    "summary": "3챕터 「해양 분쟁」을 마치고 왓슨 베이 남서쪽으로 가세요. 물 위로 나온 조타실에서 금색 배지가 달린 흰 모자를 찾을 수 있어요.",
+    "tags": [
+      "의상",
+      "옷장",
+      "의류",
+      "모자",
+      "선장모자",
+      "캡틴 모자",
+      "제복 모자",
+      "유니폼 모자",
+      "흰 모자",
+      "금색 배지",
+      "Found Headwear",
+      "제이슨",
+      "루시아",
+      "켄턴",
+      "켄튼",
+      "켄톤",
+      "해양 분쟁",
+      "잠수",
+      "난파선",
+      "왓슨 베이",
+      "리오나이다 만",
+      "리오니다 만",
+      "Gabriella",
+      "가브리엘라호"
+    ],
+    "steps": [
+      "켄턴의 잠수 구역 세 곳 이상에서 보물을 모두 찾으세요. 3챕터에 제이슨으로 전화를 받고 「해양 분쟁」을 마치세요.",
+      "낮에 왓슨 베이에서 배를 타고 남서쪽으로 가세요. 수면 위로 기중기와 선실이 보이는 난파선이 가브리엘라호예요.",
+      "선체에 올라 바깥 계단을 따라 창문이 늘어선 조타실로 가세요. 앞유리 바로 아래 계기판을 살펴보세요.",
+      "흰 모자 앞에서 착용 안내가 뜨면 모자를 쓰세요. 잠수 장비를 벗으라는 안내가 뜨면 먼저 장비를 해제하세요.",
+      "다른 모자로 갈아쓰기 전에 은신처 옷장에 들러 저장하세요. 액세서리 → 모자 → Found Headwear에서 Uniform Hat을 확인하세요."
+    ],
+    "reward": "흰색 제복 모자 · 금색 배지와 검은 챙",
+    "note": "금고를 열지 않아도 모자를 쓸 수 있어요. 분홍색 챙과 청록색 띠가 있는 모자는 오션 비치의 댄서에게서 얻어요.",
+    "pics": [
+      [
+        "흰색 선장 모자",
+        "https://gta6smash.com/media/desk/7a2e0c5e905aa897ed2f.w1280.webp",
+        "옷장에 저장한 Uniform Hat · TJRH / GTA6 Smash"
+      ],
+      [
+        "난파선 외관",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-safe-057.webp",
+        "수면 위로 드러난 선실을 찾으세요. · Open GTA 6 Map"
+      ],
+      [
+        "조타실 계기판",
+        "https://gta6smash.com/media/desk/dbd098e4f24b48dad0af.w1280.webp",
+        "파란 계기판 위의 흰 모자 · TJRH / GTA6 Smash"
+      ],
+      [
+        "착용 위치",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-clothing-pickups-052.webp",
+        "잠수 장비를 착용했다면 화면 안내를 확인하세요. · Open GTA 6 Map"
+      ]
+    ],
+    "related": [
+      "bracelet-bancroft",
+      "npc-ivory-uniform",
+      "box-kenton"
+    ]
+  },
+  {
+    "id": "bracelet-bancroft",
+    "cat": "의상",
+    "title": "밴크로프트의 금팔찌와 난파선 금고",
+    "en": "Bancroft’s Bracelet · Gold",
+    "who": "제이슨",
+    "unknown": false,
+    "action": true,
+    "reel": "DhTAKy_h0Zy",
+    "reelTitle": "@aj2k_.ig · 선장 모자 두 가지와 금팔찌",
+    "wear": "현장 발견",
+    "region": "마리아나 카운티",
+    "chapter": 3,
+    "mapId": "clothing-pickups-073",
+    "x": 308.0625,
+    "y": 650.5,
+    "route": [
+      "marina-012"
+    ],
+    "routeLabels": [
+      "조타실 뒤 금고",
+      "왓슨 베이 선착장"
+    ],
+    "place": "왓슨 베이 남서쪽 · 가브리엘라호 조타실 뒤편",
+    "summary": "가브리엘라호 조타실 뒤편에 있는 금고 번호는 0521이에요. 열기 전에 수동 저장하고, 제이슨의 손목 장신구 목록을 확인하세요.",
+    "tags": [
+      "의상",
+      "옷장",
+      "의류",
+      "액세서리",
+      "악세사리",
+      "팔찌",
+      "금팔찌",
+      "뱅크로프트",
+      "밴크로프트 팔찌",
+      "금고",
+      "비밀번호",
+      "0521",
+      "손목",
+      "Wristwear",
+      "Bancroft",
+      "제이슨",
+      "켄턴",
+      "켄튼",
+      "켄톤",
+      "해양 분쟁",
+      "잠수",
+      "난파선",
+      "왓슨 베이",
+      "리오나이다 만",
+      "리오니다 만",
+      "Gabriella",
+      "가브리엘라호"
+    ],
+    "steps": [
+      "3챕터 「해양 분쟁」을 끝낸 뒤 제이슨으로 별도 슬롯에 수동 저장하세요. 왓슨 베이에서 남서쪽으로 배를 몰아 가브리엘라호로 가세요.",
+      "수면 위로 나온 선실에 올라 조타실로 들어가세요. 흰 모자가 놓인 계기판을 등지고 뒤쪽 방으로 가면 해도 옆에 금고가 있어요.",
+      "금고에 0 → 5 → 2 → 1을 차례로 입력하세요. 문을 열고 안의 물건을 챙길 때 화면 오른쪽에 Bancroft’s Bracelet이 뜨는지 보세요.",
+      "제이슨의 옷장에서 장신구(Jewelry) → 손목(Wristwear)을 열고 금색 팔찌를 선택하세요."
+    ],
+    "reward": "제이슨의 손목 장신구 · 밴크로프트의 금팔찌",
+    "note": "현금만 나온 사례도 있어요. 옷장에도 팔찌가 없다면 열기 전 저장 파일을 불러와 다시 시도해 보세요. 다시 열어도 팔찌가 나온다는 보장은 없어요.",
+    "pics": [
+      [
+        "금고 속 팔찌",
+        "https://gta6smash.com/media/desk/4ac6e6541d7ae25ee9d3.w1280.webp",
+        "화면 오른쪽의 팔찌 획득 표시 · TJRH / GTA6 Smash"
+      ],
+      [
+        "난파선 외관",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-safe-057.webp",
+        "왓슨 베이 남서쪽 가브리엘라호 · Open GTA 6 Map"
+      ],
+      [
+        "금고 위치",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-clothing-pickups-073.webp",
+        "조타실 뒤쪽 방 · Open GTA 6 Map"
+      ],
+      [
+        "손목 장신구",
+        "https://gta6smash.com/media/desk/0dc889d1801ff374b133.w1280.webp",
+        "Wristwear에서 선택한 금팔찌 · TJRH / GTA6 Smash"
+      ]
+    ],
+    "related": [
+      "hat-gabriella",
+      "box-kenton"
+    ]
+  },
+  {
+    "id": "npc-ivory-uniform",
+    "cat": "의상",
+    "title": "오션 비치 댄서의 아이보리 제복 모자",
+    "en": "Pilot Uniform Hat · Ivory, Teal & Pink",
+    "who": "공통",
+    "unknown": false,
+    "action": true,
+    "reel": "DhTAKy_h0Zy",
+    "reelTitle": "@aj2k_.ig · 선장 모자 두 가지와 금팔찌",
+    "wear": "NPC 착용품",
+    "npc": "모자",
+    "areaOnly": true,
+    "region": "바이스 비치",
+    "place": "오션 비치 · 페루치오 투치 주변 거리",
+    "mapId": "clothing-037",
+    "x": 570.3,
+    "y": 490.4,
+    "route": [
+      "clothing-017"
+    ],
+    "routeLabels": [
+      "댄서 탐색 구역",
+      "근처 의류점 This / That"
+    ],
+    "summary": "오션 비치의 댄서가 떨어뜨린 아이보리 모자를 주워 쓰고 은신처 옷장에서 저장하세요. 청록색 날개와 분홍색 챙이 눈에 띄어요.",
+    "tags": [
+      "의상",
+      "옷장",
+      "의류",
+      "모자",
+      "NPC 착용품",
+      "엔피씨",
+      "드롭",
+      "줍기",
+      "저장",
+      "Found Headwear",
+      "선장 모자",
+      "선장모자",
+      "파일럿 모자",
+      "조종사 모자",
+      "유니폼 모자",
+      "크림색",
+      "분홍색",
+      "Ferruccio Tucci",
+      "Uniform Hat Ivory",
+      "루시아",
+      "제이슨"
+    ],
+    "steps": [
+      "오션 비치의 페루치오 투치(Ferruccio Tucci) 주변에서 춤추는 NPC를 찾으세요. 지도 ①은 탐색을 시작할 거리예요. 댄서가 항상 같은 자리에 나타나지는 않아요.",
+      "아이보리색 바탕에 청록색 날개와 띠, 분홍색 챙이 있는지 보세요. 루시아로 찾는다면 이 모자를 쓴 여성 댄서부터 살펴보세요."
+    ],
+    "reward": "아이보리 제복 모자 · 청록색 띠와 분홍색 챙",
+    "note": "지도 ②는 가까운 옷 가게예요. 모자는 판매하지 않아요. 탈의실에서 저장 안내가 보이지 않으면 모자를 쓴 채 은신처 옷장으로 가세요.",
+    "pics": [
+      [
+        "아이보리 제복 모자",
+        "https://gta6help.com/images/clothing/items/uniform-hat/ivory.webp",
+        "청록색 날개와 분홍색 챙 · GTA6 Help"
+      ],
+      [
+        "거리 기준점",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-clothing-037.webp",
+        "페루치오 투치 주변 거리를 돌아보세요. · Open GTA 6 Map"
+      ]
+    ],
+    "related": [
+      "hat-gabriella",
+      "npc-wash-specs"
+    ]
+  },
+  {
     "id": "outfit-bunny",
     "title": "루시아의 토끼 무늬 잠옷 세트",
     "en": "Cream Bunny Print Pajamas",
@@ -34903,7 +35172,7 @@ D.guides = [
   {
     "id": "ride-coil-raiden",
     "cat": "이동수단",
-    "title": "코일 레이든을 찾는 주차장 세 곳",
+    "title": "코일 레이든 목격 위치와 도난 방지 장치",
     "en": "Coil Raiden",
     "region": "키 렌토",
     "place": "키 렌토 상가 주차장 · 카프리 중앙 로터리",
@@ -34912,10 +35181,12 @@ D.guides = [
       "① 키 렌토의 슈림프 앤 세이브 주차장에서 4도어 전기차를 찾으세요. 휴대폰으로 차량명을 확인하세요.",
       "② 같은 섬의 인크드 머메이드 타투숍과 척스 태클 앤 샷 총포상이 함께 쓰는 주차장도 살펴보세요.",
       "③ 카프리에서는 중앙 로터리를 바라보는 빅토리아 리 보석상 앞과 주변 주차 구역에서 목격됐어요. 차량은 방문할 때마다 달라질 수 있어요.",
-      "특수 도난 방지 기능이 작동하면 차량이 스스로 경찰서로 향할 수 있어요. 모든 레이든에서 나타나는 현상인지는 확인되지 않았어요."
+      "벨빌 하모니 드라이브(Harmony Dr)의 한 주택 진입로에서도 SUV 옆에 레이든이 서 있었어요. 고정 출현 여부는 확인되지 않았어요.",
+      "벨빌 차량은 키 클로너로 문을 열고 출발한 뒤 도난 방지 시스템(A.S.S.)이 작동했어요. 핸들이 잠기고 차가 벨빌 경찰서로 향했어요. 모든 레이든에서 나타나는 현상인지는 확인되지 않았어요.",
+      "차가 저절로 움직이면 ‘Break Window’가 뜰 때 창문을 깨세요. PS5에서는 □를 누르고, 한 번에 깨지지 않으면 다시 누르세요. 탈출한 뒤 수배가 붙으면 미니맵의 빨간 수색 구역을 벗어나세요."
     ],
     "reward": "레이든",
-    "note": "등록 가능해요. 경보와 추적기를 확인한 다음 정비소에서 등록하세요.",
+    "note": "직접 운전할 수 있다면 경보와 추적기를 확인한 다음 정비소에서 등록하세요. 벨빌 차량은 스캔에 판매 가치 7,500달러와 등록 비용 27,750달러가 표시됐지만 실제 판매나 등록까지 확인되지는 않았어요.",
     "tags": [
       "레이든",
       "코일",
@@ -34948,14 +35219,33 @@ D.guides = [
     "areas": [
       "다운타운",
       "라 펄",
-      "햄릿"
+      "햄릿",
+      "벨빌"
     ],
     "areaType": "도로·주차",
     "pics": [
       [
         "차량",
         "https://img.gtaboss.gg/vehicles/gta-6/raiden/hero-3b06f1a2-render.webp"
+      ],
+      [
+        "벨빌 스캔",
+        "https://media.gtaboom.com/variants/1920/media/images/c2/32/can-you-drive-the-tesla-in-gta-6-what-happens-when-you-steal-a-coil-raiden-1.jpg",
+        "벨빌에서 발견한 레이든은 키 클로너, 경보 작동, 일반 추적기로 표시돼요. · GTA BOOM"
+      ],
+      [
+        "창문 깨기",
+        "https://media.gtaboom.com/variants/1920/media/images/4b/ba/can-you-drive-the-tesla-in-gta-6-what-happens-when-you-steal-a-coil-raiden-8.jpg",
+        "경찰서로 향하는 도중 ‘Break Window’가 뜨면 PS5의 □ 버튼을 누르세요. · GTA BOOM"
       ]
+    ],
+    "aliases": [
+      "테슬라",
+      "하모니 드라이브",
+      "Harmony Dr",
+      "A.S.S.",
+      "창문 깨기",
+      "Break Window"
     ]
   },
   {

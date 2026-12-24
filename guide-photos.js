@@ -27,6 +27,9 @@
  const pair=(...shots)=>'<div class="gp-pair" data-photo-group>'+shots.map(args=>figure(...args)).join('')+'</div>'
  // Match pictures to specific steps. Unmapped steps stay text-only.
  const sequence={
+  'hat-gabriella':{1:1,2:2,3:3,4:0}, 'bracelet-bancroft':{0:1,1:2,2:0,3:3},
+  'npc-ivory-uniform':{0:1,1:0},
+  'car-ripped-shredded-10':{2:2,3:3}, 'ride-coil-raiden':{3:1,5:2},
   'ride-albany-hermes-50':{0:1,1:2,2:3,3:4,4:5},
   'ride-karin-futo':{0:1,2:2},
   'outfit-bret-camo':{3:0}, 'dslr-camera':{0:0,2:1,4:2,5:3},

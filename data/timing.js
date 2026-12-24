@@ -3517,6 +3517,21 @@ D.timing = {
   "story-no-paws-clause": {
     "hint": "3챕터 이후 밤에 크로스타운의 미라마 드라이브로 가세요. 여우 탈을 쓴 인물에게 차를 태워 주겠다고 제안하면 시작해요."
   },
+  "hat-gabriella": {
+    "need": [
+      "story-maritime-disputes"
+    ],
+    "hint": "3챕터 「해양 분쟁」을 마친 뒤 난파선으로 돌아가세요."
+  },
+  "bracelet-bancroft": {
+    "need": [
+      "story-maritime-disputes"
+    ],
+    "hint": "금고를 열기 전에 별도 슬롯에 저장하세요. 번호는 앞자리 0을 포함해 0521이에요."
+  },
+  "npc-ivory-uniform": {
+    "hint": "오션 비치에서 모자를 쓴 댄서가 보일 때 시도하세요."
+  },
   "outfit-bunny": {
     "during": [
       "story-retest-freddies-defenses"

@@ -8772,6 +8772,8 @@ D.atlas = [
 ["easter-egg-233","easteregg",511.4062,401.9375,"Video Recording Setup (garage)","웨이닝 샌즈","screenshots/gta6-easter-egg-233.webp","Easter Egg",""],
 ["yellow-loot-box-905","loot",403.8438,275.625,"Yellow Loot Box (Vice City Flamingos card)","북부","screenshots/gta6-yellow-loot-box-905.webp","Yellow Loot Box",""],
 ["clothing-pickups-051","clothing",370.7812,429.0625,"Scuba Gear","중부","screenshots/gta6-clothing-pickups-051.webp","Clothing Pickups",""],
+["clothing-pickups-052","clothing",307.8438,649.7969,"Captain's Hat · Gabriella","남부","screenshots/gta6-clothing-pickups-052.webp","Clothing Pickups",""],
+["clothing-pickups-073","clothing",308.0625,650.5,"Bancroft's Bracelet · Gabriella","남부","screenshots/gta6-clothing-pickups-073.webp","Clothing Pickups",""],
 ["easter-egg-234","easteregg",511.4062,402.2812,"Usable Treadmill (garage)","웨이닝 샌즈","screenshots/gta6-easter-egg-234.webp","Easter Egg",""],
 ["yellow-loot-box-906","loot",355.4688,590.125,"Yellow Loot Box (water tower)","중부","screenshots/gta6-yellow-loot-box-906.webp","Yellow Loot Box",""],
 ["vehicle-request-024","vehicle",495.0938,466.3438,"Buckingham Windsor Drop (Randy's request)","바이스 시티","","Vehicle request",""],
