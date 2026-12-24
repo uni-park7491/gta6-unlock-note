@@ -116,7 +116,7 @@
  ]
  const book={id:'restoration',path:'/vehicles/restoration',title:'GTA6 폐차·방치 차량 복원',cars,related,videoFor,
   description:'헤르메스, 바모스, 건틀렛 등 버려진 차 10대의 발견 위치, 운반법, 수리비와 개인 차량 등록 사례를 사진과 함께 확인하세요.',
-  keywords:'이동수단 폐차장 폐차복원 방치차량 버려진차 고장차 헛간 견인차 견인 수리 등록비 크레인 닥 허드슨 와이먼 트레일러 복구 수리해서 내 차 '+cars.map(c=>c.name).join(' ')}
+  keywords:'이동수단 폐차장 폐차복원 방치차량 버려진차 강가의 부가티 디보 500만 달러 침수차 스랙스 고장차 헛간 견인차 견인 수리 등록비 크레인 닥 허드슨 와이먼 트레일러 복구 수리해서 내 차 '+cars.map(c=>c.name).join(' ')}
  const tabs=Object.entries(states).map(([k,label])=>'<button type="button" data-rs-filter="'+k+'" aria-controls="rs-cars">'+label+' <b>'+cars.filter(c=>k==='all'||c.state===k).length+'</b></button>').join('')
  const times=Object.values(chapters).map(([seconds,title])=>external(dpj+'&amp;t='+seconds+'s',Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0')+' '+title)).join('')
  const wyman=[['트랜스그레서',3],['리아타',3],['맘바 GT',4],['레이놀즈 키트카',5]]
@@ -131,12 +131,18 @@
   <div id="rs-cars">${cars.map(card).join('')}</div>
   <p class="rs-credit">레버넌트 건틀렛·바모스의 복원 전후 사진은 ${credits}</p>
   <details class="rs-sources"><summary>차량별 참고 자료와 등록 근거</summary>${sources.map(([label,url])=>external(url,label)).join('')}</details>
+  <section class="lr-group"><h2>강가의 ‘500만 달러 부가티’도 내 차로 만들 수 있나요?</h2>
+   <p>물가의 흰 차와 정비소 장면만으로는 발견 위치와 차량 이름, 등록 성공 여부를 확인하기 어려워요. 영상의 500만 달러는 게임 내 판매가로 확인되지 않았어요.</p>
+   <p>부가티 디보를 닮은 차를 찾는다면 햄릿의 분 스피드웨이 남쪽 공터부터 둘러보세요. 운반 트레일러에 실린 차를 WAiNK로 스캔하면 스랙스인지 알 수 있어요.</p>
+   <div class="rs-links">${link('ride-truffade-thrax','스랙스 발견 위치')}${link('car-ultra-luxe-2','앤드루 노드의 스랙스')}</div>
+  </section>
   <section class="lr-group"><h2>와이먼에게 복원을 맡기는 방법</h2>
    <p>얼티밋 에디션의 별도 의뢰예요. 2챕터 ‘스릴빌리’ 이후 ${link('car-wyman-start','와이먼의 연락')}을 받으면 차종별로 폐차를 스캔하세요. 직접 끌고 갈 필요는 없어요.</p>
    <div class="rs-checks">${checklist}</div>
    <p>차종별로 완성 연락이 오면 카프리 동쪽 폐차장에서 차를 받으세요. 네 차종을 마치면 ${link('car-wyman-final','마지막 제안')}도 확인하세요.</p>
   </section>
   <section class="lr-group"><h2>도움이 될 만한 영상</h2>${clips.map(movie).join('')}
+   ${movie(['','@kushrift','물가에서 발견한 차 · 위치와 등록 미확인','https://www.instagram.com/reel/Dg8L7e6CTmz/'])}
    ${movie(['','DPJ','헛간과 폐차장 · 공략에 나온 5대의 복원 구간',dpj])}<div class="rs-links">${times}</div>
   </section></article>`
  book.mount=(root,api)=>{

@@ -44,7 +44,8 @@ for(const g of guides){
  if(g.post)assert(/^[a-zA-Z0-9_-]{11}$/.test(g.post.id)&&/^@[a-zA-Z0-9_.]+$/.test(g.post.author),g.id+' 게시물 출처 확인')
  if(g.reel){
   assert(/^[a-zA-Z0-9_-]{11}$/.test(g.reel)&&g.reelTitle&&g.summary,g.id+' 릴스 정보 확인')
-  assert(g.mapId&&g.route?.length&&g.routeLabels?.length===g.route.length+1,g.id+' 릴스 지도 경로 확인')
+  assert(g.mapId,g.id+' 릴스 지도 지점 확인')
+  if(g.route||g.routeLabels)assert(g.route?.length&&g.routeLabels?.length===g.route.length+1,g.id+' 릴스 지도 경로 확인')
  }
  for(const [,u] of g.pics||[]){
   if(g.id==='ride-albany-hermes-50'&&hermesPhotos.includes(u))continue
@@ -329,7 +330,8 @@ for(const list of [guideNotes.tips,guideNotes.eggs]){
  ids(list.map(n=>n.guide||n.article))
  for(const n of list){
   const articleOnly=list===guideNotes.tips&&n.article&&n.guide===undefined
-  assert(articleOnly||items.has(n.guide)||n.guide?.startsWith('map-')&&(Object.hasOwn(eggNames,n.guide.slice(4))||list===guideNotes.tips&&n.article&&pins.has(n.guide.slice(4))),n.guide)
+  assert(articleOnly||items.has(n.guide)||n.guide?.startsWith('map-')&&(Object.hasOwn(eggNames,n.guide.slice(4))||list===guideNotes.tips&&(n.article||n.pinName)&&pins.has(n.guide.slice(4))),n.guide)
+  if(n.reel||n.pinName)assert(n.guide?.startsWith('map-')&&pins.has(n.guide.slice(4))&&/^[a-zA-Z0-9_-]{11}$/.test(n.reel)&&/^@[a-zA-Z0-9_.]+$/.test(n.reelTitle),n.guide+' 지도 영상')
   assert(n.title&&n.text&&n.tag,n.guide)
  }
 }

@@ -344,7 +344,12 @@ export function publish(shell){
   set(key,'GTA6 '+cat+' 공략','게임 속 '+cat+' 위치, 준비물, 챕터별 획득 조건과 시한을 살펴보세요.',(key==='vehicles'?list([anchor('customs','특수 튜닝과 개조 범위'),anchor('restoration','폐차·방치 차량 복원'),anchor('boats','카약·보트·선박'),anchor('screen-cars','작품 속 유명 차량 도감'),anchor('racing-guide','레이싱 추천 차량과 튜닝'),anchor('drift','후토 드리프트 연습'),anchor('towing','방치 차량 견인과 등록'),anchor('bugs-vehicles','차량 획득과 트렁크 글리치')]):key==='outfits'?list([anchor('street-looks','루시아와 제이슨 코디 5종'),anchor('tactical','제이슨 전술 복장과 장비 조합'),anchor('bugs-outfits','전술 헤드셋 저장 글리치')]):'')+guides(D.guides.filter(g=>g.cat===cat||key==='outfits'&&g.wear||key==='vehicles'&&g.ride)))
  }
  D.field.chapters.forEach((ch,i)=>set('chapter-'+(i+1),'GTA6 '+(i+1)+'챕터 해금과 한정 보상','다음 챕터 전 챙길 의상, 매장과 놓치기 쉬운 미션을 확인하세요.',ch.map(t=>'<h2>'+esc(t.title)+'</h2>'+ChapterArt.card(t)+para(t.when)+para(t.note)+list((t.links||[]).filter(id=>items.has(id)).map(id=>anchor(id)))).join('')+list(chapters)))
- const notes=rows=>rows.map(n=>'<h2>'+(n.article?anchor(n.article,n.title):items.has(n.guide)?anchor(n.guide,n.title):esc(n.title))+'</h2>'+para(joinLabels([n.status,n.platform,n.date]))+para(n.text||n.summary)+para(n.detail||n.followUp)).join('')
+ const notes=rows=>rows.map(n=>{
+  const title=n.article?anchor(n.article,n.title):items.has(n.guide)?anchor(n.guide,n.title):
+   n.guide?.startsWith('map-')?focus(n.guide)+esc(n.title)+'</a>':esc(n.title)
+  const clip=n.reel?'<p><a href="https://www.instagram.com/reel/'+esc(n.reel)+'/" target="_blank" rel="noopener noreferrer">'+esc(n.reelTitle)+' 영상 보기</a></p>':''
+  return '<h2>'+title+'</h2>'+para(joinLabels([n.status,n.platform,n.date]))+para(n.text||n.summary)+para(n.detail||n.followUp)+clip
+ }).join('')
  set('tips','GTA6 꿀팁 모음','조작, 아이템 저장과 활동에 유용한 팁을 확인하세요.',notes(GUIDE_NOTES.tips))
  set('easter-eggs','GTA6 이스터에그 위치','숨겨진 사건과 탐색 장소를 살펴보세요.',notes(GUIDE_NOTES.eggs))
  const reportLink=g=>{
