@@ -86,3 +86,16 @@
  .out-fit:nth-of-type(3) .gp-pair img,.out-fit:nth-of-type(5) .gp-pair img{aspect-ratio:16/9;object-fit:contain}
  .out-fit .gp-pair .gp-fit img{aspect-ratio:1}
 }
+/* No Flusher checklist shares each pin's map completion state. */
+details.gp-tags{margin:16px 0;border:1px solid #424351;border-radius:14px;background:#191a23;color:#f5f5fc;padding:0 12px}
+.gp-tags summary{cursor:pointer;font-size:15px;font-weight:700;line-height:1.6;padding:13px 0}
+.gp-tags summary strong{display:inline-block;color:#67e4d9;font-size:13px;margin-left:5px}
+.gp-tags[open]{padding-bottom:12px}
+details.gp-tags p,.gp-tags small{font-size:13px;line-height:1.55;color:#bfc0d0;display:block;margin:0 0 8px}
+.gp-tags .gp-pin{display:grid;grid-template-columns:minmax(62px,25%) minmax(0,1fr) 52px;gap:10px;align-items:center;padding:10px 0;border-top:1px solid #32333e}
+.gp-tags .gp-shot,.gp-tags .gp-pin small{margin:0}
+.gp-tags .gp-shot img{aspect-ratio:4/3}
+.gp-tags .gp-pin b{font-size:14px;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere}
+.gp-tags .gp-pin button,.gp-tags .gp-pin>div>a{display:grid;place-items:center;width:100%;min-height:42px;border:1px solid #484957;border-radius:9px;background:#252733;color:#efeffa;font-size:13px;padding:0;text-decoration:none;cursor:pointer}
+.gp-tags .gp-pin button+button{margin-top:4px}
+.gp-tags .gp-pin button[aria-pressed=true]{color:#69eedf;border-color:#3e8889;background:#173335}

@@ -1,4 +1,13 @@
 D.timing = {
+  "washington-snipers": {
+    "hint": "게임 시간 자정 무렵 · 워싱턴 비치 북쪽 주차장 최상층"
+  },
+  "hyde-island-ff50": {
+    "hint": "하이드 섬을 탐색하거나 바이스 시티에서 소파 운반 돕기"
+  },
+  "car-ultra-luxe-2": {
+    "hint": "3챕터부터 · 서로 다른 변기 표식 10곳 스캔 후 WhatUp 확인"
+  },
   "story-gone-fishing": {
     "need": [
       "story-prologue"

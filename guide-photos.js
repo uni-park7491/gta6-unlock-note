@@ -31,6 +31,9 @@
   'npc-ivory-uniform':{0:1,1:0},
   'car-ripped-shredded-10':{2:2,3:3}, 'ride-coil-raiden':{3:1,5:2},
   'ride-albany-hermes-50':{0:1,1:2,2:3,3:4,4:5},
+  'washington-snipers':{0:0,1:1,2:2,3:3,4:4},
+  'hyde-island-ff50':{0:0,1:1,2:2,3:3,4:4,5:5},
+  'car-ultra-luxe-2':{0:3,2:4,3:5,4:2,5:6},
   'ride-karin-futo':{0:1,2:2},
   'ride-fathom-fr36':{0:1,1:0,2:2,4:3}, 'car-driveshaft-famous-4':{0:1,1:0,4:2,5:3},
   'ride-pfister-comet-s2-hardtop':{1:1,2:0,3:2},
@@ -47,6 +50,19 @@
   3:['fence-009','차량 인도 장소 · 랜디의 정비소'],
   4:['pay-n-spray-011','등록 가능한 정비소 예시 · 스톡야드']
  }
+ function markings(g,done,expanded=false){
+  if(!g.markings)return ''
+  const count=g.markings.filter(([pin])=>done?.has('map-'+pin)).length
+  const status=!done?'10곳 선택':count>=10?'✓ '+count+'곳 스캔 완료':count+' / 10곳'
+  return '<details class="gp-tags"'+(expanded?' open':'')+'><summary>변기 표식 '+g.markings.length+'곳 <strong>'+status+'</strong></summary>'+
+   '<p>아래 순서는 예시예요. 가까운 곳부터 10곳만 스캔하세요.'+(done?' 스캔한 곳을 체크하면 지도 완료 기록에도 남아요.':'')+'</p>'+
+   '<div data-photo-group>'+g.markings.map(([pin,name,hint],i)=>{
+    const id='map-'+esc(pin),title=esc(name),visited=done?.has('map-'+pin)
+    const control=done?'<button type="button" data-act="complete:'+id+'" aria-pressed="'+visited+'" aria-label="'+title+' 스캔 완료">'+(visited?'✓ 완료':'체크')+'</button>':''
+    const map=done?'<button type="button" data-act="guideMap:'+id+'" aria-label="'+title+' 지도">지도</button>':'<a href="/map?focus='+id+'">지도</a>'
+    return '<div class="gp-pin"><figure class="gp-shot">'+image(atlas(pin),name+' · Open GTA 6 Map')+'</figure><div><b>'+(i+1)+'. '+title+'</b><small>'+esc(hint)+'</small></div><div>'+map+control+'</div></div>'
+   }).join('')+'</div><small>지점 사진 · Open GTA 6 Map</small></details>'
+ }
  function step(g,i){
   if(g.id==='g-advanced-tracker'&&tracker[i])return figure(atlas(tracker[i][0]),tracker[i][1])
   if(i===g.steps.length-1&&g.cat==='이동수단'){
@@ -54,7 +70,7 @@
    if(pairShots)return pair(...pairShots.map((key,n)=>['photos/'+key+'.jpg',g.title+(n?' · 복원 예시':' · 복원 전')+' · DPJ (CC BY)']))
   }
   const pic=g.pics?.[sequence[g.id]?.[i]]
-  if(pic?.[2]&&(g.ride||g.id==='car-driveshaft-famous-4'))return figure(pic[1],pic[2])
+  if(pic?.[2]&&(g.ride||['car-driveshaft-famous-4','washington-snipers','hyde-island-ff50','car-ultra-luxe-2'].includes(g.id)))return figure(pic[1],pic[2])
   return pic?figure(pic[1],pic[0]==='현장'?g.title+' · 현장':pic[0]):''
  }
  function mount(root,open){
@@ -75,5 +91,5 @@
   const [pin,caption]=locationPhoto
   return figure(atlas(pin),caption+' · Open GTA 6 Map')
  }
- window.GuidePhotos={report,atlas,still,gun,guide,covers,image,figure,pair,step,mount}
+ window.GuidePhotos={markings,report,atlas,still,gun,guide,covers,image,figure,pair,step,mount}
 })()

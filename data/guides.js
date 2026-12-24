@@ -1805,6 +1805,186 @@ D.guides = [
     "action": true
   },
   {
+    "cat": "아이템",
+    "who": "공통",
+    "action": true,
+    "reel": "DgaQI7wjIJA",
+    "id": "washington-snipers",
+    "title": "워싱턴 비치 옥상 저격총 3종",
+    "alias": "고유 저격소총 3종 IAA SMS-01 내무부 FF-SR Internal Affairs FF-SR FIB SM-69",
+    "en": "Drug Deal Sniper",
+    "region": "바이스 비치",
+    "place": "워싱턴 비치 북쪽 공영 주차장 최상층",
+    "summary": "자정 무렵 파란 오픈카 근처에서 총성을 들었다면, 이제 건물 세 곳의 옥상을 돌 차례예요. 북쪽부터 내려오면 놓치기 쉬운 총까지 한 번에 챙길 수 있어요.",
+    "reward": "IAA SMS-01 · 내무부 FF-SR · FIB SM-69",
+    "steps": [
+      "게임 시간으로 자정 무렵에 워싱턴 비치 북쪽 공영 주차장으로 가세요. 차가 다니는 경사로를 따라 맨 위층까지 올라가요.",
+      "파란 오픈카에 앉아 전화하는 남자를 찾아 기다리세요. 남자가 쓰러지고 총성이 연달아 들리면 사건이 시작된 거예요. 고층 건물 위에 UFO가 잠시 보이기도 해요.",
+      "IAA SMS-01 ｜ 지도에서 야외 헬스장 표시가 있는 아이치 콘도(Aichi Condominiums)를 찾으세요. 로비 엘리베이터로 옥상에 간 뒤 계단과 사다리를 더 올라가세요. 맨 위 분홍색 매트 위에 있어요.",
+      "내무부 FF-SR ｜ 위에서 보면 8자 모양인 크림슨 팜스(Crimson Palms)로 가세요. 엘리베이터로 올라가 중앙 헬기장에서 북서쪽 나무 칸막이로 가면 휴대폰 옆에 놓여 있어요.",
+      "FIB SM-69 ｜ 남쪽의 둥근 고층 호텔 워시 하우스(The Wash Haus) 옥상으로 올라가세요. 북서쪽 난간 바깥의 좁은 턱을 내려다보세요. 난간 안쪽에선 총이 잘 안 보여요."
+    ],
+    "note": "사건이 일어나는 주차장과 총이 놓이는 옥상은 서로 달라요. 총성이 끝난 뒤 세 옥상을 따로 방문해 한 자루씩 주워야 해요.",
+    "tags": [
+      "저격총",
+      "저격소총",
+      "스나이퍼",
+      "라이플",
+      "전설 무기",
+      "숨겨진 무기",
+      "UFO",
+      "옥상 저격수",
+      "아이치 콘도",
+      "크림슨 팜스",
+      "워시 하우스"
+    ],
+    "mapId": "random-event-682",
+    "x": 554.1562,
+    "y": 433.8125,
+    "route": [
+      "unique-weapon-014",
+      "unique-weapon-015",
+      "unique-weapon-016"
+    ],
+    "routeLabels": [
+      "사건 시작 · 주차장",
+      "IAA SMS-01 · 아이치",
+      "내무부 FF-SR · 크림슨 팜스",
+      "FIB SM-69 · 워시 하우스"
+    ],
+    "atlasLinks": [
+      "unique-weapon-014",
+      "unique-weapon-015",
+      "unique-weapon-016"
+    ],
+    "unknown": false,
+    "pics": [
+      [
+        "공영 주차장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-random-event-682.webp",
+        "사건 시작 지점 · 주차장 진입로 · Open GTA 6 Map"
+      ],
+      [
+        "파란 오픈카",
+        "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-drug-deal-sniper-3.jpg",
+        "최상층에서 전화하는 남자와 파란 오픈카 · PowerPyx"
+      ],
+      [
+        "IAA SMS-01",
+        "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-drug-deal-sniper-7.jpg",
+        "아이치 콘도 · 맨 위 분홍색 매트 · PowerPyx"
+      ],
+      [
+        "내무부 FF-SR",
+        "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-drug-deal-sniper-10.jpg",
+        "크림슨 팜스 · 헬기장 북서쪽 칸막이 · PowerPyx"
+      ],
+      [
+        "FIB SM-69",
+        "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-drug-deal-sniper-13.jpg",
+        "워시 하우스 · 난간 바깥 턱 · PowerPyx"
+      ]
+    ],
+    "related": [
+      "hyde-island-ff50"
+    ],
+    "reelTitle": "@raglarak · 0:05 주차장 위치부터 0:19 옥상 무기까지"
+  },
+  {
+    "cat": "아이템",
+    "who": "공통",
+    "action": true,
+    "reel": "DgaQI7wjIJA",
+    "id": "hyde-island-ff50",
+    "title": "하이드 섬 납치 사건과 아일랜드 포처 FF-50",
+    "alias": "하이드섬 납치 사냥꾼 밀렵꾼 FF50 포처",
+    "en": "Hyde Island Kidnapping · Island Poacher FF-50",
+    "region": "북부",
+    "place": "하이드 섬 안쪽 · 붉은 컨테이너 야영지",
+    "summary": "하이드 섬에서는 장비를 잃은 채 사냥꾼과 맞서게 돼요. 선착장으로 돌아가기 전, 사냥꾼이 떨어뜨린 흰색 저격총부터 챙기세요.",
+    "reward": "아일랜드 포처 FF-50 · 기존 장비 회수 및 $30,000",
+    "steps": [
+      "하이드 섬 바로 남쪽, 모로강(Moreau River) 선착장에서 보트를 구해 하이드 섬으로 건너가세요. 제이슨과 루시아 둘 다 가능해요.",
+      "배에서 내려 섬 안쪽으로 걸어 들어가세요. 납치된 뒤 붉은 컨테이너 안에서 깨어나면 평소 쓰던 장비가 잠시 사라져요.",
+      "밖으로 나가 정면에 불이 켜진 작업대를 찾으세요. 권총에 탄이 두 발뿐이니 다음 무기를 먼저 확보하는 게 좋아요.",
+      "북서쪽 컨테이너 옆 계단으로 올라가 산탄총과 탄약을 챙기세요. 개와 초록색 고글을 쓴 사냥꾼을 상대해야 해요.",
+      "사냥꾼을 쓰러뜨린 자리에서 흰색 총을 찾으세요. 아일랜드 포처 FF-50(Island Poacher FF-50)이라는 이름을 확인하고 직접 주우세요. 사냥꾼이 이동하므로 지도 핀은 주변을 찾는 용도로 보세요.",
+      "이제 목표 표시를 따라 보트 선착장으로 가세요. 보트 좌석의 가방을 챙기면 원래 장비와 현금 $15,000, BuckMe $15,000을 받아요."
+    ],
+    "note": "바이스 시티에서 여성의 소파를 트럭에 싣는 일을 도와도 같은 사건으로 이어져요. 두 방법 중 하나만 진행하면 돼요. 도중에 실패했다면 본토에서 섬으로 다시 들어가 보세요.",
+    "tags": [
+      "저격총",
+      "저격소총",
+      "스나이퍼",
+      "라이플",
+      "전설 무기",
+      "숨겨진 무기",
+      "하이드섬",
+      "납치",
+      "소파",
+      "FF50",
+      "밀렵꾼"
+    ],
+    "mapId": "easter-egg-043",
+    "x": 432.3125,
+    "y": 247.6562,
+    "route": [
+      "unique-weapon-072",
+      "random-event-387"
+    ],
+    "routeLabels": [
+      "하이드 섬 · 납치",
+      "사냥꾼 주변 · 참고 위치",
+      "다른 시작점 · 소파 운반"
+    ],
+    "atlasLinks": [
+      "unique-weapon-072",
+      "random-event-387"
+    ],
+    "unknown": false,
+    "pics": [
+      [
+        "강가 선착장",
+        "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-hyde-island-kidnapping-easter-egg-5.jpg",
+        "하이드 섬 남쪽 모로강 · 보트로 섬에 진입 · PowerPyx"
+      ],
+      [
+        "섬 위치",
+        "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-hyde-island-kidnapping-easter-egg-2.jpg",
+        "하이드 섬과 주변 수로 · PowerPyx"
+      ],
+      [
+        "첫 권총",
+        "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-hyde-island-kidnapping-easter-egg-7.jpg",
+        "컨테이너 앞 · 조명이 켜진 작업대 · PowerPyx"
+      ],
+      [
+        "산탄총",
+        "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-hyde-island-kidnapping-easter-egg-9.jpg",
+        "컨테이너 위로 올라가는 계단 · PowerPyx"
+      ],
+      [
+        "FF-50 회수",
+        "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-hyde-island-kidnapping-easter-egg-14.jpg",
+        "섬을 떠나기 전 · FF-50 획득 표시 · PowerPyx"
+      ],
+      [
+        "보트 가방",
+        "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-hyde-island-kidnapping-easter-egg-16.jpg",
+        "보트 좌석의 가방에서 원래 장비 회수 · PowerPyx"
+      ],
+      [
+        "FF-50 외형",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-unique-weapon-072.webp",
+        "사냥꾼이 떨어뜨린 흰색 FF-50 · Open GTA 6 Map"
+      ]
+    ],
+    "related": [
+      "washington-snipers"
+    ],
+    "reelTitle": "@raglarak · 0:23 섬 진입부터 0:42 FF-50 회수까지"
+  },
+  {
     "id": "g-eagle",
     "cat": "아이템",
     "title": "블랙 이글 임포트 M306 TMR 위치",
@@ -14440,17 +14620,18 @@ D.guides = [
     "title": "앤드루 노드의 스랙스",
     "en": "Andrew Node’s Thrax",
     "region": "바이스 시티",
-    "place": "스타피시섬 고급 저택 차고",
+    "place": "스타피시섬 남쪽 · 세이블 서클 저택 차고",
     "who": "공통",
     "steps": [
-      "바이스 비치에서 WAiNK로 No Flusher 표식 10개를 스캔하세요.",
-      "은신처의 키패드에 8554013을 입력해 들어가세요. 노트북에서 저택 주소를 확인하세요.",
-      "스타피시섬 남쪽 세이블 서클에 있는 앤드루 노드의 저택으로 가세요.",
-      "저택에 딸린 차고 안에서 스랙스를 찾으세요.",
-      "방향키 ↑를 길게 눌러 WAiNK를 열고, 화면 중앙에 대상을 맞춘 뒤 R1(PS) 또는 RB(Xbox)로 스캔하세요."
+      "3챕터부터 바이스 비치 보도와 맨홀 주변에서 청록색 변기 그림을 찾으세요. 방향키 ↑를 길게 눌러 WAiNK를 열고 그림을 중앙에 맞춘 뒤 R1(PS) 또는 RB(Xbox)을 누르세요. No Flusher Tags로 기록됐는지 확인하세요.",
+      "첫 스캔 뒤 WhatUp의 NoFlush(no clone)#427에서 질문에 답하세요. Yes와 No 어느 쪽이든 돼요. 순서와 관계없이 서로 다른 10곳을 찍으면 CantCloneThis89가 NF HQ로 초대해요.",
+      "오션 비치 포트사이드 레인 근처 창고로 가세요. 키패드 옆에 붙은 쪽지를 뒤집으면 문을 여는 번호 8554013이 나와요. 이 번호는 본부 입구에서 써요.",
+      "안쪽 게시판의 지도와 노트북을 확인하세요. 스타피시섬 남쪽 세이블 서클(Sabal Circle)로 들어가 오른쪽 두 번째 저택을 찾으세요.",
+      "저택의 흰색 차고 안에 파란색과 검은색의 투톤 스랙스가 있어요. 등록하기 전에 WAiNK로 스캔해 앤드루 노드의 스랙스를 도감에 남겨 두세요.",
+      "문이 열려 있고 추적기도 없어 바로 탈 수 있어요. 내 차로 계속 타려면 페이 앤 스프레이에서 $70,000을 내고 등록하세요. 미등록 상태의 WAiNK 화면에 표시된 판매가는 $21,250이에요. 고유 사양을 간직하고 싶다면 개조 전에 별도 슬롯에 저장해 두세요."
     ],
-    "reward": "앤드루 노드의 스랙스 발견 기록",
-    "note": "도감에는 스캔만 해도 기록돼요. 계속 타고 싶다면 정비소에서 개인 차량으로 등록할 수 있는지 확인하세요.",
+    "reward": "앤드루 노드의 스랙스 · 차량 회수 무료, 개인 차량 등록 $70,000",
+    "note": "표식 수는 진행 상황 → 수집품 → WAiNK 위치 → No Flusher Tags에서 확인하세요. 길바닥 변기 그림과 「마지막 물내림」 관련 QR 포스터는 별개예요.",
     "tags": [
       "자동차",
       "슈퍼카",
@@ -14458,7 +14639,18 @@ D.guides = [
       "차고",
       "스탠드아웃",
       "Ultra Luxe",
-      "Starfish Island"
+      "Starfish Island",
+      "부가티",
+      "부가티 디보",
+      "Bugatti",
+      "변기 낙서",
+      "노플러셔",
+      "맨홀",
+      "8554013",
+      "NF HQ",
+      "추적기 없음",
+      "WAiNK",
+      "Sabal Circle"
     ],
     "mapId": "standout-vehicle-049",
     "x": 537.8,
@@ -14474,11 +14666,142 @@ D.guides = [
         "https://data.mappulse.gg/games/gta-6/vehicles/truffade-andrew-nodes-thrax.webp"
       ],
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-049.webp"
+        "차고 안쪽",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-049.webp",
+        "저택 차고 · 파란색과 검은색의 투톤 스랙스 · Open GTA 6 Map"
+      ],
+      [
+        "변기 표식",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-waink-curiosity-066.webp",
+        "호텔 옆 버스와 벽 사이 · 바닥의 변기 그림 · Open GTA 6 Map"
+      ],
+      [
+        "본부 키패드",
+        "https://media.gtaboom.com/variants/1920/media/images/b2/9f/noflush-keypad-0b3952712e24abef.jpg",
+        "본부 출입문 · 쪽지 뒷면에 적힌 번호 · GTA BOOM"
+      ],
+      [
+        "본부 지도",
+        "https://media.gtaboom.com/variants/1920/media/images/87/3e/noflush-hq-map-0421cc46875fc687.jpg",
+        "게시판 지도에서 스타피시섬 위치 확인 · GTA BOOM"
+      ],
+      [
+        "가격 스캔",
+        "https://media.gtaboom.com/variants/1920/media/images/54/05/noflush-thrax-scan-a188960057491da6.jpg",
+        "등록 전 WAiNK 화면 · 추적기와 등록비, 판매가 · GTA BOOM"
       ]
     ],
-    "action": false
+    "action": true,
+    "alias": "숨겨진 부가티 비밀 부가티 디보 앤드류 노드의 스랙스 변기 표식 노 플러셔 No Flusher Tags NF HQ",
+    "summary": "바이스 비치 바닥에 그려진 작은 변기 15개 중 아무 10개만 스캔하세요. 본부에서 저택 주소를 알아내면 파란색과 검은색이 섞인 스랙스를 탈 수 있어요.",
+    "route": [
+      "waink-curiosity-059"
+    ],
+    "routeLabels": [
+      "노드 저택 · 스랙스",
+      "NF HQ · 초대 후 방문"
+    ],
+    "markings": [
+      [
+        "waink-curiosity-051",
+        "왁스맨섬 다리 동쪽",
+        "애드미럴 코즈웨이 남쪽, 분홍색 보도의 원형 덮개"
+      ],
+      [
+        "waink-curiosity-050",
+        "시뷰 대로",
+        "바닷가 쪽 끝, 화단 옆 신호등 아래"
+      ],
+      [
+        "waink-curiosity-049",
+        "톰프슨 애비뉴",
+        "버스 정류장 북쪽 화단 옆"
+      ],
+      [
+        "waink-curiosity-052",
+        "바나나 홀",
+        "술집 입구 간판 바로 앞 보도"
+      ],
+      [
+        "waink-curiosity-054",
+        "포트사이드 레인",
+        "파란 건물 앞, 길이 갈라지는 교통섬"
+      ],
+      [
+        "waink-curiosity-056",
+        "후지 키친",
+        "분홍색 보도에 있는 사각 덮개 옆"
+      ],
+      [
+        "waink-curiosity-055",
+        "해안 주차장",
+        "Hit ’N’ Run VC 부두 쪽 회전교차로 바깥 전기함 부근"
+      ],
+      [
+        "waink-curiosity-058",
+        "올드비섬 주유소 북쪽",
+        "올리앤더 대로의 초록색 자전거길"
+      ],
+      [
+        "waink-curiosity-066",
+        "하이 타이드 호텔",
+        "레스토랑 동쪽, 버스와 벽 사이"
+      ],
+      [
+        "waink-noflusher-001",
+        "마리포사 애비뉴",
+        "주차 표지 아래 잔디 옆"
+      ],
+      [
+        "waink-curiosity-046",
+        "졸리스",
+        "Grape St 쪽 간판 앞"
+      ],
+      [
+        "waink-curiosity-053",
+        "빈 머신",
+        "Huevo St 화단 옆 원형 맨홀"
+      ],
+      [
+        "waink-curiosity-057",
+        "시 스쿱 카페",
+        "Barlow St 쪽 주차선 옆"
+      ],
+      [
+        "waink-curiosity-060",
+        "워싱턴 비치",
+        "곡선형 건물 앞 잔디 화단 옆"
+      ],
+      [
+        "waink-noflusher-002",
+        "투시 캣츠",
+        "Cabega St 쪽 공원 북쪽"
+      ]
+    ],
+    "atlasLinks": [
+      "waink-curiosity-051",
+      "waink-curiosity-050",
+      "waink-curiosity-049",
+      "waink-curiosity-052",
+      "waink-curiosity-054",
+      "waink-curiosity-056",
+      "waink-curiosity-055",
+      "waink-curiosity-058",
+      "waink-curiosity-066",
+      "waink-noflusher-001",
+      "waink-curiosity-046",
+      "waink-curiosity-053",
+      "waink-curiosity-057",
+      "waink-curiosity-060",
+      "waink-noflusher-002",
+      "waink-curiosity-059"
+    ],
+    "related": [
+      "ride-truffade-thrax",
+      "g-flush"
+    ],
+    "reel": "DgGPh_5Dd2M",
+    "reelTitle": "@raglarak · 0:08 변기 표식 · 0:42 본부 · 0:53 저택 차고"
   },
   {
     "id": "car-ultra-luxe-3",

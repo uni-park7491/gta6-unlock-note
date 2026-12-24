@@ -227,6 +227,11 @@ const atlas=[...D.atlas,...D.fishing.extra,...Activities.extra].map(([id,key,x,y
 })
 const point=Object.fromEntries(atlas.map(i=>[i.mid,i])),byMid={}
 const guide=D.guides,story=D.story,all=[...guide,...story,...atlas],index=new Map(all.map(i=>[i.id,i]))
+for(const g of guide)for(const [id,name,hint] of g.markings||[]){
+ const spot=point[id]
+ spot.tags.push('노 플러셔','스랙스','변기 표식',spot.localName||'',hint)
+ spot.localName='노 플러셔 · '+name
+}
 // Keep map-only tips on the original pin so search, bookmarks and shared map links agree.
 for(const n of [...window.GUIDE_NOTES.tips,...window.GUIDE_NOTES.eggs]){
  if(!n.reel)continue
@@ -548,7 +553,7 @@ for(const g of guide){
 for(const t of all){
  const tuning=t.atlas?'':Tuning.keywords(Tuning.options(specOf(t)))
  t.search=norm([asString(t),timingSearch(t),specOf(t)?.model,vehicleTracker(t),tuning].join(' '))+' '+window.RealCars.words(specOf(t))
- t.mainName=norm(t.title+' '+t.en+' '+(t.localName||''))
+ t.mainName=norm(t.title+' '+t.en+' '+(t.localName||'')+(t.markings?' '+t.alias:''))
  t.hasMap=Number.isFinite(t.x)&&Number.isFinite(t.y)
 }
 const name=g=>g.atlas?(g.localName||g.en):g.title
@@ -1398,7 +1403,7 @@ function detail(){
  (routePoints.length>1?'<div class="lineup" id="route">'+routePoints.map((p,i)=>btn('seek:'+i,(i+1)+'. '+e(p.rname),'chip '+(routeIndex===i?'on':''))).join('')+'</div>':'')+
  (st?btn('trouble:'+g.id,'이 미션이 안 뜰 때 '+I('ArrowRight',15),'pb-context'):g.cat==='아이템'&&g.tags.includes('무기')?btn('read:weapons','무기 도감과 개조 '+I('ArrowRight',15),'pb-context'):'')+
  (g.id==='story-quit-your-job-sell-your-house'?btn('read:tactical','조종사 헤드셋을 챙기려면 '+I('ArrowRight',15),'pb-context'):'')+
- Bulletins.missionLink(g)+Board.guideButton(g)+timingBlock(g)+(st?storyText(g):a?'<div class="callout">'+Unlocks.edition(g)+(g.note?e(g.note):g.activity?Activities.note(g):g.key==='easteregg'?Collections.pinNote(g):Unlocks.locationNote(g))+'</div>':('<div class="reward '+(g.unknown?'caution':'')+'"><strong>'+I(g.unknown?'TriangleAlert':sighting?'Info':'Trophy',17)+(g.unknown?'위치 제보':sighting?'차량 식별':g.ride==='street'?'찾을 차량':'얻는 것'+(g.wear?' · '+e(g.wear):''))+'</strong>'+rewardBlock(g)+'</div><h3>'+(g.unknown?'위치 확인 방법':sighting?'구별하는 법':g.npc?'어디서 누구를 찾을까':'진행 순서')+'</h3><ol class="steps">'+g.steps.map((s,i)=>'<li>'+e(s)+window.GuidePhotos.step(g,i)+'</li>').join('')+'</ol>'+searchArea+npcInfo+(g.note?'<div class="callout">'+e(g.note)+'</div>':'')))+
+ Bulletins.missionLink(g)+Board.guideButton(g)+timingBlock(g)+(st?storyText(g):a?'<div class="callout">'+Unlocks.edition(g)+(g.note?e(g.note):g.activity?Activities.note(g):g.key==='easteregg'?Collections.pinNote(g):Unlocks.locationNote(g))+'</div>':('<div class="reward '+(g.unknown?'caution':'')+'"><strong>'+I(g.unknown?'TriangleAlert':sighting?'Info':'Trophy',17)+(g.unknown?'위치 제보':sighting?'차량 식별':g.ride==='street'?'찾을 차량':'얻는 것'+(g.wear?' · '+e(g.wear):''))+'</strong>'+rewardBlock(g)+'</div>'+window.GuidePhotos.markings(g,state.done,!!$('detail').querySelector('.gp-tags[open]'))+'<h3>'+(g.unknown?'위치 확인 방법':sighting?'구별하는 법':g.npc?'어디서 누구를 찾을까':'진행 순서')+'</h3><ol class="steps">'+g.steps.map((s,i)=>'<li>'+e(s)+window.GuidePhotos.step(g,i)+'</li>').join('')+'</ol>'+searchArea+npcInfo+(g.note?'<div class="callout">'+e(g.note)+'</div>':'')))+
  window.Customs.panel(g.id)+tuneLinks(g)+(window.ScreenCars.planHTML?.(g.id)||'')+
  (['outfit-eris-narcos','outfit-eris-cap'].includes(g.id)?'<div class="lineup">'+btn('atlas:hoop','농구 골대 지도 열기 '+I('ArrowRight',15),'chip on')+'</div>':'')+
  (g.id==='box-kenton'?'<div class="lineup">'+btn('treasures','보물 41점 찾기 '+I('ArrowRight',15),'chip on')+'</div>':g.id==='g-cut'?'<div class="lineup">'+btn('catlink:컨테이너','컨테이너 찾기 '+I('ArrowRight',15),'chip on')+'</div>':'')+related+Unlocks.related(g)+guideVideo(g)+Pulse.panel(g.id)+

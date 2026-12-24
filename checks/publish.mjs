@@ -300,6 +300,16 @@ export function publish(shell){
  const guides=group=>list(group.map(g=>anchor(g.id)+' '+esc(joinLabels([g.chapter&&g.chapter+'챕터',g.region,g.unknown?'보상 미확인':'']))))
  const meta=new Map()
  const set=(id,title,description,body)=>meta.set(id,{title,description,body})
+ const nodeCar=items.get('car-ultra-luxe-2')
+ assert.equal(nodeCar.reel,'DgGPh_5Dd2M')
+ assert.equal(nodeCar.markings.length,15)
+ assert.equal(new Set(nodeCar.markings.map(([pin])=>pin)).size,15)
+ for(const [pin] of nodeCar.markings)assert(nodeCar.atlasLinks.includes(pin)&&ctx.window.GuidePhotos.atlas(pin),pin)
+ for(const slug of ['iaa-sms-01','internal-affairs-ff-sr','fib-sm-69','island-poacher-ff-50']){
+  const w=ctx.window.WeaponBook.lookup(slug)
+  assert.equal(w.guide.g.reel,'DgaQI7wjIJA')
+  assert(w.guide.g.route.includes(w.guide.pin)&&w.guide.g.pics[w.guide.picIndex][1],slug)
+ }
  const tuning=ctx.window.Tuning
  const fr36=items.get('ride-fathom-fr36'),dragBuild=tuning.options(models.get('Fathom FR36')).speed
  assert.equal(fr36.reel,'Dg3RggrjVfK')
@@ -485,6 +495,8 @@ export function publish(shell){
    for(const [key,label] of Object.entries(gateNames)){
     if(gate[key]?.length)body+='<h2>'+label+'</h2>'+list(gate[key].map(k=>anchor(k)))
    }
+   body+=ctx.window.GuidePhotos.markings(g)
+   if(g.reel&&g.routeLabels&&!g.youtube)body+='<h2>공략 지도</h2>'+list([id,...g.route.map(t=>'map-'+t)].map((pin,i)=>focus(pin)+esc(g.routeLabels[i])+'</a>'))
    if(g.steps?.length)body+='<h2>진행 순서</h2><ol>'+g.steps.map((t,i)=>'<li>'+esc(t)+ctx.window.GuidePhotos.step(g,i)+'</li>').join('')+'</ol>'
    const real=ctx.window.RealCars.labels(D.vehicles.models[D.vehicles.index[id]])
    if(real)body+=para('닮은 실차 · '+real)

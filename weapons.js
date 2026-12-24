@@ -5,10 +5,18 @@
  const esc=t=>String(t??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
  const guides=new Map(D.guides.map(g=>[g.id,g]))
  const metrics=['피해량','정확도','조작성','사거리']
+ function sniper(id,name,tag,hint,picIndex,pin){
+  const model=window.ArmoryArt.find(w=>w.name===name)
+  return [id,'저격소총',name,tag,hint,model.stats.slice(0,4),picIndex,pin,model.en]
+ }
  const variants=[
   // Guide, category, Korean display name, highlights, in-game hint, optional menu meters (0–10).
   ['g-assassin','권총','어쌔신 니퍼 .38','초반 추천 · 소음기','키 렌토 서쪽 퍼밋 키스에서 부서진 배를 찾아요. 갑판 중앙의 틈 아래를 확인하세요.',[2.8,3.5,8.7,2.7]],
   ['g-trailer','기관단총','컨스피러시스트 타입 9','외형 추천 · 만화풍 무늬','그리핀 사격장 맞은편에서 안테나가 많은 파란 트레일러를 찾으세요. 주방 바닥의 해치 아래에 있어요.',[4.2,5,5.8,3.9]],
+  sniper('washington-snipers','IAA SMS-01','옥상 · 아이치 콘도','자정 무렵 워싱턴 비치 주차장 사건을 본 뒤 야외 헬스장 위 사다리를 올라가세요. 분홍색 매트에 있어요.',2,'unique-weapon-014'),
+  sniper('washington-snipers','내무부 FF-SR','옥상 · 크림슨 팜스','주차장 사건을 본 뒤 8자 모양 옥상 헬기장에서 북서쪽 칸막이를 확인하세요. 휴대폰 옆에 있어요.',3,'unique-weapon-015'),
+  sniper('washington-snipers','FIB SM-69','옥상 · 워시 하우스','주차장 사건을 본 뒤 호텔 옥상으로 올라가 북서쪽 난간 바깥 턱을 확인하세요.',4,'unique-weapon-016'),
+  sniper('hyde-island-ff50','아일랜드 포처 FF-50','납치 사건 · 하이드 섬','보트로 돌아가기 전에 사냥꾼이 쓰러진 자리에서 직접 주워야 해요.',6,'unique-weapon-072'),
   ['g-polilla','라이플','라 폴리야 네그라 VF-G1','외형 추천 · 금빛 소음기','왓슨 베이 북쪽 저택으로 가세요. 아래층 부엌에는 시계가 있고, 라이플은 2층 안쪽 방에 있어요.',[5,6.2,6.2,5.6]],
   ['g-eagle','라이플','블랙 이글 임포트 M306 TMR','정확도 추천 · 소음기','발세로의 블랙 이글 창고에서 지게차로 통로를 막은 팔레트를 옮기세요. 안쪽 방에 총이 있어요.',[6.2,9.5,4.1,7.5]],
   ['g-stoner','권총','스토너 K17 MCD','자유 탐색 · 자동 권총','앰브로시아 북쪽 35번 도로 옆 빅 데이 모텔로 가세요. 115호 안 침대 옆 탁자에 있어요.',[4,3.2,7.6,4.2]],
@@ -22,7 +30,7 @@
   ['g-soldier','나이프','군인의 나이프','해변 · 전차','밥캣 바이트와 밥캣 키 사이의 서쪽 해안선을 따라가세요. 반쯤 잠긴 전차의 해치 근처에 있어요.'],
   ['g-cave','나이프','탐험가의 나이프','잠수 · 동굴','셀키 홀 오두막에서 잠수 장비와 손전등을 챙기세요. 수중 경고판 옆 노란 안내선을 따라 끝까지 가세요.'],
   ['g-shark','나이프','샤크 나이프','잠수 · 해저 협곡','세인트 애터웨이 제도 북쪽 협곡에서 상어 관찰용 철창을 찾아요. 철창 주변 바닥을 확인하세요.']
- ].map(([id,kind,name,tag,hint,stats])=>({id,kind,name,tag,hint,stats,g:guides.get(id)}))
+ ].map(([id,kind,name,tag,hint,stats,picIndex,pin,en])=>({id,kind,name,tag,hint,stats,picIndex,pin,en,g:guides.get(id)}))
  const presets=[
   ['듀크 1922',1050,'권총 · 비용 절약','15발 탄창과 야광 조준기를 고르면 250달러로 기본 8발에서 15발로 늘고, 기본 가늠쇠보다 조준하기 편해져요.',[
    ['15발 탄창',155],['야광 조준기 (Night Glow)',95],['애프터매스 소음기',1050],['모던 슬라이드 · 외형',140],
@@ -63,7 +71,7 @@
  const link=(id,title)=>'<a data-go="'+esc(id)+'" href="#'+esc(id)+'">'+esc(title)+'</a>'
  function entry(w) {
   const {id,name,g,kind,tag,hint}=w
-  const shot=id==='g-donn'?null:id==='g-bunker'?g.pics.find(([label])=>label==='벙커 입구'):g.pics?.find(([label,url])=>label==='현장'&&url)
+  const shot=w.picIndex!=null?g.pics[w.picIndex]:id==='g-donn'?null:id==='g-bunker'?g.pics.find(([label])=>label==='벙커 입구'):g.pics?.find(([label,url])=>label==='현장'&&url)
   const image=id==='g-curse'?D.rewards?.[id]?.find(r=>!r.external)?.url:shot?.[1]
   const badge=id==='g-curse'?'보관함':id==='g-bunker'?'첫 벙커':'현장'
   const timing=[g.chapter&&g.chapter+'챕터',kind].filter(Boolean).join(' · ')
@@ -114,7 +122,7 @@
  '<div class="wb-tabs" role="group" aria-label="무기 도감 메뉴" hidden>'+[4,5,6,0,1,2,3].map(i=>button('tab',i,tabs[i])).join('')+'</div>'+
  '<section class="wb-panel"><div class="wb-intro"><h2>숨겨진 무기 '+variants.length+'종</h2>'+
  '<p>처음이라면 어쌔신 니퍼를, 독특한 디자인을 찾는다면 금빛 소음기가 달린 라 폴리야 네그라를 추천해요.</p></div>'+
- '<div class="wb-tools" hidden><input type="search" aria-label="공략에서 찾기" placeholder="이름, 지역, 임무, 소음기 검색"><select aria-label="무기 종류">'+['전체 종류','권총','기관단총','라이플','나이프'].map((t,i)=>option(t,i?t:'')).join('')+'</select></div>'+
+ '<div class="wb-tools" hidden><input type="search" aria-label="공략에서 찾기" placeholder="이름, 지역, 임무, 소음기 검색"><select aria-label="무기 종류">'+['전체 종류','권총','기관단총','라이플','저격소총','나이프'].map((t,i)=>option(t,i?t:'')).join('')+'</select></div>'+
  '<div class="wb-filter" hidden><span role="status"></span><label><input type="checkbox">미완료만</label></div>'+
  '<div class="wb-cards">'+variants.map(entry).join('')+'</div></section>'+
  '<section class="wb-panel"><div class="wb-intro"><h2>고유형과 일반형 성능 비교</h2><p>게임 메뉴의 10점 척도예요. 피해량과 사거리는 게임 속 비교 점수라 실제 체력 감소량이나 거리와는 달라요.</p></div>'+
@@ -177,7 +185,9 @@
   type.value=saved.guideKind||''
   cards.forEach((card,k)=>{
    const {id,g}=variants[k]
-   one('[data-wb-map]',card).hidden=!api.route(g).length
+   const map=one('[data-wb-map]',card)
+   map.hidden=!api.route(g).length
+   if(variants[k].pin)map.dataset.wbPin=variants[k].pin
    one('.wb-done',card).hidden=!api.state.done.has(id)
   })
   function filter(){
@@ -186,7 +196,7 @@
    const kind=type.value
    cards.forEach((card,i)=>{
     const {id,g,name,kind:k,hint,tag}=variants[i]
-    const text=[name,k,tag,hint,g.en,g.region,g.place,g.title,g.chapter&&g.chapter+'챕터',g.tags?.join(' '),id==='g-trailer'?'SMG 기관권총':'',id==='g-bunker'?(k==='권총'?'Russo 1922':'Cold War 556'):''].filter(Boolean).join(' ')
+    const text=[name,variants[i].en,k,tag,hint,g.en,g.region,g.place,g.title,g.chapter&&g.chapter+'챕터',g.tags?.join(' '),id==='g-trailer'?'SMG 기관권총':'',id==='g-bunker'?(k==='권총'?'Russo 1922':'Cold War 556'):''].filter(Boolean).join(' ')
     card.hidden=!!((kind&&kind!==k)||(todo.checked&&api.state.done.has(id))||!matches(text,q))
     if(!card.hidden)count++
    })
@@ -264,7 +274,7 @@
    if(g.mapId?.startsWith('weapon-spawn-')&&api.index.get('map-'+g.mapId)?.hasMap)points.set(g.mapId,api.index.get('map-'+g.mapId))
   }
   const armoryPage=armory.mount({page,root,prefs,api,setTab,panels})
-  const matching=new Map(variants.filter(w=>w.id!=='g-bunker').map(w=>[w.g.mapId,w]))
+  const matching=new Map(variants.filter(w=>w.id!=='g-bunker').map(w=>[w.pin||w.g.mapId,w]))
   matching.set('unique-weapon-039',variants.find(w=>w.id==='g-donn'))
   matching.set('unique-weapon-076',variants.find(w=>w.id==='g-curse'))
   matching.set('unique-weapon-040',variants.find(w=>w.name==='루소의 1922'))
@@ -288,7 +298,7 @@
   locations()
   page.addEventListener('click',e=>{
    const b=e.target.closest('[data-wb-map]')
-   if(b)api.openMap(b.dataset.wbMap)
+   if(b)api.openMap(b.dataset.wbMap,b.dataset.wbPin)
   })
  }
  window.WeaponBook={lookup:armory.lookup,id:'weapons',path:'/weapons',title,description,keywords:armory.keywords+' 전설 무기 총샵 총포상 파생형 매장 번들 듀크 1922 듀크 556 듀크556 장 우 타입 9 장우 타입9 Duke 1922 Duke 556 Zhang Wu Type 9 총기 튜닝 개조 성능 조준기 소음기 탄창 정확도 조작성 사거리 피해량',html,mount}
