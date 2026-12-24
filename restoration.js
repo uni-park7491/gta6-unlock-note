@@ -37,7 +37,7 @@
    photos:[[P.atlas('vehicle-spawn-162'),'트레일러에 실린 엘레지']]},
   {id:'car-driveshaft-famous-4',name:'드라이브샤프트 밴시',state:'owned',area:'햄릿 폐차장 · 초록 컨테이너 옆',
    method:'잠겼다면 키 클로너',cost:'수리 $145 사례',
-   text:'주황색 밴시를 웨스트 바이스데일 카운티 페이 앤 스프레이로 가져가세요. 폐차장 바로 옆 햄릿 지점은 입고를 거절할 수 있어요.',
+   text:'직접 몰거나 트레일러에 실어 웨스트 바이스데일 카운티 페이 앤 스프레이로 가세요. 수리 후에는 주황색 무늬를 살리거나 빨간 바이퍼 스타일로 꾸밀 수 있어요.',
    proof:'수리 후 재도색을 건너뛰고 등록한 사례예요. 밖에서 다시 스캔하면 ‘제이슨의 밴시’와 ‘등록됨’이 떠요.',
    photos:[['https://rarethief.com/wp-content/uploads/2026/12/grand-theft-auto-vi-bravado-driveshaft-banshee.png','햄릿 폐차장의 주황색 밴시']],credit:['Rare Thief','https://rarethief.com/gta-vi-bravado-driveshaft-banshee-location/']},
   {id:'car-retro-5',name:'그래디의 슬램밴',state:'owned',area:'모로 · 그래디 상점 옆 차양 아래',
@@ -63,6 +63,7 @@
   ['ride-annis-90-elegy','@_painx_06','엘레지 · 경사판에 올리고 정비소 앞에서 내리기','https://www.instagram.com/reel/DgVAiARhLv6/'],
   ['ride-annis-90-elegy','Camodo Gaming','엘레지 · 12:39부터 수리 전 등록','https://www.youtube.com/watch?v=Y1lbIEgFf5o&amp;t=759s'],
   ['car-retro-5','Camodo Gaming','그래디의 슬램밴 · 12:57부터 밀포트에서 등록','https://www.youtube.com/watch?v=vd6vpQ4sk1o&amp;t=777s'],
+  ['car-driveshaft-famous-4','@raglarak','밴시 · 0:06 트레일러 적재, 0:16 유로폼, 0:22 빨간 바이퍼 스타일','https://www.instagram.com/reel/DgsYnmijyCp/'],
   ['car-driveshaft-famous-4','GameRiot','드라이브샤프트 밴시 · 5:10부터 등록과 소유권 확인','https://www.youtube.com/watch?v=wXkJxCwIcX8&amp;t=310s'],
   ['ride-imponte-77-phoenix','Martin Square’s Custom Show','피닉스 · 1:20부터 불새 무늬 보닛 복원','https://www.youtube.com/watch?v=pOxx6UEqJeM&amp;t=80s'],
   ['car-ripped-shredded-11','Koes','레버넌트 건틀렛 · 3:50부터 소유권 등록','https://www.youtube.com/watch?v=vMTXaE6imLA&amp;t=230s'],
@@ -75,7 +76,8 @@
  const credits='플레이 화면 '+external(dpj,'DPJ')+' · '+external('https://www.youtube.com/t/creative_commons','CC BY')+'  /  캡처 '+external(source,'GTA 6 Cheats HQ')
  const movie=([,by,label,url])=>'<div class="dr-reel"><div><strong>'+by+'</strong><small>'+label+'</small></div>'+external(url,'영상 보기')+'</div>'
  function videoFor(id,additional=false){
-  const videos=clips.filter(c=>c[0]===id&&(!additional||!c[3].includes('instagram.com/'))).map(movie).join(''),ch=chapters[id]
+  const primary=additional&&D.guides.find(g=>g.id===id)?.reel
+  const videos=clips.filter(c=>c[0]===id&&(!primary||!c[3].includes('/reel/'+primary+'/'))).map(movie).join(''),ch=chapters[id]
   if(!videos&&!ch)return ''
   const segment=ch?movie([id,'DPJ',ch[1]+' 복원 구간',dpj+'&amp;t='+ch[0]+'s']):''
   const credit=cars.find(c=>c.id===id)?.pair?'<p class="rs-credit">'+credits+'</p>':''

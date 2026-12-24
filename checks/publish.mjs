@@ -301,6 +301,12 @@ export function publish(shell){
  const meta=new Map()
  const set=(id,title,description,body)=>meta.set(id,{title,description,body})
  const tuning=ctx.window.Tuning
+ const fr36=items.get('ride-fathom-fr36'),dragBuild=tuning.options(models.get('Fathom FR36')).speed
+ assert.equal(fr36.reel,'Dg3RggrjVfK')
+ assert(fr36.mapId==='race-026'&&fr36.route.includes('vehicle-mod-shop-012')&&fr36.routeLabels.length===fr36.route.length+1)
+ assert.equal(dragBuild.sellers['012'][0],'Hot Rod Build – Elite')
+ assert.deepEqual(['speed','accel','road','offroad','strength','roadRating','offroadRating'].map(k=>dragBuild[k]),[9.9,8.1,2.5,2.5,3,633,198])
+ assert(banshee.reel==='DgXzA10hlH5'&&restore.videoFor(banshee.id,true).includes('DgsYnmijyCp')&&banshee.route.includes('vehicle-mod-shop-005'))
  const garage=D.vehicles.models.map((model,i)=>{
   const guide=D.guides.find(g=>D.vehicles.index[g.id]===i)
   return {model,guide,picks:tuning.options(model)}
@@ -428,7 +434,7 @@ export function publish(shell){
   const links=tables.filter(t=>t.code!==code).map(t=>anchor(t.code,t.title))
   const lead=rows[0].v.model+' '+ranks.format(key,rows[0].score)+(rows[0].tied?' 공동':'')+' 1위'
   set(code,'GTA6 '+title,ranks.intro(table)+' '+lead+' · 차종별 순정과 풀튜닝 성능을 비교하세요.',
-   list(top)+'<h2>차종별 순위</h2>'+list(links)+anchor('garage','차량별 튜닝 세팅'))
+   list(top)+(code==='rankings-car-speed-full'?anchor(fr36.id,'순위 외 · FR36 드래그 키트 9.9'):'')+'<h2>차종별 순위</h2>'+list(links)+anchor('garage','차량별 튜닝 세팅'))
  }
  for(const p of Learn.pages)set(p.id,p.title,p.description,(p.staticHTML?.()||p.html).replace(/href="#([a-z0-9_.-]+)"/gi,(_,id)=>'href="'+href(id)+'"'))
  // Keep visual instructions intact in both generated and in-app guides.

@@ -129,6 +129,8 @@ function intro(){
 function list(){
  const message=intro()
  let html=message?'<p class="collection-info">'+e(message)+'</p>':''
+ if(isRank()&&family()==='car'&&metric()==='speed'&&mode()==='full'&&(!S.q||/fr\s*36|9\.9|드래그|패덤/i.test(S.q)))
+  html+=btn('guideItem:ride-fathom-fr36','순위 외 · FR36 드래그 키트 9.9 '+I('ChevronRight',14),'rank-link')
  if(!rows.length&&isRank()&&mode()==='full')return html+'<div class="empty">'+I('Search',28)+
   '<h3>이 조건에 맞는 풀튜닝 기록이 없어요</h3>'+btn('rankMode:stock','순정 순위에서 찾기','chip on')+
   btn('clearSection','검색·필터 초기화','chip')+'</div>'

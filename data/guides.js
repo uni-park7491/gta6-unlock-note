@@ -18973,10 +18973,13 @@ D.guides = [
     "steps": [
       "분 스피드웨이 남동쪽 햄릿 폐차장으로 가세요. 초록색 컨테이너와 압착한 폐차 더미 사이에 큰 타이어를 단 주황색 밴시가 있어요.",
       "방향키 ↑를 길게 눌러 WAiNK를 열고 R1(PS5) 또는 RB(Xbox)로 스캔하세요. 드라이브샤프트 밴시는 일반 추적기가 달려 있어요. 문이 잠겼다면 3챕터 랜디의 첫 차량 의뢰에서 얻은 키 클로너로 여세요.",
-      "시동이 걸리면 직접 몰고, 움직이지 않으면 트레일러에 실어 웨스트 바이스데일 카운티 페이 앤 스프레이로 옮기세요. 폐차장 바로 옆 햄릿 지점에서는 근처에서 가져온 차라며 거절할 수 있어요.",
-      "트레일러를 썼다면 밴시를 내려 정비소에 넣으세요. 수리(Repair) 비용은 차 상태에 따라 달라요. $145에 수리한 뒤 재도색을 건너뛰고 등록한 사례가 있어요.",
+      "시동이 걸리면 바로 몰고 가도 돼요. 운반하려면 트럭에 연결한 차량용 트레일러 뒤쪽을 밴시 정면에 맞추고 경사판 두 개를 내리세요. 앞바퀴를 경사판에 맞춰 차를 밀어 올린 뒤 적재 상태를 확인하고 경사판을 접으세요.",
+      "웨스트 바이스데일 카운티 페이 앤 스프레이로 가세요. 가까운 햄릿 지점에서는 근처에서 가져온 차라며 거절할 수 있어요. 트레일러로 왔다면 정비소 앞에 내릴 공간을 남기세요.",
+      "밴시를 정비소에 넣고 수리(Repair)부터 하세요. 엔진과 범퍼를 고쳐도 녹은 남아요. 녹까지 지우려면 수리 후 열리는 재도색(Respray)을 선택하세요. $145에 수리하고 재도색을 건너뛴 채 등록한 사례도 있어요.",
       "차고 한 칸을 비우고 등록(Register)을 선택하세요. 고유 이름 변경에 동의하면 $24,500이 결제돼요. 제이슨으로 등록한 뒤 밖에서 다시 스캔하면 제이슨의 밴시(JASON’S BANSHEE)와 등록됨(REGISTERED)이 표시돼요.",
-      "재도색으로 주황색과 옆면 무늬가 사라졌다면 바이스 시티의 유로폼 오토모티브에서 도색 복원(Restore Paint Job)을 선택하세요. 원래 무늬를 되살리는 비용은 $185예요."
+      "재도색으로 주황색과 옆면 무늬가 사라졌다면 바이스 시티의 유로폼 오토모티브에서 도색 복원(Restore Paint Job)을 선택하세요. 원래 무늬를 되살리는 비용은 $185예요.",
+      "빨간 닷지 바이퍼 느낌으로 바꾸려면 유로폼 오토모티브에서 도로용 타이어를 미리 보세요. 튀어나온 큰 타이어 대신 얇은 타이어와 은색 5스포크 휠을 맞추고, 차체는 무늬 없는 빨강으로 잡으세요. 지붕 조명과 큰 뒷날개가 없는 낮은 실루엣이 포인트예요.",
+      "험로에서도 탈 거라면 휠을 결제하기 전에 아스팔트와 오프로드 핸들링을 함께 비교하세요. 빨간 밴시의 정확한 부품명과 개조 총액은 확인되지 않았어요."
     ],
     "reward": "드라이브샤프트 밴시 발견 기록",
     "note": "왓슨 베이 페이 앤 스프레이에서도 등록 메뉴에 $24,500이 표시돼요. 수리비 $125와 재도색비 $100이 나온 사례도 있는데, 두 비용 모두 등록비와 별도예요. 루시아 명의의 차는 ‘LUCIA’S BANSHEE’로 표시돼요.",
@@ -18989,10 +18992,35 @@ D.guides = [
       "Hamlet",
       "폐차 복원",
       "방치 차량",
-      "햄릿 폐차장"
+      "햄릿 폐차장",
+      "빨간 바이퍼",
+      "트레일러 운반",
+      "유로폼",
+      "5스포크",
+      "경사판"
     ],
     "unknown": false,
     "pics": [
+      [
+        "폐차장",
+        "https://rarethief.com/wp-content/uploads/2026/12/grand-theft-auto-vi-bravado-driveshaft-banshee-1024x576.png",
+        "복원 전 · 큰 타이어를 단 주황색 밴시 · Rare Thief"
+      ],
+      [
+        "위치",
+        "https://rarethief.com/wp-content/uploads/2026/12/grand-theft-auto-vi-bravado-driveshaft-banshee-map-zoomed-in-1024x576.png",
+        "분 스피드웨이 남동쪽 폐차장 · Rare Thief"
+      ],
+      [
+        "수리",
+        "https://rarethief.com/wp-content/uploads/2026/12/grand-theft-auto-vi-bravado-driveshaft-banshee-repair-1024x576.png",
+        "왓슨 베이에서 수리비 $125가 표시된 사례 · Rare Thief"
+      ],
+      [
+        "등록",
+        "https://rarethief.com/wp-content/uploads/2026/12/grand-theft-auto-vi-bravado-driveshaft-banshee-register-1024x576.png",
+        "등록 메뉴의 비용 · $24,500 · Rare Thief"
+      ],
       [
         "차량",
         "https://data.mappulse.gg/games/gta-6/vehicles/bravado-driveshaft-banshee.webp"
@@ -19006,7 +19034,7 @@ D.guides = [
       "햄릿 폐차장 · 주황색 밴시",
       "웨스트 바이스데일 카운티 · 수리와 등록",
       "왓슨 베이 페이 앤 스프레이 · 대체 지점",
-      "유로폼 오토모티브 · 주황색과 무늬 복원"
+      "유로폼 오토모티브 · 원래 도색 복원과 외관 개조"
     ],
     "aliases": [
       "밴시 복구",
@@ -19019,9 +19047,14 @@ D.guides = [
       "루시아의 밴시",
       "West Vice-Dale County",
       "Euroform Automotive",
-      "Boone Speedway"
+      "Boone Speedway",
+      "닷지 바이퍼",
+      "Dodge Viper",
+      "바이퍼 스타일",
+      "밴시 복원",
+      "빨간 밴시"
     ],
-    "summary": "햄릿 폐차장의 주황색 밴시를 웨스트 바이스데일 카운티에서 수리하고 $24,500에 내 차로 등록하세요. 등록 전 재도색은 선택이에요.",
+    "summary": "햄릿 폐차장의 주황색 밴시는 수리 후 $24,500에 등록할 수 있어요. 오프로드 외형을 살리거나 유로폼에서 빨간 바이퍼 스타일로 꾸며 보세요.",
     "route": [
       "pay-n-spray-007",
       "pay-n-spray-003",
@@ -36623,7 +36656,8 @@ D.guides = [
       ]
     ],
     "related": [
-      "car-ultra-luxe-2"
+      "car-ultra-luxe-2",
+      "ride-fathom-fr36"
     ]
   },
   {
@@ -37457,18 +37491,21 @@ D.guides = [
   {
     "id": "ride-fathom-fr36",
     "cat": "이동수단",
-    "title": "FR36",
+    "title": "FR36 · 속도 9.9 드래그 튜닝",
     "en": "Fathom FR36",
-    "region": "왓슨 베이",
-    "place": "왓슨 베이 정비소 주변 · 사우스사이드 커뮤니티 센터",
+    "region": "포트 겔혼",
+    "place": "겔혼 드래그 트랙 옆 주차장 → 스톡야드 스피드숍",
     "who": "공통",
     "steps": [
-      "① 왓슨 베이 페이 앤 스프레이 인근의 흰색 주차선과 노란 멈춤턱이 있는 주차장을 살펴보세요. 벤치와 건물 바깥 복도가 단서예요.",
-      "② 그래피티가 있는 버전은 사우스사이드 카마 데번 커뮤니티 센터 밖 파란색·노란색 기부함 옆을 확인하세요. 차종은 같아도 외관과 상태가 달라요.",
-      "차량명과 추적기 유무를 스캔으로 확인한 뒤, 보관하려면 정비소에서 소유 등록하세요."
+      "포트 겔혼 남쪽 드래그 트랙으로 가세요. 지도 핀은 트랙 위치를 가리켜요. 렌터카 사무실(JiffiRent)과 차량 경매장(VEHICLE AUCTIONS) 사이에 줄지어 선 차들을 살펴보세요.",
+      "WAiNK로 패덤 FR36인지 확인하세요. 스포츠카가 모인 날에 발견된 차예요. 다른 차종만 보인다면 잠을 자고 다음 날 다시 들러 보세요. 사진 속 차량은 추적기가 없고 문이 잠겨 있어 슬림 짐으로 열 수 있어요.",
+      "바이스 시티의 스톡야드 스피드숍(Stockyard Speedshop)에서 Pro Builds → Full Kits → Hot Rod Build – Elite를 고르세요. 도색도 바뀌니 원래 무늬를 남기고 싶다면 먼저 저장하세요. 키트 가격은 $20,225와 $20,900 두 사례가 있어요.",
+      "먼저 등록하지 않아도 키트를 장착한 사례가 있어요. 계속 탈 차라면 페이 앤 스프레이에서 등록비 $3,650을 따로 준비하세요. 키트와 등록비를 합치면 각각 $23,875와 $24,550이에요.",
+      "직선에서 달린 뒤 일시정지 → 진행 상황(Progress) → 이동수단(Vehicles) → 쿠페(Coupes) → FR36의 세 번째 페이지에서 최고속도(Top Speed Reached)를 확인하세요. Rare Thief는 US-82에서 니트로 없이 187.48mph(약 302km/h)를 기록했어요.",
+      "다른 발견 장소도 있어요. 왓슨 베이 페이 앤 스프레이 근처에서는 흰 주차선과 노란 멈춤턱이 있는 주차장을 찾아보세요. 사우스사이드 카마 데번 커뮤니티 센터 밖 파란색·노란색 기부함 옆에는 그래피티 버전도 등장해요."
     ],
     "reward": "FR36",
-    "note": "일반형은 소유 등록 가능해요.",
+    "note": "같은 엘리트 키트 장착 화면에서 스랙스는 속도 9.7, 가속도 9.0, 아스팔트 핸들링 6.5예요. FR36은 속도 9.9, 가속도 8.1, 아스팔트 핸들링 2.5예요. 출발과 코너가 잦다면 스랙스의 강점도 고려하세요.",
     "tags": [
       "FR36",
       "패덤",
@@ -37478,27 +37515,41 @@ D.guides = [
       "필드",
       "길거리",
       "길바닥",
-      "자동차"
+      "자동차",
+      "스톡야드",
+      "드래그",
+      "최고속도",
+      "핫로드",
+      "엘리트 키트",
+      "9.9",
+      "스랙스 비교",
+      "직선",
+      "튜닝"
     ],
     "ride": "street",
     "action": false,
     "unknown": false,
     "areaOnly": true,
-    "mapId": "pay-n-spray-003",
-    "x": 356.4,
-    "y": 619.6,
+    "mapId": "race-026",
+    "x": 302.7,
+    "y": 425.3,
     "route": [
+      "vehicle-mod-shop-012",
+      "pay-n-spray-003",
       "gang-operation-020",
       "vehicle-spawn-448",
       "vehicle-spawn-474"
     ],
     "routeLabels": [
-      "일반형 탐색",
+      "겔혼 드래그 트랙 · 주변 주차장 탐색",
+      "스톡야드 스피드숍 · 엘리트 키트",
+      "왓슨 베이 · 일반형 탐색과 등록",
       "그래피티 차량 탐색",
       "FR36 목격 지점",
       "문 한 짝이 없는 갱단 낙서 차량"
     ],
     "areas": [
+      "왓슨 베이",
       "오션 비치",
       "햄릿",
       "라 펄"
@@ -37506,9 +37557,45 @@ D.guides = [
     "areaType": "도로·주차",
     "pics": [
       [
+        "경주장",
+        "https://rarethief.com/wp-content/uploads/2026/12/grand-theft-auto-vi-fastest-car-fathom-fr36-waink-1024x576.png",
+        "경매장 앞 FR36 · 잠금과 추적기 확인 · Rare Thief"
+      ],
+      [
+        "위치",
+        "https://rarethief.com/wp-content/uploads/2026/12/grand-theft-auto-vi-fastest-car-map-zoomed-in-1024x576.png",
+        "겔혼 드래그 트랙 옆 주차 구역 · Rare Thief"
+      ],
+      [
+        "엘리트 키트",
+        "https://rarethief.com/wp-content/uploads/2026/12/grand-theft-auto-vi-fastest-car-fathom-fr36-buy-hot-rod-build-elite-1024x576.png",
+        "엘리트 키트 $20,900 · 이 차량의 도로 레이팅은 634 · Rare Thief"
+      ],
+      [
+        "주행 기록",
+        "https://rarethief.com/wp-content/uploads/2026/12/grand-theft-auto-vi-fastest-car-fathom-fr36-top-speed-reached-1024x576.png",
+        "FR36의 최고속도 기록 · 187.48mph · Rare Thief"
+      ],
+      [
         "차량",
         "https://img.gtaboss.gg/vehicles/gta-6/fr36/hero-41134f0a-render.webp"
       ]
+    ],
+    "summary": "패덤 FR36에 핫로드 엘리트 키트를 달면 속도는 9.9, 아스팔트 핸들링은 2.5가 돼요. 긴 직선에서 최고속도를 내고 싶을 때 추천해요.",
+    "related": [
+      "ride-truffade-thrax"
+    ],
+    "reel": "Dg3RggrjVfK",
+    "reelTitle": "@raglarak · FR36 0:16 / 스랙스 0:24",
+    "aliases": [
+      "패덤 FR36",
+      "FR 36",
+      "인피니티 G35",
+      "FR36 드래그",
+      "속도 9.9",
+      "핫로드 엘리트",
+      "Stockyard Speedshop",
+      "Hot Rod Build – Elite"
     ]
   },
   {

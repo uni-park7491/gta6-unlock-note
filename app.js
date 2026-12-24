@@ -407,7 +407,8 @@ function showStock(body,g,model,summary,ranking){
  function choose(k){
   buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tune===k)))
   const pick=options[k]
-  const intro=ranking?(tabs?'순위에 쓴 풀튜닝 부품과 점수는 위 탭에서 비교할 수 있어요.':'이 차량은 풀튜닝 기록을 아직 확인하지 못했어요.'):
+  const noRankBuild=c.en==='Fathom FR36'?'도로 풀튜닝 기록은 아직 없어요. 획득 공략에서 드래그 전용 키트와 속도 9.9 세팅을 확인하세요.':'이 차량은 풀튜닝 기록을 아직 확인하지 못했어요.'
+  const intro=ranking?(tabs?'순위에 쓴 풀튜닝 부품과 점수는 위 탭에서 비교할 수 있어요.':noRankBuild):
    tabs?'기본보다 해당 점수가 오른 조합만 표시해요.':'이 차량은 아직 부품과 적용 후 점수를 함께 확인한 세팅이 없어요.'
   $('spec-results').innerHTML=(pick?tuneInfo(c,options,k,ranking):'<p>'+intro+'</p>')+
    (pick?.partial?'':compareValues(c.stock,pick,false)+`<p class="spec-help">${ratingHelp}${pick&&!Number.isFinite(pick.strength)?' ‘—’는 내구성 미확인이에요.':''}</p>`)

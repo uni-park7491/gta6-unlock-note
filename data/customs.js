@@ -155,9 +155,9 @@
   '베이사이드 2층의 일반 에메루스와 구분하세요. 검은색으로 칠해 같은 무늬를 얻는 방법은 미확인이에요.',
   'https://leonidaracing.com/cars/vehicles/progen-emerus/black-widow-emerus/',{also:['box-emerus']})
  add('car-driveshaft-famous-4','find','드라이브샤프트 밴시',
-  '햄릿 폐차장에서 차체가 높고 큰 타이어를 단 밴시를 구해 수리하세요. 페이 앤 스프레이에서 등록까지 마친 사례가 있어요.',
-  '정비소마다 접수 결과가 달랐어요. 일반 밴시를 같은 높이로 올리는 부품 조합은 미확인이에요.',
-  'https://rarethief.com/gta-vi-bravado-driveshaft-banshee-location/')
+  '햄릿에서 큰 타이어를 단 주황색 밴시를 찾아 수리하세요. 빨간 바이퍼 스타일은 유로폼에서 빨간 단색 도장과 은색 5스포크 휠, 얇은 도로용 타이어를 기준으로 맞춰 보세요.',
+  '일반 밴시를 폐차장 차량과 같은 높이로 올리는 조합과 빨간 차의 정확한 부품명은 확인되지 않았어요.',
+  'https://rarethief.com/gta-vi-bravado-driveshaft-banshee-location/',{shop:'euro',words:'빨간 닷지 바이퍼 Dodge Viper 트레일러 복원',photo:'https://rarethief.com/wp-content/uploads/2026/12/grand-theft-auto-vi-bravado-driveshaft-banshee-1024x576.png',caption:'햄릿 폐차장 · 수리 전 · Rare Thief'})
  add('car-stock-car-2','find','배틀러 피카도르',
   '켈리 카운티 남쪽 차고에서 차체 바깥쪽에 보강 프레임이 달린 피카도르를 확인하세요.',
   '발견 당시부터 장착된 부품이에요. 일반 피카도르용으로 같은 프레임을 판매하는지는 미확인이에요.',rare)

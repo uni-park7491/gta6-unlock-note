@@ -3,9 +3,11 @@ window.Tuning=(()=>{
  const goals={speed:['속도형','speed','속도'],offroad:['오프로드형','offroadRating','오프로드 레이팅'],strength:['내구성형','strength','내구성']}
  const shops={
   '005':'유로폼 오토모티브','007':'카프리 클래식','009':'바이스 오토 커스텀',
+  '012':'스톡야드 스피드숍',
   '014':'웨이스트랜드 오프로드','015':'원 아이드 윌리 · 얼티밋'
  }
  const names={
+  'Hot Rod Build – Elite':'핫로드 빌드 · 엘리트',
   'Long Silencer':'긴 소음기',
   'Engine Upgrade Stage 4':'엔진 4단계','Turbo Upgrade':'터보 업그레이드','Upgraded Air Filter':'개량형 에어 필터','Transmission Upgrade Level 3':'변속기 3단계',
   'Aerofoil Filter':'에어포일 필터','Stadium Butterfly Blower':'스타디움 버터플라이 슈퍼차저',
@@ -21,6 +23,13 @@ window.Tuning=(()=>{
   'Perforated Innards Exhaust':'내부 타공 배기구','Downward Facing Exhaust':'하향식 배기구','Bolted Exhaust':'볼트 고정식 배기구',
   'Engine · Max Level':'엔진 최고 단계','Intake / Induction · Max Level':'흡기·과급 최고 단계','Transmission · Max Level':'변속기 최고 단계','Boost':'부스트',
   'All-Terrain Lift Kit':'전지형 리프트 키트','All-Terrain Tires':'전지형 타이어','Bash Bar':'보호 바 · 세부 형태 미기재'
+ }
+ // Drag conversion only. The road ranking requires a separately verified road build.
+ const fr36={
+  label:'@raglarak · FR36 개조 화면',url:'https://www.instagram.com/reel/Dg3RggrjVfK/',
+  speed:9.9,accel:8.1,road:2.5,offroad:2.5,strength:3,roadRating:633,offroadRating:198,
+  parts:['Hot Rod Build – Elite'],sellers:{'012':['Hot Rod Build – Elite']},
+  note:'Pro Builds → Full Kits에서 장착해요. 직선에 유리하지만 아스팔트 핸들링은 4.2에서 2.5로 낮아져요. 이 차의 도로 레이팅은 633이고, 경주장에서 찾은 다른 차량의 장착 화면에는 634가 표시돼요.'
  }
  const offToros={
   label:'myGTA · Walter Matute',url:'https://mygta.gg/vehicles/builds/?b=ib85z4t1',
@@ -57,7 +66,7 @@ window.Tuning=(()=>{
  function options(v){
   const picks={}
   if(!v?.stock)return picks
-  const road=verified(v,v.road)
+  const road=v.en==='Fathom FR36'?fr36:verified(v,v.road)
   const dirt=v.en==='Pegassi Charred Toros'?offToros:verified(v,v.offroad)
   if(road?.speed>v.stock.speed)picks.speed=road
   if(dirt?.offroadRating>v.stock.offroadRating&&dirt.offroad>=v.stock.offroad)picks.offroad=dirt

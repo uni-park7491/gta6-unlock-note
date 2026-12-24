@@ -113,7 +113,7 @@
  }
 
  const list=[...entries.values()]
- const related=new Map()
+ const related=new Map([['ride-fathom-fr36','race-026']])
  for(const r of list)for(const code of r.picks){
   const id=cars[code.replace(/\+$/,'')][0]
   if(!related.has(id))related.set(id,r.id)
@@ -162,6 +162,17 @@
   <tr><th>풀 코스 · 개조</th><td>2:50.870</td><td><b>2:49.585</b></td></tr></tbody></table>
   <p>드래그는 니트로 없이 각 6회 평균이에요. 풀 코스는 같은 운전자가 니트로와 지름길을 쓴 각 1회 기록이라 주행선에 따라 차이가 날 수 있어요.</p>
   <p>시험차 스랙스의 개조 등급은 881이에요. 이 글의 883 조합으로 같은 기록이 나온다는 뜻은 아니에요. ${link(ref.test,'시험 조건과 기록 원문')}</p>
+ </section>
+ <section class="rc-timing">
+  <div class="rc-eyebrow">핫로드 빌드 · 엘리트</div><h2>속도 9.9인 FR36이 출발도 빠를까?</h2>
+  <table><caption>두 차에 같은 드래그 키트를 적용한 메뉴 수치 · 10점 기준</caption>
+   <thead><tr><th>항목</th><th>FR36</th><th>스랙스</th></tr></thead><tbody>
+   <tr><th>속도</th><td><b>9.9</b></td><td>9.7</td></tr>
+   <tr><th>가속도</th><td>8.1</td><td><b>9.0</b></td></tr>
+   <tr><th>아스팔트 핸들링</th><td>2.5</td><td><b>6.5</b></td></tr></tbody></table>
+  <p>FR36은 긴 직선에서 속도를 뽑는 재미가 있어요. 가속도와 코너링은 스랙스가 앞서요. 짧은 드래그의 승부는 속도 점수만으로 알 수 없어요.</p>
+  <p>US-82에서 니트로 없이 달린 기록은 엘리트 FR36이 187.48mph(약 302km/h), <strong>순정 스랙스</strong>가 168.43mph(약 271km/h)예요. 이 테스트에서는 스랙스에 키트를 장착하지 않았어요. ${link('https://rarethief.com/gta-vi-what-is-the-fastest-car/','Rare Thief · 측정 조건')}</p>
+  <p><a href="/vehicles/ride-fathom-fr36">FR36 위치와 키트 장착법 →</a> · <a href="/vehicles/ride-truffade-thrax">스랙스 획득법 →</a></p>
  </section>
  <details class="rc-sources"><summary>추천 기준과 참고 자료</summary>
  <p>코스의 참가 차종과 도로·오프로드 등급을 먼저 맞추고, 직선 속도와 재가속, 코너링, 충돌 때의 내구성을 비교해 골랐어요. 코스별 추천은 편집부의 판단이며 전체 차량을 주행해 매긴 순위는 아니에요.</p>
@@ -229,6 +240,6 @@
   })
   return `<article class="learn rc-page">${header}<p>${description}</p>${sections.join('')}<h2>차량과 개조 부품</h2><div class="rc-cards">${[...examples.values()].join('')}</div>${derby(entries.get('race-016'))}${readmore}</article>`
  }
- const keywords=['레이싱 레이스 경주 추천차 튜닝 개조 오프로드 슈퍼카 머드클럽 솔턴 그레이슨 500 700 780 850 999 도로등급 오프로드등급 드래그 슈퍼바이크 파괴전 탈락전 기록도전 등급',...list.map(r=>r.name),...Array.from(related.keys(),id=>D.vehicles.models[D.vehicles.index[id]].model)].join(' ')
+ const keywords=['레이싱 레이스 경주 추천차 튜닝 개조 오프로드 슈퍼카 머드클럽 솔턴 그레이슨 500 700 780 850 999 도로등급 오프로드등급 드래그 FR36 핫로드 엘리트 슈퍼바이크 파괴전 탈락전 기록도전 등급',...list.map(r=>r.name),...Array.from(related.keys(),id=>D.vehicles.models[D.vehicles.index[id]].model)].join(' ')
  window.RaceGuide={id:'racing-guide',path,title,description,keywords,html,staticHTML,mount,entries,related,firstFor:keyFor,pick,render}
 })()
