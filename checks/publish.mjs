@@ -15,7 +15,7 @@ const cats={vehicles:'이동수단',stats:'능력치',items:'아이템',containe
 const gateNames={need:'먼저 완료',part:'1부까지 완료',during:'진행 중',before:'시작 전 마감',suggest:'시작 전 권장',after:'치트 사용 조건'}
 export function publish(shell){
  const ctx=createContext({window:{},D:{}})
- for(const file of ['routes',...['guides','story','timing','rewards','field','updates','rankings','notes','prices'].map(k=>'data/'+k),'data/armory-art','data/armory-guns','data/armory-shops','armory','weapons','trophies','cheats','playbook','data/atlas','data/world','guide-photos','data/customs','screen-cars','drift','aim','towing','restoration','data/story-photos','chapter-art','data/cast','cast','world','invites','data/hunting','hunting','data/vehicles','data/trackers','data/real-cars','tuning','vehicle-ranks','data/outings','data/tactical','outings','data/racing','racing','customs','learn']){
+ for(const file of ['routes',...['guides','story','timing','rewards','field','updates','rankings','notes','prices'].map(k=>'data/'+k),'data/armory-art','data/armory-guns','data/armory-shops','armory','weapons','trophies','cheats','playbook','data/atlas','data/world','guide-photos','photo-studio','data/customs','screen-cars','drift','aim','towing','restoration','data/story-photos','chapter-art','data/cast','cast','world','invites','data/hunting','hunting','data/vehicles','data/trackers','data/real-cars','tuning','vehicle-ranks','data/outings','data/tactical','outings','data/racing','racing','customs','learn']){
   runInContext(readFileSync(file+'.js','utf8'),ctx,{filename:file+'.js'})
  }
  const {D,window:{Learn,GTA_UPDATES:news,VehicleRanks:ranks,GUIDE_NOTES,VEHICLE_PRICES}}=ctx
@@ -59,7 +59,7 @@ export function publish(shell){
   }
  }
  assert.equal(paths.size,new Set(paths.values()).size,'URL 중복')
- for(const [key,route] of Object.entries({pc:'/pc',weapons:'/weapons',trophies:'/trophies',cheats:'/cheats','mission-help':'/story/help','screen-cars':'/vehicles/screen-cars',customs:'/vehicles/customs','racing-guide':'/tips/racing',drift:'/tips/drift',aim:'/tips/aim',towing:'/tips/towing',restoration:'/vehicles/restoration',tactical:'/outfits/tactical','street-looks':'/outfits/looks','bugs-outfits':'/bugs/outfits'})){
+ for(const [key,route] of Object.entries({pc:'/pc',weapons:'/weapons',trophies:'/trophies',cheats:'/cheats','mission-help':'/story/help','screen-cars':'/vehicles/screen-cars',customs:'/vehicles/customs','racing-guide':'/tips/racing',drift:'/tips/drift',aim:'/tips/aim','photo-studio':'/tips/photo-studio',conditional:'/vehicles/conditional',towing:'/tips/towing',restoration:'/vehicles/restoration',tactical:'/outfits/tactical','street-looks':'/outfits/looks','bugs-outfits':'/bugs/outfits'})){
   assert.equal(paths.get(key),route,'공략 주소 확인 '+key)
  }
  assert(D.tactical.length,'제이슨 전술 코디 누락')
@@ -369,7 +369,7 @@ export function publish(shell){
  set('all','GTA6 해금노트 전체 공략','보상, 위치, 해금 순서와 임무 마감 시점을 유형별로 확인하세요.',list(groups)+guides(D.guides))
  set('story','GTA6 스토리 미션 공략','챕터별 스토리와 임무의 시작 위치 및 선행 조건을 확인하세요.',list([anchor('world-characters','등장인물'),anchor('world-relations','인물 관계도'),...chapters])+guides(D.story))
  for(const [key,cat] of Object.entries(cats)){
-  set(key,'GTA6 '+cat+' 공략','게임 속 '+cat+' 위치, 준비물, 챕터별 획득 조건과 시한을 살펴보세요.',(key==='vehicles'?list([anchor('customs','특수 튜닝과 개조 범위'),anchor('restoration','폐차·방치 차량 복원'),anchor('boats','카약·보트·선박'),anchor('screen-cars','작품 속 유명 차량 도감'),anchor('racing-guide','레이싱 추천 차량과 튜닝'),anchor('drift','후토 드리프트 연습'),anchor('towing','방치 차량 견인과 등록'),anchor('bugs-vehicles','차량 획득과 트렁크 글리치')]):key==='outfits'?list([anchor('street-looks','루시아와 제이슨 코디 5종'),anchor('tactical','제이슨 전술 복장과 장비 조합'),anchor('bugs-outfits','전술 헤드셋 저장 글리치')]):'')+guides(D.guides.filter(g=>g.cat===cat||key==='outfits'&&g.wear||key==='vehicles'&&g.ride)))
+  set(key,'GTA6 '+cat+' 공략','게임 속 '+cat+' 위치, 준비물, 챕터별 획득 조건과 시한을 살펴보세요.',(key==='vehicles'?list([anchor('conditional','조건별 획득 공략'),anchor('customs','특수 튜닝과 개조 범위'),anchor('restoration','폐차·방치 차량 복원'),anchor('boats','카약·보트·선박'),anchor('screen-cars','작품 속 유명 차량 도감'),anchor('racing-guide','레이싱 추천 차량과 튜닝'),anchor('drift','후토 드리프트 연습'),anchor('towing','방치 차량 견인과 등록'),anchor('bugs-vehicles','차량 획득과 트렁크 글리치')]):key==='outfits'?list([anchor('street-looks','루시아와 제이슨 코디 5종'),anchor('tactical','제이슨 전술 복장과 장비 조합'),anchor('bugs-outfits','전술 헤드셋 저장 글리치')]):'')+guides(D.guides.filter(g=>g.cat===cat||key==='outfits'&&g.wear||key==='vehicles'&&g.ride)))
  }
  D.field.chapters.forEach((ch,i)=>set('chapter-'+(i+1),'GTA6 '+(i+1)+'챕터 해금과 한정 보상','다음 챕터 전 챙길 의상, 매장과 놓치기 쉬운 미션을 확인하세요.',ch.map(t=>'<h2>'+esc(t.title)+'</h2>'+ChapterArt.card(t)+para(t.when)+para(t.note)+list((t.links||[]).filter(id=>items.has(id)).map(id=>anchor(id)))).join('')+list(chapters)))
  const notes=rows=>rows.map(n=>{
@@ -457,6 +457,14 @@ export function publish(shell){
   assert(wear.items.some(i=>[who,'공통'].includes(i.who)&&i.shops.includes(shop?.id)&&
    (i.image===photo||i.variants?.some(v=>v.image===photo))),who+' 의상과 판매처 '+photo+' '+pin)
  }
+ const conditional=Learn.pages.find(p=>p.id==='conditional')
+ for(const id of conditional.related){
+  const car=items.get(id)
+  assert(car?.pics[car.conditionCover??0]?.[1],id+' 조건별 대표 사진')
+  assert(conditional.html.includes('#'+id+'"'),id+' 조건별 상세 연결')
+ }
+ const studio=Learn.pages.find(p=>p.id==='photo-studio')
+ assert.equal((studio.html.match(/data-studio-pick=/g)||[]).length,4,'포토 스튜디오 비교 단계')
  const tactical=Learn.pages.find(p=>p.id==='tactical').html
  assert.equal((tactical.match(/data-fit-jump=/g)||[]).length,D.tactical.length)
  assert.equal((tactical.match(/class="gp-rack"/g)||[]).length,5)
@@ -464,7 +472,7 @@ export function publish(shell){
   if(!p.html?.includes('data-guide-photo'))continue
   assert(!p.html.match(/(?:href|src)="[^"]*(?:undefined|null)"/),p.id+' 사진 주소')
  }
- for(const id of ['tactical','street-looks','hunt-guide','hunt-areas','boats','ps5-video','sights','aim','racing-guide','drift','towing','restoration']){
+ for(const id of ['photo-studio','conditional','tactical','street-looks','hunt-guide','hunt-areas','boats','ps5-video','sights','aim','racing-guide','drift','towing','restoration']){
   assert(photos.covers[id],id+' 꿀팁 대표 사진')
  }
  for(const id of ['sights','hunt-areas']){
@@ -477,7 +485,7 @@ export function publish(shell){
   const g=items.get(id)
   let {title,description,body}=meta.get(id)||{}
   const scene={customs:{src:domain+'/photos/company-comet-88.jpg'},guide:world.stills.find(item=>item.src.includes('/Jason_and_Lucia_19.')),world:world.stills[0],
-   tactical:world.videos[1],'street-looks':world.stills[0],aim:world.stills[5],'racing-guide':{src:photos.covers['racing-guide']},drift:{src:ctx.window.GuidePhotos.covers.drift},towing:{src:ctx.window.GuidePhotos.covers.towing},restoration:{src:domain+'/'+photos.covers.restoration},
+   tactical:world.videos[1],'street-looks':world.stills[0],aim:world.stills[5],conditional:{src:photos.covers.conditional},'photo-studio':{src:photos.covers['photo-studio']},'racing-guide':{src:photos.covers['racing-guide']},drift:{src:ctx.window.GuidePhotos.covers.drift},towing:{src:ctx.window.GuidePhotos.covers.towing},restoration:{src:domain+'/'+photos.covers.restoration},
    boats:world.regions.find(r=>r.url.endsWith('/leonida-keys')),sights:{src:domain+'/photos/sunset-flight.jpg'},
    'hunt-areas':{src:domain+'/photos/hunt-bear.jpg'},'ps5-video':world.regions[0],
    'hunt-guide':world.regions.find(r=>r.url.endsWith('/kalaga')),join:{src:domain+'/'+joinPage.photo},
@@ -496,7 +504,7 @@ export function publish(shell){
     if(gate[key]?.length)body+='<h2>'+label+'</h2>'+list(gate[key].map(k=>anchor(k)))
    }
    body+=ctx.window.GuidePhotos.markings(g)
-   if(g.reel&&g.routeLabels&&!g.youtube)body+='<h2>공략 지도</h2>'+list([id,...g.route.map(t=>'map-'+t)].map((pin,i)=>focus(pin)+esc(g.routeLabels[i])+'</a>'))
+   if((g.reel||g.stepPhotos)&&g.routeLabels&&!g.youtube)body+='<h2>공략 지도</h2>'+list([id,...g.route.map(t=>'map-'+t)].map((pin,i)=>focus(pin)+esc(g.routeLabels[i])+'</a>'))
    if(g.steps?.length)body+='<h2>진행 순서</h2><ol>'+g.steps.map((t,i)=>'<li>'+esc(t)+ctx.window.GuidePhotos.step(g,i)+'</li>').join('')+'</ol>'
    const real=ctx.window.RealCars.labels(D.vehicles.models[D.vehicles.index[id]])
    if(real)body+=para('닮은 실차 · '+real)
@@ -504,6 +512,7 @@ export function publish(shell){
    if(Customs.lookup.has(id)||id==='story-company-cars')body+=anchor('customs','’88 코메트 RWB와 특수 튜닝 비교')
    body+=settingsFor(id)+ctx.window.ScreenCars.planHTML(id,false)
    if(['story-veteran-hunted','story-brets-hunting-decks','outfit-bret-camo','car-all-terrain-2'].includes(id))body+=' '+anchor('hunt-guide','사냥감 판매가와 브렛 수거')
+   if(conditional.related.has(id))body+=' '+anchor('conditional','조건별 이동수단 획득 공략')
    if(ctx.window.RestorationBook.related.has(id))body+=' '+anchor('restoration','폐차·방치 차량 복원')
    if(towing.related.has(id))body+=' '+anchor('towing','방치 차량 견인과 등록')
    if(ctx.window.RaceGuide.related.has(id))body+=' '+anchor('racing-guide','레이싱 추천 차량과 튜닝')

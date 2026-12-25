@@ -1,4 +1,53 @@
 D.timing = {
+  "car-ej-sanchez": {
+    "need": [
+      "story-twist-wrist-smash-grab"
+    ],
+    "hint": "빌리의 두 번째 의뢰를 마치고 철로 남쪽 흙길을 확인하세요."
+  },
+  "car-wyman-axanthic": {
+    "need": [
+      "story-thrillbillies"
+    ],
+    "hint": "얼티밋 에디션 전용 · 도미네이터 버기 수령 후 와이먼의 1단계 문자를 확인하세요."
+  },
+  "car-wyman-survivor": {
+    "need": [
+      "story-thrillbillies"
+    ],
+    "hint": "얼티밋 에디션 전용 · 트랜스그레서 수령 후 와이먼의 2단계 문자를 확인하세요."
+  },
+  "car-wyman-endurance": {
+    "need": [
+      "story-thrillbillies"
+    ],
+    "hint": "얼티밋 에디션 전용 · 리아타 수령 후 와이먼의 3단계 문자를 확인하세요."
+  },
+  "car-wyman-revival": {
+    "need": [
+      "story-thrillbillies",
+      "story-meet-the-heders"
+    ],
+    "hint": "얼티밋 에디션 전용 · 맘바 GT 수령 후 와이먼의 4단계 문자를 확인하세요."
+  },
+  "car-pete-dodo": {
+    "need": [
+      "story-pool-day"
+    ],
+    "hint": "제이슨으로 피트의 배달 5건을 완료하세요. 마지막 의뢰는 「패키지 배달하기」예요."
+  },
+  "car-randy-infernus": {
+    "need": [
+      "story-steal-the-zorrusso-for-randy"
+    ],
+    "hint": "랜디 위시리스트에서 경찰 주차장을 선택하세요."
+  },
+  "car-moses-vamos": {
+    "need": [
+      "story-moses"
+    ],
+    "hint": "모제스가 1974년형 바모스를 요청한 뒤 진행하세요."
+  },
   "washington-snipers": {
     "hint": "게임 시간 자정 무렵 · 워싱턴 비치 북쪽 주차장 최상층"
   },
@@ -1117,14 +1166,13 @@ D.timing = {
   },
   "car-street-racer-16": {
     "need": [
-      "story-dealers-choice",
-      "story-join-a-street-race",
-      "story-bumper-to-bumper"
+      "story-dealers-choice"
     ],
     "during": [
+      "story-race-against-yago",
       "story-brother-to-brother"
     ],
-    "hint": "3챕터 야고와의 경주에 모래시계 표시가 뜨면 먼저 진행하세요. 경주를 놓치면 차량까지 놓치는지는 확인되지 않았어요."
+    "hint": "야고와의 경주에 모래시계가 뜨면 먼저 참가하세요. 마지막 임무 직후 차량을 챙기세요."
   },
   "car-race-bikes-4": {
     "need": [
@@ -1170,7 +1218,7 @@ D.timing = {
     "during": [
       "story-quit-your-job-sell-your-house"
     ],
-    "hint": "파파 오다시티의 세 번째 의뢰에서 자동으로 타요."
+    "hint": "의료센터에 도착한 뒤 트럭을 몰고 정비소로 가세요."
   },
   "car-leonida-man-21": {
     "need": [
@@ -1182,19 +1230,19 @@ D.timing = {
     "hint": "파파 오다시티의 네 번째 의뢰에서 타는 바이크예요."
   },
   "car-leonida-man-2": {
-    "hint": "베이스 점프 25곳과 스턴트 점프 130곳을 모두 마치고 비행장에 가세요."
+    "hint": "스턴트 점프 130곳을 마치고 선다운 전용 비행장 북쪽에서 찾으세요."
   },
   "car-leonida-man-4": {
-    "hint": "나이프 비행(Knife Flights) 40곳을 모두 마치고 비행장에 가세요."
+    "hint": "나이프 비행 40곳을 마치고 선다운 전용 비행장 북쪽에서 찾으세요."
   },
   "car-leonida-man-5": {
-    "hint": "다리 아래 비행(Under the Bridges) 202곳을 모두 마치고 비행장에 가세요."
+    "hint": "다리 아래 비행 202곳을 마치고 선다운 전용 비행장 북쪽에서 찾으세요."
   },
   "car-blinged-up-4": {
     "during": [
       "story-retest-freddies-defenses"
     ],
-    "hint": "프레디가 벙커 안을 안내할 때 확인하세요. 이후 다시 들어갈 수 있는지는 불확실해요."
+    "hint": "첫 방문 뒤 재시험 문자가 와야 해요. 두 번째로 벙커에 들어가 허리케인 경보가 울릴 때 나갈 수 있어요."
   },
   "car-retro-7": {
     "during": [
@@ -1245,7 +1293,10 @@ D.timing = {
     "hint": "3챕터에 절단기를 얻어야 노란 컨테이너가 열려요."
   },
   "car-race-bikes-6": {
-    "hint": "집에 바이크가 보이지 않을 때만 실종자 의뢰 진행 상황을 확인해 보세요."
+    "need": [
+      "story-meet-the-heders"
+    ],
+    "hint": "절단기를 챙기고 밤에 혼자 웨이닝 샌즈를 방문하세요. 메모 네 장을 모두 읽으세요."
   },
   "car-retro-2": {
     "hint": "두 이메일을 각각 촬영해야 해요. 2챕터를 끝내기 전에는 문이 열리지 않았다는 제보가 있어요."

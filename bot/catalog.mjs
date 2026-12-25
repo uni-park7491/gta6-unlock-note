@@ -71,6 +71,8 @@ const topicAliases={
  '/vehicles/screen-cars':'영화차 유명 차량 이니셜 D',
  '/tips/racing':'레이싱 추천 차량 경주 튜닝 레이스 서킷 머드 클럽 슈퍼바이크 오프로드 겔혼 랠리크로스 파괴전',
  '/tips/drift':'드리프트 오버스티어 언더스티어',
+ '/tips/photo-studio':'포토 스튜디오 포토모드 사진 편집 카메라 조리개 조명 초점 색 보정 비네트 비네팅 저장',
+ '/vehicles/conditional':'스랙스 조건부 이동수단 숨겨진 차량 획득법 단서 차고 암호 스턴트 보상 와이먼 복원',
  '/tips/aim':'총 조준 컨트롤러',
  '/vehicles/restoration':'폐차 방치 차량 복원 버려진 차 헤르메스 닥 허드슨 크레인 견인 수리 등록',
  '/tips/towing':'견인차 버려진 차 방치차량',

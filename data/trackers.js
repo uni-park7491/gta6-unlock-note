@@ -53,7 +53,7 @@ window.VehicleTrackers=(()=>{
    "Lapwing Mallard","Lapwing Mammatus","Lapwing Pussycat Mammatus","Lapwing Silver Bullet Mallard",
    "Lapwing Stolen Valor 300-H","Lapwing Streamer 216-C","Lifta","Lure Predator Cold Case L35P",
    "Lure Predator L20S","Lure Predator L35P","Lure Predator Rainbow Ripple L20S","MTL CR5013",
-   "MTL Dump","MTL Packer","Maibatsu AudaCity Sanchez","Maibatsu Berserker Sanchez",
+   "MTL Dump","MTL Packer","Maibatsu EJ's Sanchez","Maibatsu AudaCity Sanchez","Maibatsu Berserker Sanchez",
    "Maibatsu Boomazoom","Maibatsu Caddy","Maibatsu Caddy '82","Maibatsu Camo Caddy",
    "Maibatsu Celebration Caddy","Maibatsu Cellerica Caddy","Maibatsu Donk Boomazoom","Maibatsu Donk Caddy",
    "Maibatsu Glamor Caddy","Maibatsu Highwayman Sanchez","Maibatsu Independence Boomazoom","Maibatsu Iota",
@@ -195,6 +195,7 @@ window.VehicleTrackers=(()=>{
  // A location scan takes precedence over a model. Conflicting lists alone do
  // not establish that both versions spawn. Only documented cases get both filters.
  const examples={
+  'Declasse Endurance Mamba GT':['없음','와이먼의 복원차 수령 화면 기준이에요.'],
   'Progen Royal Ruby Emerus':['미확인','일반으로 기록한 자료가 있지만 다른 자료와 일치하지 않아요.'],
   'Brute Ambulance':['일반','키 렌토의 해밀턴 클리닉 구급차 기준이에요. 드클라스 구급차와 구분하세요.'],
   "Pfister Comet '88":['고급 / 없음','카프리에서 추적기 없는 차가, 다른 차량에서는 고급이 확인됐어요.'],
@@ -220,12 +221,15 @@ window.VehicleTrackers=(()=>{
  for(const name of ['Karin Allander Taxi','Karin Vivanite Taxi','Vapid Taxi','Declasse Granger Taxi','Bravado Sojourn Taxi'])
   examples[name]=['없음','택시 5종의 공통 자료 기준이에요. 차종별 스캔은 아직 확인되지 않았어요.']
  const variants={
+  'car-moses-vamos':['없음','모제스 의뢰 중 그레이슨 차고의 바모스 기준이에요.'],
   'ride-pfister-comet-s2-hardtop':['없음','피트 차고 뒤 노란 29번을 스캔한 결과예요.'],
   'ride-pfister-comet-s2-cabrio-street':['고급','일반형 기준이에요. 경주장 남쪽의 29번 하드톱은 추적기가 없어요.'],
   'ride-declasse-mamba-gt':['고급','일반형 기준이에요. 바이스 바이닐 전시차의 등급은 미확인이에요.'],
   'ride-pegassi-infernus-96':['고급 / 없음','일반형은 고급이에요. 라 펄 트레일러 차량은 추적기가 없다는 제보가 있어요.']
  }
  const points={
+  'vehicle-request-011':['고급','랜디 의뢰 중 경찰서 주차장 7층의 인퍼너스 기준이에요.'],
+  'vehicle-request-001':['없음','모제스 의뢰 중 그레이슨 차고의 바모스 기준이에요.'],
   'vehicle-spawn-241':['없음','택시 공통 자료 기준이에요. 차종별 스캔은 아직 확인되지 않았어요.'],
   'vehicle-spawn-335':['없음','펠리페의 1980년형 임페일러 기준이에요.'],
   'vehicle-spawn-149':['고급','베이사이드 주차장 2층 창가에서 확인했어요.'],

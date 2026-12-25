@@ -123,7 +123,8 @@
  const times=Object.values(chapters).map(([seconds,title])=>external(dpj+'&amp;t='+seconds+'s',Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0')+' '+title)).join('')
  const wyman=[['트랜스그레서',3],['리아타',3],['맘바 GT',4],['레이놀즈 키트카',5]]
  let stop=0
- const checklist=wyman.map(([name,count])=>'<div><b>'+name+'</b>'+Array.from({length:count},(_,i)=>link('car-wyman-'+String(++stop).padStart(2,'0'),(i+1)+'번')).join('')+'</div>').join('')
+ const restored=['car-wyman-axanthic','car-wyman-survivor','car-wyman-endurance','car-wyman-revival']
+ const checklist=wyman.map(([name,count],j)=>'<div><b>'+link(restored[j],name)+'</b>'+Array.from({length:count},(_,i)=>link('car-wyman-'+String(++stop).padStart(2,'0'),(i+1)+'번')).join('')+'</div>').join('')
  book.html=`<article class="learn rs-page">
   <div class="lr-lead"><span>${link('vehicles','이동수단')}</span><h1>폐차·방치 차량 복원</h1>
    <p>내 차로 등록한 사례가 있는 <b>7대</b>부터 살펴보세요. 피닉스는 <b>등록 제보</b>가 있고, 헤르메스와 유가는 <b>복원</b>까지만 확인됐어요.</p>

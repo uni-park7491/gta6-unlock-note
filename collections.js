@@ -81,6 +81,8 @@ const articleLabels={
  'street-looks':['Shirt','코디 5종','품목 사진과 매장 위치'],
  tactical:['Gamepad2','전술 코디','의상과 헤드셋 위치'],
  boats:['Compass','선박','종류별 공략과 선착장'],
+ 'photo-studio':['Camera','포토 스튜디오','초점과 조명 설정 · 비네트 비교'],
+ conditional:['KeyRound','특수 차량','조건별 이동수단과 사진 보기'],
  sights:['Camera','사진 명소','시간대별 풍경과 지도'],
  'hunt-areas':['Target','사냥','동물별 추천 장소'],
  'ps5-video':['Gamepad2','PS5','기종별 비교와 연결 방법'],

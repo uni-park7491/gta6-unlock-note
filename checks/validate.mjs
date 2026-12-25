@@ -41,6 +41,13 @@ for(const [id,,x,y,,,pic] of atlas){
 for(const g of guides){
  assert(g.title && g.cat && g.reward && g.steps.length && Array.isArray(g.tags),g.id)
  for(const id of [...(g.route||[]),...(g.atlasLinks||[]),g.mapId].filter(Boolean))assert(pins.has(id),g.id+' → '+id)
+ if(g.stepPhotos){
+  assert.equal(g.stepPhotos.length,g.steps.length,g.id+' 단계별 사진')
+  for(const n of g.stepPhotos)assert(n===null||Number.isInteger(n)&&g.pics[n]?.[1]&&g.pics[n][2],g.id)
+  if(g.mapId)assert(atlas.find(a=>a[0]===g.mapId).slice(2,4).every((v,i)=>Math.abs(v-[g.x,g.y][i])<0.0001),g.id)
+  if(g.route)assert.equal(g.route.length+1,g.routeLabels.length,g.id)
+  for(const id of g.related||[])assert(items.has(id)&&g.id!==id,g.id+' 관련 공략 '+id)
+ }
  if(g.post)assert(/^[a-zA-Z0-9_-]{11}$/.test(g.post.id)&&/^@[a-zA-Z0-9_.]+$/.test(g.post.author),g.id+' 게시물 출처 확인')
  if(g.reel){
   assert(/^[a-zA-Z0-9_-]{11}$/.test(g.reel)&&g.reelTitle&&g.summary,g.id+' 릴스 정보 확인')
@@ -267,6 +274,14 @@ for(const [id,p] of Object.entries(prices)){
  if(p.saleMax!=null)assert(amount(p.sale)&&p.saleMax>p.sale,id)
  if(p.canRegister===false)assert.equal(p.registration,null,id)
  if(p.canSell===false)assert.equal(p.sale,null,id)
+ // The red Vamos in Grayson has its own in-game scan, distinct from the street model.
+ if(id==='car-moses-vamos'||id==='map-vehicle-request-001'){
+  assert.equal(model,vehicles.index['ride-declasse-vamos-74'])
+  assert.deepEqual(p,prices['car-moses-vamos'],id)
+  assert.equal(p.sale,4200)
+  assert.equal(p.registration,null)
+  continue
+ }
  if(reference.has(model))assert.deepEqual(p,reference.get(model),id)
  reference.set(model,p)
 }

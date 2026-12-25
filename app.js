@@ -506,14 +506,16 @@ function drivingLinks(g){
  const car=window.ScreenCars.entries.get(g.id)
  const drift=['ride-karin-futo','car-street-racer-5'].includes(g.id)
  const towing=window.TowingGuide.related.has(g.id)
+ const conditional=libraryPages.get('conditional').related.has(g.id)
  const restore=window.RestorationBook.related.has(g.id)
  const race=window.RaceGuide.related.get(g.id)|| (window.RaceGuide.entries.has(g.mid)&&!g.activity?g.mid:'')
  const custom=window.Customs.lookup.has(g.id)
- if(!car&&!drift&&!towing&&!restore&&!race&&!custom)return ''
+ if(!car&&!drift&&!towing&&!restore&&!race&&!custom&&!conditional)return ''
  return '<div class="rd-context">'+(car?btn('carPlan',I('Expand',15)+(car.plan?'작품 사진과 커스텀 ↓':'작품 사진 비교 ↓')):'')+
   (car?btn('read:screen-cars',e(car.work)+' · 유명 차량 도감 '+I('ChevronRight',14)):'')+
   (custom?btn('read:customs','특수 튜닝 비교 '+I('ChevronRight',14)):'')+
   (race?btn('racePick:'+race,'추천 레이스와 튜닝 '+I('ChevronRight',14)):'')+
+  (conditional?btn('read:conditional','조건별 이동수단 획득 공략 '+I('ChevronRight',14)):'')+
   (restore?btn('read:restoration','폐차·방치 차량 복원 '+I('ChevronRight',14)):'')+
   (towing?btn('read:towing','방치 차량 견인과 등록 '+I('ChevronRight',14)):'')+
   (drift?btn('read:drift','후토 드리프트 연습 '+I('ChevronRight',14)):'')+'</div>'
@@ -623,7 +625,7 @@ function library(){
   root.innerHTML=libraryPages.get(page).html
   Learn.mount(root,page,api)
   root.querySelector('.learn').insertAdjacentHTML('afterbegin',shareButton(page,true))
-  if(!page.startsWith('world')&&!window.OutingGuides.some(p=>p.id===page)&&!['pc','mission-help','weapons','cheats','trophies','screen-cars','customs','drift','aim','towing','restoration','hunt-guide','racing-guide','join'].includes(page))root.querySelector('.learn').insertAdjacentHTML('beforeend',Pulse.panel(page))
+  if(!page.startsWith('world')&&!window.OutingGuides.some(p=>p.id===page)&&!['pc','mission-help','weapons','cheats','trophies','screen-cars','customs','drift','aim','photo-studio','towing','conditional','restoration','hunt-guide','racing-guide','join'].includes(page))root.querySelector('.learn').insertAdjacentHTML('beforeend',Pulse.panel(page))
   Pulse.mount(root)
   for(const a of root.querySelectorAll('a[href^="#"]')){
    const id=a.getAttribute('href').slice(1)
@@ -757,7 +759,7 @@ function rideNav(){
  }[S.ride]
  return '<div role="group" aria-label="차량 획득 방식" class="ride-tabs">'+tabs+'</div>'+
   (hint?'<p class="ride-hint">'+hint+'</p>':'')+
-  '<div class="ride-links">'+btn('nav:garage',I('CarFront',15)+'차량 도감')+btn('read:customs',I('Gauge',15)+'특수 튜닝')+btn('read:boats',I('Compass',15)+'카약·선박')+btn('read:screen-cars',I('Star',15)+'유명 차량')+btn('cat:차량 순위',I('Trophy',15)+'차량 순위')+btn('read:towing',I('CarFront',15)+'견인 방법')+btn('open:g-moses',I('KeyRound',15)+'등록·차고')+btn('bugView:vehicles',I('Bug',15)+'차량 글리치')+'</div>'
+  '<div class="ride-links">'+btn('nav:garage',I('CarFront',15)+'차량 도감')+btn('read:conditional',I('KeyRound',15)+'조건별 획득')+btn('read:customs',I('Gauge',15)+'특수 튜닝')+btn('read:boats',I('Compass',15)+'카약·선박')+btn('read:screen-cars',I('Star',15)+'유명 차량')+btn('cat:차량 순위',I('Trophy',15)+'차량 순위')+btn('read:towing',I('CarFront',15)+'견인 방법')+btn('open:g-moses',I('KeyRound',15)+'등록·차고')+btn('bugView:vehicles',I('Bug',15)+'차량 글리치')+'</div>'
 }
 function switchRide(key){
  if(!rideView()||key===S.ride||key&&!Object.hasOwn(rideTypes,key))return

@@ -202,6 +202,7 @@ function render(){
   <div class="gb-road">
    ${btn('read:screen-cars',I('CarFront',17)+'작품 속 유명 차량 '+I('ChevronRight',14))}
    ${btn('read:customs',I('Gauge',17)+'특수 튜닝과 개조 범위 '+I('ChevronRight',14))}
+   ${btn('read:conditional',I('KeyRound',17)+'조건별 이동수단 획득 '+I('ChevronRight',14))}
    ${btn('read:restoration',I('MapPin',17)+'폐차·방치 차량 복원 '+I('ChevronRight',14))}
    ${btn('read:racing-guide',I('RaceFlag',17)+'레이싱 추천 차량과 튜닝 '+I('ChevronRight',14))}
    ${btn('read:drift',I('RaceFlag',17)+'후토 드리프트 '+I('ChevronRight',14))}

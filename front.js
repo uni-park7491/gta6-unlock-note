@@ -44,7 +44,7 @@ function createFront(){
   ['세계관',[['read:world','공식 스틸컷'],['read:world-videos','공식 영상'],['read:world-characters','등장인물'],['read:world-relations','인물 관계도'],['read:world-regions','지역 소개'],['read:world-vice-city','바이스 시티의 역사']]],
 
   ['공략 도구',extras.map(([id,title])=>['read:'+id,title])],
-  ['플레이 가이드',[['read:beginner','초보자 길잡이'],['read:controller','패드 설정'],['read:ps5-video','PS5·Pro 화질'],['read:aim','총 조준과 스틱 연습'],['read:money','돈 버는 법'],['read:wanted','수배 해제'],['read:next','지금 뭐 하지?'],['read:missables','한정 보상'],['read:supercars','무료 슈퍼카'],['read:homes','거처와 차고']]],
+  ['플레이 가이드',[['read:beginner','초보자 길잡이'],['read:controller','패드 설정'],['read:ps5-video','PS5·Pro 화질'],['read:aim','총 조준과 스틱 연습'],['read:photo-studio','포토 스튜디오 편집'],['read:money','돈 버는 법'],['read:wanted','수배 해제'],['read:next','지금 뭐 하지?'],['read:missables','한정 보상'],['read:supercars','무료 슈퍼카'],['read:homes','거처와 차고']]],
   ['게임 공략',[['cat:전체','전체 공략'],['nav:story','스토리 공략'],['unlocks:chapters','챕터별 해금'],['cat:꿀팁 모음','꿀팁 모음'],['cat:이스터에그','이스터에그'],['nav:bugs','버그·글리치'],['unlocks:packs','유료 콘텐츠']]],
   ['발견과 수집',cats.slice(1).map(k=>['cat:'+k,k]).concat([['preview:hair','매장 미리보기'],['read:tactical','제이슨 택티컬 코디']])],
   ['지도와 활동',[['nav:atlas','전체 지도'],['nav:garage','차량 도감'],['read:screen-cars','작품 속 유명 차량'],['read:customs','특수 튜닝과 개조 범위'],['read:racing-guide','코스별 레이싱 추천'],['read:drift','후토 드리프트'],['read:restoration','폐차·방치 차량 복원'],['read:towing','견인과 등록 방법'],['navRanks','차량 순위'],['activity:robberies','강도·약탈'],['activity:fishing','낚시'],['read:boats','카약·보트·선박'],['read:sights','풍경·사진 명소'],['read:hunt-areas','추천 사냥터'],['read:hunt-guide','사냥 공략과 판매가'],['activity:hunting','사냥 지도'],['activity:racing','레이싱'],['activity:gyms','헬스장']]],

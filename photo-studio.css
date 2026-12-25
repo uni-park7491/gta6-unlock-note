@@ -1,0 +1,13 @@
+.learn.psg .psg-comparison{margin:16px 0 20px}
+.learn.psg .psg-picks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;border-bottom:1px solid var(--lr-line)}
+.learn.psg .psg-picks button{color:#c3c3cb;font-weight:660;border-bottom:3px solid transparent;font-variant-numeric:tabular-nums}
+.learn.psg .psg-picks button[aria-pressed=true]{border-color:var(--lr-hot);color:var(--lr-hot)}
+.learn.psg .psg-picks button:focus-visible{outline:2px solid var(--lr-hot);outline-offset:-2px}
+.learn.psg .psg-comparison .gp-shot{margin:8px 0}
+.learn.psg .psg-comparison figcaption{min-height:3em}
+.learn.psg .gp-image img{object-fit:contain}
+.learn.psg .psg-controls{width:100%;margin:16px 0 20px;border-collapse:collapse;table-layout:fixed;font-size:clamp(13px,3.6vw,15px);text-align:center}
+.learn.psg .psg-controls :is(th,td){border-bottom:1px solid var(--lr-line);padding:9px 1px}
+.learn.psg .psg-controls th[scope=row]{font-weight:550;text-align:left;color:#c3c3cb}
+.learn.psg .psg-controls th[scope=col]{color:#83decf}
+.learn.psg .psg-controls thead th:first-child{text-align:left}

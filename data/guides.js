@@ -5251,12 +5251,13 @@ D.guides = [
     "place": "매니페스트 캐니언 통신탑 → 그레이슨 북동쪽 초록 차고",
     "who": "공통",
     "steps": [
-      "매니페스트 캐니언의 통신탑으로 먼저 가세요. 컴퓨터에서 낸시 관련 메시지를 열어 읽으세요.",
-      "그레이슨 북동쪽 집으로 이동해 초록색 차고 문을 찾으세요.",
-      "키패드에 6156을 입력하고 안에서 크롤러와 현금을 확인하세요."
+      "그레이슨 차고에 가기 전에 매니페스트 캐니언 통신탑 아래 소형 건물로 가세요.",
+      "책상 위 컴퓨터에 접속하세요. 낸시의 차고 암호를 알아도 이 단계를 건너뛰지 마세요.",
+      "Garage Lock Up 메모를 직접 열어 새 암호 6156을 확인하세요.",
+      "그레이슨 북동쪽 모로의 초록색 차고 옆문 키패드에 6156을 입력하세요. 안에서 크롤러와 현금을 확인하세요."
     ],
     "reward": "개조한 크롤러와 현금",
-    "note": "먼저 문만 열면 안이 비어 있을 수 있어요. 이 차고를 계속 쓸 수 있는지는 확인되지 않았어요.",
+    "note": "암호만 먼저 입력하면 문은 열려도 차가 없을 수 있어요. 통신탑의 메모를 읽고 다시 방문하세요. 이 차고는 개인 보관 장소로 등록되지 않아요.",
     "tags": [
       "비밀번호",
       "암호",
@@ -5264,7 +5265,10 @@ D.guides = [
       "자동차",
       "차고",
       "스탠드아웃",
-      "All Terrain"
+      "All Terrain",
+      "6156",
+      "Garage Lock Up",
+      "통신탑"
     ],
     "mapId": "standout-vehicle-006",
     "x": 370,
@@ -5278,9 +5282,40 @@ D.guides = [
       [
         "현장",
         "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-006.webp"
+      ],
+      [
+        "통신탑 건물",
+        "https://rarethief.com/wp-content/uploads/2026/12/grand-theft-auto-vi-garage-codes-macalister-location-1024x576.png",
+        "통신탑 건물 · Rare Thief"
+      ],
+      [
+        "로그인 화면",
+        "https://rarethief.com/wp-content/uploads/2026/12/grand-theft-auto-vi-garage-codes-macalister-log-in-1024x576.png",
+        "로그인 화면 · Rare Thief"
+      ],
+      [
+        "Garage Lock Up 메모",
+        "https://rarethief.com/wp-content/uploads/2026/12/grand-theft-auto-vi-garage-codes-macalister-code-location-1024x576.png",
+        "Garage Lock Up 메모 · Rare Thief"
+      ],
+      [
+        "차고 위치",
+        "https://rarethief.com/wp-content/uploads/2026/12/grand-theft-auto-vi-garage-codes-macalister-garage-location-1024x576.png",
+        "차고 위치 · Rare Thief"
+      ],
+      [
+        "통신탑 지도",
+        "https://rarethief.com/wp-content/uploads/2026/12/grand-theft-auto-vi-garage-codes-macalister-map-zoomed-in-1024x576.png",
+        "통신탑 지도 · Rare Thief"
       ]
     ],
-    "action": true
+    "action": true,
+    "stepPhotos": [
+      2,
+      3,
+      4,
+      5
+    ]
   },
   {
     "id": "car-retro-16",
@@ -5304,7 +5339,9 @@ D.guides = [
       "암호",
       "차고",
       "스탠드아웃",
-      "Retro"
+      "Retro",
+      "092319",
+      "매너티"
     ],
     "mapId": "standout-vehicle-107",
     "x": 453.59375,
@@ -5322,9 +5359,30 @@ D.guides = [
       [
         "현장",
         "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-107.webp"
+      ],
+      [
+        "키 렌토 주택",
+        "https://rarethief.com/wp-content/uploads/2026/12/grand-theft-auto-vi-garage-codes-key-lento-location-1024x576.png",
+        "키 렌토 주택 · Rare Thief"
+      ],
+      [
+        "사진의 날짜",
+        "https://rarethief.com/wp-content/uploads/2026/12/grand-theft-auto-vi-garage-codes-key-lento-code-location-1024x576.png",
+        "사진의 날짜 · Rare Thief"
+      ],
+      [
+        "스파이더웹 코켓",
+        "https://rarethief.com/wp-content/uploads/2026/12/grand-theft-auto-vi-garage-codes-key-lento-invetero-spiderweb-coquette-waink-1024x576.png",
+        "스파이더웹 코켓 · Rare Thief"
       ]
     ],
-    "action": true
+    "action": true,
+    "stepPhotos": [
+      3,
+      4,
+      5
+    ],
+    "conditionCover": 5
   },
   {
     "id": "car-retro-1",
@@ -5335,12 +5393,12 @@ D.guides = [
     "place": "겔혼 북쪽 레드 애플 과수원 차고",
     "who": "공통",
     "steps": [
-      "포트 겔혼 북쪽의 매니페스트 캐니언에서 레드 애플 과수원 차고로 가세요.",
-      "셔터 오른쪽 숫자판에 360782를 입력하세요.",
-      "차고 안의 복고풍 픽업트럭을 스캔하세요."
+      "포트 겔혼 북쪽 레드 애플 과수원에서 큰 빨간 헛간을 찾으세요. 직접 암호를 찾으려면 트랙터를 밟고 출입문 위 차양에 올라가 다락의 열린 창으로 들어가세요.",
+      "위스키통 위에 놓인 ManlyGaze 잡지를 확인하세요. 제36호, 1982년 7월호예요. 호수 36, 월 07, 연도 끝 두 자리 82를 순서대로 붙이세요.",
+      "차고 셔터 오른쪽 키패드에 360782를 입력하세요. 잡지를 읽지 않아도 숫자만 입력하면 열려요. 안쪽 픽업트럭에는 일반 추적기가 달려 있어요."
     ],
     "reward": "전용 도장 밥캣 발견",
-    "note": "도감에는 스캔만 해도 기록돼요. 계속 타고 싶다면 정비소에서 개인 차량으로 등록할 수 있는지 확인하세요.",
+    "note": "차고는 소유 목록에 추가되지 않아요. 안에서 차량을 스캔한 뒤 정비소에서 등록 조건을 확인하세요.",
     "tags": [
       "과수원",
       "픽업트럭",
@@ -5348,7 +5406,10 @@ D.guides = [
       "자동차",
       "차고",
       "스탠드아웃",
-      "Retro"
+      "Retro",
+      "360782",
+      "잡지",
+      "애플소스"
     ],
     "mapId": "standout-vehicle-294",
     "x": 328.15625,
@@ -5362,9 +5423,30 @@ D.guides = [
       [
         "현장",
         "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-294.webp"
+      ],
+      [
+        "다락 진입",
+        "https://rarethief.com/wp-content/uploads/2026/12/grand-theft-auto-vi-garage-codes-red-apple-orchard-climb-into-barn-1024x576.png",
+        "다락 진입 · Rare Thief"
+      ],
+      [
+        "암호 단서",
+        "https://rarethief.com/wp-content/uploads/2026/12/grand-theft-auto-vi-garage-codes-red-apple-orchard-examine-1024x576.png",
+        "36호 · 07월 · 82년 · Rare Thief"
+      ],
+      [
+        "애플소스 밥캣",
+        "https://rarethief.com/wp-content/uploads/2026/12/grand-theft-auto-vi-garage-codes-red-apple-orchard-declasse-applesauce-bobcat-waink-1024x576.png",
+        "과수원 차량 스캔 · 등록비 $14,750 / 판매 가치 $4,000 · Rare Thief"
       ]
     ],
-    "action": true
+    "action": true,
+    "stepPhotos": [
+      2,
+      3,
+      4
+    ],
+    "conditionCover": 4
   },
   {
     "id": "car-ripped-shredded-8",
@@ -5375,19 +5457,24 @@ D.guides = [
     "place": "앰브로시아 서쪽 프로그스워터 차고",
     "who": "공통",
     "steps": [
-      "앰브로시아에서 서쪽으로 가서 프로그스워터 차고를 찾으세요.",
-      "입구 숫자판에 120113을 입력해 문을 여세요.",
-      "차고 안 스탤리언에 타거나 휴대폰으로 스캔하세요."
+      "암호를 안다면 바로 3단계로 가세요. 직접 찾으려면 제이슨이나 루시아 혼자 교도소 북쪽으로 가세요. US-183 서쪽 회색 농가 옆 헛간의 긴 벽에서 타이어와 초록 호스 사이 판자문을 여세요.",
+      "바닥 사다리를 내려가 터널이 무너진 곳까지 가세요. 죄수 옆 명함을 뒤집어 120113을 확인하세요. 근처에 칼링가 .50 권총도 있어요.",
+      "앰브로시아 서쪽 프로그스워터 차고로 가세요. 회색 옆문의 키패드에 120113을 입력하세요.",
+      "안에 있는 스탤리언을 스캔하세요. 사진 속 차량은 추적기가 없지만 잠금과 경보가 켜져 있어요."
     ],
     "reward": "이맨시페이터 스탤리언 발견 기록",
-    "note": "도감에는 스캔만 해도 기록돼요. 계속 타고 싶다면 정비소에서 개인 차량으로 등록할 수 있는지 확인하세요.",
+    "note": "암호를 알면 터널에 가지 않아도 돼요. 차고 문을 열어도 그 차고가 개인 보관 장소로 추가되지는 않아요.",
     "tags": [
       "머슬카",
       "암호",
       "자동차",
       "차고",
       "스탠드아웃",
-      "Ripped Shredded"
+      "Ripped Shredded",
+      "탈옥",
+      "터널",
+      "120113",
+      "명함"
     ],
     "mapId": "standout-vehicle-028",
     "x": 399.9,
@@ -5401,9 +5488,46 @@ D.guides = [
       [
         "현장",
         "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-028.webp"
+      ],
+      [
+        "헛간 판자문",
+        "https://rarethief.com/wp-content/uploads/2026/12/grand-theft-auto-vi-prison-break-easter-egg-barn-break-open-1024x576.png",
+        "헛간 판자문 · Rare Thief"
+      ],
+      [
+        "명함 뒷면",
+        "https://rarethief.com/wp-content/uploads/2026/12/grand-theft-auto-vi-prison-break-easter-egg-tunnel-card-garage-code-1024x576.png",
+        "명함 뒷면 · Rare Thief"
+      ],
+      [
+        "회색 옆문",
+        "https://rarethief.com/wp-content/uploads/2026/12/grand-theft-auto-vi-bulletproof-cars-stallion-use-keypad-1024x576.png",
+        "회색 옆문 · Rare Thief"
+      ],
+      [
+        "스탤리언",
+        "https://rarethief.com/wp-content/uploads/2026/12/grand-theft-auto-vi-bulletproof-cars-classique-emancipator-stallion-waink-1024x576.png",
+        "차고 차량 스캔 · 등록비 $10,650 / 판매 가치 $2,900 · Rare Thief"
       ]
     ],
-    "action": true
+    "action": true,
+    "route": [
+      "weapon-spawn-051"
+    ],
+    "routeLabels": [
+      "프로그스워터 차고",
+      "선택 단서 · 터널 끝 명함과 권총"
+    ],
+    "atlasLinks": [
+      "weapon-spawn-051"
+    ],
+    "stepPhotos": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "conditionCover": 5
   },
   {
     "id": "car-race-bikes-10",
@@ -5578,15 +5702,17 @@ D.guides = [
     "title": "야고의 엘레지",
     "en": "Yago’s Elegy",
     "region": "바이스 시티",
-    "place": "야고의 마지막 의뢰 종료 지점",
+    "place": "솔턴 경주 모임 → 리틀 쿠바 식당 뒷문 → 마지막 의뢰 현장",
     "who": "제이슨",
     "steps": [
-      "3챕터 「딜러의 선택」 후 「스트리트 레이스 참가하기」로 야고를 만나세요. 제이슨으로 「범퍼에서 범퍼로」까지 진행하세요.",
-      "게임에서 며칠이 지나 야고에게 연락이 오면 모래시계 표시가 사라지기 전에 「야고와 레이스하기」에 참가하세요.",
-      "다음 연락을 받고 「형제에서 형제로」를 마치세요. 현장을 떠나기 전에 애니메이션 그림이 있는 엘레지를 찾으세요."
+      "3챕터 「딜러의 선택」을 마치세요. 제이슨으로 솔턴 남부의 경주 모임(Shoreline)에 가서 「스트리트 레이스 참가하기」로 야고를 만나세요.",
+      "리틀 쿠바의 엘 린콘 노토리오 식당 뒷문으로 가세요. 「범퍼에서 범퍼로」에서 유로폼 정비소로 이동해 프로 키트와 니트로 장착을 마치세요.",
+      "며칠 뒤 야고에게 문자가 오면 솔턴 모임의 분홍 모래시계를 확인하세요. 「야고와 레이스하기」(Freeway Run)는 시간이 지나기 전에 먼저 진행하세요.",
+      "다음 연락이 오면 식당 뒷문으로 돌아가 「형제에서 형제로」를 끝내세요. 두 선택지 모두 차량을 회수한 사례가 있어요. 마지막 현장에서 애니메이션 그림이 있는 엘레지에 타세요.",
+      "차고에 한 칸을 비우고 페이 앤 스프레이에서 $4,250에 등록하세요. 등록 뒤에는 제이슨의 1990년형 엘레지로 표시될 수 있어요."
     ],
-    "reward": "야고의 엘레지 이용 기회",
-    "note": "의뢰 도중 운전하면 도감에 기록돼요. 차를 계속 타고 싶다면 마지막 현장에서 차량 등록 여부를 따로 확인하세요.",
+    "reward": "야고의 엘레지 회수 · 정비소에서 개인 차량 등록",
+    "note": "지도에는 경주 시작 지점과 식당, 정비소를 표시했어요. 차는 마지막 임무 종료 지점에 있으니 먼저 챙기세요. 도감 기록만으로 자동 소유되지는 않아요.",
     "tags": [
       "미션",
       "레이스",
@@ -5600,9 +5726,61 @@ D.guides = [
       [
         "차량",
         "https://data.mappulse.gg/games/gta-6/vehicles/annis-yagos-elegy.webp"
+      ],
+      [
+        "야고의 엘레지",
+        "https://img.gtaboss.gg/articles/gta-6-yagos-elegy-hero.webp",
+        "야고의 엘레지 · GTA Boss"
+      ],
+      [
+        "처음 만나는 경주 모임",
+        "https://img.gtaboss.gg/articles/gta-6-mentor-yago-map-location.webp",
+        "처음 만나는 경주 모임 · GTA Boss"
+      ],
+      [
+        "시한 경주",
+        "https://img.gtaboss.gg/articles/gta-6-race-against-yago-hourglass-map.webp",
+        "솔턴의 분홍색 모래시계 · GTA Boss"
+      ],
+      [
+        "차량 등록",
+        "https://img.gtaboss.gg/articles/gta-6-yagos-elegy-pay-n-spray-register.webp",
+        "페이 앤 스프레이에서 등록비 확인 · GTA Boss"
       ]
     ],
-    "action": true
+    "action": true,
+    "chapter": 3,
+    "summary": "야고의 모래시계가 뜨면 레이스부터 진행하세요. 마지막 임무가 끝나면 자리를 뜨기 전에 차를 직접 몰고 가세요.",
+    "mapId": "race-045",
+    "x": 470.7,
+    "y": 525.3,
+    "route": [
+      "bar-026",
+      "vehicle-mod-shop-005",
+      "race-044",
+      "pay-n-spray-006"
+    ],
+    "routeLabels": [
+      "첫 만남 · 쇼어라인",
+      "리틀 쿠바 · 엘 린콘 노토리오 뒷문",
+      "범퍼에서 범퍼로 · 유로폼",
+      "시한 경주 · 프리웨이 런",
+      "등록 예시 · 솔턴 페이 앤 스프레이"
+    ],
+    "atlasLinks": [
+      "bar-026",
+      "vehicle-mod-shop-005",
+      "race-044",
+      "pay-n-spray-006"
+    ],
+    "stepPhotos": [
+      2,
+      null,
+      3,
+      1,
+      4
+    ],
+    "conditionCover": 1
   },
   {
     "id": "car-race-bikes-4",
@@ -5792,31 +5970,83 @@ D.guides = [
     "title": "오대시티 샌드킹",
     "en": "Audacity Sandking",
     "region": "리오나이다",
-    "place": "파파 오대시티의 세 번째 미션",
+    "place": "코틀랜드 파크 테니스장 · 파파 오다시티 세 번째 의뢰",
     "who": "공통",
     "steps": [
-      "3챕터부터 파파 오다시티의 「미지의 스턴트맨」으로 시작해 두 번째 의뢰 「타이어의 시련」을 마치세요.",
-      "세 번째 의뢰 「사표 내세요, 집을 파세요」를 시작하세요.",
-      "의뢰 중 샌드킹을 운전한 뒤 도감에서 차량 이름을 확인하세요."
+      "3챕터 파파 오다시티의 「미지의 스턴트맨」과 「타이어의 시련」을 마치세요. 제이슨과 루시아가 함께 코틀랜드 파크 테니스장에서 「사표 내세요, 집을 파세요」를 시작하세요.",
+      "루시아로 분홍색과 보라색 샌드킹을 운전하세요. 브룩스 의료센터에 도착해 동승자를 내려준 뒤에도 트럭에 계속 타세요.",
+      "솔턴의 페이 앤 스프레이로 가져가면 $4,400에 등록할 수 있어요. 정비소 화면에 샌드킹 XL로 표시되기도 해요.",
+      "의뢰 때 놓쳤다면 「오다시티 스턴트」 중 웨스트 바이스데일의 VICE CITY 간판 점프대 주변도 확인하세요. 별도로 주차된 차가 목격된 곳이에요."
     ],
-    "reward": "샌드킹 도감 자동 기록",
-    "note": "이 의뢰의 트럭과 다음 의뢰의 산체스는 따로 기록돼요.",
+    "reward": "파파 오다시티 샌드킹 · 등록비 $4,400",
+    "note": "간판 옆에서 발견된 차는 추적기가 없고 문이 잠겨 있어요. 키 클로너가 필요해요. 매번 같은 자리에 나타난다는 보장은 없어요.",
     "tags": [
       "스턴트",
       "미션",
       "자동차",
       "트럭",
       "스탠드아웃",
-      "Leonida Man"
+      "Leonida Man",
+      "오다시티",
+      "파파",
+      "샌드킹 XL",
+      "AudaCity"
     ],
     "unknown": false,
     "pics": [
       [
         "차량",
         "https://data.mappulse.gg/games/gta-6/vehicles/vapid-audacity-sandking.webp"
+      ],
+      [
+        "테니스장",
+        "https://howtovideogame.com/wp-content/uploads/2026/11/gta-6-sandking-location-capture-1.webp",
+        "테니스장 앞 파파 오다시티의 트럭 · How To Video Game"
+      ],
+      [
+        "트럭 스캔",
+        "https://howtovideogame.com/wp-content/uploads/2026/11/gta-6-sandking-location-capture-4.webp",
+        "트럭 스캔 · How To Video Game"
+      ],
+      [
+        "솔턴 정비소 지도",
+        "https://howtovideogame.com/wp-content/uploads/2026/11/gta-6-sandking-location-capture-2.webp",
+        "솔턴 정비소 지도 · How To Video Game"
+      ],
+      [
+        "정비소의 트럭",
+        "https://howtovideogame.com/wp-content/uploads/2026/11/gta-6-sandking-location-capture-3.webp",
+        "정비소 · 샌드킹 XL 표시 · How To Video Game"
       ]
     ],
-    "action": true
+    "action": true,
+    "chapter": 3,
+    "mapId": "landmark-065",
+    "x": 509.5312,
+    "y": 578.8125,
+    "route": [
+      "pay-n-spray-006",
+      "landmark-023"
+    ],
+    "routeLabels": [
+      "의뢰 시작 · 테니스장",
+      "등록 예시 · 솔턴 정비소",
+      "다른 목격 지점 · VICE CITY 간판"
+    ],
+    "atlasLinks": [
+      "pay-n-spray-006",
+      "landmark-023"
+    ],
+    "related": [
+      "car-leonida-man-21"
+    ],
+    "stepPhotos": [
+      1,
+      null,
+      3,
+      2
+    ],
+    "conditionCover": 1
   },
   {
     "id": "car-leonida-man-21",
@@ -5824,31 +6054,62 @@ D.guides = [
     "title": "오대시티 산체스",
     "en": "Audacity Sanchez",
     "region": "리오나이다",
-    "place": "파파 오대시티의 네 번째 미션",
+    "place": "테퀘스타 · 레오니다 파워 앤 라이트 스턴트",
     "who": "공통",
     "steps": [
       "파파 오다시티의 「미지의 스턴트맨」과 「타이어의 시련」을 차례로 진행하세요.",
       "세 번째 의뢰 「사표 내세요, 집을 파세요」에서 트럭 운전을 마치세요.",
-      "네 번째 의뢰 「오다시티 스턴트」에서 산체스에 타면 도감에 기록돼요."
+      "「오다시티 스턴트」 목록에서 테퀘스타의 레오니다 파워 앤 라이트(Leonida Power and Light)를 고르세요. 출발점 옆 분홍색 산체스에 타세요.",
+      "경사로를 넘어 착지에 성공하면 바이크를 바꾸지 말고 페이 앤 스프레이로 가세요. 이 점프에 쓰인 차량을 $3,950에 등록한 사례가 있어요."
     ],
-    "reward": "산체스 도감 자동 기록",
-    "note": "세 번째 의뢰에서 받는 샌드킹과 다른 차량이에요.",
+    "reward": "오다시티 산체스 탑승 · 점프 직후 정비소 등록 사례",
+    "note": "지점마다 준비된 오토바이가 달라요. 사진 속 도색과 스캔 화면 이름을 확인하세요.",
     "tags": [
       "스턴트",
       "미션",
       "오토바이",
       "바이크",
       "스탠드아웃",
-      "Leonida Man"
+      "Leonida Man",
+      "오다시티",
+      "파파",
+      "AudaCity",
+      "테퀘스타"
     ],
     "unknown": false,
     "pics": [
       [
         "차량",
         "https://img.gtaboss.gg/vehicles/gta-6/gta6_audacitysanchez/hero-66b8ecae-render.webp"
+      ],
+      [
+        "출발 지점의 산체스",
+        "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-audacity-stunts-13.jpg",
+        "출발 지점의 산체스 · PowerPyx"
+      ],
+      [
+        "점프대 진입",
+        "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-audacity-stunts-14.jpg",
+        "점프대 진입 · PowerPyx"
+      ],
+      [
+        "스턴트 목록",
+        "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-audacity-stunts-4.jpg",
+        "오다시티 스턴트 선택 화면 · PowerPyx"
       ]
     ],
-    "action": true
+    "action": true,
+    "related": [
+      "car-leonida-man-22",
+      "car-leonida-man-2"
+    ],
+    "stepPhotos": [
+      null,
+      null,
+      1,
+      2
+    ],
+    "conditionCover": 1
   },
   {
     "id": "car-leonida-man-2",
@@ -5856,27 +6117,29 @@ D.guides = [
     "title": "버서커 산체스",
     "en": "Berserker Sanchez",
     "region": "레너드 카운티",
-    "place": "레너드 카운티 비행장",
+    "place": "웨이닝 샌즈 서쪽 · 선다운 전용 비행장 북쪽",
     "who": "공통",
     "steps": [
-      "진행도에서 베이스 점프 25곳과 스턴트 점프 130곳의 기록을 확인하세요.",
-      "완료 표시가 없는 장소를 찾아 남은 도전을 마치세요.",
-      "레너드 카운티 비행장으로 가서 버서커 산체스 바이크를 찾으세요.",
-      "방향키 ↑를 길게 눌러 WAiNK를 열고, 화면 중앙에 대상을 맞춘 뒤 R1(PS) 또는 RB(Xbox)로 스캔하세요."
+      "진행도에서 스턴트 점프 130곳을 확인하세요. 남은 지점을 찾아 이 종목을 모두 완료하세요.",
+      "완주 후 협찬 문자를 확인하세요. 웨이닝 샌즈 서쪽의 선다운 전용 비행장으로 가세요.",
+      "비행장 북쪽에서 녹색 더트 바이크를 찾으세요. WAiNK를 열고 버서커 산체스 이름을 확인하세요."
     ],
     "reward": "버서커 산체스 출현",
-    "note": "각 지점의 추가 도전까지 필요하다는 제보도 있지만 확정된 조건은 아니에요.",
+    "note": "스턴트 점프 130곳을 끝낸 뒤 받은 사례가 있어요. 베이스 점프 25곳까지 필수라는 근거는 확인되지 않았어요.",
     "tags": [
       "스턴트",
       "오토바이",
       "점프",
       "바이크",
       "스탠드아웃",
-      "Leonida Man"
+      "Leonida Man",
+      "선다운",
+      "스턴트 보상",
+      "스턴트 점프 130곳"
     ],
     "mapId": "standout-vehicle-175",
-    "x": 486.690625,
-    "y": 374.21875,
+    "x": 486.6906,
+    "y": 374.2188,
     "unknown": false,
     "pics": [
       [
@@ -5886,9 +6149,40 @@ D.guides = [
       [
         "현장",
         "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-175.webp"
+      ],
+      [
+        "차종 참고",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-175.webp",
+        "버서커 산체스 · 녹색 더트 바이크 · Open GTA 6 Map"
+      ],
+      [
+        "선다운 전용 비행장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-public-transport-018.webp",
+        "선다운 전용 비행장 · Open GTA 6 Map"
       ]
     ],
-    "action": true
+    "action": true,
+    "route": [
+      "public-transport-018"
+    ],
+    "routeLabels": [
+      "비행장 북쪽 · 버서커 산체스",
+      "선다운 전용 비행장"
+    ],
+    "atlasLinks": [
+      "public-transport-018"
+    ],
+    "stepPhotos": [
+      null,
+      3,
+      2
+    ],
+    "conditionCover": 2,
+    "related": [
+      "car-leonida-man-4",
+      "car-leonida-man-5",
+      "car-pete-dodo"
+    ]
   },
   {
     "id": "car-leonida-man-4",
@@ -5896,14 +6190,13 @@ D.guides = [
     "title": "블랙 드래곤 말라드",
     "en": "Black Dragon Mallard",
     "region": "웨이닝 샌즈",
-    "place": "레너드 카운티 비행장",
+    "place": "웨이닝 샌즈 서쪽 · 선다운 전용 비행장 북쪽",
     "who": "공통",
     "steps": [
-      "진행도에서 나이프 비행(Knife Flights) 40곳의 기록을 확인하세요.",
-      "완료 표시가 없는 장소를 찾아 남은 도전을 마치세요.",
-      "레너드 카운티 비행장으로 가서 검정과 보라색으로 칠한 말라드 비행기를 찾으세요.",
-      "같은 도색의 비행기가 왓슨 베이에서도 목격됐어요. 두 번째 핀은 야간에 동쪽 활주로 끝에서 등록 번호 BD2410을 확인한 제보예요.",
-      "방향키 ↑를 길게 눌러 WAiNK를 열고, 화면 중앙에 대상을 맞춘 뒤 R1(PS) 또는 RB(Xbox)로 스캔하세요."
+      "진행도에서 나이프 비행 40곳을 확인하세요. 남은 지점을 찾아 이 종목을 모두 완료하세요.",
+      "완주 후 협찬 문자를 확인하세요. 웨이닝 샌즈 서쪽의 선다운 전용 비행장으로 가세요.",
+      "비행장 북쪽에서 검정과 보라색의 고정익 비행기를 찾으세요. WAiNK를 열고 블랙 드래곤 말라드 이름을 확인하세요.",
+      "같은 도색의 비행기가 왓슨 베이에서도 목격됐어요. 두 번째 핀은 야간에 동쪽 활주로 끝에서 등록 번호 BD2410을 확인한 제보예요."
     ],
     "reward": "전용 도장 말라드 출현",
     "note": "다리 아래 비행 보상과 색이 비슷해요. 고정 날개가 달린 비행기를 확인하세요.",
@@ -5912,13 +6205,26 @@ D.guides = [
       "비행기",
       "항공기",
       "스탠드아웃",
-      "Leonida Man"
+      "Leonida Man",
+      "선다운",
+      "스턴트 보상",
+      "나이프 비행 40곳"
     ],
     "unknown": false,
     "pics": [
       [
         "차량",
         "https://data.mappulse.gg/games/gta-6/vehicles/lapwing-black-dragon-mallard.webp"
+      ],
+      [
+        "기체 참고",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-177.webp",
+        "블랙 드래곤 말라드 · 검정과 보라색의 고정익 비행기 · Open GTA 6 Map"
+      ],
+      [
+        "선다운 전용 비행장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-public-transport-018.webp",
+        "선다운 전용 비행장 · Open GTA 6 Map"
       ]
     ],
     "action": true,
@@ -5926,11 +6232,29 @@ D.guides = [
     "x": 486.9406,
     "y": 374.8125,
     "route": [
+      "public-transport-018",
       "standout-vehicle-315"
     ],
     "routeLabels": [
-      "나이프 비행 보상",
-      "야간 동쪽 활주로 · BD2410 제보"
+      "비행장 북쪽 · 블랙 드래곤 말라드",
+      "선다운 전용 비행장",
+      "추가 목격 · 왓슨 베이 야간"
+    ],
+    "atlasLinks": [
+      "public-transport-018",
+      "standout-vehicle-315"
+    ],
+    "stepPhotos": [
+      null,
+      2,
+      1,
+      null
+    ],
+    "conditionCover": 1,
+    "related": [
+      "car-leonida-man-2",
+      "car-leonida-man-5",
+      "car-pete-dodo"
     ]
   },
   {
@@ -5939,13 +6263,12 @@ D.guides = [
     "title": "블랙 드래곤 매버릭",
     "en": "Black Dragon Maverick",
     "region": "레너드 카운티",
-    "place": "레너드 카운티 비행장",
+    "place": "웨이닝 샌즈 서쪽 · 선다운 전용 비행장 북쪽",
     "who": "공통",
     "steps": [
-      "진행도에서 다리 아래 비행(Under the Bridges) 202곳의 기록을 확인하세요.",
-      "완료 표시가 없는 장소를 찾아 남은 도전을 마치세요.",
-      "레너드 카운티 비행장으로 가서 검정과 보라색으로 칠한 매버릭 헬기를 찾으세요.",
-      "방향키 ↑를 길게 눌러 WAiNK를 열고, 화면 중앙에 대상을 맞춘 뒤 R1(PS) 또는 RB(Xbox)로 스캔하세요."
+      "진행도에서 다리 아래 비행 202곳을 확인하세요. 남은 지점을 찾아 이 종목을 모두 완료하세요.",
+      "완주 후 협찬 문자를 확인하세요. 웨이닝 샌즈 서쪽의 선다운 전용 비행장으로 가세요.",
+      "비행장 북쪽에서 검정과 보라색의 헬기를 찾으세요. WAiNK를 열고 블랙 드래곤 매버릭 이름을 확인하세요."
     ],
     "reward": "전용 도장 매버릭 출현",
     "note": "나이프 비행으로 받는 말라드와 색이 비슷해요. 회전 날개가 달린 헬기를 확인하세요.",
@@ -5955,10 +6278,13 @@ D.guides = [
       "헬리콥터",
       "항공기",
       "스탠드아웃",
-      "Leonida Man"
+      "Leonida Man",
+      "선다운",
+      "스턴트 보상",
+      "다리 아래 비행 202곳"
     ],
     "mapId": "standout-vehicle-176",
-    "x": 486.628125,
+    "x": 486.6281,
     "y": 374.5,
     "unknown": false,
     "pics": [
@@ -5969,9 +6295,40 @@ D.guides = [
       [
         "현장",
         "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-176.webp"
+      ],
+      [
+        "기체 참고",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-176.webp",
+        "블랙 드래곤 매버릭 · 검정과 보라색의 헬기 · Open GTA 6 Map"
+      ],
+      [
+        "선다운 전용 비행장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-public-transport-018.webp",
+        "선다운 전용 비행장 · Open GTA 6 Map"
       ]
     ],
-    "action": true
+    "action": true,
+    "route": [
+      "public-transport-018"
+    ],
+    "routeLabels": [
+      "비행장 북쪽 · 블랙 드래곤 매버릭",
+      "선다운 전용 비행장"
+    ],
+    "atlasLinks": [
+      "public-transport-018"
+    ],
+    "stepPhotos": [
+      null,
+      3,
+      2
+    ],
+    "conditionCover": 2,
+    "related": [
+      "car-leonida-man-2",
+      "car-leonida-man-4",
+      "car-pete-dodo"
+    ]
   },
   {
     "id": "car-blinged-up-4",
@@ -5979,26 +6336,33 @@ D.guides = [
     "title": "프레디의 덥스타",
     "en": "Freddie’s Dubsta",
     "region": "레너드 카운티",
-    "place": "레너드 카운티 북부 프레디의 벙커",
+    "place": "레오니다 호수 북서쪽 · 전기 울타리 안 벙커",
     "who": "공통",
     "steps": [
-      "프레디에게 다시 연락이 오면 「프레디의 방어 시스템 재시험하기」를 시작하세요.",
-      "프레디를 따라 벙커 내부를 둘러보는 구간에 금색 SUV를 찾으세요.",
-      "방향키 ↑를 길게 눌러 WAiNK를 띄우고 금색 덥스타를 스캔하세요."
+      "레오니다 호수 북서쪽 전기 울타리를 찾으세요. 정문 북동쪽에서 불도저로 주황색 컨테이너를 밀면 바닥에 해치가 나와요.",
+      "해치로 내려가 터널을 지나세요. 지뢰와 드론을 피하고 벙커에서 프레디를 만나 연락처를 받으세요.",
+      "다른 활동을 하면서 재시험 문자를 기다리세요. 다시 찾아가면 첫 번째 터널은 막혀 있어요.",
+      "「프레디의 방어 시스템 재시험하기」에서는 컨테이너를 울타리에 바짝 붙여 넘어가세요. 급수탑에서 안쪽으로 뛰어내리는 방법도 있어요.",
+      "벙커 안에서 허리케인 경보가 울리면 나가기(Leave)를 선택하세요. 프레디의 덥스타를 타고 바로 밖으로 나올 수 있어요.",
+      "정차한 뒤 WAiNK로 덥스타의 이름을 확인하세요. 계속 소장하려면 정비소에서 등록 가능 여부를 확인하세요."
     ],
-    "reward": "프레디 덥스타 도감 기록",
-    "note": "이 위치에서 도감 등록을 확인할 수 있어요. 개인 차량으로 소장 가능한지는 확인되지 않았어요.",
+    "reward": "프레디의 덥스타로 벙커 탈출 · 도감 스캔",
+    "note": "나가기를 택했을 때의 경로예요. 남기(Stay)를 선택한 경우에도 받았다는 제보가 있어요. 운전과 개인 차고 등록은 구분하세요.",
     "tags": [
       "벙커",
       "SUV",
       "자동차",
       "미션",
       "스탠드아웃",
-      "Blinged Up"
+      "Blinged Up",
+      "허리케인",
+      "울타리",
+      "프레디",
+      "재시험"
     ],
-    "mapId": "standout-vehicle-165",
-    "x": 435.721875,
-    "y": 342.4375,
+    "mapId": "random-event-110",
+    "x": 433.0312,
+    "y": 341.6562,
     "unknown": false,
     "pics": [
       [
@@ -6008,9 +6372,58 @@ D.guides = [
       [
         "현장",
         "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-165.webp"
+      ],
+      [
+        "해치 위 컨테이너",
+        "https://rarethief.com/wp-content/uploads/2026/11/grand-theft-auto-vi-hurricane-orange-shipping-container-1024x576.png",
+        "해치 위 컨테이너 · Rare Thief"
+      ],
+      [
+        "터널 사다리",
+        "https://rarethief.com/wp-content/uploads/2026/11/grand-theft-auto-vi-hurricane-ladder-down-1024x576.png",
+        "터널 사다리 · Rare Thief"
+      ],
+      [
+        "재시험 문자",
+        "https://rarethief.com/wp-content/uploads/2026/11/grand-theft-auto-vi-hurricane-freddie-text-retest-1024x576.png",
+        "재시험 문자 · Rare Thief"
+      ],
+      [
+        "울타리 넘기",
+        "https://rarethief.com/wp-content/uploads/2026/11/grand-theft-auto-vi-hurricane-container-against-fence-1024x576.png",
+        "울타리 넘기 · Rare Thief"
+      ],
+      [
+        "경보 때 선택",
+        "https://rarethief.com/wp-content/uploads/2026/11/grand-theft-auto-vi-hurricane-leave-or-stay-1024x576.png",
+        "Leave · 벙커 나가기 · Rare Thief"
+      ],
+      [
+        "프레디의 덥스타",
+        "https://rarethief.com/wp-content/uploads/2026/11/grand-theft-auto-vi-hurricane-freddies-dubsta-1024x576.png",
+        "프레디의 덥스타 · Rare Thief"
       ]
     ],
-    "action": true
+    "action": true,
+    "route": [
+      "standout-vehicle-165"
+    ],
+    "routeLabels": [
+      "첫 방문 · 벙커 외곽",
+      "재시험 · 덥스타 차고"
+    ],
+    "atlasLinks": [
+      "standout-vehicle-165"
+    ],
+    "stepPhotos": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "conditionCover": 7
   },
   {
     "id": "car-retro-7",
@@ -6521,25 +6934,33 @@ D.guides = [
     "title": "메모리얼 산체스",
     "en": "Memorial Sanchez",
     "region": "레너드 카운티",
-    "place": "웨이닝 샌즈 주택",
+    "place": "웨이닝 샌즈 · 주택가 메모 네 장과 북서쪽 차고",
     "who": "공통",
     "steps": [
-      "레너드 카운티 웨이닝 샌즈 주택 앞에서 산체스를 찾으세요.",
-      "바이크가 없으면 다른 시간에 다시 가거나 수동 저장 후 불러와 보세요.",
-      "계속 보이지 않으면 「포트 겔혼의 실종 관광객」과 후속 임무 「실종자」를 마친 뒤 돌아와 확인하세요."
+      "3챕터 「헤더 부부의 안부」에서 절단기를 받은 뒤 제이슨이나 루시아 혼자 밤에 가세요. 남동쪽 주택 뒷마당에서 WHITE WASH 메모를 읽으세요.",
+      "북쪽 집으로 올라가 차고 입구 왼쪽 정원에서 두 번째 통지서를 읽으세요.",
+      "남서쪽 주택의 수영장으로 이동하세요. 세 번째 메모는 수영장 바닥에 있어요.",
+      "서쪽 공사장 불도저 옆 노란 SCOOP 컨테이너를 절단기로 열고 소음 관련 메모를 읽으세요.",
+      "북서쪽 집 왼쪽으로 돌아가 거북 장식 옆 문으로 차고에 들어가세요. 초록색 바이크를 먼저 스캔하세요.",
+      "작업대의 HOA 수첩을 읽고 내려놓으면 습격이 시작돼요. 상대를 제압한 뒤 산체스를 타고 나와 페이 앤 스프레이에서 등록하세요."
     ],
-    "reward": "메모리얼 산체스 발견",
-    "note": "두 임무 이후에 발견한 사례가 있지만 필수 조건인지는 확인되지 않았어요.",
+    "reward": "메모리얼 산체스 · 추적기 없음 · 등록비 $1,200",
+    "note": "두 사람이 동행하면 사건이 시작되지 않아요. 포트 겔혼 실종 관광객과는 별개의 사건이에요.",
     "tags": [
       "오토바이",
       "바이크",
       "더트",
       "스탠드아웃",
-      "Race Bikes"
+      "Race Bikes",
+      "HOA",
+      "연쇄 살인",
+      "웨이닝 샌즈",
+      "절단기",
+      "밤"
     ],
-    "mapId": "standout-vehicle-195",
-    "x": 509.690625,
-    "y": 399.53125,
+    "mapId": "easter-egg-123",
+    "x": 516.5312,
+    "y": 406.2188,
     "unknown": false,
     "pics": [
       [
@@ -6549,9 +6970,85 @@ D.guides = [
       [
         "현장",
         "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-195.webp"
+      ],
+      [
+        "첫 통지서",
+        "https://media.gtaboom.com/variants/1920/media/images/73/ac/note1-98ff644fd15e9dc9.jpg",
+        "첫 통지서 · GTA BOOM"
+      ],
+      [
+        "정원의 통지서",
+        "https://media.gtaboom.com/variants/1920/media/images/13/66/note2-8c83948b3ab4e192.jpg",
+        "정원의 통지서 · GTA BOOM"
+      ],
+      [
+        "수영장의 통지서",
+        "https://media.gtaboom.com/variants/1920/media/images/10/be/poolnote-a7e9ec58238464dc.jpg",
+        "수영장의 통지서 · GTA BOOM"
+      ],
+      [
+        "노란 SCOOP",
+        "https://media.gtaboom.com/variants/1920/media/images/1e/cc/scoop-eef6a81b5437b220.jpg",
+        "노란 SCOOP · GTA BOOM"
+      ],
+      [
+        "차고 옆문",
+        "https://media.gtaboom.com/variants/1920/media/images/ca/e5/door-9252211694b933f0.jpg",
+        "차고 옆문 · GTA BOOM"
+      ],
+      [
+        "메모리얼 산체스",
+        "https://media.gtaboom.com/variants/1920/media/images/92/2d/bike-5af05a99a4b01cb9.jpg",
+        "메모리얼 산체스 · GTA BOOM"
+      ],
+      [
+        "산체스 스캔",
+        "https://media.gtaboom.com/variants/1920/media/images/28/f1/card-078b4ff3035d969d.jpg",
+        "산체스 스캔 · GTA BOOM"
+      ],
+      [
+        "차고 출구",
+        "https://media.gtaboom.com/variants/1920/media/images/da/5d/exit-6e02ba80a7f61793.jpg",
+        "차고 출구 · GTA BOOM"
       ]
     ],
-    "action": true
+    "action": true,
+    "chapter": 3,
+    "summary": "밤에 혼자 웨이닝 샌즈를 찾아가세요. 주택 소유자 협회(HOA)의 위반 통지서 네 장이 차고로 이어져요.",
+    "route": [
+      "easter-egg-124",
+      "easter-egg-125",
+      "easter-egg-126",
+      "easter-egg-127",
+      "standout-vehicle-195"
+    ],
+    "routeLabels": [
+      "남동쪽 뒷마당",
+      "북쪽 차고 옆 정원",
+      "남서쪽 수영장",
+      "서쪽 공사장 컨테이너",
+      "북서쪽 집 옆문",
+      "차고 · 메모리얼 산체스"
+    ],
+    "atlasLinks": [
+      "easter-egg-124",
+      "easter-egg-125",
+      "easter-egg-126",
+      "easter-egg-127",
+      "standout-vehicle-195"
+    ],
+    "stepPhotos": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      9
+    ],
+    "conditionCover": 7,
+    "related": [
+      "car-ej-sanchez"
+    ]
   },
   {
     "id": "car-pedal-power-5",
@@ -6940,6 +7437,809 @@ D.guides = [
     "action": true
   },
   {
+    "cat": "이동수단",
+    "who": "공통",
+    "action": true,
+    "unknown": false,
+    "pics": [
+      [
+        "파란 산체스",
+        "https://media.gtaboom.com/variants/1920/media/images/2a/15/bike-0d0e16afe7ce0a4f.jpg",
+        "흙길에 쓰러져 있는 EJ의 산체스 · GTA BOOM"
+      ],
+      [
+        "철로 위치",
+        "https://media.gtaboom.com/variants/1920/media/images/91/b4/mapfull-2490091e530a9789.jpg",
+        "철로 위치 · GTA BOOM"
+      ],
+      [
+        "차량 스캔",
+        "https://media.gtaboom.com/variants/1920/media/images/97/39/card-3cd66364d2badee7.jpg",
+        "잠금 해제 · 추적기 없음 · 등록비 $1,250 · GTA BOOM"
+      ],
+      [
+        "비탈의 가방",
+        "https://media.gtaboom.com/variants/1920/media/images/97/de/stashprompt-41b6b1b5f7df2336.jpg",
+        "비탈의 가방 · GTA BOOM"
+      ],
+      [
+        "EJ의 K17",
+        "https://media.gtaboom.com/variants/1920/media/images/df/05/hero-c39926db63003c19.jpg",
+        "EJ의 K17 · GTA BOOM"
+      ]
+    ],
+    "id": "car-ej-sanchez",
+    "title": "EJ의 산체스",
+    "en": "Maibatsu EJ's Sanchez",
+    "chapter": 2,
+    "ride": "event",
+    "region": "켈리 카운티",
+    "place": "매니페스트 캐니언 동쪽 · 철로 바로 남쪽 흙길",
+    "summary": "비탈을 내려가기 전에 철로 쪽 흙길부터 보세요. 파란 산체스를 기준으로 아래쪽에 가방과 K17이 차례로 있어요.",
+    "steps": [
+      "2챕터에서 빌리의 두 번째 의뢰 「꺾고, 부수고, 털기」를 마치세요. 앰브로시아 서쪽 프로그스워터에서 북쪽 철로를 향해 가세요.",
+      "철로가 터널에서 나오는 곳을 따라 동쪽으로 이동하세요. 철로 바로 남쪽, 비탈 위 흙길에 쓰러진 파란 오토바이가 목표예요.",
+      "WAiNK로 차명을 확인하세요. EJ의 산체스는 잠금이 풀려 있고 경보가 꺼져 있어요. 스캔 화면에는 추적기 없음으로 표시돼요.",
+      "같은 자리에서 비탈을 걸어 내려가면 가방을 먼저 발견해요. 더 아래 EJ 옆 바닥에는 전용 K17 권총이 있어요. 차만 필요하면 바로 바이크로 돌아가세요."
+    ],
+    "reward": "EJ의 산체스 탑승 기회 · 같은 비탈에서 전리품 가방과 EJ의 K17 발견",
+    "note": "스캔 화면의 등록 비용과 실제 개인 차량 등록은 별개예요. 출발하기 전에 바이크 위치에 핀을 남겨 두세요.",
+    "tags": [
+      "오토바이",
+      "바이크",
+      "더트",
+      "마이바츠",
+      "EJ",
+      "이제이",
+      "산체스",
+      "Sanchez",
+      "K17",
+      "빌리",
+      "숨겨진 차량",
+      "추적기 없음"
+    ],
+    "mapId": "vehicle-spawn-385",
+    "x": 362.375,
+    "y": 357.7812,
+    "route": [
+      "hidden-package-293",
+      "unique-weapon-084"
+    ],
+    "routeLabels": [
+      "철로 남쪽 · EJ의 산체스",
+      "비탈 중간 · 가방",
+      "비탈 아래 · EJ의 K17"
+    ],
+    "atlasLinks": [
+      "hidden-package-293",
+      "unique-weapon-084"
+    ],
+    "related": [
+      "ride-maibatsu-sanchez",
+      "car-race-bikes-6"
+    ],
+    "stepPhotos": [
+      1,
+      0,
+      2,
+      3
+    ],
+    "conditionCover": 0
+  },
+  {
+    "cat": "이동수단",
+    "who": "공통",
+    "action": true,
+    "unknown": false,
+    "pics": [
+      [
+        "복원 완료",
+        "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-find-cars-for-wyman-13.jpg",
+        "액산틱 트랜스그레서 · 와이먼 폐차장 · PowerPyx"
+      ],
+      [
+        "수령 장소",
+        "https://rarethief.com/wp-content/uploads/2026/12/grand-theft-auto-vi-cars-for-wyman-auto-salvage-map-zoomed-in-1024x576.png",
+        "카프리 동쪽 와이먼 폐차장 · Rare Thief"
+      ],
+      [
+        "폐차 1",
+        "https://static.actugaming.net/media/2026/11/gta-guide-wyman-suite-03.jpg",
+        "탱글우드 레인 트레일러 단지의 돼지가 있는 공터, 포장된 바닥 · ActuGaming"
+      ],
+      [
+        "폐차 2",
+        "https://static.actugaming.net/media/2026/11/gta-6-guide-wyman-4.jpg",
+        "북쪽 겔혼 애비뉴의 해바라기 장식이 있는 파란 집, 오른쪽 길 끝 차고 · ActuGaming"
+      ],
+      [
+        "폐차 3",
+        "https://static.actugaming.net/media/2026/11/gta-6-guide-wyman-6.jpg",
+        "남쪽 끝 더트 머천츠 아래, 부서진 울타리 옆 나무 오두막 뒤 · ActuGaming"
+      ]
+    ],
+    "id": "car-wyman-axanthic",
+    "title": "액산틱 트랜스그레서",
+    "en": "Sirius Axanthic Transgressor",
+    "region": "카프리",
+    "place": "와이먼 폐차장 · 복원 1단계",
+    "chapter": 2,
+    "summary": "얼티밋 에디션 전용 · 도미네이터 버기 수령 후 트랜스그레서 폐차 3대를 스캔해 복원을 맡기세요.",
+    "steps": [
+      "2챕터 「스릴빌리」 이후 왓슨 베이 파라다이스 캠핑카 단지에서 도미네이터 버기를 받은 뒤 와이먼이 보낸 문자를 여세요. 이번 의뢰가 트랜스그레서인지 확인하세요.",
+      "아래 지도에서 폐차 3곳을 찾아가세요. 방향키 ↑를 길게 눌러 WAiNK를 열고 폐차를 조준한 뒤 R1(PS) 또는 RB(Xbox)로 위치를 전송하세요. 순서는 자유예요.",
+      "1번 · 포트 겔혼 — 탱글우드 레인 트레일러 단지의 돼지가 있는 공터, 포장된 바닥",
+      "2번 · 포트 겔혼 — 북쪽 겔혼 애비뉴의 해바라기 장식이 있는 파란 집, 오른쪽 길 끝 차고",
+      "3번 · 포트 겔혼 — 남쪽 끝 더트 머천츠 아래, 부서진 울타리 옆 나무 오두막 뒤",
+      "와이먼의 결제 요청이 오면 BuckMe에서 복원비를 한 번만 보내세요. 폐차 한 대마다 송금하거나 직접 견인할 필요는 없어요.",
+      "수령 연락이 오면 지도에서 Wyman’s Auto Salvage를 찾아 카프리 동쪽 폐차장으로 가세요. 액산틱 트랜스그레서 차량을 받아 페이 앤 스프레이에서 $100에 등록할 수 있어요."
+    ],
+    "note": "첫 복원 의뢰 비용은 $1,500이에요. 차량 등록비는 별도예요. 다음 차종의 폐차는 이번 완성차를 받은 뒤 새 의뢰가 오면 찾으세요.",
+    "reward": "액산틱 트랜스그레서 완성차 수령",
+    "tags": [
+      "와이먼",
+      "Wyman",
+      "클래식카",
+      "자동차",
+      "차량 복원",
+      "폐차",
+      "스캔",
+      "WAiNK",
+      "얼티밋 에디션",
+      "Ultimate Edition",
+      "1단계",
+      "완성차",
+      "복원차",
+      "트랜스그레서",
+      "시리우스",
+      "머슬카",
+      "조건부 획득"
+    ],
+    "mapId": "standout-vehicle-259",
+    "x": 325.0031,
+    "y": 517.3125,
+    "route": [
+      "wyman-car-001",
+      "wyman-car-002",
+      "wyman-car-003"
+    ],
+    "routeLabels": [
+      "복원차 수령 · 와이먼 폐차장",
+      "1번 · 포트 겔혼 폐차",
+      "2번 · 포트 겔혼 폐차",
+      "3번 · 포트 겔혼 폐차"
+    ],
+    "atlasLinks": [
+      "wyman-car-001",
+      "wyman-car-002",
+      "wyman-car-003"
+    ],
+    "related": [
+      "car-wyman-start",
+      "car-wyman-01",
+      "car-wyman-02",
+      "car-wyman-03",
+      "car-wyman-survivor"
+    ],
+    "stepPhotos": [
+      null,
+      null,
+      2,
+      3,
+      4,
+      1,
+      0
+    ],
+    "conditionCover": 0
+  },
+  {
+    "cat": "이동수단",
+    "who": "공통",
+    "action": true,
+    "unknown": false,
+    "pics": [
+      [
+        "복원 완료",
+        "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-find-cars-for-wyman-25.jpg",
+        "서바이버 리아타 · 와이먼 폐차장 · PowerPyx"
+      ],
+      [
+        "수령 장소",
+        "https://rarethief.com/wp-content/uploads/2026/12/grand-theft-auto-vi-cars-for-wyman-auto-salvage-map-zoomed-in-1024x576.png",
+        "카프리 동쪽 와이먼 폐차장 · Rare Thief"
+      ],
+      [
+        "폐차 1",
+        "https://static.actugaming.net/media/2026/11/gta-guide-wyman-suite-01.jpg",
+        "선셋 드라이브 압류 차량 보관소 맞은편, 집 아래 창고 앞 · ActuGaming"
+      ],
+      [
+        "폐차 2",
+        "https://static.actugaming.net/media/2026/11/gta-6-guide-wyman-17.jpg",
+        "사우스윈드 제로 주유소 서쪽, 칸그레호 거리 끝집의 지붕 있는 주차칸 · ActuGaming"
+      ],
+      [
+        "폐차 3",
+        "https://static.actugaming.net/media/2026/11/gta-6-guide-wyman-19.jpg",
+        "올드 포트 로드의 폐주유소 뒤, 그래스리버스 카페 북쪽 · ActuGaming"
+      ]
+    ],
+    "id": "car-wyman-survivor",
+    "title": "서바이버 리아타",
+    "en": "Vapid Survivor Riata",
+    "region": "카프리",
+    "place": "와이먼 폐차장 · 복원 2단계",
+    "chapter": 2,
+    "summary": "얼티밋 에디션 전용 · 트랜스그레서 수령 후 리아타 폐차 3대를 스캔해 복원을 맡기세요.",
+    "steps": [
+      "이전 복원차인 트랜스그레서 수령 후 와이먼이 보낸 문자를 여세요. 이번 의뢰가 리아타인지 확인하세요.",
+      "아래 지도에서 폐차 3곳을 찾아가세요. 방향키 ↑를 길게 눌러 WAiNK를 열고 폐차를 조준한 뒤 R1(PS) 또는 RB(Xbox)로 위치를 전송하세요. 순서는 자유예요.",
+      "1번 · 키 렌토 — 선셋 드라이브 압류 차량 보관소 맞은편, 집 아래 창고 앞",
+      "2번 · 구스 키 — 사우스윈드 제로 주유소 서쪽, 칸그레호 거리 끝집의 지붕 있는 주차칸",
+      "3번 · 리오나이다 키스 — 올드 포트 로드의 폐주유소 뒤, 그래스리버스 카페 북쪽",
+      "와이먼의 결제 요청이 오면 BuckMe에서 복원비를 한 번만 보내세요. 폐차 한 대마다 송금하거나 직접 견인할 필요는 없어요.",
+      "수령 연락이 오면 지도에서 Wyman’s Auto Salvage를 찾아 카프리 동쪽 폐차장으로 가세요. 서바이버 리아타 차량을 받아 페이 앤 스프레이에서 $100에 등록할 수 있어요."
+    ],
+    "note": "리아타 복원 비용은 $1,500이에요. 차량 등록비는 별도예요. 다음 차종의 폐차는 이번 완성차를 받은 뒤 새 의뢰가 오면 찾으세요.",
+    "reward": "서바이버 리아타 완성차 수령",
+    "tags": [
+      "와이먼",
+      "Wyman",
+      "클래식카",
+      "자동차",
+      "차량 복원",
+      "폐차",
+      "스캔",
+      "WAiNK",
+      "얼티밋 에디션",
+      "Ultimate Edition",
+      "2단계",
+      "완성차",
+      "복원차",
+      "리아타",
+      "바피드",
+      "SUV",
+      "조건부 획득"
+    ],
+    "mapId": "standout-vehicle-263",
+    "x": 324.0969,
+    "y": 518.1562,
+    "route": [
+      "wyman-car-004",
+      "wyman-car-005",
+      "wyman-car-006"
+    ],
+    "routeLabels": [
+      "복원차 수령 · 와이먼 폐차장",
+      "1번 · 키 렌토 폐차",
+      "2번 · 구스 키 폐차",
+      "3번 · 리오나이다 키스 폐차"
+    ],
+    "atlasLinks": [
+      "wyman-car-004",
+      "wyman-car-005",
+      "wyman-car-006"
+    ],
+    "related": [
+      "car-wyman-axanthic",
+      "car-wyman-04",
+      "car-wyman-05",
+      "car-wyman-06",
+      "car-wyman-endurance"
+    ],
+    "stepPhotos": [
+      null,
+      null,
+      2,
+      3,
+      4,
+      1,
+      0
+    ],
+    "conditionCover": 0
+  },
+  {
+    "cat": "이동수단",
+    "who": "공통",
+    "action": true,
+    "unknown": false,
+    "pics": [
+      [
+        "복원 완료",
+        "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-find-cars-for-wyman-40.jpg",
+        "엔듀런스 맘바 GT · 와이먼 폐차장 · PowerPyx"
+      ],
+      [
+        "수령 장소",
+        "https://rarethief.com/wp-content/uploads/2026/12/grand-theft-auto-vi-cars-for-wyman-auto-salvage-map-zoomed-in-1024x576.png",
+        "카프리 동쪽 와이먼 폐차장 · Rare Thief"
+      ],
+      [
+        "폐차 1",
+        "https://static.actugaming.net/media/2026/11/gta-6-guide-wyman-9.jpg",
+        "리오나이다 주립 교도소 북쪽 회색 농가의 차고 안 · ActuGaming"
+      ],
+      [
+        "폐차 2",
+        "https://static.actugaming.net/media/2026/11/gta-6-guide-wyman-11.jpg",
+        "제로 주유소 남쪽 골목, 초록 건물의 회색 차고 문 안쪽 · ActuGaming"
+      ],
+      [
+        "폐차 3",
+        "https://static.actugaming.net/media/2026/11/gta-6-guide-wyman-15.jpg",
+        "벅 크리크 상점 북쪽 끊어진 다리 아래, 물가로 내려가는 오솔길 끝 · ActuGaming"
+      ],
+      [
+        "폐차 4",
+        "https://static.actugaming.net/media/2026/11/gta-6-guide-wyman-13.jpg",
+        "스릴빌리 머드 클럽 비포장 경주로 동쪽 연못 안 · ActuGaming"
+      ]
+    ],
+    "id": "car-wyman-endurance",
+    "title": "엔듀런스 맘바 GT",
+    "en": "Declasse Endurance Mamba GT",
+    "region": "카프리",
+    "place": "와이먼 폐차장 · 복원 3단계",
+    "chapter": 2,
+    "summary": "얼티밋 에디션 전용 · 리아타 수령 후 맘바 GT 폐차 4대를 스캔해 복원을 맡기세요.",
+    "steps": [
+      "이전 복원차인 리아타 수령 후 와이먼이 보낸 문자를 여세요. 이번 의뢰가 맘바 GT인지 확인하세요.",
+      "아래 지도에서 폐차 4곳을 찾아가세요. 방향키 ↑를 길게 눌러 WAiNK를 열고 폐차를 조준한 뒤 R1(PS) 또는 RB(Xbox)로 위치를 전송하세요. 순서는 자유예요.",
+      "1번 · 포트 겔혼 — 리오나이다 주립 교도소 북쪽 회색 농가의 차고 안",
+      "2번 · 앰브로시아 — 제로 주유소 남쪽 골목, 초록 건물의 회색 차고 문 안쪽",
+      "3번 · 모로 — 벅 크리크 상점 북쪽 끊어진 다리 아래, 물가로 내려가는 오솔길 끝",
+      "4번 · 루먹스 카운티 — 스릴빌리 머드 클럽 비포장 경주로 동쪽 연못 안",
+      "와이먼의 결제 요청이 오면 BuckMe에서 복원비를 한 번만 보내세요. 폐차 한 대마다 송금하거나 직접 견인할 필요는 없어요.",
+      "수령 연락이 오면 지도에서 Wyman’s Auto Salvage를 찾아 카프리 동쪽 폐차장으로 가세요. 엔듀런스 맘바 GT 차량을 받아 페이 앤 스프레이에서 $100에 등록할 수 있어요."
+    ],
+    "note": "복원비는 해당 차종의 BuckMe 요청 금액을 확인하세요. 차량 등록비는 별도예요. 다음 차종의 폐차는 이번 완성차를 받은 뒤 새 의뢰가 오면 찾으세요.",
+    "reward": "엔듀런스 맘바 GT 완성차 수령",
+    "tags": [
+      "와이먼",
+      "Wyman",
+      "클래식카",
+      "자동차",
+      "차량 복원",
+      "폐차",
+      "스캔",
+      "WAiNK",
+      "얼티밋 에디션",
+      "Ultimate Edition",
+      "3단계",
+      "완성차",
+      "복원차",
+      "맘바 GT",
+      "디클라스",
+      "스포츠카",
+      "조건부 획득"
+    ],
+    "mapId": "standout-vehicle-261",
+    "x": 324.0969,
+    "y": 518.125,
+    "route": [
+      "wyman-car-007",
+      "wyman-car-008",
+      "wyman-car-009",
+      "wyman-car-010"
+    ],
+    "routeLabels": [
+      "복원차 수령 · 와이먼 폐차장",
+      "1번 · 포트 겔혼 폐차",
+      "2번 · 앰브로시아 폐차",
+      "3번 · 모로 폐차",
+      "4번 · 루먹스 카운티 폐차"
+    ],
+    "atlasLinks": [
+      "wyman-car-007",
+      "wyman-car-008",
+      "wyman-car-009",
+      "wyman-car-010"
+    ],
+    "related": [
+      "car-wyman-survivor",
+      "car-wyman-07",
+      "car-wyman-08",
+      "car-wyman-09",
+      "car-wyman-10",
+      "car-wyman-revival"
+    ],
+    "stepPhotos": [
+      null,
+      null,
+      2,
+      3,
+      4,
+      5,
+      1,
+      0
+    ],
+    "conditionCover": 0
+  },
+  {
+    "cat": "이동수단",
+    "who": "공통",
+    "action": true,
+    "unknown": false,
+    "pics": [
+      [
+        "복원 완료",
+        "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-find-cars-for-wyman-58.jpg",
+        "리바이벌 키트카 · 와이먼 폐차장 · PowerPyx"
+      ],
+      [
+        "수령 장소",
+        "https://rarethief.com/wp-content/uploads/2026/12/grand-theft-auto-vi-cars-for-wyman-auto-salvage-map-zoomed-in-1024x576.png",
+        "카프리 동쪽 와이먼 폐차장 · Rare Thief"
+      ],
+      [
+        "폐차 1",
+        "https://static.actugaming.net/media/2026/11/gta-6-guide-wyman-22.jpg",
+        "솔턴 SW 7번가에 있는 윌리의 서비스 센터 차고 내부 · ActuGaming"
+      ],
+      [
+        "폐차 2",
+        "https://static.actugaming.net/media/2026/11/gta-6-guide-wyman-24.jpg",
+        "북쪽 빈터 바로 옆 주택의 나무 대문 안 · ActuGaming"
+      ],
+      [
+        "폐차 3",
+        "https://static.actugaming.net/media/2026/11/gta-6-guide-wyman-26.jpg",
+        "포트 겔혼 서쪽 와일드 호그 포인트 해변, 노란 SCOOP 컨테이너 안 · ActuGaming"
+      ],
+      [
+        "폐차 4",
+        "https://static.actugaming.net/media/2026/11/gta-6-guide-wyman-29.jpg",
+        "페이 앤 스프레이 옆 도니 정비소 뒤 골목, 셔터 앞 · ActuGaming"
+      ],
+      [
+        "폐차 5",
+        "https://static.actugaming.net/media/2026/11/gta-6-guide-wyman-31.jpg",
+        "북서쪽 공사장 맞은편 쓰레기통 두 개가 놓인 집의 오른쪽 진입로 끝 차고 · ActuGaming"
+      ]
+    ],
+    "id": "car-wyman-revival",
+    "title": "리바이벌 키트카",
+    "en": "Reynolds Revival Kit Car",
+    "region": "카프리",
+    "place": "와이먼 폐차장 · 복원 4단계",
+    "chapter": 3,
+    "summary": "얼티밋 에디션 전용 · 맘바 GT 수령 후 레이놀즈 키트카 폐차 5대를 스캔해 복원을 맡기세요.",
+    "steps": [
+      "이전 복원차인 맘바 GT 수령 후 와이먼이 보낸 문자를 여세요. 이번 의뢰가 레이놀즈 키트카인지 확인하세요.",
+      "아래 지도에서 폐차 5곳을 찾아가세요. 방향키 ↑를 길게 눌러 WAiNK를 열고 폐차를 조준한 뒤 R1(PS) 또는 RB(Xbox)로 위치를 전송하세요. 순서는 자유예요.",
+      "1번 · 바이스 시티 — 솔턴 SW 7번가에 있는 윌리의 서비스 센터 차고 내부",
+      "2번 · 카사노바섬 — 북쪽 빈터 바로 옆 주택의 나무 대문 안",
+      "3번 · 켈리 카운티 — 포트 겔혼 서쪽 와일드 호그 포인트 해변, 노란 SCOOP 컨테이너를 3챕터 「헤더 부부의 안부」에서 받은 절단기로 여세요.",
+      "4번 · 왓슨 베이 — 페이 앤 스프레이 옆 도니 정비소 뒤 골목, 셔터 앞",
+      "5번 · 카프리 — 북서쪽 공사장 맞은편 쓰레기통 두 개가 놓인 집의 오른쪽 진입로 끝 차고",
+      "와이먼의 결제 요청이 오면 BuckMe에서 복원비를 한 번만 보내세요. 폐차 한 대마다 송금하거나 직접 견인할 필요는 없어요.",
+      "수령 연락이 오면 지도에서 Wyman’s Auto Salvage를 찾아 카프리 동쪽 폐차장으로 가세요. 리바이벌 키트카 차량을 받아 페이 앤 스프레이에서 $100에 등록할 수 있어요."
+    ],
+    "note": "복원비는 해당 차종의 BuckMe 요청 금액을 확인하세요. 차량 등록비는 별도예요. 이 차를 받은 뒤에는 본 프리 데비언트 제안이 올 때까지 기다리세요.",
+    "reward": "리바이벌 키트카 완성차 수령",
+    "tags": [
+      "와이먼",
+      "Wyman",
+      "클래식카",
+      "자동차",
+      "차량 복원",
+      "폐차",
+      "스캔",
+      "WAiNK",
+      "얼티밋 에디션",
+      "Ultimate Edition",
+      "4단계",
+      "완성차",
+      "복원차",
+      "레이놀즈 키트카",
+      "레이놀즈",
+      "스포츠카",
+      "조건부 획득"
+    ],
+    "mapId": "standout-vehicle-262",
+    "x": 324.0969,
+    "y": 518.1562,
+    "route": [
+      "wyman-car-011",
+      "wyman-car-012",
+      "wyman-car-013",
+      "wyman-car-014",
+      "wyman-car-015"
+    ],
+    "routeLabels": [
+      "복원차 수령 · 와이먼 폐차장",
+      "1번 · 바이스 시티 폐차",
+      "2번 · 카사노바섬 폐차",
+      "3번 · 켈리 카운티 폐차",
+      "4번 · 왓슨 베이 폐차",
+      "5번 · 카프리 폐차"
+    ],
+    "atlasLinks": [
+      "wyman-car-011",
+      "wyman-car-012",
+      "wyman-car-013",
+      "wyman-car-014",
+      "wyman-car-015"
+    ],
+    "related": [
+      "car-wyman-endurance",
+      "car-wyman-11",
+      "car-wyman-12",
+      "car-wyman-13",
+      "car-wyman-14",
+      "car-wyman-15",
+      "car-wyman-final"
+    ],
+    "stepPhotos": [
+      null,
+      null,
+      2,
+      3,
+      4,
+      5,
+      6,
+      1,
+      0
+    ],
+    "conditionCover": 0
+  },
+  {
+    "cat": "이동수단",
+    "who": "제이슨",
+    "action": true,
+    "unknown": false,
+    "pics": [
+      [
+        "도도 기종",
+        "https://media.gtaboom.com/variants/1920/media/images/8e/83/backseat-dodo-2d40343f9d7240b0.jpg",
+        "「훈수꾼」 중 만나는 도도 · 와일드 호그 비행장 · GTA BOOM"
+      ],
+      [
+        "선다운 비행장",
+        "https://gta6.house/media/gta6/1200/lib-63f97223bc.webp",
+        "첫 의뢰의 비행장 전경 · GTA6.house"
+      ],
+      [
+        "마지막 배달",
+        "https://media.gtaboom.com/variants/1920/media/images/f9/4d/hangar-plane-ac7c0f134cdd22c7.jpg",
+        "마지막 임무에 쓰는 매머터스 · GTA BOOM"
+      ],
+      [
+        "격납고 복귀",
+        "https://media.gtaboom.com/variants/1920/media/images/3a/34/last-paycheck-7db014f442d9eeab.jpg",
+        "마지막 배달 후 기체 반납 장면 · GTA BOOM"
+      ],
+      [
+        "비행장 위치",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-public-transport-018.webp",
+        "선다운 전용 비행장 전경 · Open GTA 6 Map"
+      ]
+    ],
+    "id": "car-pete-dodo",
+    "title": "피트의 도도와 3번 격납고",
+    "en": "Pilot Pete's Mammoth Dodo",
+    "region": "레너드 카운티",
+    "place": "웨이닝 샌즈 서쪽 · 선다운 전용 비행장",
+    "chapter": 4,
+    "ride": "event",
+    "summary": "피트의 배달 다섯 건을 끝내면 은퇴한 피트가 쓰던 격납고에서 도도를 다시 꺼내 탈 수 있어요.",
+    "steps": [
+      "4챕터 「호캉스」 이후 제이슨으로 피트의 연락을 확인하세요. 선다운 전용 비행장에서 「라스트 마일 · 후계자」를 진행하세요.",
+      "포트 겔혼 서쪽 와일드 호그 비행장에서 「라스트 마일 · 훈수꾼」을 마치세요. 이후 「피트의 배달」 사우스포인트와 에이버리 앨런 두 건을 모두 완료하세요. 두 배달은 순서를 바꿔도 돼요.",
+      "마지막 연락이 오면 선다운으로 돌아가 「패키지 배달하기」를 진행하세요. 흰색과 파란색 매머터스로 배달을 끝낸 뒤 비행장에 기체를 반납하세요.",
+      "피트의 은퇴 연락을 확인하고 선다운의 격납고 줄을 보세요. 왼쪽 첫 번째 문에 숫자 3이 있어요. 안에 있는 도도를 타고 출발하세요."
+    ],
+    "note": "다른 항공기로 교체해 보관하는 차고 기능은 없어요. 완료 후에도 기체가 나타나지 않았다는 제보가 있어요. 이 경우 관련 공략에서 일반 도도의 다른 출현지를 확인하세요.",
+    "reward": "선다운 3번 격납고에서 도도 재이용",
+    "tags": [
+      "항공기",
+      "비행기",
+      "경비행기",
+      "격납고",
+      "피트",
+      "도도",
+      "Dodo",
+      "선다운",
+      "배달",
+      "조종사",
+      "행어"
+    ],
+    "mapId": "public-transport-018",
+    "x": 486.5,
+    "y": 375.8,
+    "route": [
+      "public-transport-013",
+      "public-transport-019",
+      "public-transport-012"
+    ],
+    "routeLabels": [
+      "시작·마지막 배달·3번 격납고",
+      "훈수꾼 · 와일드 호그",
+      "사우스포인트 배달 비행장",
+      "에이버리 앨런 배달 비행장"
+    ],
+    "atlasLinks": [
+      "public-transport-013",
+      "public-transport-019",
+      "public-transport-012"
+    ],
+    "related": [
+      "ride-mammoth-dodo"
+    ],
+    "stepPhotos": [
+      1,
+      0,
+      2,
+      4
+    ],
+    "conditionCover": 0
+  },
+  {
+    "cat": "이동수단",
+    "who": "공통",
+    "action": true,
+    "unknown": false,
+    "pics": [
+      [
+        "인퍼너스",
+        "https://media.gtaboom.com/variants/1600/media/images/68/96/infernus-on-level-7-4d3c1490fcd09a15.jpg",
+        "7층의 보라색 페가시 인퍼너스 · GTA BOOM"
+      ],
+      [
+        "경찰 주차장 지도",
+        "https://media.gtaboom.com/variants/1600/media/images/b3/67/infernus-police-garage-map-167e2ab9e1ef0ff2.jpg",
+        "경찰 주차장 지도 · GTA BOOM"
+      ],
+      [
+        "나무 뒤 옆문",
+        "https://media.gtaboom.com/variants/1600/media/images/21/05/infernus-side-door-approach-09cdd69d76abad06.jpg",
+        "나무 뒤 옆문 · GTA BOOM"
+      ],
+      [
+        "숫자판",
+        "https://media.gtaboom.com/variants/1600/media/images/15/5d/gta-6-randys-wish-list-pegassi-infernus-location-code-and-payout-2.jpg",
+        "숫자판 · GTA BOOM"
+      ],
+      [
+        "파란색 7층 표지",
+        "https://media.gtaboom.com/variants/1600/media/images/8f/63/infernus-level-7-sign-1e6bce016221367f.jpg",
+        "파란색 7층 표지 · GTA BOOM"
+      ],
+      [
+        "차량 스캔",
+        "https://media.gtaboom.com/variants/1600/media/images/c3/57/gta-6-randys-wish-list-pegassi-infernus-location-code-and-payout-7.jpg",
+        "차량 스캔 · GTA BOOM"
+      ]
+    ],
+    "id": "car-randy-infernus",
+    "title": "랜디 의뢰 · 경찰서 7층 인퍼너스",
+    "en": "Pegassi Infernus '96 · Randy's Wish List",
+    "chapter": 3,
+    "ride": "event",
+    "region": "바이스 시티",
+    "place": "크로스타운 경찰서 주차장 · NW 9th St",
+    "tracker": "고급 추적기",
+    "summary": "랜디가 찾는 보라색 인퍼너스는 경찰서 주차장 7층에 있어요. 옆문 암호와 자동차 키를 각각 준비하세요.",
+    "steps": [
+      "3챕터 「열쇠도 복사, 돈도 복사」를 끝내고 랜디 위시리스트에서 경찰 주차장 의뢰를 고르세요. 키 클로너를 챙기세요.",
+      "크로스타운 NW 9th St에서 경비실을 바라보고 오른쪽으로 가세요. 나무 뒤에 숫자판이 달린 옆문이 있어요.",
+      "게임 내 휴대폰 메모에서 출입 번호를 확인하세요. 공략 화면의 번호는 5270이에요. 본인 메모에 다른 숫자가 있다면 메모를 따르세요.",
+      "계단으로 올라가 벽에 파란색 7이 적힌 층에서 나오세요. 보라색 1996년형 인퍼너스를 찾아 키 클로너로 여세요.",
+      "차량을 스캔해 고급 추적기를 확인하세요. 의뢰를 끝내려면 차를 몰고 랜디가 지정한 곳으로 가세요."
+    ],
+    "note": "인도하면 차는 랜디에게 넘어가요. 스캔에는 판매 가치 $15,600이 나왔지만, 손상된 채로 인도해 $14,650을 받은 사례도 있어요. 인퍼너스를 내 차로 쓰려면 고급 추적기 등록 기능을 열고 차고 한 칸과 $34,750을 준비하세요.",
+    "reward": "랜디 위시리스트 인도용 차량 확보",
+    "tags": [
+      "자동차",
+      "인퍼너스",
+      "페가시",
+      "암호",
+      "5270",
+      "경찰서",
+      "7층",
+      "키 클로너",
+      "고급 추적기",
+      "랜디",
+      "위시리스트"
+    ],
+    "mapId": "vehicle-request-011",
+    "x": 485.2,
+    "y": 487.6,
+    "related": [
+      "ride-pegassi-infernus-96",
+      "g-advanced-tracker"
+    ],
+    "stepPhotos": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "conditionCover": 0
+  },
+  {
+    "cat": "이동수단",
+    "who": "공통",
+    "action": true,
+    "unknown": false,
+    "pics": [
+      [
+        "빨간 바모스",
+        "https://static.allthings.how/wp-content/uploads/2026/12/06-garage-inside-red-vamos.webp",
+        "빨간 바모스 · All Things How"
+      ],
+      [
+        "트레일러와 차고",
+        "https://static.allthings.how/wp-content/uploads/2026/12/02-grayson-trailer-yard-and-garage.webp",
+        "트레일러와 차고 · All Things How"
+      ],
+      [
+        "벽의 번호판",
+        "https://rarethief.com/wp-content/uploads/2026/12/grand-theft-auto-vi-garage-codes-grayson-code-location-1024x576.png",
+        "벽의 번호판 · Rare Thief"
+      ],
+      [
+        "차고 암호",
+        "https://static.allthings.how/wp-content/uploads/2026/12/04-keypad-code-2727.webp",
+        "차고 암호 · All Things How"
+      ],
+      [
+        "바모스 스캔",
+        "https://rarethief.com/wp-content/uploads/2026/12/grand-theft-auto-vi-garage-codes-grayson-declasse-74-vamos-waink-1024x576.png",
+        "바모스 스캔 · Rare Thief"
+      ],
+      [
+        "인도 지점",
+        "https://static.allthings.how/wp-content/uploads/2026/12/13-watkins-auto-parts-port-gellhorn.webp",
+        "인도 지점 · All Things How"
+      ]
+    ],
+    "id": "car-moses-vamos",
+    "title": "모제스 의뢰 · 그레이슨 차고의 바모스",
+    "en": "Declasse Vamos '74 · Moses",
+    "chapter": 2,
+    "ride": "event",
+    "region": "그레이슨",
+    "place": "트레일러 옆 잠긴 차고",
+    "summary": "모제스가 찾는 빨간 1974년형 바모스예요. 숫자판은 차고 문을 열고 슬림짐은 자동차 문을 열어요.",
+    "steps": [
+      "2챕터 모제스의 바모스 의뢰 문자를 확인하세요. 슬림짐을 챙겨 그레이슨의 트레일러 옆 차고로 가세요.",
+      "단서를 직접 찾으려면 옆 트레일러 안으로 들어가세요. 커튼 옆 벽에 같은 숫자가 적힌 번호판이 걸려 있어요.",
+      "차고 옆 출입문 숫자판에 2727을 입력하세요. 번호를 이미 알고 있다면 단서를 읽지 않고 바로 입력해도 돼요.",
+      "차고 안에서 빨간 바모스를 스캔하세요. 차 문이 잠겨 있다면 슬림짐을 사용하세요.",
+      "의뢰를 마치려면 차를 몰고 포트 겔혼의 왓킨스 자동차 부품점(Watkins Auto Parts)으로 가세요."
+    ],
+    "note": "의뢰를 완료하면 차는 모제스에게 넘어가요. 자유 이동 중에 볼 수 있는 일반 바모스의 지점은 관련 공략에 따로 있어요.",
+    "reward": "모제스 인도용 바모스 확보",
+    "tags": [
+      "바모스",
+      "디클라스",
+      "자동차",
+      "머슬카",
+      "모제스",
+      "그레이슨",
+      "차고",
+      "암호",
+      "2727",
+      "슬림짐"
+    ],
+    "mapId": "vehicle-request-001",
+    "x": 353.6,
+    "y": 291.2,
+    "related": [
+      "ride-declasse-vamos-74"
+    ],
+    "stepPhotos": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "conditionCover": 0
+  },
+  {
     "id": "car-wyman-start",
     "title": "와이먼의 클래식카 복원 시작",
     "en": "Wyman’s Classic Car Collection",
@@ -6987,9 +8287,32 @@ D.guides = [
       [
         "현장",
         "https://fbritoferreira.github.io/gta6/screenshots/garage-001.jpg"
+      ],
+      [
+        "첫 차고 위치",
+        "https://rarethief.com/wp-content/uploads/2026/12/grand-theft-auto-vi-cars-for-wyman-collect-your-dominator-buggy-1024x576.png",
+        "파라다이스 캠핑카 단지 · 도미네이터 버기 수령 · Rare Thief"
+      ],
+      [
+        "첫 차량",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-276.webp",
+        "와이먼의 도미네이터 버기 · Open GTA 6 Map"
       ]
     ],
-    "action": true
+    "action": true,
+    "related": [
+      "car-wyman-axanthic",
+      "car-wyman-survivor",
+      "car-wyman-endurance",
+      "car-wyman-revival"
+    ],
+    "stepPhotos": [
+      null,
+      3,
+      4,
+      null
+    ],
+    "conditionCover": 4
   },
   {
     "id": "car-wyman-01",
@@ -7004,7 +8327,7 @@ D.guides = [
       "트랜스그레서 폐차 3대를 모두 스캔하고 와이먼이 연락하면 게임 속 BuckMe에서 복원비 1,500달러를 보내세요.",
       "완성 연락을 받으면 카프리 동쪽 와이먼 폐차장에서 차를 받으세요."
     ],
-    "reward": "스캔 1건당 게임 머니 50달러. 모든 지점 완료 후 복원 의뢰 가능",
+    "reward": "트랜스그레서 위치 전송 · 3곳 완료 후 액산틱 트랜스그레서 복원 의뢰",
     "note": "복원비는 폐차마다 내지 않고 차종별로 한 번만 내요. 목록의 번호는 추천 순서예요.",
     "tags": [
       "와이먼",
@@ -7039,7 +8362,10 @@ D.guides = [
         "https://data.mappulse.gg/games/gta-6/vehicles/sirius-axanthic-transgressor.webp"
       ]
     ],
-    "action": true
+    "action": true,
+    "related": [
+      "car-wyman-axanthic"
+    ]
   },
   {
     "id": "car-wyman-02",
@@ -7054,7 +8380,7 @@ D.guides = [
       "트랜스그레서 폐차 3대를 모두 스캔하고 와이먼이 연락하면 게임 속 BuckMe에서 복원비 1,500달러를 보내세요.",
       "완성 연락을 받으면 카프리 동쪽 와이먼 폐차장에서 차를 받으세요."
     ],
-    "reward": "스캔 1건당 게임 머니 50달러. 모든 지점 완료 후 복원 의뢰 가능",
+    "reward": "트랜스그레서 위치 전송 · 3곳 완료 후 액산틱 트랜스그레서 복원 의뢰",
     "note": "복원비는 폐차마다 내지 않고 차종별로 한 번만 내요. 목록의 번호는 추천 순서예요.",
     "tags": [
       "와이먼",
@@ -7089,7 +8415,10 @@ D.guides = [
         "https://data.mappulse.gg/games/gta-6/vehicles/sirius-axanthic-transgressor.webp"
       ]
     ],
-    "action": true
+    "action": true,
+    "related": [
+      "car-wyman-axanthic"
+    ]
   },
   {
     "id": "car-wyman-03",
@@ -7104,7 +8433,7 @@ D.guides = [
       "트랜스그레서 폐차 3대를 모두 스캔하고 와이먼이 연락하면 게임 속 BuckMe에서 복원비 1,500달러를 보내세요.",
       "완성 연락을 받으면 카프리 동쪽 와이먼 폐차장에서 차를 받으세요."
     ],
-    "reward": "스캔 1건당 게임 머니 50달러. 모든 지점 완료 후 복원 의뢰 가능",
+    "reward": "트랜스그레서 위치 전송 · 3곳 완료 후 액산틱 트랜스그레서 복원 의뢰",
     "note": "복원비는 폐차마다 내지 않고 차종별로 한 번만 내요. 목록의 번호는 추천 순서예요.",
     "tags": [
       "와이먼",
@@ -7139,7 +8468,10 @@ D.guides = [
         "https://data.mappulse.gg/games/gta-6/vehicles/sirius-axanthic-transgressor.webp"
       ]
     ],
-    "action": true
+    "action": true,
+    "related": [
+      "car-wyman-axanthic"
+    ]
   },
   {
     "id": "car-wyman-04",
@@ -7154,7 +8486,7 @@ D.guides = [
       "리아타 폐차 3대를 모두 스캔하고 와이먼이 연락하면 게임 속 BuckMe에서 복원비 1,500달러를 보내세요.",
       "완성 연락을 받으면 카프리 동쪽 와이먼 폐차장에서 차를 받으세요."
     ],
-    "reward": "스캔 1건당 게임 머니 50달러. 모든 지점 완료 후 복원 의뢰 가능",
+    "reward": "리아타 위치 전송 · 3곳 완료 후 서바이버 리아타 복원 의뢰",
     "note": "복원비는 폐차마다 내지 않고 차종별로 한 번만 내요. 목록의 번호는 추천 순서예요.",
     "tags": [
       "와이먼",
@@ -7189,7 +8521,10 @@ D.guides = [
         "https://data.mappulse.gg/games/gta-6/vehicles/vapid-survivor-riata.webp"
       ]
     ],
-    "action": true
+    "action": true,
+    "related": [
+      "car-wyman-survivor"
+    ]
   },
   {
     "id": "car-wyman-05",
@@ -7204,7 +8539,7 @@ D.guides = [
       "리아타 폐차 3대를 모두 스캔하고 와이먼이 연락하면 게임 속 BuckMe에서 복원비 1,500달러를 보내세요.",
       "완성 연락을 받으면 카프리 동쪽 와이먼 폐차장에서 차를 받으세요."
     ],
-    "reward": "스캔 1건당 게임 머니 50달러. 모든 지점 완료 후 복원 의뢰 가능",
+    "reward": "리아타 위치 전송 · 3곳 완료 후 서바이버 리아타 복원 의뢰",
     "note": "복원비는 폐차마다 내지 않고 차종별로 한 번만 내요. 목록의 번호는 추천 순서예요.",
     "tags": [
       "와이먼",
@@ -7239,7 +8574,10 @@ D.guides = [
         "https://data.mappulse.gg/games/gta-6/vehicles/vapid-survivor-riata.webp"
       ]
     ],
-    "action": true
+    "action": true,
+    "related": [
+      "car-wyman-survivor"
+    ]
   },
   {
     "id": "car-wyman-06",
@@ -7254,7 +8592,7 @@ D.guides = [
       "리아타 폐차 3대를 모두 스캔하고 와이먼이 연락하면 게임 속 BuckMe에서 복원비 1,500달러를 보내세요.",
       "완성 연락을 받으면 카프리 동쪽 와이먼 폐차장에서 차를 받으세요."
     ],
-    "reward": "스캔 1건당 게임 머니 50달러. 모든 지점 완료 후 복원 의뢰 가능",
+    "reward": "리아타 위치 전송 · 3곳 완료 후 서바이버 리아타 복원 의뢰",
     "note": "복원비는 폐차마다 내지 않고 차종별로 한 번만 내요. 목록의 번호는 추천 순서예요.",
     "tags": [
       "와이먼",
@@ -7289,7 +8627,10 @@ D.guides = [
         "https://data.mappulse.gg/games/gta-6/vehicles/vapid-survivor-riata.webp"
       ]
     ],
-    "action": true
+    "action": true,
+    "related": [
+      "car-wyman-survivor"
+    ]
   },
   {
     "id": "car-wyman-07",
@@ -7301,10 +8642,10 @@ D.guides = [
       "리아타 수령 후 와이먼의 문자에서 이번 복원 대상이 맘바 GT인지 확인하세요.",
       "포트 겔혼 리오나이다 주립 교도소 북쪽으로 가세요. 회색 농가 옆 차고 안을 보세요.",
       "방향키 ↑를 길게 눌러 WAiNK를 열고, 화면 중앙에 대상을 맞춘 뒤 R1(PS) 또는 RB(Xbox)로 스캔하세요.",
-      "맘바 GT 폐차 4대를 모두 스캔하고 와이먼이 연락하면 게임 속 BuckMe에서 복원비 1,500달러를 보내세요.",
+      "맘바 GT 폐차 4대를 모두 스캔하고 와이먼이 연락하면 게임 속 BuckMe에서 요청받은 복원비를 보내세요.",
       "완성 연락을 받으면 카프리 동쪽 와이먼 폐차장에서 차를 받으세요."
     ],
-    "reward": "스캔 1건당 게임 머니 50달러. 모든 지점 완료 후 복원 의뢰 가능",
+    "reward": "맘바 GT 위치 전송 · 4곳 완료 후 엔듀런스 맘바 GT 복원 의뢰",
     "note": "복원비는 폐차마다 내지 않고 차종별로 한 번만 내요. 목록의 번호는 추천 순서예요.",
     "tags": [
       "와이먼",
@@ -7339,7 +8680,10 @@ D.guides = [
         "https://data.mappulse.gg/games/gta-6/vehicles/declasse-endurance-mamba-gt.webp"
       ]
     ],
-    "action": true
+    "action": true,
+    "related": [
+      "car-wyman-endurance"
+    ]
   },
   {
     "id": "car-wyman-08",
@@ -7351,10 +8695,10 @@ D.guides = [
       "리아타 수령 후 와이먼의 문자에서 이번 복원 대상이 맘바 GT인지 확인하세요.",
       "앰브로시아 제로 주유소 남쪽 골목에서 초록 건물을 찾으세요. 뒤편의 회색 차고 문 안쪽을 확인하세요.",
       "방향키 ↑를 길게 눌러 WAiNK를 열고, 화면 중앙에 대상을 맞춘 뒤 R1(PS) 또는 RB(Xbox)로 스캔하세요.",
-      "맘바 GT 폐차 4대를 모두 스캔하고 와이먼이 연락하면 게임 속 BuckMe에서 복원비 1,500달러를 보내세요.",
+      "맘바 GT 폐차 4대를 모두 스캔하고 와이먼이 연락하면 게임 속 BuckMe에서 요청받은 복원비를 보내세요.",
       "완성 연락을 받으면 카프리 동쪽 와이먼 폐차장에서 차를 받으세요."
     ],
-    "reward": "스캔 1건당 게임 머니 50달러. 모든 지점 완료 후 복원 의뢰 가능",
+    "reward": "맘바 GT 위치 전송 · 4곳 완료 후 엔듀런스 맘바 GT 복원 의뢰",
     "note": "복원비는 폐차마다 내지 않고 차종별로 한 번만 내요. 목록의 번호는 추천 순서예요.",
     "tags": [
       "와이먼",
@@ -7389,7 +8733,10 @@ D.guides = [
         "https://data.mappulse.gg/games/gta-6/vehicles/declasse-endurance-mamba-gt.webp"
       ]
     ],
-    "action": true
+    "action": true,
+    "related": [
+      "car-wyman-endurance"
+    ]
   },
   {
     "id": "car-wyman-09",
@@ -7401,10 +8748,10 @@ D.guides = [
       "리아타 수령 후 와이먼의 문자에서 이번 복원 대상이 맘바 GT인지 확인하세요.",
       "모로 벅 크리크 상점에서 북쪽으로 가세요. 끊어진 다리 아래로 이어지는 오솔길을 따라가 물가의 폐차를 찾으세요.",
       "방향키 ↑를 길게 눌러 WAiNK를 열고, 화면 중앙에 대상을 맞춘 뒤 R1(PS) 또는 RB(Xbox)로 스캔하세요.",
-      "맘바 GT 폐차 4대를 모두 스캔하고 와이먼이 연락하면 게임 속 BuckMe에서 복원비 1,500달러를 보내세요.",
+      "맘바 GT 폐차 4대를 모두 스캔하고 와이먼이 연락하면 게임 속 BuckMe에서 요청받은 복원비를 보내세요.",
       "완성 연락을 받으면 카프리 동쪽 와이먼 폐차장에서 차를 받으세요."
     ],
-    "reward": "스캔 1건당 게임 머니 50달러. 모든 지점 완료 후 복원 의뢰 가능",
+    "reward": "맘바 GT 위치 전송 · 4곳 완료 후 엔듀런스 맘바 GT 복원 의뢰",
     "note": "복원비는 폐차마다 내지 않고 차종별로 한 번만 내요. 목록의 번호는 추천 순서예요.",
     "tags": [
       "와이먼",
@@ -7439,7 +8786,10 @@ D.guides = [
         "https://data.mappulse.gg/games/gta-6/vehicles/declasse-endurance-mamba-gt.webp"
       ]
     ],
-    "action": true
+    "action": true,
+    "related": [
+      "car-wyman-endurance"
+    ]
   },
   {
     "id": "car-wyman-10",
@@ -7451,10 +8801,10 @@ D.guides = [
       "리아타 수령 후 와이먼의 문자에서 이번 복원 대상이 맘바 GT인지 확인하세요.",
       "스릴빌리 머드 클럽의 비포장 경주로에서 동쪽 연못으로 가세요. 길가가 아니라 연못 안쪽을 살펴보세요.",
       "방향키 ↑를 길게 눌러 WAiNK를 열고, 화면 중앙에 대상을 맞춘 뒤 R1(PS) 또는 RB(Xbox)로 스캔하세요.",
-      "맘바 GT 폐차 4대를 모두 스캔하고 와이먼이 연락하면 게임 속 BuckMe에서 복원비 1,500달러를 보내세요.",
+      "맘바 GT 폐차 4대를 모두 스캔하고 와이먼이 연락하면 게임 속 BuckMe에서 요청받은 복원비를 보내세요.",
       "완성 연락을 받으면 카프리 동쪽 와이먼 폐차장에서 차를 받으세요."
     ],
-    "reward": "스캔 1건당 게임 머니 50달러. 모든 지점 완료 후 복원 의뢰 가능",
+    "reward": "맘바 GT 위치 전송 · 4곳 완료 후 엔듀런스 맘바 GT 복원 의뢰",
     "note": "복원비는 폐차마다 내지 않고 차종별로 한 번만 내요. 목록의 번호는 추천 순서예요.",
     "tags": [
       "와이먼",
@@ -7489,7 +8839,10 @@ D.guides = [
         "https://data.mappulse.gg/games/gta-6/vehicles/declasse-endurance-mamba-gt.webp"
       ]
     ],
-    "action": true
+    "action": true,
+    "related": [
+      "car-wyman-endurance"
+    ]
   },
   {
     "id": "car-wyman-11",
@@ -7501,10 +8854,10 @@ D.guides = [
       "맘바 GT 수령 후 와이먼의 문자에서 이번 복원 대상이 레이놀즈 키트카인지 확인하세요.",
       "솔턴 SW 7번가에서 윌리의 서비스 센터를 찾으세요. 차고 안으로 들어가세요.",
       "방향키 ↑를 길게 눌러 WAiNK를 열고, 화면 중앙에 대상을 맞춘 뒤 R1(PS) 또는 RB(Xbox)로 스캔하세요.",
-      "레이놀즈 키트카 폐차 5대를 모두 스캔하고 와이먼이 연락하면 게임 속 BuckMe에서 복원비 1,500달러를 보내세요.",
+      "레이놀즈 키트카 폐차 5대를 모두 스캔하고 와이먼이 연락하면 게임 속 BuckMe에서 요청받은 복원비를 보내세요.",
       "완성 연락을 받으면 카프리 동쪽 와이먼 폐차장에서 차를 받으세요."
     ],
-    "reward": "스캔 1건당 게임 머니 50달러. 모든 지점 완료 후 복원 의뢰 가능",
+    "reward": "레이놀즈 키트카 위치 전송 · 5곳 완료 후 리바이벌 키트카 복원 의뢰",
     "note": "복원비는 폐차마다 내지 않고 차종별로 한 번만 내요. 목록의 번호는 추천 순서예요.",
     "tags": [
       "와이먼",
@@ -7543,7 +8896,10 @@ D.guides = [
         "https://data.mappulse.gg/games/gta-6/vehicles/reynolds-revival-kit-car.webp"
       ]
     ],
-    "action": true
+    "action": true,
+    "related": [
+      "car-wyman-revival"
+    ]
   },
   {
     "id": "car-wyman-12",
@@ -7555,10 +8911,10 @@ D.guides = [
       "맘바 GT 수령 후 와이먼의 문자에서 이번 복원 대상이 레이놀즈 키트카인지 확인하세요.",
       "카사노바섬 북쪽 빈터 옆집으로 가세요. 나무 대문 안쪽 진입로에 폐차가 있어요.",
       "방향키 ↑를 길게 눌러 WAiNK를 열고, 화면 중앙에 대상을 맞춘 뒤 R1(PS) 또는 RB(Xbox)로 스캔하세요.",
-      "레이놀즈 키트카 폐차 5대를 모두 스캔하고 와이먼이 연락하면 게임 속 BuckMe에서 복원비 1,500달러를 보내세요.",
+      "레이놀즈 키트카 폐차 5대를 모두 스캔하고 와이먼이 연락하면 게임 속 BuckMe에서 요청받은 복원비를 보내세요.",
       "완성 연락을 받으면 카프리 동쪽 와이먼 폐차장에서 차를 받으세요."
     ],
-    "reward": "스캔 1건당 게임 머니 50달러. 모든 지점 완료 후 복원 의뢰 가능",
+    "reward": "레이놀즈 키트카 위치 전송 · 5곳 완료 후 리바이벌 키트카 복원 의뢰",
     "note": "복원비는 폐차마다 내지 않고 차종별로 한 번만 내요. 목록의 번호는 추천 순서예요.",
     "tags": [
       "와이먼",
@@ -7593,7 +8949,10 @@ D.guides = [
         "https://data.mappulse.gg/games/gta-6/vehicles/reynolds-revival-kit-car.webp"
       ]
     ],
-    "action": true
+    "action": true,
+    "related": [
+      "car-wyman-revival"
+    ]
   },
   {
     "id": "car-wyman-13",
@@ -7606,10 +8965,10 @@ D.guides = [
       "포트 겔혼 서쪽 와일드 호그 포인트 해변에서 노란 SCOOP 컨테이너를 찾으세요.",
       "3챕터 「헤더 부부의 안부」에서 받은 절단기로 컨테이너를 열고 안쪽의 폐차를 찾으세요.",
       "방향키 ↑를 길게 눌러 WAiNK를 열고, 화면 중앙에 대상을 맞춘 뒤 R1(PS) 또는 RB(Xbox)로 스캔하세요.",
-      "레이놀즈 키트카 폐차 5대를 모두 스캔하고 와이먼이 연락하면 게임 속 BuckMe에서 복원비 1,500달러를 보내세요.",
+      "레이놀즈 키트카 폐차 5대를 모두 스캔하고 와이먼이 연락하면 게임 속 BuckMe에서 요청받은 복원비를 보내세요.",
       "완성 연락을 받으면 카프리 동쪽 와이먼 폐차장에서 차를 받으세요."
     ],
-    "reward": "스캔 1건당 게임 머니 50달러. 모든 지점 완료 후 복원 의뢰 가능",
+    "reward": "레이놀즈 키트카 위치 전송 · 5곳 완료 후 리바이벌 키트카 복원 의뢰",
     "note": "컨테이너 목록의 005번과 같은 위치예요. 문을 연 뒤 안쪽의 폐차도 스캔하세요.",
     "tags": [
       "와이먼",
@@ -7651,7 +9010,10 @@ D.guides = [
         "https://data.mappulse.gg/games/gta-6/vehicles/reynolds-revival-kit-car.webp"
       ]
     ],
-    "action": true
+    "action": true,
+    "related": [
+      "car-wyman-revival"
+    ]
   },
   {
     "id": "car-wyman-14",
@@ -7663,10 +9025,10 @@ D.guides = [
       "맘바 GT 수령 후 와이먼의 문자에서 이번 복원 대상이 레이놀즈 키트카인지 확인하세요.",
       "왓슨 베이 페이 앤 스프레이 옆의 도니 정비소를 찾으세요. 건물 뒤쪽 골목으로 들어가 셔터 앞을 확인하세요.",
       "방향키 ↑를 길게 눌러 WAiNK를 열고, 화면 중앙에 대상을 맞춘 뒤 R1(PS) 또는 RB(Xbox)로 스캔하세요.",
-      "레이놀즈 키트카 폐차 5대를 모두 스캔하고 와이먼이 연락하면 게임 속 BuckMe에서 복원비 1,500달러를 보내세요.",
+      "레이놀즈 키트카 폐차 5대를 모두 스캔하고 와이먼이 연락하면 게임 속 BuckMe에서 요청받은 복원비를 보내세요.",
       "완성 연락을 받으면 카프리 동쪽 와이먼 폐차장에서 차를 받으세요."
     ],
-    "reward": "스캔 1건당 게임 머니 50달러. 모든 지점 완료 후 복원 의뢰 가능",
+    "reward": "레이놀즈 키트카 위치 전송 · 5곳 완료 후 리바이벌 키트카 복원 의뢰",
     "note": "복원비는 폐차마다 내지 않고 차종별로 한 번만 내요. 목록의 번호는 추천 순서예요.",
     "tags": [
       "와이먼",
@@ -7701,7 +9063,10 @@ D.guides = [
         "https://data.mappulse.gg/games/gta-6/vehicles/reynolds-revival-kit-car.webp"
       ]
     ],
-    "action": true
+    "action": true,
+    "related": [
+      "car-wyman-revival"
+    ]
   },
   {
     "id": "car-wyman-15",
@@ -7713,10 +9078,10 @@ D.guides = [
       "맘바 GT 수령 후 와이먼의 문자에서 이번 복원 대상이 레이놀즈 키트카인지 확인하세요.",
       "카프리 북서쪽 공사장 맞은편, 쓰레기통이 두 개 놓인 집을 찾으세요. 오른쪽 진입로 끝의 차고로 가세요.",
       "방향키 ↑를 길게 눌러 WAiNK를 열고, 화면 중앙에 대상을 맞춘 뒤 R1(PS) 또는 RB(Xbox)로 스캔하세요.",
-      "레이놀즈 키트카 폐차 5대를 모두 스캔하고 와이먼이 연락하면 게임 속 BuckMe에서 복원비 1,500달러를 보내세요.",
+      "레이놀즈 키트카 폐차 5대를 모두 스캔하고 와이먼이 연락하면 게임 속 BuckMe에서 요청받은 복원비를 보내세요.",
       "완성 연락을 받으면 카프리 동쪽 와이먼 폐차장에서 차를 받으세요."
     ],
-    "reward": "스캔 1건당 게임 머니 50달러. 모든 지점 완료 후 복원 의뢰 가능",
+    "reward": "레이놀즈 키트카 위치 전송 · 5곳 완료 후 리바이벌 키트카 복원 의뢰",
     "note": "복원비는 폐차마다 내지 않고 차종별로 한 번만 내요. 목록의 번호는 추천 순서예요.",
     "tags": [
       "와이먼",
@@ -7751,7 +9116,10 @@ D.guides = [
         "https://data.mappulse.gg/games/gta-6/vehicles/reynolds-revival-kit-car.webp"
       ]
     ],
-    "action": true
+    "action": true,
+    "related": [
+      "car-wyman-revival"
+    ]
   },
   {
     "id": "car-wyman-final",
@@ -7790,9 +9158,30 @@ D.guides = [
       [
         "차량",
         "https://data.mappulse.gg/games/gta-6/vehicles/schyster-born-free-deviant.webp"
+      ],
+      [
+        "추가 제안",
+        "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-find-cars-for-wyman-61.jpg",
+        "마지막 수령 차량 · 본 프리 데비언트 · PowerPyx"
+      ],
+      [
+        "폐차장 지도",
+        "https://rarethief.com/wp-content/uploads/2026/12/grand-theft-auto-vi-cars-for-wyman-auto-salvage-map-zoomed-in-1024x576.png",
+        "폐차장 지도 · Rare Thief"
       ]
     ],
-    "action": true
+    "action": true,
+    "related": [
+      "car-wyman-revival",
+      "car-wyman-start"
+    ],
+    "stepPhotos": [
+      null,
+      null,
+      2,
+      1
+    ],
+    "conditionCover": 1
   },
   {
     "id": "box-treasure-039",
@@ -43645,6 +45034,9 @@ D.guides = [
         "차량",
         "https://img.gtaboss.gg/vehicles/gta-6/gta6_vamos74/hero-f091994d-render.webp"
       ]
+    ],
+    "related": [
+      "car-moses-vamos"
     ]
   },
   {
@@ -44036,7 +45428,10 @@ D.guides = [
     ],
     "summary": "카프리에서는 일반형을, 라 펄 제로 주유소에서는 뒤로 갈수록 주황색이 짙어지는 트레일러 위 인퍼너스를 찾을 수 있어요.",
     "reel": "DhQil0rGzxU",
-    "reelTitle": "@raglarak"
+    "reelTitle": "@raglarak",
+    "related": [
+      "car-randy-infernus"
+    ]
   },
   {
     "id": "ride-invetero-coquette-d10",
@@ -45374,6 +46769,9 @@ D.guides = [
         "차량",
         "https://img.gtaboss.gg/vehicles/gta-6/dodo/hero-e163b7d7-render.webp"
       ]
+    ],
+    "related": [
+      "car-pete-dodo"
     ]
   },
   {
@@ -47408,6 +48806,9 @@ D.guides = [
         "차량",
         "https://img.gtaboss.gg/vehicles/gta-6/sanchez2/hero-4e8ff274-render.webp"
       ]
+    ],
+    "related": [
+      "car-ej-sanchez"
     ]
   },
   {

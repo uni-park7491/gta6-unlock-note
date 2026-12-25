@@ -8,6 +8,7 @@
  const gun=en=>window.ArmoryArt.find(a=>a.en===en)?.image
  const guide=(id,n=0)=>D.guides.find(g=>g.id===id)?.pics?.[n]?.[1]
  const covers={
+  conditional:guide('car-wyman-endurance'), 'photo-studio':'https://static.allthings.how/wp-content/uploads/2026/12/09-d210s-photo-studio-vignette-0.webp',
   'street-looks':still(0),
   tactical:window.GTA_WORLD.videos[1].src, boats:atlas('vehicle-spawn-370'),
   'hunt-areas':window.GTA_WORLD.regions[5].src, 'hunt-guide':'photos/hunt-bear.jpg',
@@ -69,7 +70,8 @@
    const pairShots=window.RestorationBook?.cars.find(car=>car.id===g.id)?.pair
    if(pairShots)return pair(...pairShots.map((key,n)=>['photos/'+key+'.jpg',g.title+(n?' · 복원 예시':' · 복원 전')+' · DPJ (CC BY)']))
   }
-  const pic=g.pics?.[sequence[g.id]?.[i]]
+  const pic=g.pics?.[g.stepPhotos?.[i]??sequence[g.id]?.[i]]
+  if(g.stepPhotos?.[i]!=null&&pic)return figure(pic[1],pic[2]||pic[0])
   if(pic?.[2]&&(g.ride||['car-driveshaft-famous-4','washington-snipers','hyde-island-ff50','car-ultra-luxe-2'].includes(g.id)))return figure(pic[1],pic[2])
   return pic?figure(pic[1],pic[0]==='현장'?g.title+' · 현장':pic[0]):''
  }
@@ -91,5 +93,8 @@
   const [pin,caption]=locationPhoto
   return figure(atlas(pin),caption+' · Open GTA 6 Map')
  }
- window.GuidePhotos={markings,report,atlas,still,gun,guide,covers,image,figure,pair,step,mount}
+ function lead(src,section,title){
+  return '<div class="gp-banner"><img alt="" referrerpolicy="no-referrer" src="'+esc(src)+'"><div><span>GTA6 KOREA &nbsp; / &nbsp; '+esc(section)+'</span><h1>'+esc(title)+'</h1></div></div>'
+ }
+ window.GuidePhotos={lead,markings,report,atlas,still,gun,guide,covers,image,figure,pair,step,mount}
 })()

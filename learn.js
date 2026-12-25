@@ -155,7 +155,93 @@
   '챕터가 끝나기 전에도 특정 미션을 시작하면 사라지는 보상이 있어요. 다음 임무를 시작하기 전에 확인하세요.',
   group('1챕터 · 시한이 있는 세 가지',misses.map(([t,p,id,label])=>fold(t,missPhoto(id)+'<p>'+p+'</p>'+more([id,label]))).join(''))+
   group('내가 있는 챕터부터 확인하기','<p>한정 보상과 신규 매장, 활동을 순서대로 살펴보세요. 내 진행을 저장했다면 ‘지금 뭐 하지?’에서 ‘시한 주의’를 선택하세요.</p>'+more(...[1,2,3,4,5].map(n=>['chapter-'+n,n+'챕터']),['next','지금 뭐 하지?'])))
- const books=[window.WeaponBook,window.TrophyBook,window.CheatBook,...window.FieldGuides,window.ScreenCars,window.Customs,window.RaceGuide,window.DriftGuide,window.AimGuide,window.RestorationBook,window.TowingGuide,window.HuntGuide,window.JoinGuide,...window.OutingGuides]
+ // Each card shares its title, photo and destination with the full vehicle guide.
+ const unlockGroups=[
+  ['단서 수집','단서를 모아 여는 차고',[
+   ['car-ultra-luxe-2','바이스 비치의 변기 그림 15곳 중 10곳을 스캔하고 본부에서 저택 주소를 찾으세요.'],
+   ['car-ultra-luxe-1','스냅매틱에서 1010 × Grotti 게시물을 먼저 보고 벽화 다섯 곳을 촬영하세요.'],
+   ['car-race-bikes-6','밤에 혼자 웨이닝 샌즈로 가세요. 네 번째 메모를 찾으려면 절단기가 필요해요.']
+  ]],
+  ['임무·레이스','임무가 끝나면 어디로 갈까?',[
+   ['car-ej-sanchez','빌리의 두 번째 의뢰를 마치고 프로그스워터 북쪽 철로 아래 흙길을 살펴보세요.'],
+   ['car-street-racer-16','야고의 마지막 임무가 끝나면 현장을 떠나기 전에 차를 챙겨 정비소에 등록하세요.'],
+   ['car-blinged-up-4','프레디의 벙커에 두 번째로 들어가 허리케인 경보가 울릴 때 나가기를 선택하세요.'],
+   ['car-ultra-luxe-16','랜디의 위시리스트와 후속 의뢰를 끝내고 연락을 받으면 빨간 셔터를 여세요.'],
+   ['car-pete-dodo','피트의 마지막 배달 후 은퇴 연락을 받으면 선다운 비행장 3번 격납고를 확인하세요.']
+  ]],
+  ['인도 의뢰','의뢰인에게 넘기는 차량',[
+   ['car-randy-infernus','랜디의 경찰 주차장 의뢰를 고르고 휴대폰 메모의 암호로 옆문을 여세요.'],
+   ['car-moses-vamos','모제스의 문자를 받으면 그레이슨 트레일러 안에서 번호판을 찾으세요.']
+  ]],
+  ['차고 암호','차고 열쇠가 없을 때',[
+   ['car-all-terrain-11','통신탑에서 Garage Lock Up 메모를 먼저 확보하세요. 번호만 알면 차고가 비어 있을 수 있어요.'],
+   ['car-ripped-shredded-8','교도소 북쪽 헛간의 탈옥 터널로 내려가 명함 뒷면을 확인하세요.'],
+   ['car-retro-1','레드 애플 과수원 헛간 다락에서 잡지의 호수와 발행 날짜를 조합하세요.'],
+   ['car-retro-16','안전콘을 쓴 매너티 우편함을 찾고 그 집 위층의 자동차 사진에서 날짜를 읽으세요.']
+  ]],
+  ['스턴트','스턴트 도전과 완주 보상',[
+   ['car-leonida-man-22','두 사람이 함께 코틀랜드 파크 테니스장으로 가세요. 의료센터에 도착한 뒤 트럭을 챙기세요.'],
+   ['car-leonida-man-21','레오니다 파워 앤 라이트 점프에 성공한 직후 바이크를 타고 정비소에 들러 보세요.'],
+   ['car-leonida-man-2','스턴트 점프 130곳을 완료하면 협찬 문자를 확인하세요.'],
+   ['car-leonida-man-4','나이프 비행 40곳을 완료하고 선다운 비행장 북쪽에서 기체를 찾으세요.'],
+   ['car-leonida-man-5','다리 아래 비행 202곳을 완료하고 선다운 비행장 북쪽에서 헬기를 찾으세요.']
+  ]],
+  ['와이먼 복원','와이먼 복원 순서 · 얼티밋 에디션 전용',[
+   ['car-wyman-start','2챕터 「스릴빌리」 후 와이먼의 문자를 받으면 왓슨 베이에서 도미네이터 버기를 찾으세요.'],
+   ['car-wyman-axanthic','첫 번째 복원 · 트랜스그레서 폐차 3대를 스캔하세요.'],
+   ['car-wyman-survivor','두 번째 복원 · 리아타 폐차 3대를 스캔하세요.'],
+   ['car-wyman-endurance','세 번째 복원 · 맘바 GT 폐차 4대를 스캔하세요.'],
+   ['car-wyman-revival','네 번째 복원 · 레이놀즈 키트카 폐차 5대를 스캔하세요.'],
+   ['car-wyman-final','복원차 네 대를 모두 받은 뒤 추가 제안 전화를 기다리세요. 더 찾을 폐차는 없어요.']
+  ]]
+ ]
+ const conditionalTitle='GTA6 조건별 이동수단 획득 공략'
+ const conditionalDesc='단서를 모아 여는 차고부터 스턴트 보상까지 25가지 공략을 모았어요. 사진을 누르면 위치와 획득 순서를 볼 수 있어요.'
+ const vehicleCard=([id,hint])=>{
+  const g=D.guides.find(item=>item.id===id)
+  if(!g)return ''
+  const src=P.guide(id,g.conditionCover??0)
+  const image=src?'<img src="'+src+'" alt="" referrerpolicy="no-referrer" decoding="async" loading="lazy" onerror="this.hidden=true">':''
+  return link(id,image+'<span><b>'+g.title+'</b><small>'+hint+'</small></span>')
+ }
+ const unlockSources=[
+  ['EJ의 산체스 · GTA BOOM','https://www.gtaboom.com/gta-6-ejs-k17-pistol-location-3d5a'],
+  ['메모리얼 산체스 · GTA BOOM','https://www.gtaboom.com/gta-6-waning-sands-serial-killer-easter-egg-397e'],
+  ['야고의 엘레지 · GTA Boss','https://www.gtaboss.gg/gta-6/guides/gta-6-yagos-elegy'],
+  ['프레디의 덥스타 · Rare Thief','https://rarethief.com/how-to-unlock-the-hurricane-in-gta-vi/'],
+  ['피트의 격납고 · GTA6.house','https://gta6.house/library/locations/sundown-private-airfield'],
+  ['랜디의 인퍼너스 · GTA BOOM','https://www.gtaboom.com/gta-6-randys-wish-list-pegassi-infernus-location-code-and-payout-8bc2'],
+  ['모제스의 바모스 · All Things How','https://allthings.how/gta-6-declasse-vamos-garage-code/'],
+  ['차고 암호와 스캔 화면 · Rare Thief','https://rarethief.com/gta-vi-garage-codes-guide/'],
+  ['오다시티 샌드킹 · How To Video Game','https://howtovideogame.com/gta-6-sandking-location/'],
+  ['오다시티 점프 · PowerPyx','https://www.powerpyx.com/gta-6-audacity-stunts-walkthrough/'],
+  ['스턴트 보상 · GTA Lab','https://www.gtalab.gg/en/guides/stunt-rewards-berserker-sanchez-black-dragon'],
+  ['와이먼 복원 순서 · PowerPyx','https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations/'],
+  ['와이먼 복원 비용 · Traxion','https://traxion.gg/gta-6-how-to-complete-the-find-cars-for-wyman-mission/']
+ ]
+ const conditional={
+  id:'conditional',path:'/vehicles/conditional',title:conditionalTitle,description:conditionalDesc,
+  keywords:'조건부 차량 획득법 보상 숨겨진 차 특수 차량 비밀 차고 암호 스턴트 보상 와이먼 폐차 복원',
+  related:new Set(unlockGroups.flatMap(([, ,rows])=>rows.map(([id])=>id))),
+  html:'<article class="learn gp-unlocks gp-feature"><div class="lr-lead">'+P.lead(P.still(1),'차량 도감','조건별 이동수단 획득법')+'<p>'+conditionalDesc+'</p>'+
+   '<nav hidden aria-label="획득 방법 바로가기">'+unlockGroups.map(([label])=>'<button type="button">'+label+'</button>').join('')+'</nav></div>'+
+   unlockGroups.map(([,title,rows])=>group(title,'<div class="gp-rides">'+rows.map(vehicleCard).join('')+'</div>')).join('')+
+   '<details><summary>획득 조건과 게임 화면 출처</summary><p>등록비와 판매 가치는 해당 차량의 스캔 화면을 기준으로 확인했어요. 실제 의뢰 보수는 차량 상태에 따라 달라질 수 있어요.</p><div class="lr-links">'+
+   unlockSources.map(([label,url])=>'<a href="'+url+'" target="_blank" rel="noopener noreferrer">'+label+'</a>').join('')+'</div></details>'+
+   more(['garage','차량 도감'],['g-moses','차량 등록과 차고'],['restoration','폐차·방치 차량 복원'])+'</article>',
+  mount(root){
+   const nav=root.querySelector('.gp-unlocks nav'),headings=root.querySelectorAll('.gp-unlocks h2')
+   nav.hidden=false
+   nav.querySelectorAll('button').forEach((button,i)=>{
+    button.onclick=()=>{
+     headings[i].tabIndex=-1
+     headings[i].focus({preventScroll:true})
+     headings[i].scrollIntoView({block:'start'})
+    }
+   })
+  }
+ }
+ const books=[window.WeaponBook,window.TrophyBook,window.CheatBook,...window.FieldGuides,window.ScreenCars,window.Customs,window.RaceGuide,window.DriftGuide,window.AimGuide,window.PhotoStudioGuide,conditional,window.RestorationBook,window.TowingGuide,window.HuntGuide,window.JoinGuide,...window.OutingGuides]
  pages.push(...books,...window.WorldGuide.pages)
  function mount(root,id,api){
   if(id.startsWith('world'))return window.WorldGuide.mount(root,id,api)
