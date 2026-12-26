@@ -264,6 +264,7 @@ function prepareFieldPhotos(){
   'gta6-fence':'7 14',
   'weapon-spawn':'2',
   'gta6-hidden-package':'17 90',
+  'gta6-clothing-pickups':'17 33',
   'gta6-weapon-spawn':'20 28 77',
   'parachuting':'2',
   'safehouse':'3',
@@ -525,7 +526,7 @@ function guideVideo(g){
  if(g.youtube){
   const {id,author,chapters}=g.youtube
   const times=chapters.map(([s,text])=>link(Math.floor(s/60)+':'+String(s%60).padStart(2,'0')+' '+text,'https://www.youtube.com/watch?v='+id+'&t='+s+'s')).join('')
-  return '<h3>도움이 될 만한 영상</h3><div class="media-tools">'+e(author)+link('영상 보기','https://www.youtube.com/shorts/'+id)+'</div><div class="media-tools">'+times+'</div>'
+  return '<h3>도움이 될 만한 영상</h3><div class="media-tools">'+e(author)+link('영상 보기','https://www.youtube.com/'+(g.youtube.full?'watch?v=':'shorts/')+id)+'</div>'+(times?'<div class="media-tools">'+times+'</div>':'')
  }
  if(!g.reel)return window.RestorationBook.videoFor(g.id)
  return '<h3>도움이 될 만한 영상</h3><div class="media-tools">'+e(g.reelTitle)+link('영상 보기','https://www.instagram.com/reel/'+g.reel+'/')+'</div>'+window.RestorationBook.videoFor(g.id,true)
@@ -1403,12 +1404,13 @@ function detail(){
  const related=group.length?'<h3>관련 공략</h3><div class="lineup">'+group.map(g=>btn('quest:'+g.id,e(g.title)+I('ChevronRight',14),'chip')).join('')+'</div>':''
  $('detail').innerHTML='<div class="dtop">'+btn('back',I('ArrowLeft')+'뒤로 가기')+'<span class="grow"></span>'+shareButton(g.id)+btn('complete:'+g.id,I('CircleCheck')+(done?'완료됨':'완료 표시'),done?'checked':'')+mark(g)+'</div><div class="dmain" style="--c:'+color(g)+'"><div class="kicker">'+I(icon(g),16)+e(a?g.title:guideCat(g))+(g.chapter?'<span>· '+g.chapter+'챕터</span>':'')+(st?'<span>· '+e(g.kind)+'</span>':!a?'<span>· '+e(g.cat==='헤어·잡지'&&g.who!=='공통'?'적용 '+g.who+(g.id==='style-l15'?'':' · 스캔 공통'):g.who)+'</span>':'')+(isLimited(g)?'<span class="alert">시한 주의</span>':'')+'</div><div class="item-title"><h2>'+e(title)+'</h2>'+gauge(g,true)+'</div><div class="en">'+e(a?(g.localName?g.en:g.type):g.en)+'</div><div id="gallery">'+gallery(g)+'</div>'+Preview.vehicle(g)+Preview.related(g)+mediaLinks(g)+drivingLinks(g)+(locstr?'<div class="detail-place">'+I('MapPin',17)+'<div>'+e(locstr)+'</div></div>':'')+
  (routePoints.length>1?'<div class="lineup" id="route">'+routePoints.map((p,i)=>btn('seek:'+i,(i+1)+'. '+e(p.rname),'chip '+(routeIndex===i?'on':''))).join('')+'</div>':'')+
- (st?btn('trouble:'+g.id,'이 미션이 안 뜰 때 '+I('ArrowRight',15),'pb-context'):g.cat==='아이템'&&g.tags.includes('무기')?btn('read:weapons','무기 도감과 개조 '+I('ArrowRight',15),'pb-context'):'')+
+ (st?btn('trouble:'+g.id,'이 미션이 안 뜰 때 '+I('ArrowRight',15),'pb-context'):(g.cat==='아이템'||g.cat==='컨테이너')&&g.tags.includes('무기')?btn('read:weapons','무기 도감과 개조 '+I('ArrowRight',15),'pb-context'):'')+
  (g.id==='story-quit-your-job-sell-your-house'?btn('read:tactical','조종사 헤드셋을 챙기려면 '+I('ArrowRight',15),'pb-context'):'')+
  Bulletins.missionLink(g)+Board.guideButton(g)+timingBlock(g)+(st?storyText(g):a?'<div class="callout">'+Unlocks.edition(g)+(g.note?e(g.note):g.activity?Activities.note(g):g.key==='easteregg'?Collections.pinNote(g):Unlocks.locationNote(g))+'</div>':('<div class="reward '+(g.unknown?'caution':'')+'"><strong>'+I(g.unknown?'TriangleAlert':sighting?'Info':'Trophy',17)+(g.unknown?'위치 제보':sighting?'차량 식별':g.ride==='street'?'찾을 차량':'얻는 것'+(g.wear?' · '+e(g.wear):''))+'</strong>'+rewardBlock(g)+'</div>'+window.GuidePhotos.markings(g,state.done,!!$('detail').querySelector('.gp-tags[open]'))+'<h3>'+(g.unknown?'위치 확인 방법':sighting?'구별하는 법':g.npc?'어디서 누구를 찾을까':'진행 순서')+'</h3><ol class="steps">'+g.steps.map((s,i)=>'<li>'+e(s)+window.GuidePhotos.step(g,i)+'</li>').join('')+'</ol>'+searchArea+npcInfo+(g.note?'<div class="callout">'+e(g.note)+'</div>':'')))+
  window.Customs.panel(g.id)+tuneLinks(g)+(window.ScreenCars.planHTML?.(g.id)||'')+
+ (g.id==='car-fine-art-1'?'<div class="lineup">'+btn('atlas:streetart','아홀 거리 예술 112곳 지도 열기 '+I('ArrowRight',15),'chip on')+'</div>':'')+
  (['outfit-eris-narcos','outfit-eris-cap'].includes(g.id)?'<div class="lineup">'+btn('atlas:hoop','농구 골대 지도 열기 '+I('ArrowRight',15),'chip on')+'</div>':'')+
- (g.id==='box-kenton'?'<div class="lineup">'+btn('treasures','보물 41점 찾기 '+I('ArrowRight',15),'chip on')+'</div>':g.id==='g-cut'?'<div class="lineup">'+btn('catlink:컨테이너','컨테이너 찾기 '+I('ArrowRight',15),'chip on')+'</div>':'')+related+Unlocks.related(g)+guideVideo(g)+Pulse.panel(g.id)+
+ (g.id==='box-kenton'?'<div class="lineup">'+btn('treasures','보물 41점 찾기 '+I('ArrowRight',15),'chip on')+'</div>':g.id==='g-cut'?'<div class="lineup">'+btn('catlink:컨테이너','컨테이너 찾기 '+I('ArrowRight',15),'chip on')+'</div>':'')+related+Unlocks.related(g)+window.GuidePhotos.references(g)+guideVideo(g)+Pulse.panel(g.id)+
  '<button class="primary '+(done?'checked':'')+'" data-act="complete:'+g.id+'">'+I(done?'CheckCheck':'CircleCheck')+(done?'완료됨 · 취소하기':'완료로 표시')+'</button></div>'
  if(S.screenGame?.[g.id])ScreenCars.selectPhoto($('detail'),g.id,1)
  window.GuidePhotos.mount($('detail'),(photos,n)=>travel(()=>displayPopup({raw:'worldLight',photos,n})))

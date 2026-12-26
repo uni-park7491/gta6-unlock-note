@@ -96,12 +96,12 @@ const Bulletins=(()=>{
  }
  // This is an editorial check, separate from versioned releases and their issue counts.
  const holiday={
-  date:'2026-12-25',
+  date:'2026-12-26',
   title:'크리스마스 미션의 10만 달러, 실제 보상인가요?',
   terms:'GTA6 GTA VI 크리스마스 업데이트 크리스마스 패치 성탄절 눈 내리는 바이스 시티 폭설 겨울 이벤트 산타 미션 산타 공장 선물 10만 달러 $100,000 의상 보상 futglenn 크리스마스 하우스 키 렌토 선셋 드라이브 루돌프 타오 축제 푸들 Christmas House snow',
   html(interactive=false){
    const source=(url,text)=>'<a href="'+url+'" target="_blank" rel="noopener noreferrer">'+text+' ↗</a>'
-   const map=interactive?btn('guideMap:map-waink-curiosity-031',I('MapPin',16)+'집 위치 보기'):'<a href="/map?focus=map-waink-curiosity-031">집 위치 보기</a>'
+   const mapLink=(id,label)=>interactive?btn('guideMap:map-'+id,I('MapPin',16)+label):'<a href="/map?focus=map-'+id+'">'+label+'</a>'
    const boat=interactive?btn('guideItem:car-leonida-man-26','루돌프 타오 공략'+I('ChevronRight',15)):'<a href="/vehicles/car-leonida-man-26">루돌프 타오 공략</a>'
    return `<article class="holiday-check">
     <div class="holiday-kicker">스토리 모드 · 사실 확인 <time datetime="${this.date}">${date(this.date)}</time></div>
@@ -115,13 +115,26 @@ const Bulletins=(()=>{
       <ol><li>길에서 <strong>집 정면</strong>이 다 보이게 서세요. 방향키 ↑를 길게 눌러 WAiNK를 열고 R1(PS5) 또는 RB(Xbox)로 스캔하세요. 보트가 가리면 옆으로 비켜 보세요.</li>
        <li>트레일러 위 보트 <strong>루돌프 타오</strong>도 따로 스캔하세요.</li>
        <li>마당의 <strong>축제 푸들</strong>은 가까이 가서 관찰(Study)하면 동물 도감에 기록돼요.</li></ol>
-      <div class="holiday-links">${map}${boat}</div>
+      <div class="holiday-links">${mapLink('waink-curiosity-031','집 위치 보기')}${boat}</div>
+     </div>
+    </div>
+    <div class="holiday-walk">
+     <figure><img src="https://fbritoferreira.github.io/gta6/screenshots/gta6-hidden-package-258.webp" loading="lazy" decoding="async" alt="안티 슈거 저택의 빨간 차가 있는 루어 차고" referrerpolicy="no-referrer"><figcaption>${source('https://github.com/fbritoferreira/gta6','Open GTA 6 Map')} · ${source('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0')}</figcaption></figure>
+     <div><h3>사탕 지팡이 루어로 캔디 피시 문신 해금하기</h3>
+      <ol><li>앰브로시아 남서쪽 <strong>안티 슈거 저택</strong> 뒤 흰색 차고로 가세요. 빨간 차를 지나 창문 아래 작업대에서 캔디 케인 루어를 챙기세요.</li>
+       <li>제이슨으로 배를 타고 리오나이다 호수 남쪽 수역 한가운데로 나가세요. 낚시터 안내가 뜨면 닻을 내리고 전용 루어를 장착하세요. 분홍색 캔디 피시를 낚으면 캘에게 보낼 사진을 찍고 놓아주세요.</li>
+       <li>앰브로시아의 블러드 슈거 타투에 들러 <strong>오른팔 → 캔디 피시(Candy Fish)</strong>를 고르세요. 시술 비용은 $855예요.</li></ol>
+      <div class="holiday-links">${mapLink('hidden-package-258','루어 차고')}${mapLink('fishing-017','낚시터')}${mapLink('tattoo-010','타투숍')}</div>
      </div>
     </div>
     <footer>${source('https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s','GTA6 패치 노트')}
      ${source('https://www.gtabuddy.com/verify/gta-6-christmas-update/','눈 영상 확인')}
      ${source('https://insider-gaming.com/christmas-house-gta-6/','집 위치와 사진')}
-     ${source('https://vicecitypedia.com/en/guides/christmas-house/','도감 등록 방법')}</footer>
+     ${source('https://vicecitypedia.com/en/guides/christmas-house/','도감 등록 방법')}
+     ${source('https://gta6-japan.com/en/guides/candy-cane-lure-candy-fish/','루어와 낚시터 위치')}
+     ${source('https://bloxodes.com/articles/gta-6-candy-fish-tattoo','캔디 피시와 문신 가격 화면')}
+     ${source('https://www.youtube.com/watch?v=bxjQJlDmPqQ&amp;t=84s','@ApeKnightGaming · 차고 영상 보기')}
+     ${source('https://www.youtube.com/watch?v=KIGWASy3xs4','@MonFacts · 낚시 영상 보기')}</footer>
    </article>`
   }
  }

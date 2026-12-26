@@ -5,18 +5,19 @@
  const esc=t=>String(t??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
  const guides=new Map(D.guides.map(g=>[g.id,g]))
  const metrics=['피해량','정확도','조작성','사거리']
- function sniper(id,name,tag,hint,picIndex,pin){
+ function fieldWeapon(id,name,tag,hint,picIndex,pin,kind='저격소총'){
   const model=window.ArmoryArt.find(w=>w.name===name)
-  return [id,'저격소총',name,tag,hint,model.stats.slice(0,4),picIndex,pin,model.en]
+  return [id,kind,name,tag,hint||model.note,model.stats.slice(0,4),picIndex,pin,model.en]
  }
  const variants=[
   // Guide, category, Korean display name, highlights, in-game hint, optional menu meters (0–10).
   ['g-assassin','권총','어쌔신 니퍼 .38','초반 추천 · 소음기','키 렌토 서쪽 퍼밋 키스에서 부서진 배를 찾아요. 갑판 중앙의 틈 아래를 확인하세요.',[2.8,3.5,8.7,2.7]],
   ['g-trailer','기관단총','컨스피러시스트 타입 9','외형 추천 · 만화풍 무늬','그리핀 사격장 맞은편에서 안테나가 많은 파란 트레일러를 찾으세요. 주방 바닥의 해치 아래에 있어요.',[4.2,5,5.8,3.9]],
-  sniper('washington-snipers','IAA SMS-01','옥상 · 아이치 콘도','자정 무렵 워싱턴 비치 주차장 사건을 본 뒤 야외 헬스장 위 사다리를 올라가세요. 분홍색 매트에 있어요.',2,'unique-weapon-014'),
-  sniper('washington-snipers','내무부 FF-SR','옥상 · 크림슨 팜스','주차장 사건을 본 뒤 8자 모양 옥상 헬기장에서 북서쪽 칸막이를 확인하세요. 휴대폰 옆에 있어요.',3,'unique-weapon-015'),
-  sniper('washington-snipers','FIB SM-69','옥상 · 워시 하우스','주차장 사건을 본 뒤 호텔 옥상으로 올라가 북서쪽 난간 바깥 턱을 확인하세요.',4,'unique-weapon-016'),
-  sniper('hyde-island-ff50','아일랜드 포처 FF-50','납치 사건 · 하이드 섬','보트로 돌아가기 전에 사냥꾼이 쓰러진 자리에서 직접 주워야 해요.',6,'unique-weapon-072'),
+  fieldWeapon('washington-snipers','IAA SMS-01','옥상 · 아이치 콘도','자정 무렵 워싱턴 비치 주차장 사건을 본 뒤 야외 헬스장 위 사다리를 올라가세요. 분홍색 매트에 있어요.',2,'unique-weapon-014'),
+  fieldWeapon('washington-snipers','내무부 FF-SR','옥상 · 크림슨 팜스','주차장 사건을 본 뒤 8자 모양 옥상 헬기장에서 북서쪽 칸막이를 확인하세요. 휴대폰 옆에 있어요.',3,'unique-weapon-015'),
+  fieldWeapon('washington-snipers','FIB SM-69','옥상 · 워시 하우스','주차장 사건을 본 뒤 호텔 옥상으로 올라가 북서쪽 난간 바깥 턱을 확인하세요.',4,'unique-weapon-016'),
+  fieldWeapon('hyde-island-ff50','아일랜드 포처 FF-50','납치 사건 · 하이드 섬','보트로 돌아가기 전에 사냥꾼이 쓰러진 자리에서 직접 주워야 해요.',6,'unique-weapon-072'),
+  fieldWeapon('box-135','코퍼헤즈 W-14','밀포트 · 소음기',null,0,'weapon-spawn-105','라이플'),
   ['g-polilla','라이플','라 폴리야 네그라 VF-G1','외형 추천 · 금빛 소음기','왓슨 베이 북쪽 저택으로 가세요. 아래층 부엌에는 시계가 있고, 라이플은 2층 안쪽 방에 있어요.',[5,6.2,6.2,5.6]],
   ['g-eagle','라이플','블랙 이글 임포트 M306 TMR','정확도 추천 · 소음기','발세로의 블랙 이글 창고에서 지게차로 통로를 막은 팔레트를 옮기세요. 안쪽 방에 총이 있어요.',[6.2,9.5,4.1,7.5]],
   ['g-stoner','권총','스토너 K17 MCD','자유 탐색 · 자동 권총','앰브로시아 북쪽 35번 도로 옆 빅 데이 모텔로 가세요. 115호 안 침대 옆 탁자에 있어요.',[4,3.2,7.6,4.2]],

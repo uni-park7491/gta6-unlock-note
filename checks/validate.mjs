@@ -25,7 +25,8 @@ const photo=u=>{
   const size=['w','q','MW','quality'].includes(key)&&/^[0-9]{1,5}$/.test(value)
   const file=url.hostname==='vicelegend.com' && key==='url' && /^\/funde\/[a-z0-9-]+\/[a-z0-9-]+\.webp$/.test(value)
   const version=url.hostname==='map.informant.gg'&&['scoop-container-102','clothing-pickups-003','clothing-pickups-006'].some(id=>url.pathname==='/atlas-directory/photo/'+id+'.webp')&&key==='v'&&/^[a-f0-9]{12}$/.test(value)
-  assert(size||file||version,'사진 옵션 확인 '+url.hostname)
+  const hat=url.hostname==='centrallobbybr.com'&&url.pathname==='/guias/gta-6-veja-como-conseguir-o-chapeu-do-arthur-morgan-no-jogo/capa'&&key==='imagem'&&/^18[1-4]$/.test(value)
+  assert(size||file||version||hat,'사진 옵션 확인 '+url.hostname)
  }
 }
 for(const [id,u] of Object.entries(data('closeups'))){assert(pins.has(id),id);photo(u)}
@@ -41,6 +42,14 @@ for(const [id,,x,y,,,pic] of atlas){
 for(const g of guides){
  assert(g.title && g.cat && g.reward && g.steps.length && Array.isArray(g.tags),g.id)
  for(const id of [...(g.route||[]),...(g.atlasLinks||[]),g.mapId].filter(Boolean))assert(pins.has(id),g.id+' → '+id)
+ if(g.references){
+  assert(/^\d{4}-\d{2}-\d{2}$/.test(g.updated)&&g.references.length,g.id)
+  for(const [label,url] of g.references)assert(label.trim()&&new URL(url).protocol==='https:',g.id)
+ }
+ if(g.youtube){
+  const {id,author,chapters}=g.youtube
+  assert(/^[a-zA-Z0-9_-]{11}$/.test(id)&&author.trim()&&chapters.every(([s,t])=>Number.isSafeInteger(s)&&s>=0&&t.trim()),g.id)
+ }
  if(g.stepPhotos){
   assert.equal(g.stepPhotos.length,g.steps.length,g.id+' 단계별 사진')
   for(const n of g.stepPhotos)assert(n===null||Number.isInteger(n)&&g.pics[n]?.[1]&&g.pics[n][2],g.id)

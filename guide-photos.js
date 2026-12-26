@@ -96,5 +96,10 @@
  function lead(src,section,title){
   return '<div class="gp-banner"><img alt="" referrerpolicy="no-referrer" src="'+esc(src)+'"><div><span>GTA6 KOREA &nbsp; / &nbsp; '+esc(section)+'</span><h1>'+esc(title)+'</h1></div></div>'
  }
- window.GuidePhotos={lead,markings,report,atlas,still,gun,guide,covers,image,figure,pair,step,mount}
+ function references(g){
+  if(!g.references)return ''
+  const links=g.references.map(([label,url])=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>')
+  return '<h3>참고 자료 · <time datetime="'+esc(g.updated)+'">'+esc(g.updated)+'</time></h3><div class="media-tools">'+links.join('')+'</div>'
+ }
+ window.GuidePhotos={references,lead,markings,report,atlas,still,gun,guide,covers,image,figure,pair,step,mount}
 })()

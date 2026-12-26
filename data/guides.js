@@ -5625,22 +5625,34 @@ D.guides = [
     "title": "아홀 블리스타",
     "en": "Ahol Blista",
     "region": "바이스 시티",
-    "place": "솔턴 차고",
+    "place": "솔턴 · 디아블로 루핑 차고",
     "who": "공통",
     "steps": [
-      "휴대폰의 WAiNK로 거리 예술가 아홀의 작품을 스캔하세요.",
-      "수집 메뉴에서 Geographies of Trash 항목에 112개가 모두 기록됐는지 확인하세요.",
-      "모두 채운 뒤 솔턴 차고를 열고 흰색 블리스타를 찾으세요."
+      "아래의 거리 예술 지도에서 가까운 지점을 고르세요. 매트리스나 팔레트처럼 길가에 놓인 물건에서 반쯤 감긴 눈 그림을 찾으세요.",
+      "방향키 ↑를 길게 눌러 WAiNK를 열고 그림을 화면 중앙에 맞추세요. R1(PS5) 또는 RB(Xbox)로 스캔한 뒤 Ahol Street Art 숫자가 올라가는지 확인하세요.",
+      "진행 상황 → 수집품에서 Geographies of Trash가 112/112인지 확인하세요. 하나가 비면 게임 지도에서 탐색 → 관심 지점 → Ahol Sniffs Glue를 열어 이미 스캔한 위치와 대조하세요.",
+      "솔턴의 디아블로 루핑(Diablo Roofing) 차고로 가세요. 안에 있는 흰색 차의 보닛에 검은 줄무늬가 보이면 스캔해 도감의 Fine Art 항목을 확인하세요."
     ],
-    "reward": "아홀 블리스타 출현",
-    "note": "1010 치타를 받는 다섯 장의 벽화 촬영과 별도로 집계돼요.",
+    "reward": "무료 차고 한 칸과 딩카 아홀 블리스타 발견",
+    "note": "1010 치타를 얻는 벽화 다섯 장은 따로 집계돼요. 무료로 열리는 건 차고예요. 차를 꺼내기 전에 내 차량 목록에 이미 들어왔는지 확인하세요.",
     "tags": [
       "수집",
       "거리예술",
       "자동차",
       "미션",
       "스탠드아웃",
-      "Fine Art"
+      "Fine Art",
+      "아홀 거리 예술",
+      "디아블로 루핑",
+      "Diablo Roofing Garage",
+      "무료 차고",
+      "112개",
+      "아홀 스니프 글루",
+      "Ahol Sniffs Glue",
+      "눈 그림",
+      "Geographies of Trash",
+      "WAiNK",
+      "솔턴"
     ],
     "mapId": "standout-vehicle-307",
     "x": 469.28125,
@@ -5653,10 +5665,55 @@ D.guides = [
       ],
       [
         "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-307.webp"
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-307.webp",
+        "차고 안의 흰 블리스타와 줄무늬 보닛 · Open GTA 6 Map"
+      ],
+      [
+        "작품 예시",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-ahol-street-art-004.webp",
+        "매트리스의 눈 그림과 오른쪽 위 스캔 횟수 · Open GTA 6 Map"
       ]
     ],
-    "action": true
+    "action": true,
+    "summary": "눈이 그려진 거리 작품 112개를 모두 스캔하면 솔턴에 차 한 대를 보관할 수 있는 무료 차고가 열려요. 안에는 아홀 블리스타가 있어요.",
+    "stepPhotos": [
+      2,
+      null,
+      null,
+      1
+    ],
+    "route": [
+      "garage-020",
+      "ahol-street-art-004"
+    ],
+    "routeLabels": [
+      "보상 차량",
+      "차고 위치",
+      "매트리스 예시"
+    ],
+    "atlasLinks": [
+      "garage-020"
+    ],
+    "related": [
+      "car-ultra-luxe-1"
+    ],
+    "references": [
+      [
+        "GTAFinder · 스캔과 보상",
+        "https://www.gtafinder.com/gta-6/guides/ahol-street-art-locations"
+      ],
+      [
+        "VICE VAULT · 수집 진행도",
+        "https://gta6-japan.com/en/guides/ahol-street-art-locations-blista/?lang=en"
+      ]
+    ],
+    "youtube": {
+      "id": "4tG-LpL-mzk",
+      "author": "@100RB_Gaming",
+      "full": true,
+      "chapters": []
+    },
+    "updated": "2026-12-26"
   },
   {
     "id": "car-ripped-shredded-7",
@@ -11591,7 +11648,7 @@ D.guides = [
       "소유하려면 차고에 한 자리를 비워 두세요. 발견한 차량을 직접 몰고 정비소에 가서 등록하세요."
     ],
     "reward": "발견 제보 · 불리언 건틀렛",
-    "note": "이곳에서 불리언 건틀렛을 발견했다는 제보예요. 문이 여러 개 보이면 집중 모드로 열 수 있는 칸을 확인하세요.",
+    "note": "항구 북서쪽에서 나무 팔레트로 입구가 막힌 지상 컨테이너를 찾으세요. 언덕 옆 맨 위 칸은 시계가 나오는 322번이에요.",
     "tags": [
       "SCOOP 컨테이너",
       "스쿱",
@@ -11619,7 +11676,19 @@ D.guides = [
         "https://fbritoferreira.github.io/gta6/screenshots/gta6-scoop-container-033.webp"
       ]
     ],
-    "action": true
+    "action": true,
+    "related": [
+      "box-135",
+      "box-322",
+      "g-cut"
+    ],
+    "references": [
+      [
+        "VICE · 밀포트 항구",
+        "https://www.vice.com/en/article/best-gta-6-scoop-container-locations/"
+      ]
+    ],
+    "updated": "2026-12-26"
   },
   {
     "id": "box-324",
@@ -14056,25 +14125,41 @@ D.guides = [
   {
     "id": "box-135",
     "cat": "컨테이너",
-    "title": "희귀 무기 아이템 · 135",
-    "en": "SCOOP Container (rare weapon)",
+    "title": "코퍼헤즈 W-14 · 135",
+    "en": "Copperheads W-14 Rifle",
     "region": "밀포트",
-    "place": "항구 남서쪽",
+    "place": "항구 남서쪽 야적장 · 흰색 트레일러 위 SCOOP",
     "who": "공통",
     "steps": [
-      "약도에서 밀포트의 항구 남서쪽을 확인하세요. 그 부근에서 SCOOP 표시를 찾으세요.",
-      "집중 모드로 잠금 표시를 찾으세요. 작은 나무 상자만 보이면 상자를 부수고 안쪽을 확인하세요.",
-      "자물쇠가 보이면 문 앞에서 PS5는 △, Xbox는 Y를 누르세요. R2 또는 RT를 누르는 힘을 조절해 표시가 분홍색 구간 안에 머물게 하세요."
+      "밀포트 시내에서 북동쪽 항구로 가세요. 진입로와 가까운 야적장 남서쪽에서 화물 트럭을 찾으세요.",
+      "트럭을 발판 삼아 흰색 컨테이너 지붕으로 올라가세요. 왼쪽에 JETSAM 글자가 보이고 정면에 주황색 SCOOP 문이 있으면 맞게 온 거예요.",
+      "절단기를 꺼내려면 자물쇠 앞에서 PS5는 △, Xbox는 Y를 누르세요. R2 또는 RT를 누르는 힘을 조절해 표시를 분홍색 구간에 유지하세요.",
+      "안쪽으로 들어가 초록색 카약 옆에 쌓인 상자 사이를 살피세요. 총을 주운 뒤 화면에 Copperheads W-14가 뜨는지 확인하세요."
     ],
-    "reward": "발견 제보 · 희귀 무기 아이템",
-    "note": "표시한 보상은 이곳에서 발견한 사례예요. 같은 물건이 매번 나오는지는 확인되지 않았어요.",
+    "reward": "코퍼헤즈 W-14 전술소총 · 소음기 장착",
+    "note": "총과 컨테이너는 지도에 따로 표시돼요. 트럭 근처에서 총이 보이지 않으면 위층의 주황색 문부터 확인하세요.",
     "tags": [
       "SCOOP 컨테이너",
       "스쿱",
       "Millport",
       "절단기",
       "Cut-Off Tool",
-      "3챕터"
+      "3챕터",
+      "코퍼헤드",
+      "코퍼헤즈",
+      "W14",
+      "W-14",
+      "코퍼헤즈W14",
+      "전설 무기",
+      "희귀 무기",
+      "소음기",
+      "라이플",
+      "전술소총",
+      "JETSAM",
+      "젯샘",
+      "SCOOP Container (rare weapon)",
+      "희귀 무기 아이템",
+      "무기"
     ],
     "mapId": "scoop-container-135",
     "x": 483.0625,
@@ -14083,11 +14168,62 @@ D.guides = [
     "unknown": false,
     "pics": [
       [
+        "획득 현장",
+        "https://www.vice.com/wp-content/uploads/sites/2/2026/12/gta-6-copperheads-w-14-rifle.png?w=960",
+        "주황색 소음기와 노란 글자가 보이는 W-14 · VICE"
+      ],
+      [
+        "위치",
+        "https://www.vice.com/wp-content/uploads/sites/2/2026/12/gta-6-copperheads-w-14-rifle-location.png?w=960",
+        "밀포트 시내 북동쪽 항구 진입로 · VICE"
+      ],
+      [
         "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-scoop-container-135.webp"
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-scoop-container-135.webp",
+        "발판으로 쓸 트럭과 위층 주황색 컨테이너 · Open GTA 6 Map"
+      ],
+      [
+        "자물쇠",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-weapon-spawn-105.webp",
+        "JETSAM 옆 문에서 자물쇠 자르기 · Open GTA 6 Map"
       ]
     ],
-    "action": false
+    "action": true,
+    "summary": "밀포트 항구에서 트럭을 밟고 올라가 소음기가 달린 코퍼헤즈 W-14를 찾는 길이에요.",
+    "route": [
+      "weapon-spawn-105"
+    ],
+    "routeLabels": [
+      "트럭과 컨테이너",
+      "W-14 위치"
+    ],
+    "atlasLinks": [
+      "weapon-spawn-105"
+    ],
+    "stepPhotos": [
+      1,
+      2,
+      3,
+      0
+    ],
+    "related": [
+      "g-cut",
+      "box-322",
+      "box-033"
+    ],
+    "references": [
+      [
+        "VICE · 밀포트 항구",
+        "https://www.vice.com/en/article/best-gta-6-scoop-container-locations/"
+      ],
+      [
+        "Leonida Daily · 절단기",
+        "https://leonidadaily.com/guides/gta-6-how-to-open-scoop-containers/"
+      ]
+    ],
+    "reel": "DhWpVu-DgAv",
+    "reelTitle": "@thriller_kill3r",
+    "updated": "2026-12-26"
   },
   {
     "id": "box-139",
@@ -18363,16 +18499,16 @@ D.guides = [
     "title": "길디드 덥스타",
     "en": "Gilded Dubsta",
     "region": "바이스 시티",
-    "place": "스타피시섬 저택의 잠긴 흰 차고 안 금색 SUV",
+    "place": "스타피시섬 서쪽 세이블 서클(Sabal Cir) 저택 · 흰색 셔터 두 개 중 오른쪽",
     "who": "공통",
     "steps": [
-      "스타피시섬 저택에 딸린 흰색 차고를 찾으세요.",
-      "차고 문 가까이에서 화면에 표시되는 동작으로 문을 여세요.",
-      "잠긴 문 안쪽에서 금색 SUV를 확인하세요.",
-      "방향키 ↑를 길게 눌러 WAiNK를 열고, 화면 중앙에 대상을 맞춘 뒤 R1(PS) 또는 RB(Xbox)로 스캔하세요."
+      "스타피시섬 서쪽 세이블 서클(Sabal Cir) 저택의 정문을 넘어 왼쪽으로 가세요. 첫 건물을 지나 진입로를 향해 흰색 셔터 두 개가 나란히 있는 차고를 찾으세요.",
+      "오른쪽 셔터 앞에서 문 열기 동작을 하세요. 안쪽에 금색 SUV가 있고 왼쪽에는 제트스키 두 대가 있어요.",
+      "방향키 ↑를 길게 눌러 WAiNK를 열고 R1(PS5) 또는 RB(Xbox)로 SUV를 스캔하세요. Benefactor Gilded Dubsta라고 나오면 맞아요.",
+      "제트스키도 궁금하면 왼쪽 트레일러로 이동해 모델명을 따로 확인하세요."
     ],
     "reward": "길디드 덥스타 발견 기록",
-    "note": "도감에는 스캔만 해도 기록돼요. 계속 타고 싶다면 정비소에서 개인 차량으로 등록할 수 있는지 확인하세요.",
+    "note": "SUV의 도감 기록은 스캔으로 충분해요. 몰고 나오려면 키 클로너를 준비하세요. 이 차에는 경보 장치와 일반 추적기가 달려 있어요.",
     "tags": [
       "자동차",
       "SUV",
@@ -18380,7 +18516,13 @@ D.guides = [
       "차고",
       "스탠드아웃",
       "Blinged Up",
-      "Starfish Island"
+      "Starfish Island",
+      "금색 덥스타",
+      "골드 덥스타",
+      "금색 제트스키",
+      "세이블 서클",
+      "Sabal Circle",
+      "키 클로너"
     ],
     "mapId": "standout-vehicle-128",
     "x": 530.6875,
@@ -18393,10 +18535,40 @@ D.guides = [
       ],
       [
         "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-128.webp"
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-128.webp",
+        "흰 셔터 안의 길디드 덥스타와 왼쪽 트레일러 · Open GTA 6 Map"
+      ],
+      [
+        "제트스키",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-vehicle-spawn-235.webp",
+        "트레일러에 실린 금색 애저 두 대 · Open GTA 6 Map"
       ]
     ],
-    "action": false
+    "action": false,
+    "stepPhotos": [
+      null,
+      1,
+      null,
+      2
+    ],
+    "related": [
+      "ride-seashark-azure",
+      "g-clone",
+      "g-moses"
+    ],
+    "references": [
+      [
+        "Magic Game World · 스타피시섬 차고",
+        "https://www.magicgameworld.com/gta-6-gilded-dubsta-starfish-island-garage/"
+      ]
+    ],
+    "youtube": {
+      "id": "zvhF9YQ-eTc",
+      "author": "@360GameTV",
+      "full": true,
+      "chapters": []
+    },
+    "updated": "2026-12-26"
   },
   {
     "id": "car-blinged-up-7",
@@ -22071,22 +22243,33 @@ D.guides = [
     "title": "밸리언트 템페스타",
     "en": "Valiant Tempesta",
     "region": "바이스 비치",
-    "place": "워싱턴 비치 경찰 퍼레이드의 흑백 슈퍼카",
+    "place": "바이스 미술관 앞 경찰 모집 행사 · 파란 천막",
     "who": "공통",
     "steps": [
-      "워싱턴 비치에서 경찰 퍼레이드를 찾으세요.",
-      "행렬에 있는 흑백 슈퍼카를 확인하세요.",
-      "방향키 ↑를 길게 눌러 WAiNK를 열고, 화면 중앙에 대상을 맞춘 뒤 R1(PS) 또는 RB(Xbox)로 스캔하세요."
+      "올드비 섬 남동쪽, 오션 비치 북쪽의 바이스 미술관(Vice Museum of Art)으로 가세요.",
+      "입구 계단 앞에서 파란 천막과 파란색·흰색 풍선 아치를 찾으세요. 경찰 모집 행사에 전시된 낮고 검은 슈퍼카가 목표예요.",
+      "방향키 ↑를 길게 눌러 WAiNK를 열고 R1(PS5) 또는 RB(Xbox)로 스캔하세요. 밸리언트 템페스타인지 확인하세요. 접근 권한은 키 클로너, 경보는 작동, 추적기는 고급으로 표시돼요.",
+      "도감에 올리려면 스캔까지만 하세요. 직접 타려면 운전석에서 키 복제를 선택할 수 있지만 주위에 경찰이 있어요."
     ],
     "reward": "밸리언트 템페스타 발견 기록",
-    "note": "도감에는 스캔만 해도 기록돼요. 계속 타고 싶다면 정비소에서 개인 차량으로 등록할 수 있는지 확인하세요.",
+    "note": "경찰 사양은 일반적인 개인 차량 등록을 지원하지 않아요. 모집 행사의 정확한 출현 시각은 확인되지 않았어요.",
     "tags": [
       "자동차",
       "슈퍼카",
       "현장발견",
       "스탠드아웃",
       "Law Order",
-      "Washington Beach"
+      "Washington Beach",
+      "경찰차",
+      "경찰 템페스타",
+      "경찰 모집",
+      "VCPD",
+      "Vice Museum of Art",
+      "오션 비치",
+      "Ocean Beach",
+      "키 클로너",
+      "고급 추적기",
+      "미술관"
     ],
     "mapId": "standout-vehicle-042",
     "x": 569.3,
@@ -22099,10 +22282,58 @@ D.guides = [
       ],
       [
         "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-042.webp"
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-042.webp",
+        "계단과 풍선 아치 앞 경찰 전시차 · Open GTA 6 Map"
+      ],
+      [
+        "위치",
+        "https://gta6-japan.com/images/articles/pegassi-valiant-tempesta-police-location-body-1.webp",
+        "올드비 섬 남동쪽 미술관 · 100% Guides / VICE VAULT"
+      ],
+      [
+        "스캔",
+        "https://gta6-japan.com/images/articles/pegassi-valiant-tempesta-police-location-body-3.webp",
+        "경보와 고급 추적기 표시 · Gamer Guru / VICE VAULT"
+      ],
+      [
+        "운전석",
+        "https://gta6-japan.com/images/articles/pegassi-valiant-tempesta-police-location-body-2.webp",
+        "운전석에서 키 복제 선택 · 100% Guides / VICE VAULT"
       ]
     ],
-    "action": false
+    "action": false,
+    "summary": "바이스 미술관 계단 앞에서 경찰용 템페스타를 스캔하세요. 키 클로너와 고급 추적기 표시도 확인할 수 있어요.",
+    "stepPhotos": [
+      2,
+      1,
+      3,
+      4
+    ],
+    "related": [
+      "g-clone"
+    ],
+    "references": [
+      [
+        "VICE VAULT · 전시 위치",
+        "https://gta6-japan.com/en/guides/pegassi-valiant-tempesta-police-location/?lang=en"
+      ],
+      [
+        "GTABase · 등록 여부",
+        "https://www.gtabase.com/vehicles/gta-6/police-tempesta"
+      ]
+    ],
+    "youtube": {
+      "id": "RMGdwkZ5VFw",
+      "author": "@T5G2",
+      "full": true,
+      "chapters": [
+        [
+          17,
+          "경찰 템페스타"
+        ]
+      ]
+    },
+    "updated": "2026-12-26"
   },
   {
     "id": "car-leonida-man-1",
@@ -25393,18 +25624,20 @@ D.guides = [
   {
     "id": "box-322",
     "cat": "컨테이너",
-    "title": "컨테이너 세 칸 위 · 322",
-    "en": "Scoop container(hard)",
+    "title": "노박 로랑 시계와 현금 1만 달러 · 322",
+    "en": "Novak Laurent Haute Grandeur · Platinum & Lacquered Blue",
     "region": "밀포트",
-    "place": "컨테이너 세 칸 위 · 항구 북서쪽",
+    "place": "항구 북서쪽 언덕 옆 · 맨 위 SCOOP",
     "who": "공통",
     "steps": [
-      "항구 북서쪽에 도착하면 컨테이너 세 칸 위를 먼저 살펴보세요.",
-      "제보자는 헬리콥터를 이용해 컨테이너 세 칸이 쌓인 곳 위로 접근했어요. 다른 진입 경로는 확인되지 않았어요.",
-      "문 앞에서 PS5는 △, Xbox는 Y를 누르세요. R2 또는 RT를 누르는 힘을 조절해 표시가 분홍색 구간 안에 머물게 하세요."
+      "밀포트 항구 북서쪽에서 숲을 등진 컨테이너 더미를 찾으세요. 세 칸 위에 한 칸이 더 올라간 쪽이에요.",
+      "헬기를 이용한다면 맨 위 SCOOP 문 바로 앞의 파란 컨테이너 지붕에 내리세요. 문이 열릴 공간을 비워 두세요.",
+      "절단기를 꺼내려면 자물쇠 앞에서 PS5는 △, Xbox는 Y를 누르세요. R2 또는 RT를 누르는 힘을 조절해 표시를 분홍색 구간에 유지하세요.",
+      "상자 뒤 어두운 구석에서 시계와 현금을 따로 챙기세요. 현금은 $4,000 두 묶음과 $2,000 한 묶음이에요.",
+      "제이슨의 옷장에서 액세서리 → 시계를 열고 파란색 다이얼과 검은색 가죽줄을 확인하세요."
     ],
-    "reward": "보상 미확인",
-    "note": "약도에서 126번 지점보다 남쪽에 있는 표식을 찾으세요. 내용물은 아직 확인되지 않았어요.",
+    "reward": "노박 로랑 오트 그랑되르 시계와 현금 $10,000",
+    "note": "헬기가 없다면 야적장의 텔레핸들러로 승용차를 아래쪽 갈색 컨테이너 위에 올려 보세요. 트럭 운전석 지붕 → 갈색 컨테이너 → 승용차 지붕 → 파란 컨테이너 순서로 올라가는 방법도 있어요.",
     "tags": [
       "SCOOP 컨테이너",
       "스쿱",
@@ -25412,20 +25645,94 @@ D.guides = [
       "추가 조건",
       "절단기",
       "Cut-Off Tool",
-      "3챕터"
+      "3챕터",
+      "의상",
+      "옷장",
+      "액세서리",
+      "시계",
+      "손목시계",
+      "명품 시계",
+      "고급 시계",
+      "노박 로랑",
+      "제이슨",
+      "10000",
+      "현금",
+      "컨테이너 세 칸 위"
     ],
     "mapId": "scoop-container-322",
     "x": 481.8125,
     "y": 289.8125,
     "chapter": 3,
-    "unknown": true,
+    "unknown": false,
     "pics": [
       [
+        "착용",
+        "https://www.middleeastgamer.com/wp-content/uploads/2026/12/gta-6-novak-laurent-haute-grandeur-watch-1024x576.jpg",
+        "파란색 다이얼과 검은색 가죽줄 · Middle East Gamer"
+      ],
+      [
+        "쌓인 위치",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-luxury-watch-042.webp",
+        "언덕을 등지고 쌓은 컨테이너 더미 · Open GTA 6 Map"
+      ],
+      [
+        "접근",
+        "https://www.middleeastgamer.com/wp-content/uploads/2026/12/gta-6-10000-cash-watch-scoop-container-location-1024x576.jpg",
+        "문 앞 파란 컨테이너 위에 착륙한 모습 · Middle East Gamer"
+      ],
+      [
         "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-scoop-container-322.webp"
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-scoop-container-322.webp",
+        "문을 연 뒤 안쪽 상자 확인 · Open GTA 6 Map"
       ]
     ],
-    "action": false
+    "action": true,
+    "wear": "직접 획득",
+    "summary": "밀포트 항구의 가장 높은 컨테이너에서 파란 다이얼 시계와 현금 세 묶음을 함께 챙기세요.",
+    "route": [
+      "luxury-watch-042"
+    ],
+    "routeLabels": [
+      "SCOOP 입구",
+      "시계 위치"
+    ],
+    "atlasLinks": [
+      "luxury-watch-042"
+    ],
+    "stepPhotos": [
+      1,
+      2,
+      null,
+      3,
+      0
+    ],
+    "related": [
+      "g-cut",
+      "box-135",
+      "box-033",
+      "watch-catalan"
+    ],
+    "references": [
+      [
+        "Middle East Gamer · 현금과 시계",
+        "https://www.middleeastgamer.com/gta-6-scoop-containers/"
+      ],
+      [
+        "Magic Game World · 항구 위치",
+        "https://www.magicgameworld.com/gta-6-millport-harbour-from-the-mother-rushwood-entrance-to-the-10000-container/"
+      ],
+      [
+        "Magic Game World · 헬기 없이 오르기",
+        "https://www.magicgameworld.com/how-to-reach-the-millport-container-watch-in-gta-6-without-a-helicopter/"
+      ]
+    ],
+    "youtube": {
+      "id": "6EskImwRblU",
+      "author": "@RealMalq",
+      "full": true,
+      "chapters": []
+    },
+    "updated": "2026-12-26"
   },
   {
     "id": "box-093",
@@ -33714,6 +34021,111 @@ D.guides = [
     "y": 568.25
   },
   {
+    "id": "hat-frontier",
+    "cat": "의상",
+    "wear": "직접 획득",
+    "title": "미니골프장의 아서 모건 카우보이 모자",
+    "en": "Genuine Cowboy Hat · Brown Leather",
+    "region": "웨이닝 샌즈",
+    "place": "프런티어 어드벤처 골프 · 초록색 GENERAL STORE 간판 뒤",
+    "who": "제이슨 · 루시아",
+    "summary": "장터를 놓쳤다면 웨이닝 샌즈 미니골프장에 들러 보세요. 초록색 간판을 넘으면 나무 상자 위에 갈색 가죽 모자가 있어요.",
+    "steps": [
+      "웨이닝 샌즈의 프런티어 어드벤처 골프에서 빨간 START HERE 팻말을 찾으세요.",
+      "코스 옆 초록색 GENERAL STORE 건물로 가서 낮게 튀어나온 나무 차양을 타고 올라가세요.",
+      "간판 위쪽 끝을 잡고 넘어가세요. 뒤에 나무 벽으로 둘러싸인 작은 공간이 있어요.",
+      "빨간 양동이 옆 나무 상자 위에서 갈색 카우보이 모자를 주우세요.",
+      "모자를 쓴 채 아지트 옷장이나 의류점 탈의실로 가세요. 발견한 모자를 저장하라는 안내가 뜨면 저장하고 모자 목록에 남았는지 확인하세요."
+    ],
+    "reward": "아서 모건 스타일의 갈색 가죽 카우보이 모자 · 무료",
+    "note": "제이슨과 루시아가 각각 착용한 사례가 있어요. 한 명이 주우면 다른 캐릭터의 옷장에도 들어가는지는 확인되지 않았어요.",
+    "tags": [
+      "의상",
+      "옷장",
+      "모자",
+      "액세서리",
+      "카우보이",
+      "아서 모건",
+      "아서모건",
+      "레드 데드 리뎀션",
+      "레데리",
+      "RDR2",
+      "Arthur Morgan's Hat",
+      "미니골프",
+      "미니 골프",
+      "Frontier Adventure Golf",
+      "무료 모자"
+    ],
+    "mapId": "clothing-pickups-017",
+    "x": 502.7812,
+    "y": 395.1875,
+    "atlasLinks": [
+      "mini-golf-002"
+    ],
+    "route": [
+      "mini-golf-002"
+    ],
+    "routeLabels": [
+      "모자 위치",
+      "골프장 입구"
+    ],
+    "unknown": false,
+    "action": true,
+    "pics": [
+      [
+        "착용",
+        "https://i0.wp.com/playday.one/wp-content/uploads/2026/12/Grand-Theft-Auto-VI-2026_12_04-00-01-18-scaled.png?w=920",
+        "루시아의 갈색 카우보이 모자 착용 모습 · DayOne"
+      ],
+      [
+        "입구",
+        "https://centrallobbybr.com/guias/gta-6-veja-como-conseguir-o-chapeu-do-arthur-morgan-no-jogo/capa?imagem=181",
+        "빨간 START HERE 팻말 · Central Lobby"
+      ],
+      [
+        "차양",
+        "https://centrallobbybr.com/guias/gta-6-veja-como-conseguir-o-chapeu-do-arthur-morgan-no-jogo/capa?imagem=182",
+        "초록색 상점의 차양 · Central Lobby"
+      ],
+      [
+        "간판",
+        "https://centrallobbybr.com/guias/gta-6-veja-como-conseguir-o-chapeu-do-arthur-morgan-no-jogo/capa?imagem=183",
+        "간판 뒤로 넘어가는 지점 · Central Lobby"
+      ],
+      [
+        "모자 줍기",
+        "https://centrallobbybr.com/guias/gta-6-veja-como-conseguir-o-chapeu-do-arthur-morgan-no-jogo/capa?imagem=184",
+        "나무 상자 위의 모자 · Central Lobby"
+      ],
+      [
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-clothing-pickups-017.webp",
+        "간판 뒤 상자가 놓인 곳 · Open GTA 6 Map"
+      ]
+    ],
+    "stepPhotos": [
+      1,
+      2,
+      3,
+      4,
+      0
+    ],
+    "related": [
+      "outfit-cowboy"
+    ],
+    "references": [
+      [
+        "Central Lobby · 골프장 동선",
+        "https://centrallobbybr.com/guias/gta-6-veja-como-conseguir-o-chapeu-do-arthur-morgan-no-jogo"
+      ],
+      [
+        "DayOne · 착용과 저장",
+        "https://playday.one/2026/12/04/how-to-get-arthur-morgans-hat-in-gta-6/"
+      ]
+    ],
+    "updated": "2026-12-26"
+  },
+  {
     "id": "outfit-cowboy",
     "title": "기타 케이스 위의 카우보이 모자",
     "en": "Genuine Cowboy Hat · Orchard Avenue Yard Sale",
@@ -33747,10 +34159,31 @@ D.guides = [
     "cat": "의상",
     "unknown": false,
     "action": false,
-    "pics": [],
+    "pics": [
+      [
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-clothing-pickups-033.webp",
+        "노란 픽업트럭 뒤로 보이는 장터 진입로 · Open GTA 6 Map"
+      ]
+    ],
     "wear": "장터 구매",
     "x": 308.1562,
-    "y": 420.7812
+    "y": 420.7812,
+    "related": [
+      "hat-frontier"
+    ],
+    "stepPhotos": [
+      0,
+      null,
+      null
+    ],
+    "references": [
+      [
+        "Central Lobby · 두 곳 비교",
+        "https://centrallobbybr.com/guias/gta-6-veja-como-conseguir-o-chapeu-do-arthur-morgan-no-jogo"
+      ]
+    ],
+    "updated": "2026-12-26"
   },
   {
     "id": "outfit-yard",
@@ -41698,14 +42131,16 @@ D.guides = [
     "title": "애저 제트스키",
     "en": "Seashark Azure",
     "region": "중부",
-    "place": "내륙 수로 · 물가 차양 아래와 키 렌토",
+    "place": "물가 차양 · 키 렌토 선착장 · 스타피시섬 금색 제트스키",
     "who": "공통",
     "steps": [
       "해안선을 따라 걸으며 지붕이 있는 보트 계류장 아래를 살펴보세요. 물 위의 작은 제트스키를 타면 모델명을 볼 수 있어요.",
-      "이곳이 비었다면 키 렌토의 티키 터치다운 뒤쪽 선착장도 확인하세요. 같은 부두에 세드나도 있으니 Azure라고 표시되는지 확인하세요."
+      "이곳이 비었다면 키 렌토의 티키 터치다운 뒤쪽 선착장도 확인하세요. 같은 부두에 세드나도 있으니 Azure라고 표시되는지 확인하세요.",
+      "금색을 찾는다면 스타피시섬 서쪽 세이블 서클(Sabal Cir) 저택으로 가세요. 정문 왼쪽 첫 건물을 지나 나란한 흰 셔터 중 오른쪽을 여세요.",
+      "금색 길디드 덥스타 왼쪽의 트레일러를 보세요. 금색 제트스키 두 대가 실려 있어요. WAiNK로 스캔해 Seashark Azure인지 확인하세요."
     ],
     "reward": "아주르",
-    "note": "항해한 기록은 남길 수 있지만 자동차처럼 개인 차고에 등록할 수 없어요.",
+    "note": "금색은 차고에서 발견한 위치예요. 트레일러에서 내려 물에 띄울 수 있는지는 확인되지 않았어요. 바로 타려면 물가나 선착장으로 가세요. 제트스키는 개인 차고에 등록할 수 없어요.",
     "tags": [
       "아주르",
       "시샤크",
@@ -41714,7 +42149,14 @@ D.guides = [
       "주차",
       "필드",
       "길거리",
-      "길바닥"
+      "길바닥",
+      "스타피시섬",
+      "금색 애저",
+      "황금 제트스키",
+      "골드 제트스키",
+      "Golden Jet Ski",
+      "길디드 덥스타",
+      "Sabal Cir"
     ],
     "ride": "street",
     "action": false,
@@ -41723,11 +42165,13 @@ D.guides = [
     "x": 409.5625,
     "y": 471.4375,
     "route": [
-      "bar-137"
+      "bar-137",
+      "vehicle-spawn-235"
     ],
     "routeLabels": [
       "물가 차양",
-      "티키 터치다운"
+      "티키 터치다운",
+      "스타피시섬 차고"
     ],
     "areas": [
       "키 렌토",
@@ -41739,8 +42183,38 @@ D.guides = [
       [
         "차량",
         "https://img.gtaboss.gg/vehicles/gta-6/gta6_azure/hero-fd500b3e-render.webp"
+      ],
+      [
+        "차고",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-128.webp",
+        "흰 셔터 안의 길디드 덥스타와 왼쪽 트레일러 · Open GTA 6 Map"
+      ],
+      [
+        "제트스키",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-vehicle-spawn-235.webp",
+        "트레일러에 실린 금색 애저 두 대 · Open GTA 6 Map"
       ]
-    ]
+    ],
+    "summary": "물 위에서 탈 수 있는 애저와 스타피시섬 차고의 금색 애저를 구분해서 찾으세요.",
+    "atlasLinks": [
+      "vehicle-spawn-235"
+    ],
+    "stepPhotos": [
+      null,
+      null,
+      1,
+      2
+    ],
+    "related": [
+      "car-blinged-up-6"
+    ],
+    "references": [
+      [
+        "Magic Game World · 스타피시섬 차고",
+        "https://www.magicgameworld.com/gta-6-gilded-dubsta-starfish-island-garage/"
+      ]
+    ],
+    "updated": "2026-12-26"
   },
   {
     "id": "ride-calder-cb69",

@@ -310,6 +310,18 @@ export function publish(shell){
   assert.equal(w.guide.g.reel,'DgaQI7wjIJA')
   assert(w.guide.g.route.includes(w.guide.pin)&&w.guide.g.pics[w.guide.picIndex][1],slug)
  }
+ assert.equal(D.atlas.filter(a=>a[1]==='streetart').length,112)
+ assert(items.get('car-fine-art-1').route.includes('garage-020'))
+ const rifle=ctx.window.WeaponBook.lookup('copperheads-w-14').guide
+ assert.equal(rifle.id,'box-135')
+ assert.equal(rifle.g.reel,'DhWpVu-DgAv')
+ assert.equal(rifle.pin,'weapon-spawn-105')
+ assert(rifle.g.pics[rifle.picIndex][1]&&rifle.g.route.includes(rifle.pin))
+ for(const [id,pin] of [['box-135',rifle.pin],['box-322','luxury-watch-042'],['ride-seashark-azure','vehicle-spawn-235'],['hat-frontier','mini-golf-002']]){
+  const g=items.get(id)
+  assert(g.atlasLinks.includes(pin)&&g.route.includes(pin)&&!g.unknown,id)
+ }
+ assert.equal(VEHICLE_PRICES['car-law-order-5'].canRegister,false)
  const tuning=ctx.window.Tuning
  const fr36=items.get('ride-fathom-fr36'),dragBuild=tuning.options(models.get('Fathom FR36')).speed
  assert.equal(fr36.reel,'Dg3RggrjVfK')
@@ -504,7 +516,7 @@ export function publish(shell){
     if(gate[key]?.length)body+='<h2>'+label+'</h2>'+list(gate[key].map(k=>anchor(k)))
    }
    body+=ctx.window.GuidePhotos.markings(g)
-   if((g.reel||g.stepPhotos)&&g.routeLabels&&!g.youtube)body+='<h2>공략 지도</h2>'+list([id,...g.route.map(t=>'map-'+t)].map((pin,i)=>focus(pin)+esc(g.routeLabels[i])+'</a>'))
+   if((g.reel||g.stepPhotos)&&g.routeLabels&&(!g.youtube||g.youtube.full))body+='<h2>공략 지도</h2>'+list([id,...g.route.map(t=>'map-'+t)].map((pin,i)=>focus(pin)+esc(g.routeLabels[i])+'</a>'))
    if(g.steps?.length)body+='<h2>진행 순서</h2><ol>'+g.steps.map((t,i)=>'<li>'+esc(t)+ctx.window.GuidePhotos.step(g,i)+'</li>').join('')+'</ol>'
    const real=ctx.window.RealCars.labels(D.vehicles.models[D.vehicles.index[id]])
    if(real)body+=para('닮은 실차 · '+real)
@@ -518,11 +530,12 @@ export function publish(shell){
    if(ctx.window.RaceGuide.related.has(id))body+=' '+anchor('racing-guide','레이싱 추천 차량과 튜닝')
    if(ctx.window.ScreenCars.entries.has(id))body+=anchor('screen-cars','작품 속 유명 차량 도감')
    if(id==='ride-karin-futo'||id==='car-street-racer-5')body+=' '+anchor('drift','후토 드리프트 연습')
+   body+=ctx.window.GuidePhotos.references(g)
    if(g.youtube){
-    const {author,id:clip,chapters}=g.youtube
-    body+='<h2>차량과 정비소 지도</h2>'+list([id,...g.route.map(t=>'map-'+t)].map((pin,i)=>focus(pin)+esc(g.routeLabels[i])+'</a>'))+
-     '<h2>도움이 될 만한 영상</h2><a rel="noreferrer" href="https://www.youtube.com/shorts/'+esc(clip)+'">'+esc(author)+' · 영상 보기</a>'+
-     list(chapters.map(([s,text])=>'<a rel="noreferrer" href="https://www.youtube.com/watch?v='+esc(clip)+'&amp;t='+s+'s">'+esc(text)+'</a>'))
+    const {author,id:clip,chapters,full}=g.youtube
+    if(!full&&g.route)body+='<h2>차량과 정비소 지도</h2>'+list([id,...g.route.map(t=>'map-'+t)].map((pin,i)=>focus(pin)+esc(g.routeLabels[i])+'</a>'))
+    body+='<h2>도움이 될 만한 영상</h2><a rel="noreferrer" href="https://www.youtube.com/'+(full?'watch?v=':'shorts/')+esc(clip)+'">'+esc(author)+' · 영상 보기</a>'
+    if(chapters.length)body+=list(chapters.map(([s,text])=>'<a rel="noreferrer" href="https://www.youtube.com/watch?v='+esc(clip)+'&amp;t='+s+'s">'+esc(text)+'</a>'))
    }
    if(g.post)body+='<p><a href="https://www.instagram.com/p/'+esc(g.post.id)+'/" rel="noreferrer">'+esc(g.post.author)+' · 게시물 보기</a></p>'
    if(g.reel)body+='<h2>도움이 될 만한 영상</h2><p>'+esc(g.reelTitle)+' <a href="https://www.instagram.com/reel/'+esc(g.reel)+'/" rel="noopener noreferrer" target="_blank">영상 보기 ↗</a></p>'
