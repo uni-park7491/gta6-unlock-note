@@ -27,7 +27,8 @@ function build(){
 }
 
 function entry(v,guide,rank){
- const tunes=Tuning.options(v),tracker=window.VehicleTrackers.get(guide,v)
+ // A guide for one scanned car can be the only entry for a model with multiple tracker grades.
+ const tunes=Tuning.options(v),tracker=window.VehicleTrackers.get(guide?.tracker?null:guide,v)
  const pricing=guide?window.VEHICLE_PRICES?.[guide.id]:rank?.profile
  const photo=guide&&(rewardPhotos(guide).find(p=>!p.external)?.url||picFor(guide))
  return {

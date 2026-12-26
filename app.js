@@ -284,7 +284,7 @@ function prepareFieldPhotos(){
   'gta6-treasure':'10-50',
   'gta6-underwater':'4',
   'message-bottle':'1-6',
-  'gta6-vehicle-spawn':'127 143 168 321',
+  'gta6-vehicle-spawn':'93 127 143 168 321',
  }
  for(const [prefix,ranges] of Object.entries(files)){
   const ext=['safehouse','landmark','garage'].includes(prefix)?'jpg':'webp'
@@ -298,10 +298,12 @@ function prepareFieldPhotos(){
  }
  checked.set('story-get-shirleys-rum',checked.get('random-event-075'))
  checked.set('story-ufo-abduction',checked.get('random-event-815'))
- const wyman=['suite-03',4,6,'suite-01',17,19,9,11,15,13,21,24,27,29,31]
+ const wyman=['suite-03',4,6,'suite-01',17,19,9,11,null,13,21,24,27,29,31]
  wyman.forEach((n,i)=>{
+  const pin='wyman-car-'+String(i+1).padStart(3,'0')
+  if(n===null)return checked.set(pin,D.closeups[pin])
   const file=typeof n==='string'?'gta-guide-wyman-'+n:'gta-6-guide-wyman-'+n
-  checked.set('wyman-car-'+String(i+1).padStart(3,'0'),'https://static.actugaming.net/media/2026/11/'+file+'.jpg')
+  checked.set(pin,'https://static.actugaming.net/media/2026/11/'+file+'.jpg')
  })
  checked.set('scoop-container-005',checked.get('wyman-car-013'))
  // The two player captures belong to the Bayside garage only.

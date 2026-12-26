@@ -195,6 +195,7 @@ window.VehicleTrackers=(()=>{
  // A location scan takes precedence over a model. Conflicting lists alone do
  // not establish that both versions spawn. Only documented cases get both filters.
  const examples={
+  'Emperor Vectre':['일반 / 고급','일반형은 일반 추적기, 웨이닝 샌즈 차고의 금색 벡터는 고급 추적기로 확인됐어요.'],
   'Declasse Endurance Mamba GT':['없음','와이먼의 복원차 수령 화면 기준이에요.'],
   'Progen Royal Ruby Emerus':['미확인','일반으로 기록한 자료가 있지만 다른 자료와 일치하지 않아요.'],
   'Brute Ambulance':['일반','키 렌토의 해밀턴 클리닉 구급차 기준이에요. 드클라스 구급차와 구분하세요.'],
@@ -228,6 +229,7 @@ window.VehicleTrackers=(()=>{
   'ride-pegassi-infernus-96':['고급 / 없음','일반형은 고급이에요. 라 펄 트레일러 차량은 추적기가 없다는 제보가 있어요.']
  }
  const points={
+  'vehicle-spawn-093':['고급','웨이닝 샌즈 차고의 금색 벡터에서 고급 추적기가 확인됐어요. 일반 모델에는 일반 추적기가 달린 경우도 있어요.'],
   'vehicle-request-011':['고급','랜디 의뢰 중 경찰서 주차장 7층의 인퍼너스 기준이에요.'],
   'vehicle-request-001':['없음','모제스 의뢰 중 그레이슨 차고의 바모스 기준이에요.'],
   'vehicle-spawn-241':['없음','택시 공통 자료 기준이에요. 차종별 스캔은 아직 확인되지 않았어요.'],

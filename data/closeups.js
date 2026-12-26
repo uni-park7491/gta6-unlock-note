@@ -14,7 +14,7 @@ D.closeups = {
   "wyman-car-006": "https://static.actugaming.net/media/2026/11/gta-6-guide-wyman-19.jpg",
   "wyman-car-007": "https://static.actugaming.net/media/2026/11/gta-6-guide-wyman-9.jpg",
   "wyman-car-008": "https://static.actugaming.net/media/2026/11/gta-6-guide-wyman-11.jpg",
-  "wyman-car-009": "https://static.actugaming.net/media/2026/11/gta-6-guide-wyman-15.jpg",
+  "wyman-car-009": "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-find-cars-for-wyman-37.jpg",
   "wyman-car-010": "https://static.actugaming.net/media/2026/11/gta-6-guide-wyman-13.jpg",
   "wyman-car-011": "https://static.actugaming.net/media/2026/11/gta-6-guide-wyman-22.jpg",
   "wyman-car-012": "https://static.actugaming.net/media/2026/11/gta-6-guide-wyman-24.jpg",
