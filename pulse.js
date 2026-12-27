@@ -9,24 +9,37 @@ window.Pulse=(()=>{
  let poll=0,showTop=false,topPending=false,lastLoad=0
 
  // Keep only a fixed source category and campaign slot. Never send a referrer, path, search term or account.
+ function disabled(){
+  if(navigator.doNotTrack==='1'||window.doNotTrack==='1'||navigator.globalPrivacyControl)return true
+  try{return localStorage.getItem('gta6kr:metrics-optout')==='1'}catch{return false}
+ }
  function recordEntry(){
-  if(navigator.webdriver||!['gta6kr.com','www.gta6kr.com'].includes(location.hostname))return
+  if(disabled()||navigator.webdriver||!['gta6kr.com','www.gta6kr.com'].includes(location.hostname))return
   const query=new URLSearchParams(location.search)
-  const source=query.get('utm_source')
+  const source=(query.get('utm_source')||'').toLowerCase()
+  const campaign=query.get('utm_campaign')
+  const tag=query.get('ig')||(source==='instagram'&&campaign==='gta6kr_profile'?'profile':
+   source==='instagram'&&campaign==='gta6kr_people'?query.get('utm_content'):'')
+  const episode=/^ep(0[1-9]|[12]\d|3[0-2])$/.test(tag)?Number(tag.slice(2)):0
+  const profile=tag==='profile'
   const clips=['01_comet88','02_shirley','03_luchador','04_yacht','05_bag']
   let channel_name='unknown',clip_number=0
-  if(['instagram','youtube'].includes(source)&&query.get('utm_campaign')==='gta6kr_first5'){
+  if(profile||episode){
+   channel_name='instagram'
+  }else if(['instagram','youtube'].includes(source)&&campaign==='gta6kr_first5'){
    channel_name=source
    clip_number=1+clips.indexOf(query.get('utm_content'))
+  }else if(['instagram','youtube'].includes(source)){
+   channel_name=source
   }else if(document.referrer){
    const host=new URL(document.referrer).hostname
    const is=d=>host===d||host.endsWith('.'+d)
    if(is('gta6kr.com'))return
    channel_name=is('google.com')||is('google.co.kr')?'google':is('naver.com')?'naver':is('instagram.com')?'instagram':is('youtube.com')||is('youtu.be')?'youtube':'other'
   }
-  const stored='entry:'+channel_name+':'+clip_number
+  const stored='entry:'+channel_name+':'+(profile?'profile':episode?'ep'+episode:clip_number)
   setTimeout(()=>{
-   if(document.hidden)return
+   if(document.hidden||disabled())return
    try{
     if(Date.now()-Number(sessionStorage.getItem(stored))<ttl)return
     sessionStorage.setItem(stored,String(Date.now()))
@@ -36,6 +49,7 @@ window.Pulse=(()=>{
     method:'POST',credentials:'omit',referrerPolicy:'no-referrer',
     headers:{'Content-Type':'application/json',apikey:key},body:JSON.stringify({channel_name,clip_number})
    }).catch(()=>{})
+   if(profile||episode)window.SiteMetrics?.entry(channel_name,episode,profile)
   },1500)
  }
  try{recordEntry()}catch{}
@@ -121,10 +135,10 @@ window.Pulse=(()=>{
  // Count an opened guide after a short dwell, not on prefetch or UI re-renders.
  function count(el){
   const id=el.dataset.pulse
-  if(id.startsWith('glitch-')||document.hidden||navigator.webdriver||
+  if(disabled()||id.startsWith('glitch-')||document.hidden||navigator.webdriver||
      !['gta6kr.com','www.gta6kr.com','uni-park7491.github.io'].includes(location.hostname))return
   setTimeout(()=>{
-   if(!el.isConnected||document.hidden||(current?.id!==id&&page!==id)||el.closest('[hidden]'))return
+   if(disabled()||!el.isConnected||document.hidden||(current?.id!==id&&page!==id)||el.closest('[hidden]'))return
    const key='gta6kr-view:'+id,now=Date.now()
    let previous=seen.get(id)||0
    try{previous=Math.max(previous,Number(sessionStorage.getItem(key))||0)}catch{}
@@ -133,6 +147,7 @@ window.Pulse=(()=>{
    try{sessionStorage.setItem(key,String(now))}catch{}
    // No account authorization or tab identifier is included.
    publicCall({action:'view',id}).catch(()=>{})
+   window.SiteMetrics?.guide(id)
   },4000)
  }
  function mount(root){

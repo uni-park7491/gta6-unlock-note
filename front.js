@@ -270,6 +270,7 @@ function createFront(){
    results.scrollTop=0
    const words=searchWords(q.value)
    if(!words.length){
+    window.SiteMetrics?.search(q,false)
     results.innerHTML='<h3>추천 검색어</h3>'+['세계관','인물 관계도','크루 모집','드리프트','무기 도감','트로피','미션이 안 뜰 때','치트키','PC판','돈 버는 법','법인 차량'].map(x=>`<button type="button" data-fill="${x}">${x}${icon('ArrowUpRight',16)}</button>`).join('')
     return
    }
@@ -333,6 +334,7 @@ function createFront(){
    matches.sort((a,b)=>order(a)-order(b))
    const part=matches.slice(0,12)
    const total=matches.length+morePages.length,shown=part.length+morePages.length
+   window.SiteMetrics?.search(q,total>0)
    const status=total?'검색 결과 '+f(total)+'건'+(total>shown?' · '+shown+'건 표시':''):'일치하는 공략이 없습니다'
    const guideResult=g=>{
     const real=window.RealCars.match(specOf(g),words),scan=trackerOf(g)

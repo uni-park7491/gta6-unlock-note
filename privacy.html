@@ -14,7 +14,7 @@
 <main>
 <nav><a href="./#guide">GTA6 <b>KOREA</b></a><a href="./#me">마이페이지</a></nav>
 <h1>개인정보처리방침</h1>
-<time datetime="2026-12-22">2026년 12월 22일 시행</time>
+<time datetime="2026-12-28">2026년 12월 28일 시행</time>
 <p>GTA6 KOREA는 게임 공략과 지역 정보를 나누는 비공식 팬 커뮤니티입니다. 공략과 게시판은 회원가입 없이 읽을 수 있습니다.</p>
 <h2>로그인과 계정 복구</h2>
 <p>Google로 계속하면 Google에서 전달하는 계정 식별자, 이메일, 인증 여부와 기본 프로필 정보가 Supabase 인증 서비스에 저장됩니다. 이 정보는 본인 확인, 로그인과 계정 연결에 사용합니다. Google 이름이나 사진을 커뮤니티 프로필로 자동 공개하지 않습니다. Gmail이나 Drive의 내용에 접근할 권한은 요청하지 않습니다.</p>
@@ -29,7 +29,41 @@
 <h2>공략 참여와 인기 집계</h2>
 <p>공략과 글리치에 참여하면 회원별로 항목마다 최근 선택과 시각을 저장합니다. 최근 7일의 합계와 성공 제보 시각만 공개합니다. 선택은 바꾸거나 취소할 수 있습니다. 취소하면 해당 제보와 참여 점수가 사라지며, 탈퇴하면 남아 있는 제보 기록도 삭제합니다.</p>
 <p>최근 본 공략은 이 브라우저에 저장하며 홈에서 지울 수 있습니다. 인기 순위에는 항목별 조회 수를 사용합니다. 같은 탭의 반복 조회를 줄이기 위해 세션 저장소를 사용합니다. 인기 집계용 서버에는 개인별 열람 목록을 만들지 않습니다.</p>
-<p>검색과 영상으로 들어오는 횟수를 알아보기 위해 유입 채널과 영상 번호별로 날짜별 합계만 기록합니다. 검색어, 원본 주소, 계정 정보는 이 집계에 보내지 않습니다. 같은 탭에서 30분 안에 같은 경로로 새로고침한 경우는 한 번만 셉니다. 매번 집계할 때 90일이 지난 합계는 삭제합니다.</p>
+<h2>사이트 이용 통계</h2>
+<p>어떤 공략을 더 준비할지 정하기 위해 유입 경로와 영상 번호, 공략 조회, 검색 주제와 결과 유무, 디스코드·카카오톡 링크 클릭, 신규·재방문과 화면을 보고 있는 시간을 합산합니다. 같은 탭에서 같은 경로로 30분 안에 새로고침하면 유입은 한 번만 셉니다.</p>
+<p>검색 내용은 브라우저에서 정해진 게임 용어로 분류하고, 일치하지 않으면 ‘기타’로 처리합니다. 검색 원문, 출처 주소, 회원 정보나 브라우저별 식별번호는 이용 통계에 보내지 않습니다. 중복 집계를 줄이기 위해 마지막으로 센 날짜와 분을 이 브라우저에 저장합니다. 90일 이내 방문 기록이 있으면 재방문으로 셉니다.</p>
+<p>서버에는 날짜별 합계와 분별 활동 수만 저장합니다. 새 통계를 기록할 때 90일이 지난 일별 합계와 하루가 지난 분별 합계를 지웁니다. 브라우저의 추적 방지 신호(GPC 또는 DNT)가 켜져 있으면 집계하지 않습니다. 아래 설정은 이 브라우저에서만 적용됩니다.</p>
+<button type="button" id="metrics-toggle" style="background:#252937;color:#fff;border:1px solid #70768b;padding:10px 16px;border-radius:8px;font:inherit;cursor:pointer">이용 통계 끄기</button>
+<p role="status" id="metrics-state"></p>
+<script>
+(()=>{
+ const control=document.getElementById('metrics-toggle'),state=document.getElementById('metrics-state')
+ const key='gta6kr:metrics-optout'
+ function show(change){
+  if(navigator.doNotTrack==='1'||window.doNotTrack==='1'||navigator.globalPrivacyControl){
+   control.hidden=true
+   state.textContent='브라우저의 추적 방지 설정으로 이용 통계가 꺼져 있습니다.'
+   return
+  }
+  try{
+   if(change){
+    if(localStorage.getItem(key)==='1')localStorage.removeItem(key)
+    else{
+     localStorage.setItem(key,'1')
+     for(const name of ['day','minute'])localStorage.removeItem('gta6kr:metrics-'+name)
+    }
+   }
+   const off=localStorage.getItem(key)==='1'
+   control.textContent=off?'이용 통계 켜기':'이용 통계 끄기'
+   state.textContent=off?'이 브라우저의 이용 통계가 꺼져 있습니다.':'이 브라우저의 이용 통계가 켜져 있습니다.'
+  }catch{
+   state.textContent='브라우저 저장소를 사용할 수 없습니다. 브라우저의 추적 방지 설정을 이용해 주세요.'
+  }
+ }
+ control.onclick=()=>show(true)
+ show(false)
+})()
+</script>
 <h2>기록 관리와 회원 탈퇴</h2>
 <p>마이페이지에서 닉네임을 바꾸거나 계정을 관리할 수 있습니다. 개인 보관함과 완료 표시는 직접 삭제하거나 백업할 수 있습니다. 회원 정보는 회원 탈퇴 시까지 보관하고, 탈퇴하면 계정과 개인 보관함, 완료 기록과 등급·배지를 삭제합니다. 작성한 글과 댓글은 탈퇴회원으로 남으므로 지울 내용은 탈퇴 전에 삭제해 주세요. 비회원 기록은 사용 중인 브라우저에서 지울 수 있습니다.</p>
 <p>Discord 접근 권한은 Discord 사용자 설정의 승인한 앱에서 철회할 수 있습니다. 사이트 계정까지 삭제하려면 권한을 철회하기 전에 마이페이지에서 회원 탈퇴를 진행하세요.</p>

@@ -1633,7 +1633,10 @@ function searchInput(ev){
  if(query)S.home=false
  if(S.q&&page==='story'&&S.chapter)S.chapter=''
  clearTimeout(searchTimer)
- const run=()=>{S.limit=40;refresh()}
+ const run=()=>{
+  S.limit=40;refresh()
+  if(ev.target.value===query)window.SiteMetrics?.search(ev.target,rows.length>0)
+ }
  if(start){run();commit(true)}
  else searchTimer=setTimeout(()=>{run();checkpoint()},110)
 }
