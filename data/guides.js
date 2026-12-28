@@ -259,15 +259,16 @@ D.guides = [
     "title": "블랙 위도우 에메루스",
     "en": "Progen Black Widow Emerus",
     "region": "바이스 시티 항구",
-    "place": "항구 북동쪽 계류된 화물선 옆 노란 컨테이너",
+    "place": "바이스 시티 항구 북동쪽 부두 D-38 · 주황색 로더 옆 노란 SCOOP",
     "who": "공통",
     "steps": [
-      "바이스 시티 항구 북동쪽에서 화물선이 정박한 부두로 가세요. 배 바로 옆의 노란 SCOOP 컨테이너를 찾으세요.",
+      "3챕터 「헤더 부부의 안부」에서 절단기를 얻은 뒤 바이스 시티 항구 북동쪽의 긴 부두로 가세요.",
+      "부두 바닥에 칠해진 D-38 표시를 찾으세요. 주황색 로더와 빨간 컨테이너 옆, 지면에 놓인 노란 SCOOP 컨테이너가 목표예요.",
       "문 앞에서 PS5는 △, Xbox는 Y를 누르세요. R2 또는 RT를 누르는 힘을 조절해 표시가 분홍색 구간 안에 머물게 하세요.",
-      "소유하려면 차고에 한 자리를 비워 두세요. 발견한 차량을 직접 몰고 정비소에 가서 등록하세요."
+      "문을 열고 검은 차체에 흰색 무늬가 있는 에메루스를 스캔하세요. 도감에 기록한 뒤 계속 타려면 차고 한 칸을 비우고 정비소에서 등록 조건을 확인하세요."
     ],
     "reward": "특수 도색의 프로젠 에메루스",
-    "note": "항구는 게임 내 제한 구역이에요. 여러 개가 보이면 화물선 옆에서 검은 차체에 흰 무늬가 있는 차를 확인하세요.",
+    "note": "항구는 제한 구역이에요. 위에 쌓인 상자까지 올라갈 필요 없이 바닥에서 바로 열 수 있는 문을 확인하세요.",
     "tags": [
       "이동수단",
       "슈퍼카",
@@ -275,7 +276,15 @@ D.guides = [
       "SCOOP 컨테이너",
       "스쿱",
       "절단기",
-      "3챕터"
+      "3챕터",
+      "D-38",
+      "D38",
+      "D 38",
+      "D38 컨테이너",
+      "항구",
+      "SCOOP",
+      "주황색 로더",
+      "Port Vice City"
     ],
     "mapId": "standout-vehicle-296",
     "x": 550.1875,
@@ -297,10 +306,45 @@ D.guides = [
       ],
       [
         "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-296.webp"
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-296.webp",
+        "컨테이너에 들어 있는 블랙 위도우 에메루스 · Open GTA 6 Map"
+      ],
+      [
+        "D-38 부두",
+        "https://api.gta6zoom.com/wp-content/uploads/2026/11/gta6zoom-black-widow-emerus-d38-container.webp",
+        "주황색 로더 옆 노란 SCOOP 문과 부두 지도 · GTA 6 Zoom"
       ]
     ],
-    "action": true
+    "action": true,
+    "summary": "D-38은 부두 바닥에 적혀 있어요. 근처에서 주황색 로더가 세워진 노란 컨테이너를 찾으세요.",
+    "stepPhotos": [
+      null,
+      4,
+      null,
+      3
+    ],
+    "related": [
+      "g-cut",
+      "car-street-racer-2",
+      "ride-progen-emerus"
+    ],
+    "references": [
+      [
+        "GTA 6 Zoom · 부두 지도와 개봉 지점",
+        "https://www.gta6zoom.com/en/vehicles/gta-6-progen-black-widow-emerus-location/"
+      ],
+      [
+        "Magic Game World · D-38 바닥 표시와 절단기",
+        "https://www.magicgameworld.com/gta-6-black-widow-emerus-location-how-to-open-the-d-38-container/"
+      ]
+    ],
+    "updated": "2026-12-28",
+    "youtube": {
+      "id": "YM4HTSJxZjw",
+      "author": "@LordTurnipOfficial",
+      "full": true,
+      "chapters": []
+    }
   },
   {
     "id": "g-parrot",
@@ -3121,7 +3165,8 @@ D.guides = [
     "steps": [
       "햄릿의 라이토 캐시 앤 캐리 서쪽에 있는 단층집을 찾으세요.",
       "현관에서 왼쪽으로 꺾어 밝은색 소파 앞으로 가세요. 줄무늬 카펫 위 유리 탁자 주변을 살펴보세요.",
-      "방향키 ↑를 길게 눌러 WAiNK를 여세요. 잡지 표지를 화면 가운데에 맞추고 스캔 완료 알림이 뜰 때까지 PS5는 R1, Xbox는 RB를 누르세요."
+      "방향키 ↑를 길게 눌러 WAiNK를 여세요. 잡지 표지를 화면 가운데에 맞추고 스캔 완료 알림이 뜰 때까지 PS5는 R1, Xbox는 RB를 누르세요.",
+      "루시아로 미용실에 가서 잡지 스타일 탭을 여세요. 사진 속 크로스타운 커츠에서는 거미줄 버즈컷 가격이 $55로 표시돼요."
     ],
     "reward": "루시아의 헤어스타일 선택지에 추가된다. 미용실에서 비용을 내고 적용한다.",
     "note": "옆집 뒷마당의 레슬링 링 옆 검은 소파에는 두 사람의 타투 잡지도 있어요.",
@@ -3133,7 +3178,10 @@ D.guides = [
       "Vice-Dale County",
       "Hamlet",
       "Righto Cash & Carry",
-      "그리제트"
+      "그리제트",
+      "크로스타운 커츠",
+      "Crosstown Cutz",
+      "Ear Web Buzz Cut"
     ],
     "mapId": "magazine-074",
     "x": 424.375,
@@ -3161,7 +3209,18 @@ D.guides = [
         "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-lucia-gta-6-34.jpg"
       ]
     ],
-    "action": true
+    "action": true,
+    "updated": "2026-12-28",
+    "references": [
+      [
+        "Beebom · 햄릿의 잡지 위치와 스타일",
+        "https://beebom.com/gta-6-lucia-magazine-styles-locations/"
+      ],
+      [
+        "ActuGaming · 크로스타운 커츠의 가격 화면",
+        "https://static.actugaming.net/media/2026/12/coiffure-lucia-gta-6-1.jpg"
+      ]
+    ]
   },
   {
     "id": "style-l06",
@@ -6831,22 +6890,31 @@ D.guides = [
     "title": "블랙 위도우 에메루스",
     "en": "Black Widow Emerus",
     "region": "바이스 시티",
-    "place": "바이스 시티 항구 철망 안쪽, 불도저와 붉은 컨테이너 옆",
+    "place": "바이스 시티 항구 북동쪽 부두 D-38 · 주황색 로더 옆 노란 SCOOP",
     "who": "공통",
     "steps": [
-      "3챕터 「헤더 부부의 안부」에서 절단기를 받은 뒤 진행하세요.",
-      "바이스 시티 항구 철망 안쪽에서 불도저와 빨간 컨테이너가 모인 곳을 찾으세요.",
-      "땅에 놓인 노란 컨테이너 중 문 앞에 장애물이 없는 것을 고르세요.",
-      "노란 SCOOP 컨테이너 앞에서 화면에 뜨는 절단기 동작을 마친 뒤 안쪽의 이동수단을 스캔하세요."
+      "3챕터 「헤더 부부의 안부」에서 절단기를 얻은 뒤 바이스 시티 항구 북동쪽의 긴 부두로 가세요.",
+      "부두 바닥에 칠해진 D-38 표시를 찾으세요. 주황색 로더와 빨간 컨테이너 옆, 지면에 놓인 노란 SCOOP 컨테이너가 목표예요.",
+      "노란 컨테이너 문 앞에서 절단기를 쓰세요. 화면의 표시가 분홍색 구간에 머물도록 트리거를 조절하세요.",
+      "문을 열고 검은 차체에 흰색 무늬가 있는 에메루스를 스캔하세요. 도감에 기록한 뒤 계속 타려면 차고 한 칸을 비우고 정비소에서 등록 조건을 확인하세요."
     ],
     "reward": "블랙 위도우 에메루스 발견 기록",
-    "note": "도감에는 스캔만 해도 기록돼요. 계속 타고 싶다면 정비소에서 개인 차량으로 등록할 수 있는지 확인하세요.",
+    "note": "항구는 제한 구역이에요. 위에 쌓인 상자까지 올라갈 필요 없이 바닥에서 바로 열 수 있는 문을 확인하세요.",
     "tags": [
       "슈퍼카",
       "자동차",
       "컨테이너",
       "스탠드아웃",
-      "Street Racer"
+      "Street Racer",
+      "D-38",
+      "D38",
+      "D 38",
+      "D38 컨테이너",
+      "항구",
+      "SCOOP",
+      "절단기",
+      "주황색 로더",
+      "Port Vice City"
     ],
     "mapId": "standout-vehicle-296",
     "x": 550.1875,
@@ -6863,10 +6931,46 @@ D.guides = [
       ],
       [
         "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-296.webp"
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-296.webp",
+        "컨테이너에 들어 있는 블랙 위도우 에메루스 · Open GTA 6 Map"
+      ],
+      [
+        "D-38 부두",
+        "https://api.gta6zoom.com/wp-content/uploads/2026/11/gta6zoom-black-widow-emerus-d38-container.webp",
+        "주황색 로더 옆 노란 SCOOP 문과 부두 지도 · GTA 6 Zoom"
       ]
     ],
-    "action": true
+    "action": true,
+    "chapter": 3,
+    "summary": "D-38은 부두 바닥에 적혀 있어요. 근처에서 주황색 로더가 세워진 노란 컨테이너를 찾으세요.",
+    "stepPhotos": [
+      null,
+      3,
+      null,
+      2
+    ],
+    "related": [
+      "g-cut",
+      "box-emerus",
+      "ride-progen-emerus"
+    ],
+    "references": [
+      [
+        "GTA 6 Zoom · 부두 지도와 개봉 지점",
+        "https://www.gta6zoom.com/en/vehicles/gta-6-progen-black-widow-emerus-location/"
+      ],
+      [
+        "Magic Game World · D-38 바닥 표시와 절단기",
+        "https://www.magicgameworld.com/gta-6-black-widow-emerus-location-how-to-open-the-d-38-container/"
+      ]
+    ],
+    "updated": "2026-12-28",
+    "youtube": {
+      "id": "YM4HTSJxZjw",
+      "author": "@LordTurnipOfficial",
+      "full": true,
+      "chapters": []
+    }
   },
   {
     "id": "car-throwback-2",
@@ -18638,22 +18742,32 @@ D.guides = [
     "title": "골드 로프 인퍼너스",
     "en": "Gold Rope Infernus",
     "region": "앰브로시아",
-    "place": "북쪽 주택의 진입로",
+    "place": "앰브로시아 북쪽 · 리저버 스트리트(Reservoir St) 물가의 주택 진입로",
     "who": "공통",
     "steps": [
-      "앰브로시아 북쪽의 주택가로 가세요.",
-      "집으로 이어지는 진입로에 인퍼너스가 주차돼 있어요.",
-      "방향키 ↑를 길게 눌러 WAiNK를 열고, 화면 중앙에 대상을 맞춘 뒤 R1(PS) 또는 RB(Xbox)로 스캔하세요."
+      "지도에서 앰브로시아 지명 위쪽을 확대하세요. 큰 도로와 물길 사이에 있는 리저버 스트리트(Reservoir St)를 따라가세요.",
+      "회색 금속 지붕과 현관 앞 의자가 있는 작은 목조 주택을 찾으세요. 집을 마주 보고 왼쪽 처마 아래에서 차체의 금사슬 무늬를 확인하세요.",
+      "방향키 ↑를 길게 눌러 WAiNK를 열고, 화면 중앙에 대상을 맞춘 뒤 R1(PS) 또는 RB(Xbox)로 스캔하세요.",
+      "탑승하려면 키 클로너를 준비하세요. 경보와 고급 추적기가 있으니 개인 차량으로 등록하려면 고급 추적기를 처리할 수 있는지 먼저 확인하세요."
     ],
     "reward": "골드 로프 인퍼너스 발견 기록",
-    "note": "도감에는 스캔만 해도 기록돼요. 계속 타고 싶다면 정비소에서 개인 차량으로 등록할 수 있는지 확인하세요.",
+    "note": "도감 기록은 스캔으로 남습니다. 골드 로프의 스캔 화면에 표시된 판매 가치는 $9,200, 등록 비용은 $34,750이에요. 실제 판매액은 차량 상태와 판매처에 따라 달라질 수 있어요.",
     "tags": [
       "자동차",
       "슈퍼카",
       "현장발견",
       "스탠드아웃",
       "Blinged Up",
-      "Ambrosia"
+      "Ambrosia",
+      "골드 로프 인페르누스",
+      "인페르누스",
+      "금사슬",
+      "금목걸이",
+      "금색",
+      "키 클로너",
+      "고급 추적기",
+      "Reservoir St",
+      "페가시"
     ],
     "mapId": "standout-vehicle-022",
     "x": 426.4,
@@ -18662,14 +18776,44 @@ D.guides = [
     "pics": [
       [
         "차량",
-        "https://data.mappulse.gg/games/gta-6/vehicles/pegassi-gold-rope-infernus.webp"
+        "https://data.mappulse.gg/games/gta-6/vehicles/pegassi-gold-rope-infernus.webp",
+        "페가시 골드 로프 인퍼너스 · MapPulse"
       ],
       [
         "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-022.webp"
+        "https://static.beebom.com/wp-content/uploads/2026/11/Pegassi-Gold-Infernus-in-GTA-6.jpeg?quality=75&w=1024",
+        "처마 아래의 금사슬 무늬 차량과 스캔 정보 · Rockstar Games / Christian Konopatzki via Beebom"
+      ],
+      [
+        "확대 지도",
+        "https://static.beebom.com/wp-content/uploads/2026/11/Pegassi-Gold-Infernus-Location-in-GTA-6.jpeg?quality=75&w=1024",
+        "물길을 따라 이어지는 리저버 스트리트 · Rockstar Games / Christian Konopatzki via Beebom"
       ]
     ],
-    "action": false
+    "action": false,
+    "summary": "어두운 보라색 차체에 금사슬 무늬가 있는 인퍼너스예요. 앰브로시아 북쪽 물가의 집 처마 아래를 보세요.",
+    "stepPhotos": [
+      2,
+      1,
+      null,
+      null
+    ],
+    "related": [
+      "g-clone",
+      "g-advanced-tracker",
+      "ride-pegassi-infernus-96"
+    ],
+    "references": [
+      [
+        "Beebom · 골드 로프 위치와 스캔 화면",
+        "https://beebom.com/gta-6-pegassi-96-infernus/amp/"
+      ],
+      [
+        "Open GTA 6 Map · 앰브로시아",
+        "https://fbritoferreira.github.io/gta6/"
+      ]
+    ],
+    "updated": "2026-12-28"
   },
   {
     "id": "car-blinged-up-9",
@@ -20158,21 +20302,30 @@ D.guides = [
     "title": "다운플레이의 슈첸",
     "en": "Dwnply’s Schutzen",
     "region": "바이스 시티",
-    "place": "스톡야드 Pay ’n’ Spray 앞 분홍색 차",
+    "place": "스톡야드 페이 앤 스프레이 옆 그래피티 벽 앞",
     "who": "공통",
     "steps": [
-      "스톡야드에서 Pay ’n’ Spray 정비소 간판을 찾으세요.",
-      "정비소 앞에 주차된 분홍색 슈첸을 확인하세요.",
-      "방향키 ↑를 길게 눌러 WAiNK를 열고, 화면 중앙에 대상을 맞춘 뒤 R1(PS) 또는 RB(Xbox)로 스캔하세요."
+      "스톡야드의 페이 앤 스프레이에 목적지를 찍으세요. 차가 안 보였다면 4챕터 「헤드라이너」를 끝낸 뒤 다시 찾아가세요.",
+      "정비소 옆 그래피티 벽을 따라가세요. 보닛에 금색 글씨가 있고 휠도 금색인 진분홍색 쿠페가 다운플레이의 차예요.",
+      "방향키 ↑를 길게 눌러 WAiNK를 열고, 화면 중앙에 대상을 맞춘 뒤 R1(PS) 또는 RB(Xbox)로 스캔하세요.",
+      "계속 타려면 차고 한 칸을 비워 두세요. 차를 몰고 페이 앤 스프레이에 들어가 수리를 마친 뒤 등록(Register)을 선택하세요. 등록비는 $9,500이에요."
     ],
     "reward": "다운플레이의 슈첸 발견 기록",
-    "note": "도감에는 스캔만 해도 기록돼요. 계속 타고 싶다면 정비소에서 개인 차량으로 등록할 수 있는지 확인하세요.",
+    "note": "발견 장소는 스톡야드예요. 아래 등록 화면은 라 펄 지점에서 찍은 예시예요. 판매 뒤 같은 자리에 다시 나온다는 보장은 없어요.",
     "tags": [
       "자동차",
       "현장발견",
       "스탠드아웃",
       "Clout Chaser",
-      "Stockyard"
+      "Stockyard",
+      "헤드라이너",
+      "4챕터",
+      "금색 휠",
+      "분홍색 쿠페",
+      "드레콴",
+      "DWNPLY",
+      "Headliners",
+      "페이앤스프레이"
     ],
     "mapId": "standout-vehicle-210",
     "x": 497.565625,
@@ -20184,11 +20337,61 @@ D.guides = [
         "https://data.mappulse.gg/games/gta-6/vehicles/benefactor-dwnplys-schutzen.webp"
       ],
       [
+        "지도",
+        "https://assetsio.gnwcdn.com/GTA-6-DWNPLY%27s-Car---Map-Location.png?width=760",
+        "스톡야드 정비소 아이콘 · Rockstar Games · GamingDeputy France"
+      ],
+      [
         "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-210.webp"
+        "https://assetsio.gnwcdn.com/GTA-6-DWNPLY%27s-Car---DWNPLY%27s-Schutzen.png?width=760",
+        "그래피티 벽 옆 진분홍 슈첸 · Rockstar Games · GamingDeputy France"
+      ],
+      [
+        "등록",
+        "https://assetsio.gnwcdn.com/GTA-6-DWNPLY%27s-Car---Register-Schutzen.png?width=760",
+        "라 펄 지점에서 확인한 등록비 $9,500 · Rockstar Games · GamingDeputy France"
       ]
     ],
-    "action": false
+    "action": false,
+    "chapter": 4,
+    "summary": "드레콴의 4챕터 임무 「헤드라이너」를 마친 뒤 스톡야드 정비소 옆을 살펴보세요. 금색 글씨와 휠이 있는 진분홍색 슈첸이에요.",
+    "route": [
+      "pay-n-spray-011"
+    ],
+    "atlasLinks": [
+      "pay-n-spray-011"
+    ],
+    "routeLabels": [
+      "다운플레이의 슈첸",
+      "스톡야드 정비소"
+    ],
+    "stepPhotos": [
+      1,
+      2,
+      null,
+      3
+    ],
+    "references": [
+      [
+        "GTABase · 스톡야드와 헤드라이너",
+        "https://www.gtabase.com/gta-6/vehicles/dwnplys-schutzen"
+      ],
+      [
+        "GamingDeputy France · 정비소 위치와 등록 화면",
+        "https://www.gamingdeputy.com/france/gta-6-voiture-dwnply/"
+      ],
+      [
+        "WantedKit · 문 잠금과 추적기 화면",
+        "https://wantedkit.com/img/vehicles/steps/dwnplys-schutzen-2.webp?v=94357408"
+      ]
+    ],
+    "updated": "2026-12-28",
+    "youtube": {
+      "id": "OT3KhjdejUQ",
+      "author": "@LaazrGaming",
+      "full": true,
+      "chapters": []
+    }
   },
   {
     "id": "car-clout-chaser-5",
@@ -24642,28 +24845,48 @@ D.guides = [
     "title": "체리 포퍼 박스빌",
     "en": "Cherry Popper Boxville",
     "region": "왓슨 베이",
-    "place": "아이스크림 가게 앞 분홍색 아이스크림 트럭",
+    "place": "왓슨 베이 북쪽 그래스리버스 · 스위트베이 로드와 시벨 애비뉴 교차로",
     "who": "공통",
     "steps": [
-      "그래스리버스에서 아이스크림 가게를 찾으세요.",
-      "가게 앞의 분홍색 아이스크림 트럭을 확인하세요.",
+      "낮에 왓슨 베이 북쪽 그래스리버스로 가세요. 스위트베이 로드와 시벨 애비뉴가 만나는 곳에서 체리 포퍼 매장을 찾으세요.",
+      "가게 옆 덤불 앞에 세워 둔 빨간 박스빌을 찾으세요. 지붕에 커다란 아이스크림 콘이 달려 있어요.",
       "방향키 ↑를 길게 눌러 WAiNK를 열고, 화면 중앙에 대상을 맞춘 뒤 R1(PS) 또는 RB(Xbox)로 스캔하세요."
     ],
     "reward": "체리 포퍼 박스빌 발견 기록",
-    "note": "도감에는 스캔만 해도 기록돼요. 계속 타고 싶다면 정비소에서 개인 차량으로 등록할 수 있는지 확인하세요.",
+    "note": "박스빌은 개인 차량으로 등록할 수 없어요. 뒷문을 열면 의상으로 따로 수집할 수 있는 체리 포퍼 티셔츠가 있어요.",
     "tags": [
       "자동차",
       "트럭",
       "현장발견",
       "스탠드아웃",
       "Topper",
-      "Grassrivers"
+      "Grassrivers",
+      "체리포퍼",
+      "체리 파퍼",
+      "아이스크림 트럭",
+      "박스빌",
+      "그래스리버스",
+      "Sweetbay Rd",
+      "Seabell Ave",
+      "Cherry Popper Boxville",
+      "무료 티셔츠"
     ],
     "unknown": false,
     "pics": [
       [
         "차량",
-        "https://data.mappulse.gg/games/gta-6/vehicles/brute-cherry-popper-boxville.webp"
+        "https://data.mappulse.gg/games/gta-6/vehicles/brute-cherry-popper-boxville.webp",
+        "브루트 체리 포퍼 박스빌 · MapPulse"
+      ],
+      [
+        "매장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-cafe-takeout-004.webp",
+        "지붕에 빨간 체리가 올라간 가게 · Open GTA 6 Map"
+      ],
+      [
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-067.webp",
+        "지붕에 커다란 아이스크림 콘이 달린 빨간 트럭 · Open GTA 6 Map"
       ]
     ],
     "action": false,
@@ -24671,8 +24894,44 @@ D.guides = [
     "x": 385.2,
     "y": 591.1,
     "routeLabels": [
-      "그래스리버스 체리 포퍼 앞"
-    ]
+      "주차된 박스빌",
+      "체리 포퍼 매장",
+      "티셔츠가 놓인 적재칸"
+    ],
+    "summary": "체리 포퍼 매장 옆의 빨간 아이스크림 트럭이에요. 차를 스캔하고 뒷문도 열어 보세요.",
+    "stepPhotos": [
+      1,
+      2,
+      null
+    ],
+    "route": [
+      "cafe-takeout-004",
+      "clothing-pickups-070"
+    ],
+    "atlasLinks": [
+      "cafe-takeout-004",
+      "clothing-pickups-070"
+    ],
+    "related": [
+      "outfit-cherry-popper"
+    ],
+    "updated": "2026-12-28",
+    "references": [
+      [
+        "GTA 6 Zoom · 매장과 트럭 위치",
+        "https://www.gta6zoom.com/en/easter-eggs/gta-6-cherry-popper-shirt/"
+      ],
+      [
+        "Gamer Guide Books · 적재칸에서 티셔츠 줍기",
+        "https://gamerguidebooks.com/blog/gta-6-cherry-popper-shirt/"
+      ]
+    ],
+    "youtube": {
+      "id": "vaE6VwqCPR0",
+      "author": "@Dragonsubmann",
+      "full": true,
+      "chapters": []
+    }
   },
   {
     "id": "car-topper-2",
@@ -28037,12 +28296,7 @@ D.guides = [
     "x": 485.96875,
     "y": 441.96875,
     "unknown": true,
-    "pics": [
-      [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-scoop-container-163.webp"
-      ]
-    ],
+    "pics": [],
     "action": false
   },
   {
@@ -28583,12 +28837,7 @@ D.guides = [
     "y": 251.25,
     "chapter": 3,
     "unknown": true,
-    "pics": [
-      [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-scoop-container-191.webp"
-      ]
-    ],
+    "pics": [],
     "action": false
   },
   {
@@ -48345,7 +48594,11 @@ D.guides = [
         "차량",
         "https://img.gtaboss.gg/vehicles/gta-6/gta6_blista85/hero-391cd6aa-render.webp"
       ]
-    ]
+    ],
+    "related": [
+      "egg-blista-liv-as1"
+    ],
+    "updated": "2026-12-28"
   },
   {
     "id": "ride-brute-rental-bus",
@@ -52482,5 +52735,208 @@ D.guides = [
     "mapId": "ammu-nation-006",
     "x": 445.4,
     "y": 685.1
+  },
+  {
+    "id": "outfit-cherry-popper",
+    "cat": "의상",
+    "wear": "직접 획득",
+    "title": "체리 포퍼 아이스크림 티셔츠",
+    "en": "Cherry Popper Ice Cream Shirt",
+    "region": "왓슨 베이",
+    "place": "왓슨 베이 북쪽 그래스리버스 · 스위트베이 로드와 시벨 애비뉴 교차로",
+    "who": "착용 대상 미확인",
+    "summary": "체리 포퍼 매장 앞 트럭 뒤로 돌아가세요. 적재칸을 열면 빨간 테두리가 있는 흰색 로고 티셔츠를 무료로 주울 수 있어요.",
+    "steps": [
+      "낮에 왓슨 베이 북쪽 그래스리버스로 가세요. 스위트베이 로드와 시벨 애비뉴가 만나는 곳에서 체리 포퍼 매장을 찾으세요.",
+      "가게 옆 덤불 앞에 세워 둔 빨간 박스빌을 찾으세요. 지붕에 커다란 아이스크림 콘이 달려 있어요.",
+      "트럭 뒤쪽의 두 창문 사이에 서서 상호작용으로 뒷문을 여세요. 아래를 내려다보고 냉동고 옆 발판에 놓인 티셔츠를 주우세요.",
+      "획득 알림을 확인한 뒤 옷장에서 상의 → 티셔츠 → Merch 순으로 찾아보세요."
+    ],
+    "reward": "흰색과 빨간색의 체리 포퍼 로고 티셔츠",
+    "note": "차량을 스캔하면 박스빌 발견 기록이 남아요. 티셔츠는 따로 주워야 하며, 매장에서 물건을 사거나 트럭에 탈 필요는 없어요.",
+    "tags": [
+      "의상",
+      "상의",
+      "티셔츠",
+      "무료 티셔츠",
+      "옷장",
+      "Merch",
+      "Cherry Popper T-shirt",
+      "체리포퍼",
+      "체리 파퍼",
+      "아이스크림 트럭",
+      "박스빌",
+      "그래스리버스",
+      "Grassrivers",
+      "Sweetbay Rd",
+      "Seabell Ave",
+      "Cherry Popper Boxville"
+    ],
+    "mapId": "clothing-pickups-070",
+    "x": 384.96875,
+    "y": 590.96875,
+    "atlasLinks": [
+      "cafe-takeout-004",
+      "standout-vehicle-067"
+    ],
+    "route": [
+      "cafe-takeout-004",
+      "standout-vehicle-067"
+    ],
+    "routeLabels": [
+      "티셔츠가 놓인 적재칸",
+      "체리 포퍼 매장",
+      "주차된 박스빌"
+    ],
+    "unknown": false,
+    "action": false,
+    "pics": [
+      [
+        "매장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-cafe-takeout-004.webp",
+        "지붕에 빨간 체리가 올라간 가게 · Open GTA 6 Map"
+      ],
+      [
+        "박스빌",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-067.webp",
+        "지붕에 커다란 아이스크림 콘이 달린 빨간 트럭 · Open GTA 6 Map"
+      ],
+      [
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-clothing-pickups-070.webp",
+        "트럭 뒤쪽 적재칸에서 티셔츠를 찾는 자리 · Open GTA 6 Map"
+      ]
+    ],
+    "stepPhotos": [
+      0,
+      1,
+      2,
+      null
+    ],
+    "related": [
+      "car-topper-1"
+    ],
+    "references": [
+      [
+        "Gamer Guide Books · 적재칸에서 티셔츠 줍기",
+        "https://gamerguidebooks.com/blog/gta-6-cherry-popper-shirt/"
+      ],
+      [
+        "GTA 6 Zoom · 매장과 트럭 위치",
+        "https://www.gta6zoom.com/en/easter-eggs/gta-6-cherry-popper-shirt/"
+      ],
+      [
+        "GTA 6 Life · 옷장 메뉴",
+        "https://gta6-life.com/en/guides/gta-6-cherry-popper-tee/"
+      ]
+    ],
+    "updated": "2026-12-28",
+    "youtube": {
+      "id": "d9AD4vXlj5A",
+      "author": "@LeonidaFiles-m2u",
+      "full": true,
+      "chapters": []
+    }
+  },
+  {
+    "id": "egg-blista-liv-as1",
+    "cat": "수집·기타",
+    "title": "LIV AS1 분홍 블리스타의 트렁크",
+    "en": "Pink Dinka Blista · LIV AS1",
+    "region": "켈리 카운티",
+    "place": "문플라워 캠프 서쪽 끝 · 강둑 명상 지점 동쪽 창고 앞",
+    "who": "공통",
+    "summary": "나비가 그려진 번호판과 흰색 일렉기타가 단서예요. 분홍색 블리스타를 발견하면 운전석에 타기 전에 트렁크부터 열어 보세요.",
+    "steps": [
+      "켈리 카운티에서 강 동쪽의 포장도로를 따라가다가 붉은 지붕이 모인 문플라워 캠프로 들어가세요. 지도 핀은 강둑의 명상 지점이에요. 사진 속 흰 원이 차가 있는 자리예요.",
+      "캠프 안의 길을 따라 서쪽 끝으로 가세요. 명상 지점에 닿기 직전, 파란 덮개가 보이는 차양 오른쪽 창고 앞에 자줏빛이 도는 분홍색 블리스타가 있어요.",
+      "차 뒤로 돌아가 나비 두 마리와 LIV AS1 번호판을 확인하세요. 트렁크를 열면 흰색 일렉기타와 보라색 헤드폰, CD, 권총이 보여요."
+    ],
+    "reward": "특수 번호판과 트렁크 소품 발견",
+    "note": "포트 겔혼 미용용품점 앞의 블리스타와는 다른 차량이에요. 등록 뒤에도 번호판과 소품이 남는지는 확인되지 않았어요. 사진을 남기려면 현장에서 먼저 찍어 두세요.",
+    "tags": [
+      "이스터에그",
+      "블리스타",
+      "딩카",
+      "자동차",
+      "이동수단",
+      "LIVAS1",
+      "분홍 블리스타",
+      "핑크 블리스타",
+      "나비 번호판",
+      "일렉기타",
+      "헤드폰",
+      "Camp Moonflower",
+      "Kelly County",
+      "켈리 카운티",
+      "문플라워 캠프",
+      "핑크색",
+      "85 블리스타"
+    ],
+    "mapId": "meditation-004",
+    "areaOnly": true,
+    "x": 377.5938,
+    "y": 447.625,
+    "atlasLinks": [
+      "meditation-004",
+      "waink-curiosity-018"
+    ],
+    "unknown": false,
+    "action": false,
+    "pics": [
+      [
+        "창고 앞",
+        "https://game-log.net/gta6/wp-content/uploads/2026/12/gta6-feature-267-x-2136530079580631508-1-t06.jpg",
+        "차양 오른쪽의 분홍색 블리스타 · xGarbett / グラ速"
+      ],
+      [
+        "주차 위치",
+        "https://game-log.net/gta6/wp-content/uploads/2026/12/gta6-feature-267-x-2136530079580631508-1-t04.jpg",
+        "흰 원은 차량, 보라색 아이콘은 명상 지점 · xGarbett / グラ速"
+      ],
+      [
+        "트렁크",
+        "https://game-log.net/gta6/wp-content/uploads/2026/12/gta6-feature-267-x-2136530079580631508-1-t22.jpg",
+        "기타와 보라색 헤드폰이 놓인 트렁크 안쪽 · xGarbett / グラ速"
+      ]
+    ],
+    "stepPhotos": [
+      1,
+      0,
+      2
+    ],
+    "related": [
+      "ride-dinka-blista-85",
+      "ride-dinka-shes-all-that-blista",
+      "collect-summit"
+    ],
+    "references": [
+      [
+        "グラ速 · 문플라워 캠프 진입로와 주차 위치",
+        "https://game-log.net/gta6/post-7019/"
+      ],
+      [
+        "GTA 6 Life · 번호판과 트렁크 소품",
+        "https://gta6-life.com/en/guides/gta-6-pink-blista-liv-as1/"
+      ],
+      [
+        "GTA6 Guides · 캠프 입구와 명상 지점",
+        "https://gta6.tours/collectibles/curiosity/mg-1091647-camp-moonflower"
+      ]
+    ],
+    "updated": "2026-12-28",
+    "youtube": {
+      "id": "c4XCOqCYGWw",
+      "author": "@xGarbett",
+      "full": true,
+      "chapters": []
+    },
+    "route": [
+      "waink-curiosity-018"
+    ],
+    "routeLabels": [
+      "탐색 기준 · 강둑 명상 지점",
+      "문플라워 캠프 입구 표지판"
+    ]
   }
 ];

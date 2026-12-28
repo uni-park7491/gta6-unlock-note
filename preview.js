@@ -57,7 +57,7 @@ function loadFile(file,property){
  if(!downloads.has(file)){
   const script=document.createElement('script')
   const promise=new Promise((resolve,reject)=>{
-   script.src=`data/${file}.js?v=${file==='wardrobe'?26:10}`
+   script.src=`data/${file}.js?v=${file==='wardrobe'?27:10}`
    script.onload=()=>window[property]?resolve(window[property]):reject(new Error(file))
    script.onerror=()=>reject(new Error(file))
    document.head.append(script)
@@ -180,15 +180,26 @@ function renderShelf(v){
  $('look-list').onscroll=ev=>{if(overlay?.view===v){v.scroll=ev.target.scrollTop;scheduleCheckpoint()}}
  drawGrid(v)
 }
+// Lucia's magazine is documented separately from Jason's priced salon design.
+function magazineHint(v){
+ if(v.kind!=='hair'||v.tryOn||v.who==='제이슨'||(v.part&&v.part!=='디자인 헤어'))return ''
+ const q=norm(v.q).replace(/^(루시아의?|lucia)/,''),g=index.get('style-l05')
+ if(!g||q.length<2||![g.title,g.en].some(s=>norm(s).includes(q)))return ''
+ return btn('guideItem:'+g.id,I('BookOpen',16)+e(g.who+' '+g.title)+' 잡지 위치'+I('ChevronRight',15),'look-related')
+}
 function drawGrid(v){
  const data=panels.get(v.kind),list=$('look-list'),items=results(v)
  const banner=v.store?shopInfo(data.byId.get(v.store)):''
  const guide=v.kind==='outfit'?'브랜드별 상품이에요. 지점마다 재고가 다를 수 있어요.':v.kind==='tattoo'?'도안을 누르면 적용 부위와 가격을 확인할 수 있어요.':'디자인을 고르면 각도별 사진과 취급 매장을 볼 수 있어요.'
  const reset=v.store||v.who||v.part||v.q||v.tryOn?buttons('clear','',I('RotateCcw',14)+'초기화','look-reset'):''
  const displayFit=v.kind!=='tattoo'&&window.FITTING_LINKS?buttons('filter-fit','',I(v.tryOn?'CircleCheck':'UserRound',15)+'착용 가능','fit-only','착용 가능한 상품만 보기',v.tryOn):''
- const top=`<div class="look-summary"><b>${v.kind==='outfit'?'상품':'디자인'} <em>${f(items.length)}</em></b>${reset}${displayFit}</div>`
- const content=items.length?`<div class="look-grid">${items.slice(0,v.limit).map(i=>itemCard(i,v)).join('')}</div>`:'<div class="look-status">일치하는 디자인이 없어요. 다른 매장이나 인물을 선택해 보세요.</div>'
- list.innerHTML=banner+top+`<p class="look-tip">${guide}</p>`+content+(items.length>v.limit?buttons('more','',`더 보기　${v.limit} / ${f(items.length)}`+I('ChevronDown',16),'more'):'')
+ const hint=magazineHint(v)
+ const summary=hint&&!items.length?'해금 공략':`${v.kind==='outfit'?'상품':'디자인'} <em>${f(items.length)}</em>`
+ const top=`<div class="look-summary"><b>${summary}</b>${reset}${displayFit}</div>`
+ const empty=hint?'':'<div class="look-status">일치하는 디자인이 없어요. 다른 매장이나 인물을 선택해 보세요.</div>'
+ const content=items.length?`<div class="look-grid">${items.slice(0,v.limit).map(i=>itemCard(i,v)).join('')}</div>`:empty
+ const tip=hint?'햄릿의 단층집 거실에서 잡지를 스캔하면 루시아의 헤어스타일로 열려요.':guide
+ list.innerHTML=banner+top+hint+`<p class="look-tip">${tip}</p>`+content+(items.length>v.limit?buttons('more','',`더 보기　${v.limit} / ${f(items.length)}`+I('ChevronDown',16),'more'):'')
  list.scrollTop=v.scroll
 }
 function getItem(v){return panels.get(v.kind).items.find(i=>i.id===v.item)}

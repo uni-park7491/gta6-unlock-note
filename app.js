@@ -215,6 +215,7 @@ const norm=v=>membershipName(String(v).normalize('NFC')).toLowerCase().replace(/
 // The scan shows “추적기 · 고급”, while guides use “고급 추적기”. Keep the grade with its noun.
 function searchWords(query){
  return membershipName(query.normalize('NFC').trim())
+  .replace(/바이스\s+(시티|비치)/g,'바이스$1').replace(/이동\s+수단/g,'이동수단')
   .replace(/위치\s*추적기/g,'추적기')
   .replace(/추적기[\s·:：]*(고급|일반|군용|항공기용|없음|미확인)/g,'$1추적기')
   .replace(/(고급|일반|군용|항공기용|없음|미확인)\s+추적기/g,'$1추적기')
@@ -259,14 +260,14 @@ function prepareFieldPhotos(){
  const checked=new Map()
  const files={
   'gta6-random-event':'62 75 137 815',
-  'gta6-standout-vehicle':'1 3 7 11 14-15 17-18 26-31 33 35-36 38 42 46-47 49 56 61 66 68 70-71 73 75 78 81 84-85 88 92 104 106-108 111 115 121-122 128-130 139-141 144-146 223 294 296-298 302-310',
+  'gta6-standout-vehicle':'1 3 7 11 14-15 17-18 26-31 33 35-36 38 42 46-47 49 56 61 66-68 70-71 73 75 78 81 84-85 88 92 104 106-108 111 115 121-122 128-130 139-141 144-146 223 294 296-298 302-310',
   'gta6-gang-operation':'25 41',
   'gta6-easter-egg':'131 171',
   'gta6-unique-weapon':'7 18-19 21 43 91 96',
   'gta6-fence':'7 14',
   'weapon-spawn':'2',
   'gta6-hidden-package':'17 90',
-  'gta6-clothing-pickups':'17 33',
+  'gta6-clothing-pickups':'17 33 70',
   'gta6-weapon-spawn':'20 28 77',
   'parachuting':'2',
   'safehouse':'3',
@@ -281,7 +282,7 @@ function prepareFieldPhotos(){
   'book-swap':'7',
   'landmark':'22',
   'standout-vehicle':'32 34 37 39-41 44-45 48 51-53 55 62 82-83 94-96',
-  'gta6-scoop-container':'2-4 6-9 11-15 17-25 27 29-47 49-55 57-64 67-68 70 72-74 78-92 94-101 103-113 115-125 127-157 159-176 178-196 198-217 221 225 227 235 245-246 252-253 259 262 268 274 278 282 290 292-294 297 299 306 308-311 313-328 330-379',
+  'gta6-scoop-container':'2-4 6-9 11-15 17-25 27 29-47 49-55 57-64 67-68 70 72-74 78-92 94-101 103-113 115-125 127-157 159-162 164-176 178-190 192-196 198-217 221 225 227 235 245-246 252-253 259 262 268 274 278 282 290 292-294 297 299 306 308-311 313-328 330-379',
   'garage':'1',
   'gta6-treasure':'10-50',
   'gta6-underwater':'4',
@@ -308,6 +309,8 @@ function prepareFieldPhotos(){
   checked.set(pin,'https://static.actugaming.net/media/2026/11/'+file+'.jpg')
  })
  checked.set('scoop-container-005',checked.get('wyman-car-013'))
+ checked.set('standout-vehicle-210','https://assetsio.gnwcdn.com/GTA-6-DWNPLY%27s-Car---DWNPLY%27s-Schutzen.png?width=760')
+ checked.set('standout-vehicle-022','https://static.beebom.com/wp-content/uploads/2026/11/Pegassi-Gold-Infernus-in-GTA-6.jpeg?quality=75&w=1024')
  // The two player captures belong to the Bayside garage only.
  checked.set('vehicle-spawn-149','photos/emerus-bayside.jpg')
  for(const g of [...guide,...story]){

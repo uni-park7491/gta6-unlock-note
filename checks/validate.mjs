@@ -26,7 +26,8 @@ const photo=u=>{
   const file=url.hostname==='vicelegend.com' && key==='url' && /^\/funde\/[a-z0-9-]+\/[a-z0-9-]+\.webp$/.test(value)
   const version=url.hostname==='map.informant.gg'&&['scoop-container-102','clothing-pickups-003','clothing-pickups-006'].some(id=>url.pathname==='/atlas-directory/photo/'+id+'.webp')&&key==='v'&&/^[a-f0-9]{12}$/.test(value)
   const hat=url.hostname==='centrallobbybr.com'&&url.pathname==='/guias/gta-6-veja-como-conseguir-o-chapeu-do-arthur-morgan-no-jogo/capa'&&key==='imagem'&&/^18[1-4]$/.test(value)
-  assert(size||file||version||hat,'사진 옵션 확인 '+url.hostname)
+  const scaled=url.hostname==='assetsio.gnwcdn.com'&&key==='width'&&value==='760'
+  assert(size||file||version||hat||scaled,'사진 옵션 확인 '+url.hostname)
  }
 }
 for(const [id,u] of Object.entries(data('closeups'))){assert(pins.has(id),id);photo(u)}

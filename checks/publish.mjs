@@ -335,6 +335,25 @@ export function publish(shell){
   const g=items.get(id)
   assert(g.atlasLinks.includes(pin)&&g.route.includes(pin)&&!g.unknown,id)
  }
+ // Keep the adjacent shirt pickup, truck and shop distinguishable on both guides.
+ const tee=items.get('outfit-cherry-popper'),boxville=items.get('car-topper-1')
+ for(const [g,other] of [[tee,boxville],[boxville,tee]]){
+  assert(g.related.includes(other.id)&&g.mapId!==other.mapId)
+  assert.deepEqual([...g.route],['cafe-takeout-004',other.mapId])
+  assert.deepEqual(g.atlasLinks,g.route)
+ }
+ const liv=items.get('egg-blista-liv-as1')
+ assert(liv.areaOnly&&liv.mapId==='meditation-004'&&liv.related.includes('ride-dinka-blista-85'))
+ for(const id of ['box-emerus','car-street-racer-2']){
+  const g=items.get(id)
+  assert(g.place.includes('D-38')&&g.chapter===3&&g.mapId==='standout-vehicle-296')
+ }
+ for(const id of ['car-blinged-up-8','map-standout-vehicle-022']){
+  assert.equal(VEHICLE_PRICES[id].registration,34750)
+  assert.equal(VEHICLE_PRICES[id].sale,9200)
+ }
+ assert.equal(VEHICLE_PRICES['ride-pegassi-infernus-96'].sale,15600)
+ assert(items.get('car-clout-chaser-4').route.includes('pay-n-spray-011'))
  assert.equal(VEHICLE_PRICES['car-law-order-5'].canRegister,false)
  const tuning=ctx.window.Tuning
  const fr36=items.get('ride-fathom-fr36'),dragBuild=tuning.options(models.get('Fathom FR36')).speed

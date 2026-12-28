@@ -1,11 +1,11 @@
 // Curated snapshots. Reports are never inferred to be fixes by matching dates.
 const Bulletins=(()=>{
- const {checked,patches,issues,glitches}=window.GTA_UPDATES
+ const {checked,patches,issues,glitches,sections:glitchSections}=window.GTA_UPDATES
  const root=()=>document.getElementById('bulletins')
  const date=d=>d.replaceAll('-','.')
  const patchFor=i=>['수정','개선'].includes(i.status)?patches.find(p=>p.date===i.date):null
  const labels={수정:'수정 완료',개선:'개선',제보:'이용자 제보',중단:'중단 제보',실패:'패치 후 실패',재현:'매체 재현',미확인:'재현 미확인'}
- const sections={...window.GTA_UPDATES.sections,issues:'일반 버그'}
+ const sections={...glitchSections,issues:'일반 버그'}
  const byId=new Map(glitches.map(g=>[g.id,g]))
  const sectionFor=i=>Object.keys(sections).find(key=>sections[key]===i.topic)
  const groups=Object.fromEntries(Object.entries(sections).map(([key,topic])=>[key,key==='issues'?issues:glitches.filter(i=>i.topic===topic)]))
@@ -19,7 +19,15 @@ const Bulletins=(()=>{
  const filter=(id,all,options,v)=>sel(id,[['',all],...options.map(k=>[k,labels[k]||k])],v,all)
  const missionLink=g=>issues.some(i=>i.mission===g.id)?
   btn('issueMission:'+g.id,I('Bug',17)+'관련 버그와 패치 확인'+I('ChevronRight',15),'discuss-link issue-link'):''
- const guideLink=i=>i.mission&&index.has(i.mission)?btn('guideItem:'+i.mission,I('BookOpen',16)+e(name(index.get(i.mission)))+' 공략'+I('ChevronRight',13),'issue-guide'):''
+ const relatedGuides={
+  weapons:['read:weapons','무기 도감과 개조'],
+  hunting:['read:hunt-guide','사냥 공략'],
+  fishing:['activity:fishing','낚시터 지도']
+ }
+ function guideLink(i){
+  const guide=i.mission&&index.has(i.mission)?['guideItem:'+i.mission,name(index.get(i.mission))+' 공략']:relatedGuides[i.relatedGuide]
+  return guide?btn(guide[0],I('BookOpen',16)+e(guide[1])+I('ChevronRight',13),'issue-guide'):''
+ }
  const fragment=()=>page+(S.patch?'-'+S.patch:S.mission?'-mission-'+S.mission:S.section?'-'+S.section:'')
  function route(hash,reportId){
   const match=/^(bugs|updates)-(.+)$/.exec(hash)
@@ -193,15 +201,13 @@ const Bulletins=(()=>{
  function patch(p){
   const list=issues.filter(i=>patchFor(i)===p)
   const missions=list.filter(i=>i.mission).map(guideLink).join('')
-  return '<article class="patch-block"><div class="patch-date"><time datetime="'+p.date+'">'+date(p.date)+'</time><span>PS5 '+p.ps+'</span><span>Xbox '+p.xbox+'</span></div>'+
+  return '<article class="patch-block"><div class="patch-date"><time datetime="'+p.date+'">'+date(p.date)+'</time><span>PS5 '+p.ps+'</span><span>Xbox '+p.xbox+'</span>'+
+   '<a href="'+e(p.source)+'" target="_blank" rel="noopener noreferrer">록스타 패치 노트 ↗</a></div>'+
    '<div><h2>'+e(p.title)+'</h2><p>'+e(p.summary)+'</p>'+
    (missions?'<div class="issue-links">'+missions+'</div>':'')+
-   btn('patchIssues:'+p.date,'수정·개선 '+list.length+'건 보기'+I('ArrowRight',16),'patch-open')+'</div></article>'+
+   btn('patchIssues:'+p.date,'주요 수정·개선 '+list.length+'건 보기'+I('ArrowRight',16),'patch-open')+'</div></article>'+
    (p.followUp?'<aside class="patch-follow"><h2>'+I('Bug',18)+'패치 후 글리치 동향</h2><p>'+e(p.followUp)+'</p><div>'+
-    btn('bugView:money','돈 복사 '+groups.money.length+'건'+I('ChevronRight',15))+
-    btn('bugView:vehicles','차량 획득 '+groups.vehicles.length+'건'+I('ChevronRight',15))+
-    btn('bugView:progress','관계·도전 '+groups.progress.length+'건'+I('ChevronRight',15))+
-    btn('bugView:physics','이동·물리 '+groups.physics.length+'건'+I('ChevronRight',15))+'</div></aside>':'')
+    Object.entries(glitchSections).map(([key,label])=>btn('bugView:'+key,label+' '+groups[key].length+'건'+I('ChevronRight',15))).join('')+'</div></aside>':'')
  }
  function updates(){
   return '<div class="issue-intro"><div><h1>업데이트 소식</h1><p>화제가 된 소식과 공식 패치의 기종별 변경 사항을 확인하세요.</p></div>'+
@@ -215,7 +221,7 @@ const Bulletins=(()=>{
  }
  function render(){
   root().hidden=false
-  root().innerHTML='<div class="issue-wrap"><div class="issue-checked">'+I('Clock3',14)+date(checked)+' 확인</div>'+(page==='bugs'?bugs():updates())+'</div>'
+  root().innerHTML='<div class="issue-wrap"><div class="issue-checked">'+I('Clock3',14)+'공식 패치 확인 '+date(checked)+'</div>'+(page==='bugs'?bugs():updates())+'</div>'
   if(page==='bugs'){
    $('issueQuery').oninput=ev=>{S.q=ev.target.value;results();scheduleCheckpoint()}
    for(const select of root().querySelectorAll('.issue-filters select'))select.onchange=()=>{S[select.id.slice(5).toLowerCase()]=select.value;results();checkpoint()}

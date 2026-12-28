@@ -45,7 +45,7 @@
    fold('2챕터 · 이사 자금과 무료 등록','<p>루시아의 첫 무료 등록 기회는 조건에 맞는 차 한 대예요. 이사에 필요한 15,000달러를 먼저 남기고 튜닝과 의상은 남은 예산 안에서 고르세요.</p>'+more(['story-moses','무료 등록 조건'],['story-prepare-for-vice-city','이사 준비']))+
    fold('3챕터 · 떠나기 전에 열어 둘 차고','<p>「카르텔 습격」을 시작하기 전에 베이사이드 201호의 단서 두 개를 찾고 라 펄에서 차고까지 열어 두세요. 특별 도색 차를 발견해도 소유권 등록에는 비용이 들 수 있어요.</p>'+more(['car-girlypop-16','분홍 그라울러'],['box-emerus','컨테이너 속 슈퍼카'],['garage','등록비 조회']))+
    fold('4챕터 · 선택 보상과 시한','<p>「파티 하드」 후 「파워 플레이」 전에 「불량 기사!」를 끝내세요. 「잘 좀 보시계」에서 의상을 선택하고 싶다면 임무 시작 전에 별도 슬롯에 저장하세요.</p>'+more(['car-felipe','시한이 있는 차량'],['outfit-nola','의상 선택'],['story-company-cars','법인 차량 비교']))+
-   fold('5챕터 · 펜트하우스는 언제 열릴까?','<p>「도기 백」과 「VC 베이비」 뒤 「새비지 글로리 작전」을 끝내면 차고 다섯 칸이 딸린 거처가 열려요. 자유 이동은 「정직한 에이브」 진행 상태도 확인하세요.</p>'+more(['story-operation-savage-glory','거처 해금 임무'],['story-honest-abe','자유 이동 시점']))+
+   fold('5챕터 · 펜트하우스는 언제 열릴까?','<p>「도기 백」과 「VC 베이비」 뒤 「새비지 글로리 작전」을 끝내면 페가시 레지던스 펜트하우스가 열려요. 차를 세울 수 있는 곳은 펜트하우스 차고 3칸과 스톡야드 NE 15번가 차고 2칸이에요. 자유 이동이 막혔다면 「정직한 에이브」 진행 상태도 확인하세요.</p>'+more(['homes','두 차고 위치'],['story-operation-savage-glory','거처 해금 임무'],['story-honest-abe','자유 이동 시점']))+
    more(['chapters','챕터별 해금 전체'],['rankings','가장 빠른 차 순위'],['tips','초보자가 자주 놓치는 것'])))
  const shot = (file,caption) => '<figure><img src="https://static.beebom.com/wp-content/uploads/2026/11/gta-6-'+file+'.jpg?w=1024" alt="'+caption+'" loading="lazy" referrerpolicy="no-referrer"><figcaption>'+caption+'</figcaption></figure>'
  const settings = rows => '<div class="lr-values"><div><b>설정 항목</b><b>기본</b><b>추천 시작값</b></div>'+rows.map(([key,base,rec,why])=>'<div><strong>'+key+'</strong><span>'+base+'</span><b>'+rec+'</b><p>'+why+'</p></div>').join('')+'</div>'
@@ -109,7 +109,7 @@
   [3,'강도·약탈','소형 은행과 표시된 지폐','액면 5,000~45,000달러 사례','제이슨·루시아','「신용 조회」 완료 · 염료 팩 재머','게임 지도에서 강도 → Bank Jobs를 열고 대상 카드가 있는 지점을 선택하세요. 목표와 탈출 안내를 마친 뒤 표시된 지폐를 야스마니에게 넘기세요. 실제 정산액은 거래 화면에서 확인하세요.','지점과 회수량에 따라 액수가 달라요. 같은 곳의 재도전 간격은 미확인이에요.',['robberies-bank','은행 지도'],['story-boobie-time','야스마니 만나기']],
   [4,'부업','피트의 꾸러미 일곱 개 배달','완료 시 20,000달러','제이슨','피트의 패키지 배달하기','게임 속 오전 8시가 되기 전에 일곱 곳 모두 배달하세요. 에이버리 앨런 의뢰는 오후 2시, 사우스포인트는 오후 8시가 마감이라 각 의뢰의 시계를 따로 봐야 해요.','의뢰별 보수예요. 같은 코스에 대한 반복 지급 여부는 미확인이에요.',['story-deliver-packages-pilot-pete','오전 배달'],['story-petes-deliveries-avery-allen-co','오후 배달'],['story-petes-deliveries-southpoint-airfield','저녁 배달']],
   [4,'강도·약탈','대형 은행의 금고실','표시된 지폐','제이슨·루시아','「VCIA 테이크다운」 후 야스마니의 「돈이 있는 곳」','지도 → 강도 → Big Bank Jobs에서 금고실(Vault) 표시와 보안 밴 제보를 확인하세요. 제보 구입비와 정산 후 받은 금액을 별도로 기록하세요.','보안 밴 미행 제보 비용은 10,000달러예요. 다음 제보 시점과 순수익은 미확인이에요.',['story-thats-where-the-money-is','선행 임무'],['story-tail-the-security-van','보안 밴 제보'],['robberies-vault','금고실 지도']],
-  [5,'임무','새비지 글로리 작전','50,000달러와 거처','제이슨·루시아','「도기 백」과 「VC 베이비」 완료','작전을 마치고 계좌와 새 펜트하우스 차고 다섯 칸을 확인하세요. 다음 「끝내지 못한 일」에서 150,000달러가 필요하니 큰 지출은 잠시 미뤄 두세요.','스토리 보수 1회. 자유 이동이 막혀 있다면 「정직한 에이브」 진행 상태를 확인하세요.',['story-operation-savage-glory','거처와 보상'],['story-unfinished-business','다음 비용 확인']]
+  [5,'임무','새비지 글로리 작전','50,000달러와 거처','제이슨·루시아','「도기 백」과 「VC 베이비」 완료','작전을 마친 뒤 계좌를 확인하세요. 차는 페가시 레지던스에 3대, 스톡야드 NE 15번가에 2대까지 보관할 수 있어요. 다음 「끝내지 못한 일」에서 150,000달러가 필요하니 큰 지출은 잠시 미뤄 두세요.','스토리 보수 1회. 자유 이동이 막혀 있다면 「정직한 에이브」 진행 상태를 확인하세요.',['story-operation-savage-glory','거처와 보상'],['homes','두 차고 위치'],['story-unfinished-business','다음 비용 확인']]
  ]
  const choices = (name,options) => '<label>'+name+'<select aria-label="'+name+'">'+options.map(([value,text])=>'<option value="'+value+'">'+text+'</option>').join('')+'</select></label>'
  const cards = routes.map(([chapter,kind,title,pay,who,gate,how,repeat,...links])=>{
@@ -148,9 +148,19 @@
    ['쓰나미 조루쏘','차고에서 스캔하면 도감에 기록돼요. 고급 추적기가 있어 문을 열고 탑승해도 바로 소유할 수 없어요.']
   ])+more(['box-emerus','항구 컨테이너 위치'],['car-street-racer-14','조루쏘 위치'],['garage','등록비 확인'])))
  add('homes','/guide/homes','GTA6 호텔과 펜트하우스는 언제 열릴까?',
-  '챕터를 진행하면서 달라지는 거처와 차고를 확인하세요. 임무 이름과 후반부 보상은 펼쳐서 볼 수 있어요.',
+  '4챕터 호텔과 5챕터 펜트하우스의 해금 조건, 페가시 레지던스와 스톡야드 NE 15번가 차고의 위치와 주차 칸 수를 확인하세요.',
   group('거처와 차고',fold('4챕터 · Y 호텔 701호',P.pair([P.atlas('safehouse-004'),'Y 호텔 입구'],[P.atlas('safehouse-005'),'701호 문 앞'])+'<p>「오션 비치」에서 체크인하면 이용할 수 있어요. 새 의상은 방 안의 옷장에서 확인하세요. 「법인 차량」을 진행하면 선택한 두 대가 등록되고 톰슨 코트의 두 칸짜리 차고가 열려요.</p>'+more(['story-ocean-beach','체크인'],['story-company-cars','법인 차량 비교']))+
-  fold('5챕터 · 차고 다섯 칸이 있는 거처',P.figure(P.atlas('safehouse-006'),'페가시 레지던스 전경')+'<p>「도기 백」과 「VC 베이비」를 마친 다음 「새비지 글로리 작전」을 완료하세요. 장비와 의상을 돌려받고 펜트하우스와 차고를 이용할 수 있어요. 자유 이동이 막혔다면 「정직한 에이브」를 확인하세요.</p>'+more(['story-operation-savage-glory','펜트하우스 해금'],['story-honest-abe','자유 이동 재개']))))
+  fold('5챕터 · 펜트하우스와 무료 차고 두 곳',P.figure(P.atlas('safehouse-006'),'페가시 레지던스 전경')+
+   '<p>「도기 백」과 「VC 베이비」를 마친 다음 「새비지 글로리 작전」을 완료하세요. 장비와 의상을 돌려받고 펜트하우스를 이용할 수 있어요. 자유 이동이 막혔다면 「정직한 에이브」를 확인하세요.</p>'+
+   pairs([
+    ['페가시 레지던스 · 3칸','테케스타 리트리트의 펜트하우스 옆 차고 아이콘을 선택하세요.'],
+    ['NE 15번가 · 2칸','스톡야드에서 라울의 작전실이 있는 출입구로 들어가세요. 작전실 건물 맞은편에 차고가 있어요.']
+   ])+'<p>두 차고에 합쳐서 다섯 대까지 보관할 수 있어요. 새 차를 등록하기 전에 각 차고에 이미 세워 둔 차가 몇 대인지 확인하세요.</p>'+
+   '<div class="lr-links"><a href="/map?focus=map-garage-013" data-home-map="map-garage-013">페가시 레지던스 지도</a><a href="/map?focus=map-garage-012" data-home-map="map-garage-012">NE 15번가 지도</a></div>'+
+   more(['story-operation-savage-glory','펜트하우스 해금'],['story-honest-abe','자유 이동 재개'])+
+   '<p class="lr-note">차고 위치와 주차 칸 수 · '+externalPlus('Rare Thief ↗','https://rarethief.com/gta-vi-free-garages-guide/')+' · '+externalPlus('PowerPyx ↗','https://www.powerpyx.com/gta-6-all-garage-locations/')+'</p>'))+
+  group('도움이 될 만한 영상','<p>CROWNED · 두 차고의 입구를 확인하세요. NE 15번가의 최초 해금 시점은 자료마다 달라요.</p>'+
+   '<div class="lr-links">'+externalPlus('13:43 NE 15번가 ↗','https://www.youtube.com/watch?v=Awnep3AOLtQ&amp;t=823s')+externalPlus('14:05 페가시 레지던스 ↗','https://www.youtube.com/watch?v=Awnep3AOLtQ&amp;t=845s')+'</div>'))
  add('missables','/guide/missables','GTA6 챕터를 넘기기 전에 챙길 보상',
   '챕터가 끝나기 전에도 특정 미션을 시작하면 사라지는 보상이 있어요. 다음 임무를 시작하기 전에 확인하세요.',
   group('1챕터 · 시한이 있는 세 가지',misses.map(([t,p,id,label])=>fold(t,missPhoto(id)+'<p>'+p+'</p>'+more([id,label]))).join(''))+
@@ -303,6 +313,13 @@
   P.mount(root,api.worldLight)
   const book=books.find(item=>item.id===id)
   if(book)return book.mount?.(root,api)
+  if(id==='homes'){
+   for(const pin of root.querySelectorAll('[data-home-map]'))pin.onclick=event=>{
+    if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return
+    event.preventDefault()
+    api.travel(()=>api.openMap(pin.dataset.homeMap))
+   }
+  }
   if(id==='beginner'){
    const all=root.querySelector('.lr-spoilers')
    if(!all)return

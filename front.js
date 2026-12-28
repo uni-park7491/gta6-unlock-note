@@ -257,6 +257,15 @@ function createFront(){
   if(!list||(dy>0?list.scrollTop<=0:list.scrollTop+list.clientHeight>=list.scrollHeight-1))
    ev.preventDefault()
  },{passive:false})
+ // Preserve the title a reader saw on a tip card, even when its destination has a different name.
+ const cards=Object.entries(window.GUIDE_NOTES).flatMap(([category,notes])=>notes.map(n=>({
+  title:n.title,section:category==='tips'?'꿀팁 모음':'이스터에그',
+  act:n.article?'read:'+n.article:'guideItem:'+n.guide,key:norm(n.title)
+ })))
+ const commonQueries={
+  beginner:'수동 저장 자동 저장 저장 슬롯',wanted:'경찰 따돌리기 수배 낮추기 수배 해제 빨간 별',
+  money:'돈벌기 돈벌이',cheats:'무한 탄약 방탄복 지급 어깨 바꾸기'
+ }
  function search(){
   dialog(`<section class="fk-find"><h2>통합 검색</h2><label>${icon('Search',20)}<input type="search" id="fk-q" aria-label="검색어" placeholder="공략, 무기, 실차 이름, 장소 검색" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-controls="fk-results"></label><div id="fk-results"></div></section>`,'search')
   box.querySelector('.close').insertAdjacentHTML('beforeend','<span>닫기</span>')
@@ -284,7 +293,7 @@ function createFront(){
      const keywords=String(p.keywords||'').split(/\s+/).map(norm)
      return text.includes(query)||keywords.includes(query)||words.every(w=>keywords.includes(w))
     }
-    const full=text+norm(p.keywords||'')
+    const full=text+norm(p.keywords||'')+norm(commonQueries[p.id]||'')
     return words.every(w=>full.includes(w))
    })
    // A person's own article should precede pages which merely mention the name.
@@ -311,6 +320,22 @@ function createFront(){
    if(raceMatch)morePages.unshift({act:'racePick:'+raceMatch.id,title:raceMatch.name+' · '+(raceMatch.target?'목표와 도전 방법':'추천 차량과 튜닝'),section:'레이싱'})
    morePages.push(...Bulletins.searchReports(words))
    let matches=all.filter(g=>words.every(w=>g.search.includes(w)))
+   const directoryTitle=['꿀팁','꿀팁모음'].includes(query)?'꿀팁 모음':query==='이스터에그'?'이스터에그':''
+   if(directoryTitle)morePages.unshift({act:'dirCat:'+directoryTitle,title:directoryTitle,section:'전체 보기'})
+   const exactCard=cards.find(c=>c.key===query)
+   const target=p=>p.act||'read:'+p.id
+   if(exactCard){
+    const same=morePages.findIndex(p=>target(p)===exactCard.act)
+    if(same>=0)morePages.splice(same,1)
+    matches=matches.filter(g=>'guideItem:'+g.id!==exactCard.act)
+    morePages.unshift(exactCard)
+   }else if(!byRealName&&query.length>=3){
+    for(const card of cards){
+     if(!words.every(w=>card.key.includes(w)))continue
+     if(morePages.some(p=>target(p)===card.act)||matches.some(g=>'guideItem:'+g.id===card.act))continue
+     morePages.push(card)
+    }
+   }
    const score=g=>Number(!!g.atlas)+(!words.every(w=>g.mainName.includes(w))?2:0)
    // When many cars share the same equipment, show the unlock instructions before model lists.
    const tracker=words.some(w=>w.includes('추적기'))

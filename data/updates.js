@@ -1,5 +1,5 @@
 window.GTA_UPDATES = {
-  "checked": "2026-12-25",
+  "checked": "2026-12-28",
   "sections": {
     "money": "돈 복사",
     "vehicles": "차량 획득",
@@ -12,6 +12,7 @@ window.GTA_UPDATES = {
       "date": "2026-12-08",
       "ps": "01.003.001",
       "xbox": "1.0.3.1",
+      "source": "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s",
       "title": "미션 3개 진행 오류 수정과 자동 저장 개선",
       "summary": "카르텔 습격, 케이터링 서비스, 파워 플레이에서 진행이 막히는 문제를 고쳤습니다. 자동 저장을 개선하고 휴대폰 사용 중 지형을 통과하는 현상과 스토어 연결 오류도 수정했습니다.",
       "followUp": "공식 공지에는 「카르텔 습격」에서 폭발물 가방이 사라지는 문제만 나오고 돈 복사에 대한 언급은 없습니다. 패치 후 실험에서 제자리 줍기는 실패했지만, 동료에게 건네거나 사다리를 쓸 때는 가방 금액이 늘었습니다."
@@ -20,6 +21,7 @@ window.GTA_UPDATES = {
       "date": "2026-11-30",
       "ps": "01.003.000",
       "xbox": "1.0.3.0",
+      "source": "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s",
       "title": "지도 표시, 차량, 해금 보상 오류 수정",
       "summary": "지도에서 미션 아이콘과 GPS 경로가 사라지는 문제, 차량이 지면 아래로 빠지는 현상, 일부 얼티밋 특전과 스턴트 점프 보상이 열리지 않는 문제를 고쳤습니다. 벅미 이자 지급 오류와 미션 중 Zombix 무한 사용도 수정했습니다."
     },
@@ -27,6 +29,7 @@ window.GTA_UPDATES = {
       "date": "2026-11-23",
       "ps": "01.002.002",
       "xbox": "1.0.2.2",
+      "source": "https://support.rockstargames.com/articles/sN5pEdFYZdlvijKXd6xpJ/grand-theft-auto-vi-launch-updates-ps5-xbox-series-x-or-s",
       "title": "미션 전화와 자동 저장 오류 수정",
       "summary": "스토리 진행에 필요한 전화가 오지 않거나 자동 저장이 제대로 되지 않는 문제를 수정했습니다. 게임이 갑자기 종료되는 원인도 일부 해결했습니다."
     }
@@ -271,6 +274,15 @@ window.GTA_UPDATES = {
       "text": "게임 내 휴대폰을 사용한 뒤 1인칭 시점에서 다른 시점으로 전환할 수 없던 문제를 수정했습니다."
     },
     {
+      "id": "phone-gallery-full",
+      "date": "2026-11-30",
+      "status": "수정",
+      "topic": "지도·화면",
+      "platform": "PS5 · Xbox",
+      "title": "휴대폰 카메라에 사진첩이 가득 찼다고 표시됨",
+      "text": "게임 속 휴대폰에서 카메라 앱을 사용할 때 사진첩에 빈자리가 있어도 가득 찼다고 뜨던 문제를 수정했습니다."
+    },
+    {
       "id": "autosave-warning",
       "date": "2026-11-30",
       "status": "수정",
@@ -314,6 +326,73 @@ window.GTA_UPDATES = {
       "platform": "PS5 · Xbox",
       "title": "스턴트 점프를 모두 마쳐도 보상이 잠겨 있음",
       "text": "스턴트 점프 성공 기록이 잘못 집계돼 모든 점프를 끝내도 보상이 해금되지 않던 문제를 수정했습니다."
+    },
+    {
+      "id": "interior-stuck",
+      "date": "2026-11-30",
+      "status": "수정",
+      "topic": "기타",
+      "platform": "PS5 · Xbox",
+      "title": "상점·차고·엘리베이터 안에 갇힘",
+      "text": "일부 상점이나 차고, 엘리베이터에 들어간 뒤 밖으로 나올 수 없던 문제를 수정했습니다."
+    },
+    {
+      "id": "weapon-purchase",
+      "date": "2026-11-30",
+      "status": "수정",
+      "topic": "기타",
+      "platform": "PS5 · Xbox",
+      "title": "특정 무기를 구매할 수 없음",
+      "text": "상점에서 일부 무기를 구입하지 못하던 문제를 수정했습니다. 공식 패치 노트에는 무기 이름이나 매장 목록이 나오지 않습니다.",
+      "relatedGuide": "weapons"
+    },
+    {
+      "id": "custom-weapons-in-missions",
+      "date": "2026-11-30",
+      "status": "수정",
+      "topic": "미션",
+      "platform": "PS5 · Xbox",
+      "title": "미션에 개조한 무기를 가져갈 수 없음",
+      "text": "개조한 무기를 미션에 가져가지 못하던 오류를 수정했습니다. 각 미션의 장비 제한이 모두 해제됐다는 안내는 없습니다.",
+      "relatedGuide": "weapons"
+    },
+    {
+      "id": "animals-standing-still",
+      "date": "2026-11-30",
+      "status": "수정",
+      "topic": "기타",
+      "platform": "PS5 · Xbox",
+      "title": "동물이 제자리에 멈춰 움직이지 않음",
+      "text": "동물이 한자리에 멈춘 채 움직이지 않던 문제를 수정했습니다. 사냥터별 출현 빈도 변경은 공지되지 않았습니다.",
+      "relatedGuide": "hunting"
+    },
+    {
+      "id": "range-targets-reappear",
+      "date": "2026-11-30",
+      "status": "수정",
+      "topic": "기타",
+      "platform": "PS5 · Xbox",
+      "title": "사격장 표적이 다시 나타남",
+      "text": "사격 훈련 도중 사라진 표적이 다시 등장하던 문제를 수정했습니다."
+    },
+    {
+      "id": "pool-minigolf-aim",
+      "date": "2026-11-30",
+      "status": "수정",
+      "topic": "기타",
+      "platform": "PS5 · Xbox",
+      "title": "당구·미니골프에서 조준이 제대로 되지 않음",
+      "text": "당구나 미니골프를 할 때 공을 칠 방향을 조준하는 기능이 정상적으로 작동하지 않던 문제를 수정했습니다."
+    },
+    {
+      "id": "fishing-fall-overboard",
+      "date": "2026-11-30",
+      "status": "수정",
+      "topic": "기타",
+      "platform": "PS5 · Xbox",
+      "title": "낚시 도중 배에서 떨어짐",
+      "text": "배 위에서 낚시를 하던 캐릭터가 갑자기 물에 빠지던 문제를 수정했습니다.",
+      "relatedGuide": "fishing"
     },
     {
       "id": "zombix-unlimited",
