@@ -13,6 +13,12 @@ const reply=(cmd,query)=>answer(catalog,cmd,query)
 const buttons=message=>message.components[0].components.map(b=>b.url)
 const site='https://gta6kr.com'
 
+test('radio requests reach the listening guide',()=>{
+ for(const term of ['라디오 추천','Flash FM','이모션']){
+  assert.equal(first('공략',term)?.path,'/tips/radio',term)
+ }
+})
+
 test('membership searches preserve the plus sign and distinguish the car from its guide',()=>{
  for(const term of ['GTA+','GTA6+','GTA 6 ＋','GTA VI Plus','지티에이 플러스','GTA6 플러스']){
   assert.equal(first('공략',term)?.path,'/guide/gta-plus',term)

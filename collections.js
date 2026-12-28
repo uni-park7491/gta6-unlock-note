@@ -77,6 +77,7 @@ function change(cmd,value){
  })
 }
 const articleLabels={
+ radio:['Radio','라디오','채널 추천과 공식 미리듣기'],
  'gta-plus':['KeyRound','GTA+','무료 이용 조건과 차고 위치'],
  customs:['Gauge','특수 튜닝','일반 개조와 특수 차량 비교'],
  'street-looks':['Shirt','코디 5종','품목 사진과 매장 위치'],

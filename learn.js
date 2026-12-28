@@ -251,6 +251,54 @@
    })
   }
  }
+ const radio={
+  id:'radio',path:'/tips/radio',title:'GTA6 라디오 추천 · 인기 순위와 게임 밖에서 듣는 법',
+  description:'지수의 earthquake가 나오는 Flash FM부터 밤에 듣기 좋은 Emotion 98.3까지. 해외 인기 투표와 국내 추천, 라디오 해금과 조작법, 공식 미리듣기를 모았어요.',
+  keywords:'라디오 추천 순위 플레이리스트 노래 음악 듣기 채널 바꾸기 무음 방송국 헤드폰 이어폰 이어버드 팝 드라이브 채널 변경 라디오 안 나옴 radio Flash FM 플래시 플레시 플래쉬 Vice City FM 바이스 시티 Emotion 98.3 이모션 VCRR 컨트리 라틴 힙합 메탈 볼트 The Vault 캘 낚으러 가기 Gone Fishing JISOO 지수 earthquake 필 콜린스',
+  html:'<article class="learn gp-feature"><div class="lr-lead">'+
+   P.lead(P.covers.radio,'드라이브','오늘은 무슨 라디오를 들을까?')+
+   '<p>바이스 시티를 처음 달린다면 <b>Flash FM</b>부터 틀어 보세요. 지수의 <b>earthquake</b>가 이 채널에서 나와요. 해 질 무렵 해안도로에선 <b>Emotion 98.3</b>으로 바꿔 보세요.</p>'+
+   '<div class="lr-links">'+externalPlus('Rockstar에서 라디오 미리듣기 ↗','https://www.rockstargames.com/VI/music')+link('story-gone-fishing','라디오 해금 임무')+'</div></div>'+
+   group('게임 밖에서도 들을 수 있나요?',
+    '<p>Rockstar 음악 페이지 아래쪽 <b>Broadcasting Live Across Leonida</b>에서 방송국 로고 옆 <b>Preview Station</b>을 누르세요. 7개 방송의 일부를 들을 수 있어요. 원하는 곡을 바로 들으려면 아래 곡명을 누르세요.</p>'+
+    pairs([
+     ['Flash FM','팝이 당기는 날, 도심 드라이브에 잘 어울려요.<br>'+externalPlus('지수 · earthquake ↗','https://www.youtube.com/watch?v=2V6lvCUPT8I')],
+     ['Vice City FM','80년대 분위기를 내고 싶을 때 골라 보세요.<br>'+externalPlus('Billy Idol · Flesh for Fantasy ↗','https://www.youtube.com/watch?v=dw1oM7LBbxE')],
+     ['Emotion 98.3','밤길에서 드럼이 터지는 순간까지 들어 보세요.<br>'+externalPlus('Phil Collins · In the Air Tonight ↗','https://www.youtube.com/watch?v=YkADj0TPrJA')]
+    ])+
+    '<p class="lr-note">곡명은 유튜브 원곡 영상으로 연결돼요. 게임에서는 방송 순서에 따라 다른 곡이 나올 수 있어요.</p>'+
+    fold('공식 미리듣기 7개 채널을 장르로 고르기',pairs([
+     ['팝','Flash FM'],['라틴','Cocoteo'],['컨트리','Back Country'],['하우스·테크노','CircoLoco Records'],
+     ['아마피아노','Afro Bank FM'],['메탈','The Chamber'],['남부 힙합','Dirty South Classics']
+    ])+'<div class="lr-links">'+externalPlus('방송국 미리듣기 ↗','https://www.rockstargames.com/VI/music')+'</div>'))+
+   group('해외에서 인기 있는 채널은?',
+    '<p>독일 게임 매체 <b>GameStar</b>의 독자 설문에서는 팝 채널 Flash FM이 1위였어요. 세 채널의 득표율은 아래와 같아요.</p>'+
+    pairs([
+     ['1위','<b>Flash FM</b> 25%'],['2위','<b>Vice City FM</b> 19%'],['3위','<b>Emotion 98.3</b> 12%']
+    ])+
+    '<p class="lr-note">'+externalPlus('GameStar 독자 설문 ↗','https://www.gamestar.de/artikel/gta-6-eure-lieblings-radiosender%2C3464517.html')+' · 2026년 12월 5일 발표. 기본 채널 22개 중 한 사람이 최대 3개를 골랐고 총 1,250표가 모였어요.</p>'+
+    '<p>영어권 '+externalPlus('Ranker 이용자 순위 ↗','https://www.ranker.com/list/best-gta-6-radio-stations')+'는 <b>1위 Emotion 98.3 → 2위 Vice City FM → 3위 Flash FM</b> 순이었어요. 12월 28일 확인한 순위로, 투표에 따라 바뀝니다.</p>')+
+   group('국내 유저들은 뭘 듣나요?',
+    '<p>에펨코리아에서는 지수의 곡을 게임 안에서 듣고 싶어 <b>Flash FM</b>을 계속 틀었다는 후기가 있어요. 랩을 좋아한다면 <b>VCRR</b>, 잔잔한 곡을 찾는다면 <b>Emotion 98.3</b>에서 <b>Drive</b>를 기다려 보세요.</p>'+
+    '<p class="lr-note">국내 전체 청취 순위는 공개 자료를 찾지 못해 실제 추천 사례를 골랐어요.</p>'+
+    '<div class="lr-links">'+externalPlus('지수 노래를 들은 후기 ↗','https://www.fmkorea.com/index.php?document_srl=10652456457&amp;mid=gta6')+
+    externalPlus('좋아하는 채널과 곡 ↗','https://www.fmkorea.com/index.php?category=10552713947&amp;document_srl=10619950997&amp;mid=gta6')+'</div>')+
+   group('채널을 바꾸거나 걸으면서 듣기',
+    steps([
+     '1챕터 <b>낚으러 가기(Gone Fishing)</b>에서 캘을 집에 데려다주고 임무를 마치면 라디오가 열려요.',
+     '차 안에서 방향키 <b>←</b>를 길게 누르세요. <b>PS5 L1·R1</b> 또는 <b>Xbox LB·RB</b>로 방송국을 고르고 방향키에서 손을 떼세요.',
+     '걸어서 들으려면 사용할 인물로 전자제품 매장에서 헤드폰이나 이어버드를 사서 착용하세요. 차에서 내려서도 <b>←</b>를 길게 눌러 방송을 고를 수 있어요.'
+    ])+more(['outfit-clef-headphones','헤드폰 매장 위치'],['outfit-clef-earbuds','이어버드 찾기'])+
+    fold('방송은 바뀌는데 노래가 안 들려요','<p>일시 정지 → 설정 → 오디오에서 <b>Mute Licensed Music</b> 항목을 확인하세요. 혼자 플레이할 때는 이 항목을 꺼야 라이선스 음악이 들려요.</p>'))+
+   group('포스터에 숨은 방송과 플레이리스트',
+    P.pair([P.guide('collect-vault'),'더 볼트 매표기 왼쪽의 빨간 포스터'],[P.guide('collect-sniper'),'라 펄에서 ATM 옆 게시판 찾기'])+
+    '<p>더 볼트 클럽에서 빨간 포스터 한 장을 WAiNK로 스캔하면 <b>The Vault Radio</b>가 열려요. 라 펄에서 시작하는 포스터 네 장은 <b>온디맨드</b>에 믹스테이프를 추가해 줘요.</p>'+
+    more(['collect-vault','볼트 라디오 해금'],['collect-sniper','포스터 4장 동선'],['collect-mudradio','머드 클럽 전용 방송']))+
+   group('방송과 수록곡 확인하기','<div class="lr-links">'+
+    externalPlus('Rockstar 수록곡 목록 ↗','https://www.rockstargames.com/VI/credits')+
+    externalPlus('Rockstar 라디오 해금·소리 설정 ↗','https://support.rockstargames.com/articles/3y2wC6RnyZReZ1B30vU8gg/in-game-radio-not-working-in-grand-theft-auto-vi')+
+    externalPlus('GamesRadar+ 헤드폰 조작법 ↗','https://www.gamesradar.com/games/grand-theft-auto/gta-6-headphones-music-radio-podcasts-how-to-use/')+'</div>')+'</article>'
+ }
  const plusCar='ride-annis-venturas-blvd-elegy-90'
  const plusSources=[
   ['PS5 무료 이용 조건','https://www.playstation.com/ko-kr/support/games/gta-vi-offer-terms/'],
@@ -306,7 +354,7 @@
  function externalPlus(label,url){
   return '<a href="'+url+'" target="_blank" rel="noopener noreferrer">'+label+'</a>'
  }
- const books=[window.WeaponBook,window.TrophyBook,window.CheatBook,...window.FieldGuides,window.ScreenCars,window.Customs,window.RaceGuide,window.DriftGuide,window.AimGuide,window.PhotoStudioGuide,conditional,plus,window.RestorationBook,window.TowingGuide,window.HuntGuide,window.JoinGuide,...window.OutingGuides]
+ const books=[window.WeaponBook,window.TrophyBook,window.CheatBook,...window.FieldGuides,window.ScreenCars,window.Customs,window.RaceGuide,window.DriftGuide,window.AimGuide,window.PhotoStudioGuide,conditional,plus,radio,window.RestorationBook,window.TowingGuide,window.HuntGuide,window.JoinGuide,...window.OutingGuides]
  pages.push(...books,...window.WorldGuide.pages)
  function mount(root,id,api){
   if(id.startsWith('world'))return window.WorldGuide.mount(root,id,api)

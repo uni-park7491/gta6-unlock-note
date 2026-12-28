@@ -525,7 +525,11 @@ export function publish(shell){
   if(!p.html?.includes('data-guide-photo'))continue
   assert(!p.html.match(/(?:href|src)="[^"]*(?:undefined|null)"/),p.id+' 사진 주소')
  }
- for(const id of ['photo-studio','conditional','tactical','street-looks','hunt-guide','hunt-areas','boats','ps5-video','sights','aim','racing-guide','drift','towing','restoration']){
+ const radio=Learn.pages.find(p=>p.id==='radio')
+ assert.equal(paths.get(radio.id),'/tips/radio')
+ assert(radio.html.includes('href="https://www.rockstargames.com/VI/music"'))
+ for(const [,id] of radio.html.matchAll(/href="#([^"]+)"/g))assert(paths.has(id),'라디오 연결 '+id)
+ for(const id of ['radio','photo-studio','conditional','tactical','street-looks','hunt-guide','hunt-areas','boats','ps5-video','sights','aim','racing-guide','drift','towing','restoration']){
   assert(photos.covers[id],id+' 꿀팁 대표 사진')
  }
  for(const id of ['sights','hunt-areas']){
@@ -538,6 +542,7 @@ export function publish(shell){
   const g=items.get(id)
   let {title,description,body}=meta.get(id)||{}
   const scene={customs:{src:domain+'/photos/company-comet-88.jpg'},guide:world.stills.find(item=>item.src.includes('/Jason_and_Lucia_19.')),world:world.stills[0],
+   radio:{src:photos.covers.radio},
    'gta-plus':{src:photos.covers['gta-plus']},
    tactical:world.videos[1],'street-looks':world.stills[0],aim:world.stills[5],conditional:{src:photos.covers.conditional},'photo-studio':{src:photos.covers['photo-studio']},'racing-guide':{src:photos.covers['racing-guide']},drift:{src:ctx.window.GuidePhotos.covers.drift},towing:{src:ctx.window.GuidePhotos.covers.towing},restoration:{src:domain+'/'+photos.covers.restoration},
    boats:world.regions.find(r=>r.url.endsWith('/leonida-keys')),sights:{src:domain+'/photos/sunset-flight.jpg'},
