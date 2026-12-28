@@ -2839,6 +2839,8 @@ D.field = {
     }
   ],
   "places": {
+    "garage-019": "칼레도니아 대로 차고 (GTA+)",
+    "standout-vehicle-223": "벤투라스 불러바드 엘레지 (GTA+)",
     "garage-014": "쇼어 코트 차고",
     "garage-011": "톰슨 코트 차고",
     "garage-001": "파라다이스 차고",

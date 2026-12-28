@@ -36424,15 +36424,23 @@ D.guides = [
     "region": "바이스 시티",
     "place": "크로스타운 · 칼레도니아 대로 차고",
     "who": "공통",
+    "summary": "GTA+ 멤버십으로 3챕터부터 받는 와이드바디 엘레지와 전용 차고예요. 얼티밋 에디션 업그레이드만으로는 열리지 않아요.",
     "steps": [
-      "3챕터에서 「헤더 부부의 안부」를 거쳐 라울의 「자동차 서비스」까지 진행하세요. GTA+ 콘텐츠를 이용할 수 있다는 알림이 뜨면 지도를 여세요.",
+      "플레이 중인 콘솔 계정에서 GTA+가 활성화돼 있는지 확인하세요. 인터넷에 연결하고 일시 정지 → 스토어 → GTA+에서 엘레지와 차고 항목을 여세요.",
+      "3챕터에서 「헤더 부부의 안부」를 거쳐 라울의 「자동차 서비스」를 마치고, 게임으로 돌아와 GTA+ 알림과 크로스타운 지도를 확인하세요.",
       "칼레도니아 대로의 차고 아이콘을 선택하세요. SHUNTER 간판이 붙은 정비소 옆에서 낡은 타이어와 빨간 사고 차량이 보이는 골목으로 들어가세요.",
       "차고 셔터 앞에서 열기를 선택한 뒤 안의 1990년형 엘레지에 탑승하세요."
     ],
     "reward": "벤투라스 BLVD 엘레지",
-    "note": "전용 차고와 차량 지급",
+    "note": "일반 ’90 엘레지와 별도 차량이에요. 옆면의 흰색 그래픽과 커다란 리어 윙을 확인하세요.",
     "tags": [
       "벤투라스 BLVD 엘레지",
+      "벤투라스 불러바드 엘레지",
+      "벤투라스 블러바드 엘레지",
+      "Caledonia Boulevard Garage",
+      "GTA+ 구독 혜택",
+      "GTA+ 무료 1개월",
+      "와이드바디",
       "아니스",
       "쿠페",
       "조건 보상",
@@ -36448,10 +36456,21 @@ D.guides = [
     "mapId": "standout-vehicle-223",
     "x": 491.0312,
     "y": 468.7812,
+    "stepPhotos": [null, null, 1, 2],
     "pics": [
       [
         "차량",
         "https://img.gtaboss.gg/vehicles/gta-6/gta6_venturasblvdelegy90/hero-d13b3660-render.webp"
+      ],
+      [
+        "차고 입구",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-garage-019.webp",
+        "칼레도니아 대로 차고 입구와 셔터 오른쪽 타이어 · Open GTA 6 Map"
+      ],
+      [
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-223.webp",
+        "차고 안에 주차된 벤투라스 불러바드 엘레지 · Open GTA 6 Map"
       ]
     ]
   },

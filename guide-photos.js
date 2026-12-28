@@ -8,6 +8,7 @@
  const gun=en=>window.ArmoryArt.find(a=>a.en===en)?.image
  const guide=(id,n=0)=>D.guides.find(g=>g.id===id)?.pics?.[n]?.[1]
  const covers={
+  'gta-plus':guide('ride-annis-venturas-blvd-elegy-90'),
   conditional:guide('car-wyman-endurance'), 'photo-studio':'https://static.allthings.how/wp-content/uploads/2026/12/09-d210s-photo-studio-vignette-0.webp',
   'street-looks':still(0),
   tactical:window.GTA_WORLD.videos[1].src, boats:atlas('vehicle-spawn-370'),

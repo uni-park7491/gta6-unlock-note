@@ -45,6 +45,7 @@ const Unlocks=(()=>{
   return p?btn('unlocks:pack-'+p.id,(p.id==='vintage'?p.name:'얼티밋 에디션')+' 특전 '+I('ChevronRight',14),'unlock-edition'):''
  }
  function locationNote(g){
+  if(['garage-019','standout-vehicle-223'].includes(g.mid))return 'GTA+ 회원은 3챕터 「자동차 서비스」 이후 칼레도니아 대로 차고에서 벤투라스 불러바드 엘레지를 받을 수 있어요.'
   const special=packs.find(t=>t.items.some(x=>x.links.includes(g.id)))
   if(special){
    const p=special.items.find(x=>x.links.includes(g.id))
@@ -64,6 +65,8 @@ const Unlocks=(()=>{
   }
   if(['story-veteran-hunted','story-brets-hunting-decks','outfit-bret-camo','car-all-terrain-2'].includes(g.id))html+=btn('read:hunt-guide','사냥 공략과 판매가 '+I('ArrowRight',14),'chip')+btn('activity:hunting-bret','브렛의 타겟 덱 15개 '+I('ArrowRight',14),'chip')
   if(g.mid==='race-031')html+=btn('activity:racing-track','겔혼 자동차 경주 '+I('ArrowRight',14),'chip')
+  if(['map-garage-019','map-standout-vehicle-223','ride-annis-venturas-blvd-elegy-90','story-car-service'].includes(g.id))
+   html+=btn('read:gta-plus','GTA+ 무료 1개월과 차고 받기 '+I('ArrowRight',14),'chip')
   return html?'<div class="lineup unlock-related">'+html+'</div>':''
  }
  const select=(hash,content,on)=>btn('unlocks:'+hash,content,'','','aria-pressed="'+on+'"')
@@ -84,6 +87,7 @@ const Unlocks=(()=>{
   return '<article data-kind="'+kind+'">'+window.ChapterArt.card(c)+'<div class="u-when"><b>'+kind+'</b>'+e(c.when)+'</div><h3>'+e(c.title)+'</h3>'+
     (c.steps?'<ol>'+c.steps.map(s=>'<li>'+e(s)+'</li>').join('')+'</ol>':'<p>'+e(c.note)+'</p>')+links(c.links)+'</article>'
  }
+ const plusLink=()=>btn('read:gta-plus',I('KeyRound',18)+'<span><b>GTA+ 멤버십</b> 무료 1개월 대상과 3챕터 엘레지·차고</span>'+I('ChevronRight',17),'u-bonus')
  function chapterView(n){
   const choose=sections.map((s,i)=>select('chapter-'+(i+1),(i+1)+'챕터',n===i+1)).join('')
   const bonuses=packs.map(p=>{
@@ -94,7 +98,7 @@ const Unlocks=(()=>{
   }).join('')
   return '<div class="u-choice" role="group" aria-label="스토리 챕터">'+choose+'</div>'+
    '<h2>'+n+'챕터 · '+e(chapters[n])+'</h2><p class="u-lead">매장마다 취급하는 상품이 달라요. 아래에서 방문 추천 시점과 임무·문자 등 실제 해금 조건을 구분해 확인하세요.</p>'+
-   bonuses+'<div class="u-grid">'+sections[n-1].map(card).join('')+'</div>'
+   bonuses+(n===3?plusLink():'')+'<div class="u-grid">'+sections[n-1].map(card).join('')+'</div>'
  }
  function packView(id,n){
   const p=packs.find(t=>t.id===id)
@@ -103,7 +107,7 @@ const Unlocks=(()=>{
   const controls=select('pack-'+p.id,'전체',!n)+chapters.map(i=>select('pack-'+p.id+'-'+i,i+'챕터',i===n)).join('')
   const items=p.items.filter(i=>!n||i.chapter===n)
   return '<div class="u-products" role="group" aria-label="추가 콘텐츠 선택">'+options+'</div>'+
-   '<p class="u-caption">한국 PS5 스토어 표시가 기준 · 실제 판매가는 달라질 수 있어요. 게임 내 달러와 별개예요.</p>'+
+   '<p class="u-caption">한국 PS5 스토어 표시가 기준 · 실제 판매가는 달라질 수 있어요. 게임 내 달러와 별개예요.</p>'+plusLink()+
    '<div class="u-intro"><h2>'+e(p.name)+'</h2><p>'+e(p.summary)+'</p><ul>'+p.notes.map(s=>'<li>'+e(s)+'</li>').join('')+'</ul>'+
    '<a href="'+e(p.store)+'" target="_blank" rel="noopener noreferrer">PS Store에서 상품 확인 '+I('ExternalLink',14)+'</a></div>'+
    '<div class="u-choice" role="group" aria-label="수령 시점">'+controls+'</div>'+

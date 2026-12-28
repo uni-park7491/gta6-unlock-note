@@ -241,7 +241,62 @@
    })
   }
  }
- const books=[window.WeaponBook,window.TrophyBook,window.CheatBook,...window.FieldGuides,window.ScreenCars,window.Customs,window.RaceGuide,window.DriftGuide,window.AimGuide,window.PhotoStudioGuide,conditional,window.RestorationBook,window.TowingGuide,window.HuntGuide,window.JoinGuide,...window.OutingGuides]
+ const plusCar='ride-annis-venturas-blvd-elegy-90'
+ const plusSources=[
+  ['PS5 무료 이용 조건','https://www.playstation.com/ko-kr/support/games/gta-vi-offer-terms/'],
+  ['기종별 교환 기한','https://support.rockstargames.com/articles/3SZF8cy8dG7lHsLf38uWK1/redeeming-the-one-month-gta-membership-included-with-your-grand-theft-auto-vi-pre-order'],
+  ['GTA VI 혜택','https://www.rockstargames.com/VI/gta-plus'],
+  ['게임 내 수령 메뉴','https://support.rockstargames.com/articles/xnog5TdRlbJNQosdltLFS/claiming-gta-benefits-in-grand-theft-auto-vi'],
+  ['차고가 열리는 임무 · PowerPyx','https://www.powerpyx.com/gta-6-street-racer-standout-vehicle-locations/']
+ ]
+ const plus={
+  id:'gta-plus',path:'/guide/gta-plus',title:'GTA6 스토리 모드 · GTA+ 무료 1개월과 엘레지·차고 받는 법',
+  description:'GTA+ 한 달 무료 대상과 PS5·Xbox 교환 기한, 자동 갱신, 3챕터 벤투라스 불러바드 엘레지와 칼레도니아 대로 차고 위치를 확인하세요.',
+  keywords:'GTA+ GTA6+ 구독 멤버십 무료한달 한달무료 1개월무료 예약구매 사전예약 스탠다드 일반판 얼티밋 에디션 업그레이드 특전 가격 할인 결제 취소 해지 혜택 PS Store 플스5 엑스박스 차량 보상 아니스 벤투라스 BLVD 엘레지 Venturas BLVD Elegy 와이드바디 크로스타운 Caledonia Boulevard Garage 자동차 서비스',
+  html:'<article class="learn gp-feature"><div class="lr-lead">'+
+   P.lead(P.covers['gta-plus'],'스토리 모드','GTA+ 무료 1개월과 엘레지 받는 법')+
+   '<p>커다란 리어 윙에 흰색 그래픽을 두른 <b>’90 아니스 벤투라스 불러바드 엘레지</b>는 GTA+ 회원이 3챕터부터 차고와 함께 받는 차예요. 이미 구독 중이라면 아래 차고 위치부터 확인하세요.</p>'+
+   '<div class="lr-links"><a href="/map?focus=map-garage-019" data-plus-map>차고 위치 지도</a>'+link(plusCar,'엘레지 차량 정보')+'</div></div>'+
+   group('무료 이용 대상과 기한',
+    '<p><b>2026년 11월 19일까지</b> PS Store나 Microsoft Store에서 GTA VI 디지털 본편을 예약하거나 구매했다면 스탠다드와 얼티밋 모두 대상이에요. 본편을 산 계정으로 한 번만 받을 수 있어요.</p>'+
+    '<p>PS Store의 <b>얼티밋 에디션 업그레이드</b>는 무료 한 달 대상에서 빠져요. 지금 업그레이드를 살 필요 없이 먼저 본편 구매일을 확인하세요.</p>'+
+    pairs([
+     ['PS5','<b>2027년 3월 31일까지</b> PlayStation Store에서 '+externalPlus('GTA+','https://store.playstation.com/ko-kr/product/UP1004-PPSA16755_00-GTAPLUS00001T01M')+'를 검색하고 상품 페이지의 1개월 혜택을 선택하세요.'],
+     ['Xbox Series X|S','<b>구매 후 180일 이내</b>에 Microsoft Store의 <b>Offers &amp; Credits</b>에서 혜택을 교환하세요.']
+    ])+
+    '<p>오늘 결제할 금액이 <b>0원</b>인지 확인한 뒤 교환을 마치세요. 정가만 뜨면 결제를 멈추고 구매 계정과 교환 내역부터 확인하세요. 기존 회원은 교환하면 다음 결제일이 한 달 뒤로 밀려요.</p>'+
+    '<p class="lr-note">무료 기간 이후에는 매월 자동 결제돼요. 한국 스토어 월 요금은 PS5 10,780원, '+externalPlus('Xbox 9,800원','https://www.xbox.com/ko-kr/games/store/gtaxbox-series-xs/CFQ7TTC0HX8W')+'이에요. 한 달만 쓸 계획이라면 다음 결제일 전에 해당 스토어의 구독 관리에서 취소하세요.</p>')+
+   group('3챕터에 엘레지와 차고 받기',
+    steps([
+     '인터넷에 연결한 뒤 게임에서 <b>일시 정지 → 스토어 → GTA+</b>를 여세요. 멤버십이 활성화돼 있으면 <b>Venturas BLVD Elegy &amp; Garage</b> 항목에서 수령 조건을 볼 수 있어요.',
+     '차고 아이콘이 안 보이면 3챕터에서 '+link('story-meet-the-heders','「헤더 부부의 안부」')+'와 라울의 '+link('story-car-service','「자동차 서비스」')+'까지 마쳤는지 확인하세요.',
+     '게임으로 돌아와 바이스 시티 크로스타운의 <b>칼레도니아 대로 차고</b>를 찍으세요. SHUNTER 간판 옆 골목으로 들어가 타이어가 쌓인 셔터를 열면 엘레지가 안에 있어요.'
+    ])+
+    P.pair([P.guide(plusCar,1),'① 차고 입구 · 셔터 오른쪽 타이어'],[P.guide(plusCar,2),'② 차고 안 · 주차된 와이드바디 엘레지'])+
+    '<p class="lr-note">현장 사진 · Open GTA 6 Map</p>'+
+    more([plusCar,'차량 정보와 위치'],['ride-annis-90-elegy','일반 ’90 엘레지와 비교']))+
+   group('스토리 모드에서 더 받는 혜택',
+    pairs([
+     ['내 차 판매가 +10%','소유 차량을 팔 때 적용돼요. 길에서 가져온 미등록 차량 판매가와 구분하세요.'],
+     ['일부 매장 10% 할인','무기점, 의류 매장, 미용실, 타투숍, 차량 개조점 중 해당 매장에서 할인받아요.'],
+     ['이동 서비스','자전거와 스쿠터를 무료로 빌릴 수 있어요. Scooter Bros Premium 차량 관리, RydeMe 프리미엄과 지하철 혜택도 있어요.']
+    ])+'<p>월 50만 GTA 달러는 <b>GTA 온라인</b> 보상이에요. 제이슨과 루시아의 스토리 잔액에는 들어오지 않아요.</p>'+
+    fold('혜택과 가격 출처 · 2026년 12월 28일 확인','<div class="lr-links">'+plusSources.map(pair=>externalPlus(...pair)).join('')+'</div>'))+
+   group('도움이 될 만한 영상','<p>@doom.rig · 0:26 혜택 화면, 0:29 차고 아이콘　'+externalPlus('영상 보기 ↗','https://www.instagram.com/reel/DhcVi5gAyxM/')+'</p>')+'</article>',
+  mount(root,{openMap,travel}){
+   const pin=root.querySelector('[data-plus-map]')
+   pin.onclick=event=>{
+    if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return
+    event.preventDefault()
+    // A single Back returns to the article even when mobile switches to the map.
+    travel(()=>openMap('map-garage-019'))
+   }
+  }
+ }
+ function externalPlus(label,url){
+  return '<a href="'+url+'" target="_blank" rel="noopener noreferrer">'+label+'</a>'
+ }
+ const books=[window.WeaponBook,window.TrophyBook,window.CheatBook,...window.FieldGuides,window.ScreenCars,window.Customs,window.RaceGuide,window.DriftGuide,window.AimGuide,window.PhotoStudioGuide,conditional,plus,window.RestorationBook,window.TowingGuide,window.HuntGuide,window.JoinGuide,...window.OutingGuides]
  pages.push(...books,...window.WorldGuide.pages)
  function mount(root,id,api){
   if(id.startsWith('world'))return window.WorldGuide.mount(root,id,api)

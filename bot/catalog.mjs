@@ -55,6 +55,7 @@ const guides=[...D.guides,...D.story].map(g=>{
 // Editorial guides without an individual guide record are indexed by the site's sitemap.
 const characters=new Map(ctx.window.GTACast.people.map(p=>['/world/characters/'+p.id,p]))
 const topicAliases={
+ '/guide/gta-plus':'GTA+ 무료 한달 구독 멤버십 얼티밋 스탠다드 예약 구매 교환 자동 갱신 취소 PS5 Xbox 벤투라스 BLVD 엘레지 차고 크로스타운 혜택',
  '/world/characters':'캐릭터 등장인물 도감 성우 배우',
  '/world/relationships':'인물 관계도 캐릭터 관계도',
  '/bugs/money':'돈복사 돈버그 글리치 루시아 타워크레인 크레인 가방 복사 은닉물 사다리 머니제이 MONEYJAYJAY',

@@ -13,6 +13,13 @@ const reply=(cmd,query)=>answer(catalog,cmd,query)
 const buttons=message=>message.components[0].components.map(b=>b.url)
 const site='https://gta6kr.com'
 
+test('membership searches preserve the plus sign and distinguish the car from its guide',()=>{
+ for(const term of ['GTA+','GTA6+','GTA 6 ＋','GTA VI Plus','지티에이 플러스','GTA6 플러스']){
+  assert.equal(first('공략',term)?.path,'/guide/gta-plus',term)
+  assert.equal(first('차량',term)?.id,'ride-annis-venturas-blvd-elegy-90',term)
+ }
+})
+
 test('the bot includes each public guide and story and respects coordinate availability',()=>{
  const byID=new Map(catalog.guides.map(g=>[g.id,g]))
  for(const g of [...data('guides'),...data('story')]){

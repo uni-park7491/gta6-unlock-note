@@ -475,6 +475,14 @@ export function publish(shell){
  for(const p of Learn.pages)set(p.id,p.title,p.description,(p.staticHTML?.()||p.html).replace(/href="#([a-z0-9_.-]+)"/gi,(_,id)=>'href="'+href(id)+'"'))
  // Keep visual instructions intact in both generated and in-app guides.
  const photos=ctx.window.GuidePhotos
+ const plus=Learn.pages.find(p=>p.id==='gta-plus')
+ assert.equal(paths.get(plus.id),'/guide/gta-plus')
+ const rewardCar=items.get('ride-annis-venturas-blvd-elegy-90')
+ assert(plus.html.includes('href="#'+rewardCar.id+'"')&&plus.html.includes('/map?focus=map-garage-019'))
+ for(const [i,pin] of [[1,'garage-019'],[2,rewardCar.mapId]]){
+  assert.equal(rewardCar.pics[i][1],photos.atlas(pin))
+  assert(plus.html.includes('src="'+photos.atlas(pin)+'"'),pin+' GTA+ 현장 사진')
+ }
  const looks=Learn.pages.find(p=>p.id==='street-looks').html
  const products=Array.from(looks.matchAll(/class="gp-image gp-product"[^>]+href="([^"]+)"[^>]+aria-label="([^ ]+) · [^"]+"[\s\S]*?data-out-pin="map-([^"]+)"/g))
  assert.equal(products.length,19,'코디별 품목 사진과 지도')
@@ -511,6 +519,7 @@ export function publish(shell){
   const g=items.get(id)
   let {title,description,body}=meta.get(id)||{}
   const scene={customs:{src:domain+'/photos/company-comet-88.jpg'},guide:world.stills.find(item=>item.src.includes('/Jason_and_Lucia_19.')),world:world.stills[0],
+   'gta-plus':{src:photos.covers['gta-plus']},
    tactical:world.videos[1],'street-looks':world.stills[0],aim:world.stills[5],conditional:{src:photos.covers.conditional},'photo-studio':{src:photos.covers['photo-studio']},'racing-guide':{src:photos.covers['racing-guide']},drift:{src:ctx.window.GuidePhotos.covers.drift},towing:{src:ctx.window.GuidePhotos.covers.towing},restoration:{src:domain+'/'+photos.covers.restoration},
    boats:world.regions.find(r=>r.url.endsWith('/leonida-keys')),sights:{src:domain+'/photos/sunset-flight.jpg'},
    'hunt-areas':{src:domain+'/photos/hunt-bear.jpg'},'ps5-video':world.regions[0],
@@ -539,6 +548,7 @@ export function publish(shell){
    body+=settingsFor(id)+ctx.window.ScreenCars.planHTML(id,false)
    if(['story-veteran-hunted','story-brets-hunting-decks','outfit-bret-camo','car-all-terrain-2'].includes(id))body+=' '+anchor('hunt-guide','사냥감 판매가와 브렛 수거')
    if(conditional.related.has(id))body+=' '+anchor('conditional','조건별 이동수단 획득 공략')
+   if(id===rewardCar.id||id==='story-car-service')body+=' '+anchor('gta-plus','GTA+ 한 달 무료 대상과 엘레지 받는 법')
    if(ctx.window.RestorationBook.related.has(id))body+=' '+anchor('restoration','폐차·방치 차량 복원')
    if(towing.related.has(id))body+=' '+anchor('towing','방치 차량 견인과 등록')
    if(ctx.window.RaceGuide.related.has(id))body+=' '+anchor('racing-guide','레이싱 추천 차량과 튜닝')

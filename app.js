@@ -209,10 +209,12 @@ const mapCat=k=>({equipment:'아이템',vehicle:'이동수단',weapon:'아이템
 const pinType=k=>({equipment:'Camera',vehicle:'CarFront',easteregg:'Puzzle',event:'Sparkles',scoop:'Box',weapon:'Backpack',magazine:'BookOpen',loot:'PackageOpen',safe:'LockKeyhole',store:'ShoppingBag',transport:'Navigation',food:'Utensils',safehouse:'House',meditation:'Heart',underwater:'Anchor',card:'Ticket',treasure:'Gem',clothing:'Shirt'})[k]||sty[mapCat(k)][0]
 const asString=o=>[o.title,o.alias,o.summary,o.en,o.localName,o.region,o.place,o.who,o.cat,o.wear,o.areas?.join(' '),o.routeLabels?.join(' '),o.reward,o.note,o.tags?.join(' '),o.steps?.join(' '),o.type,o.giver,o.kind,o.mission,o.id,o.chapter?o.chapter+'챕터 '+o.chapter+'장 챕터'+o.chapter:''].join(' ')
 const aliases={'코멧':'코메트','카니스':'캐니스','악세사리':'액세서리','헤드셋':'헤드폰','헤드세트':'헤드폰','이어버드':'이어폰','썬글라스':'선글라스','트랙스':'스랙스','레오니다':'리오나이다','레오니더':'리오나이다','루목스':'루먹스','럼목스':'루먹스','모세스':'모제스','모지스':'모제스','겔호른':'겔혼','바이스시티':'vicecity','vicecity':'vicecity','스탈릿':'스타렛','스탈렛':'스타렛','차량':'자동차','바이크':'오토바이','이륜차':'오토바이','피스톨':'권총','머리스타일':'헤어','헤어스타일':'헤어','스태미나':'기력','스테미나':'기력','소총':'라이플','무기들':'무기','체력증가':'체력','오브젝트':'아이템','스쿱':'scoop','이동수단':'자동차','특수차':'자동차','탈것':'자동차','문신':'타투','캘':'칼','커피타임':'커피브레이크','히든':'숨겨진','유에프오':'ufo','바이스비치':'vicebeach','헤어컷':'헤어','권총류':'권총','퍼즐':'퍼즐'}
-const norm=v=>String(v).toLowerCase().normalize('NFC').replace(/á/g,'a').replace(/é/g,'e').replace(/[^가-힣ㄱ-ㅎa-z0-9]/g,'').replace(new RegExp(Object.keys(aliases).join('|'),'g'),s=>aliases[s])
+// Preserve the membership name before punctuation removal and word splitting.
+const membershipName=s=>s.replace(/(?:gta|지티에이)\s*(?:6|vi|식스)?\s*(?:[+＋]|플러스|plus)/gi,'gta플러스')
+const norm=v=>membershipName(String(v).normalize('NFC')).toLowerCase().replace(/á/g,'a').replace(/é/g,'e').replace(/[^가-힣ㄱ-ㅎa-z0-9]/g,'').replace(new RegExp(Object.keys(aliases).join('|'),'g'),s=>aliases[s])
 // The scan shows “추적기 · 고급”, while guides use “고급 추적기”. Keep the grade with its noun.
 function searchWords(query){
- return query.normalize('NFC').trim()
+ return membershipName(query.normalize('NFC').trim())
   .replace(/위치\s*추적기/g,'추적기')
   .replace(/추적기[\s·:：]*(고급|일반|군용|항공기용|없음|미확인)/g,'$1추적기')
   .replace(/(고급|일반|군용|항공기용|없음|미확인)\s+추적기/g,'$1추적기')
@@ -257,7 +259,7 @@ function prepareFieldPhotos(){
  const checked=new Map()
  const files={
   'gta6-random-event':'62 75 137 815',
-  'gta6-standout-vehicle':'1 3 7 11 14-15 17-18 26-31 33 35-36 38 42 46-47 49 56 61 66 68 70-71 73 75 78 81 84-85 88 92 104 106-108 111 115 121-122 128-130 139-141 144-146 294 296-298 302-310',
+  'gta6-standout-vehicle':'1 3 7 11 14-15 17-18 26-31 33 35-36 38 42 46-47 49 56 61 66 68 70-71 73 75 78 81 84-85 88 92 104 106-108 111 115 121-122 128-130 139-141 144-146 223 294 296-298 302-310',
   'gta6-gang-operation':'25 41',
   'gta6-easter-egg':'131 171',
   'gta6-unique-weapon':'7 18-19 21 43 91 96',
@@ -628,7 +630,7 @@ function library(){
   root.innerHTML=libraryPages.get(page).html
   Learn.mount(root,page,api)
   root.querySelector('.learn').insertAdjacentHTML('afterbegin',shareButton(page,true))
-  if(!page.startsWith('world')&&!window.OutingGuides.some(p=>p.id===page)&&!['pc','mission-help','weapons','cheats','trophies','screen-cars','customs','drift','aim','photo-studio','towing','conditional','restoration','hunt-guide','racing-guide','join'].includes(page))root.querySelector('.learn').insertAdjacentHTML('beforeend',Pulse.panel(page))
+  if(!page.startsWith('world')&&!window.OutingGuides.some(p=>p.id===page)&&!['pc','mission-help','weapons','cheats','trophies','screen-cars','customs','drift','aim','photo-studio','towing','conditional','gta-plus','restoration','hunt-guide','racing-guide','join'].includes(page))root.querySelector('.learn').insertAdjacentHTML('beforeend',Pulse.panel(page))
   Pulse.mount(root)
   for(const a of root.querySelectorAll('a[href^="#"]')){
    const id=a.getAttribute('href').slice(1)
