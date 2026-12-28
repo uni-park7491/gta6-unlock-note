@@ -1671,16 +1671,34 @@ function guideQuery(id){
  const w=id==='weapons'&&S.weapons?.tab===4&&window.WeaponBook.lookup(S.weapons.item)
  return w?'?weapon='+encodeURIComponent(w.key):''
 }
+// Match the static publisher after both pushState and Back/Forward. A map pin
+// may have a public guide ID, but its /map URL is a separate, unlisted view.
+function syncPageMeta(id){
+ const label=current?name(current):window.VehicleRanks.views.get(id)?.title||libraryPages.get(page)?.title||(page==='next'?'지금 뭐 하지?':page==='guide'&&!S.home?S.cat+' 공략':meta[page]?.[1])
+ const sharedMap=prettyURLs&&location.pathname==='/map'
+ document.title=sharedMap?'GTA6 전체 지도 | GTA6 KOREA':initialPage&&id===initialPage?initialTitle:isHome()?rootTitle:label?label+' · GTA6 KOREA':rootTitle
+ if(!prettyURLs)return
+ const publicId=pathIds.get(location.pathname)
+ const hidden=sharedMap||index.get(publicId)?.unknown
+ const robots=document.head.querySelector('meta[name="robots"][content="noindex,follow"]')
+ if(hidden&&!robots){
+  const tag=document.createElement('meta')
+  tag.name='robots';tag.content='noindex,follow';document.head.append(tag)
+ }else if(!hidden)robots?.remove()
+ let canonical=document.head.querySelector('link[rel="canonical"]')
+ if(sharedMap){canonical?.remove();return}
+ const href='https://gta6kr.com'+(publicPaths.get(publicId)||'/')
+ if(!canonical){
+  canonical=document.createElement('link')
+  canonical.rel='canonical';canonical.href=href;document.head.append(canonical)
+ }else if(canonical.href!==href)canonical.href=href
+}
 function commit(push=false){
  clearTimeout(checkpointTimer)
  const id=fragment()
  const sharedMap=S.mapFocus&&id===S.mapFocus&&(!isMobile()||inMap())
  const target=sharedMap?(prettyURLs?'/map':'#atlas')+(current?'?focus='+encodeURIComponent(id):''):
   prettyURLs?urlFor(id)+(page==='bugs'?Bulletins.link():guideQuery(id)):location.pathname+location.search+'#'+id
- const label=current?name(current):window.VehicleRanks.views.get(id)?.title||libraryPages.get(page)?.title||(page==='next'?'지금 뭐 하지?':page==='guide'&&!S.home?S.cat+' 공략':meta[page]?.[1])
- document.title=initialPage&&id===initialPage?initialTitle:isHome()?rootTitle:label?label+' · GTA6 KOREA':rootTitle
- const canonical=document.querySelector('link[rel=canonical]')
- if(canonical)canonical.href='https://gta6kr.com'+(publicPaths.get(id)||(sharedMap?'/map':'/'))
  const data=capture()
  if(push)data.depth++
  try{
@@ -1689,6 +1707,7 @@ function commit(push=false){
  }catch{
   if(push)toast('브라우저에서 방문 기록을 갱신하지 못했어요.')
  }
+ syncPageMeta(id)
 }
 function checkpoint(){
  if(!writing&&!restoring)commit()
@@ -1903,7 +1922,7 @@ function restore(data){
    lastMap=data.origin;returnScroll=data.list
    if(data.card&&routePoints[data.route])seek(data.route,true)
   }
-  mobile(data.map&&isMobile())
+  mobile(isMobile()&&(data.map||(prettyURLs&&location.pathname==='/map')))
   updateLayout()
   map.setView(...data.view,{animate:false})
   toggleMapLabels(!!data.hidden)
@@ -1913,6 +1932,7 @@ function restore(data){
    $('browse').scrollTop=data.homeScroll
   }else $('detail').scrollTop=data.scroll
   if(data.overlay)displayPopup(data.overlay)
+  syncPageMeta(fragment())
  }finally{restoring=false}
 }
 function startRoute(){
