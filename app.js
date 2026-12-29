@@ -641,7 +641,7 @@ function library(){
   root.innerHTML=libraryPages.get(page).html
   Learn.mount(root,page,api)
   root.querySelector('.learn').insertAdjacentHTML('afterbegin',shareButton(page,true))
-  if(!page.startsWith('world')&&!window.OutingGuides.some(p=>p.id===page)&&!['pc','mission-help','weapons','cheats','trophies','screen-cars','customs','drift','aim','photo-studio','vehicle-ratings','radio','towing','conditional','gta-plus','restoration','hunt-guide','racing-guide','join'].includes(page))root.querySelector('.learn').insertAdjacentHTML('beforeend',Pulse.panel(page))
+  if(!page.startsWith('world')&&!window.OutingGuides.some(p=>p.id===page)&&!['pc','mission-help','weapons','cheats','trophies','screen-cars','customs','drift','aim','photo-studio','fleeca-vcia','vehicle-ratings','radio','towing','conditional','gta-plus','restoration','hunt-guide','racing-guide','join'].includes(page))root.querySelector('.learn').insertAdjacentHTML('beforeend',Pulse.panel(page))
   Pulse.mount(root)
   for(const a of root.querySelectorAll('a[href^="#"]')){
    const id=a.getAttribute('href').slice(1)

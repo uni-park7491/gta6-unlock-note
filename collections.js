@@ -77,6 +77,7 @@ function change(cmd,value){
  })
 }
 const articleLabels={
+ 'fleeca-vcia':['LockKeyhole','공항 플리카','금고 번호와 가방 회수 순서'],
  'vehicle-ratings':['Gauge','차량 레이팅','산과 도로 아이콘 옆 숫자 읽기'],
  radio:['Radio','라디오','채널 추천과 공식 미리듣기'],
  'gta-plus':['KeyRound','GTA+','무료 이용 조건과 차고 위치'],

@@ -70,11 +70,12 @@ const Activities=(()=>{
  function guideLinks(ids=[]){
   return ids.filter(id=>index.has(id)).map(id=>btn('guideItem:'+id,e(name(index.get(id)))+I('ChevronRight',13),'chip')).join('')
  }
+ const fleecaLink=()=>btn('read:fleeca-vcia','공항 플리카 금고 공략 '+I('ChevronRight',13),'chip')
  function note(g){
   const p=g.activity
   if(!p)return ''
   const same=active()&&S.target===p.group
-  const links=(p.theme==='racing'?btn('racePick:'+g.mid,'추천 차량과 튜닝 '+I('ChevronRight',13),'chip'):'')+guideLinks([...new Set([...(p.links||[]),...(p.info.links||[])])].filter(id=>id!==g.id))+(same?'':btn('activity:'+p.theme+'-'+p.group,e(p.info.label)+' 지도 '+I('ArrowRight',13),'chip'))
+  const links=(g.mid==='bank-019'?fleecaLink():'')+(p.theme==='racing'?btn('racePick:'+g.mid,'추천 차량과 튜닝 '+I('ChevronRight',13),'chip'):'')+guideLinks([...new Set([...(p.links||[]),...(p.info.links||[])])].filter(id=>id!==g.id))+(same?'':btn('activity:'+p.theme+'-'+p.group,e(p.info.label)+' 지도 '+I('ArrowRight',13),'chip'))
   return '<div class="activity-note">'+[...new Set([p.hint,p.note,p.group==='cal'?'핀은 대략적인 위치예요. 캘의 문자에 표시된 구역을 기준으로 찾으세요.':p.info.note].filter(Boolean))].map(s=>'<p>'+e(s)+'</p>').join('')+(p.theme==='hunting'?window.HuntGuide.pinHTML(g.mid):'')+'<div class="lineup">'+links+'</div></div>'
  }
  function intro(){
@@ -92,7 +93,7 @@ const Activities=(()=>{
   }
   const desc=group?.note||t.note||(fishing?'캘의 도전은 순서대로, 낚시터는 어종과 루어별로 찾을 수 있어요. 핀은 제보된 수역의 대략적인 위치입니다.':'게임 지도에서 돈주머니 아이콘을 열고 ‘강도’의 대상 목록을 확인하세요. 아래는 현재 지도에 등록한 위치로, 진행도와 인물에 따라 실제로 표시되는 대상은 달라요.')
   const extra=S.activity==='robberies'&&!group?btn('atlas:safe','금고 위치 '+I('ChevronRight',13),'chip')+btn('atlas:doubloon','금화 위치 '+I('ChevronRight',13),'chip'):''
-  const related=guideLinks((group||t).links)+extra
+  const related=(S.activity==='robberies'&&(!group||S.target==='vault')?fleecaLink():'')+guideLinks((group||t).links)+extra
   const top=group?btn('target:',I('ChevronLeft',14)+'전체 분류','activity-all'):''
   const racing=S.activity==='racing'?btn('racePick:'+window.RaceGuide.firstFor(S.target||'street'),I('RaceFlag',17)+'코스별 추천 차량과 튜닝 '+I('ArrowRight',16),'rd-racing'):''
   const driving=S.activity==='racing'&&(!S.target||['street','track','cross','mud','supercar'].includes(S.target))

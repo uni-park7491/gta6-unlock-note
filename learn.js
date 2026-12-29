@@ -108,7 +108,7 @@
   [3,'강도·약탈','야스마니가 알려 준 견인 ATM','표시된 지폐 · 금액 변동','제이슨·루시아','「신용 조회」에서 재머 획득 · 윈치 차량','카림의 책상에서 염료 팩 재머를 챙기세요. 보석 의뢰 세 건까지 마치고 야스마니의 연락이 오면 지도에서 해당 ATM 세 곳을 확인하세요. 게임의 견인 안내에 따라 목표를 완료하고, 수배가 풀리면 리틀 쿠바의 야스마니에게 지폐를 넘기세요.','추가 현금 기한은 게임 속 하루예요. 표시된 지폐 6,000~10,000달러 사례도 있지만 더 적게 나올 수 있고 환전 전 액수예요.',['story-credit-check','재머 획득 임무'],['story-yasmanis-atm-jobs','제보 조건'],['robberies-atm','견인 ATM 지도']],
   [3,'강도·약탈','소형 은행과 표시된 지폐','액면 5,000~45,000달러 사례','제이슨·루시아','「신용 조회」 완료 · 염료 팩 재머','게임 지도에서 강도 → Bank Jobs를 열고 대상 카드가 있는 지점을 선택하세요. 목표와 탈출 안내를 마친 뒤 표시된 지폐를 야스마니에게 넘기세요. 실제 정산액은 거래 화면에서 확인하세요.','지점과 회수량에 따라 액수가 달라요. 같은 곳의 재도전 간격은 미확인이에요.',['robberies-bank','은행 지도'],['story-boobie-time','야스마니 만나기']],
   [4,'부업','피트의 꾸러미 일곱 개 배달','완료 시 20,000달러','제이슨','피트의 패키지 배달하기','게임 속 오전 8시가 되기 전에 일곱 곳 모두 배달하세요. 에이버리 앨런 의뢰는 오후 2시, 사우스포인트는 오후 8시가 마감이라 각 의뢰의 시계를 따로 봐야 해요.','의뢰별 보수예요. 같은 코스에 대한 반복 지급 여부는 미확인이에요.',['story-deliver-packages-pilot-pete','오전 배달'],['story-petes-deliveries-avery-allen-co','오후 배달'],['story-petes-deliveries-southpoint-airfield','저녁 배달']],
-  [4,'강도·약탈','대형 은행의 금고실','표시된 지폐','제이슨·루시아','「VCIA 테이크다운」 후 야스마니의 「돈이 있는 곳」','지도 → 강도 → Big Bank Jobs에서 금고실(Vault) 표시와 보안 밴 제보를 확인하세요. 제보 구입비와 정산 후 받은 금액을 별도로 기록하세요.','보안 밴 미행 제보 비용은 10,000달러예요. 다음 제보 시점과 순수익은 미확인이에요.',['story-thats-where-the-money-is','선행 임무'],['story-tail-the-security-van','보안 밴 제보'],['robberies-vault','금고실 지도']],
+  [4,'강도·약탈','대형 은행의 금고실','표시된 지폐','제이슨·루시아','「VCIA 테이크다운」 후 야스마니의 「돈이 있는 곳」','지도 → 강도 → Big Bank Jobs에서 금고실(Vault) 표시와 보안 밴 제보를 확인하세요. 제보 구입비와 정산 후 받은 금액을 별도로 기록하세요.','보안 밴 미행 제보 비용은 10,000달러예요. 다음 제보 시점과 순수익은 미확인이에요.',['story-thats-where-the-money-is','선행 임무'],['story-tail-the-security-van','보안 밴 제보'],['robberies-vault','금고실 지도'],['fleeca-vcia','공항 플리카 금고 공략']],
   [5,'임무','새비지 글로리 작전','50,000달러와 거처','제이슨·루시아','「도기 백」과 「VC 베이비」 완료','작전을 마친 뒤 계좌를 확인하세요. 차는 페가시 레지던스에 3대, 스톡야드 NE 15번가에 2대까지 보관할 수 있어요. 다음 「끝내지 못한 일」에서 150,000달러가 필요하니 큰 지출은 잠시 미뤄 두세요.','스토리 보수 1회. 자유 이동이 막혀 있다면 「정직한 에이브」 진행 상태를 확인하세요.',['story-operation-savage-glory','거처와 보상'],['homes','두 차고 위치'],['story-unfinished-business','다음 비용 확인']]
  ]
  const choices = (name,options) => '<label>'+name+'<select aria-label="'+name+'">'+options.map(([value,text])=>'<option value="'+value+'">'+text+'</option>').join('')+'</select></label>'
@@ -269,6 +269,38 @@
   }
   return '<div class="vr-scores">'+score('offroadRating','산 · 오프로드')+score('roadRating','도로 · 아스팔트')+'</div>'+limit('race-045')+limit('race-004')
  }
+ const fleecaSteps=[
+  ['arrival','0:21','수송차가 도착할 때까지 기다리세요','공항 순환도로 안쪽, X 호텔 옆 플리카 지점이에요. <b>초록색과 흰색 수송차</b>가 도착해 경비 NPC가 현금을 옮길 때 큰 금고실 문이 열려요. 차를 먼저 털면 이 기회를 놓쳐요.','녹색 띠가 있는 현금수송차가 플리카 은행 앞에 멈춘 장면'],
+  ['pc','1:08','보안실 왼쪽 모니터에서 번호를 읽으세요','후문이 잠겨 있으면 <b>스냅 건</b> 조작 표시를 확인하세요. 복도에서 Security 표지판을 찾고, 감시 화면 아래 왼쪽 PC에 돋보기가 뜨면 확대하세요. PS5 영상에서는 L2예요. 번호는 플레이마다 다를 수 있어요.','보안실 PC 두 대 중 왼쪽 화면에 뜬 L2 돋보기 표시'],
+  ['small','1:20','서류함 옆 검은 금고를 먼저 여세요','금고실 맞은편 사무실에서 흰 서류함 옆을 보세요. 방금 읽은 번호를 <b>검은 금고의 키패드</b>에 입력하고 마킹 지폐를 챙기세요. 여기서 끝내면 금고실 카트가 남아요.','흰 서류함 옆에 열린 소형 금고와 마킹 지폐 획득 표시'],
+  ['vault','1:58','창구를 마치면 루시아로 전환하세요','제이슨으로 창구의 마킹 지폐를 챙긴 뒤 루시아로 바꿔 금고실 카트를 비우세요. 첫 가방이 차면 동료 메뉴에서 <b>제이슨에게 운전</b>을 맡기세요. 제이슨이 차로 가는 동안 루시아로 다음 가방을 채울 수 있어요.','루시아가 금고실 카트 앞에서 마킹 지폐를 담는 장면'],
+  ['cargo','2:08','두 가방을 실은 뒤 남은 현금을 판단하세요','제이슨으로 돌아와 픽업트럭 뒤에서 <b>가방 보관(Stow Stash Bag)</b>을 누르세요. 두 가방을 각각 선택한 뒤 적재 수치가 늘었는지 확인하세요. 수배가 높다면 여기서 출발하세요. 남은 돈까지 챙기는 건 선택이에요.','픽업트럭 적재 메뉴에 가방 두 개와 각 금액이 표시된 화면'],
+  ['incognito','2:32','위장 표시와 수배 별을 따로 보세요','남은 돈을 챙기러 돌아간 제이슨은 동료 메뉴에서 흩어지기(Split Up)를 선택하고, 후문을 나온 뒤 옷을 갈아입어요. 오른쪽에 <b>Incognito</b>가 떠도 위쪽에 별은 남아 있어요. 바로 달려 나가기 전에 미니맵의 수색 범위와 별이 사라졌는지 확인하세요.','복장 변경 후 화면 오른쪽에 뜬 위장 표시']
+ ]
+ const fleecaGuide={
+  id:'fleeca-vcia',path:'/tips/fleeca-vcia',title:'GTA6 공항 플리카 은행 금고 털기 · 비밀번호와 가방 두 개',
+  description:'바이스 시티 국제공항 플리카 은행에서 보안실 PC로 소형 금고 번호를 찾고, 제이슨과 루시아를 전환해 금고실 현금을 챙기는 순서를 사진 6장으로 확인하세요.',
+  keywords:'공항 은행 강도 약탈 플리카 플레카 플리카은행 VCIA Fleeca Bank Big Bank Jobs 금고털기 금고 터는 법 안전하고 빠르게 금고 터는 방법 금고 여는 법 비밀번호 금고번호 암호 번호 위치 보안실 PC 모니터 마킹 지폐 수송차 보안 밴 현금수송차 스냅 건 야스마니 가방 위장 수배 돈벌이 1-UPGaming',
+  html:'<article class="learn fleeca-guide">'+
+   '<div class="lr-lead"><span>4챕터　/　강도·약탈　/　VCIA</span><h1>공항 플리카 은행 금고, 빠르게 털고 나오는 법</h1>'+
+   '<p><b>작은 금고는 보안실 PC에서 번호를 찾고, 큰 금고실은 현금수송차가 열어 줄 때 들어가세요.</b> 시간을 아끼려면 첫 가방이 찼을 때 제이슨에게 운전을 맡기고 루시아로 두 번째 가방을 채우세요.</p>'+
+   '<div class="lr-links"><a href="/map?focus=map-bank-019" data-fleeca-map>공항 플리카 지도</a>'+link('g-snap','스냅 건 해금')+link('wanted','수배 해제')+'</div></div>'+
+   fold('수송차 제보가 안 뜬다면','<p>4챕터 후반 「VCIA 테이크다운」에 이어 야스마니의 선택 임무 「돈이 있는 곳」을 마치세요. 야스마니에게 보안 밴 제보를 받고 지도에서 목적지가 공항 플리카인지 확인하세요. 출발 전 두 사람의 가방을 비우고 차량에 가방 두 개를 실을 자리와 갈아입을 옷을 준비하세요.</p>'+more(['story-thats-where-the-money-is','선행 임무'],['story-tail-the-security-van','보안 밴 미행'],['money','다른 돈벌이 비교']))+
+   fold('영상처럼 비살상으로 진행하려면?','<p>0:12에는 점착 폭탄 아이템을 던진 뒤 기폭하지 않고 손님 NPC들이 나갈 때까지 기다려요. 0:22에도 기폭 버튼이 화면에 남아 있어요.</p><p>1:11 복도에서는 경비 NPC 두 명을 만나요. 한 명에게 <b>R2 잡기(Grab)</b> 표시가 뜰 때 제이슨이 잡자 동료 AI가 다른 한 명을 맡아요. 영상에서는 이렇게 해도 수배 별이 뜨니 무경보를 기대하진 마세요.</p>')+
+   '<div class="fc-scenes" data-photo-group>'+fleecaSteps.map(([key,time,title,body,alt],i)=>
+    '<section class="lr-group">'+P.figure('photos/fleeca-'+key+'.jpg',time+' · '+alt)+
+    '<div><span class="fc-step">0'+(i+1)+'</span><h2>'+title+'</h2><p>'+body+'</p></div></section>').join('')+'</div>'+
+   group('얼마나 벌 수 있나요?','<p>마지막 판매 화면에 표시된 금액은 <b>$181,260</b>이에요. 잔여 현금까지 회수한 한 번의 판매 예시예요. 이전에 실어 둔 물품이나 제보 비용을 구분할 수 없어 이 지점의 고정 수익이나 순이익으로 계산하긴 어려워요.</p>')+
+   group('도움이 될 만한 영상','<p>캡처 6장 출처　<b>@1-UPGaming</b>　'+externalPlus('유튜브에서 영상 보기 ↗','https://www.youtube.com/shorts/PMQAaKkHpxQ')+'</p>'+
+    '<p class="lr-note">1:08 보안실 PC · 1:52 동료 메뉴 · 2:08 가방 보관 · 2:32 위장 상태</p>')+'</article>',
+  mount(root,{openMap,travel}){
+   root.querySelector('[data-fleeca-map]').onclick=event=>{
+    if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return
+    event.preventDefault()
+    travel(()=>openMap('map-bank-019'))
+   }
+  }
+ }
  const ratingGuide={
   id:'vehicle-ratings',path:'/tips/vehicle-ratings',title:'GTA6 차량 아래 두 숫자의 뜻 · 산과 도로 레이팅',
   description:'차량 정보 맨 아래의 산은 오프로드, 도로는 아스팔트 종합 점수입니다. PS5에서 확인하는 법과 레이스 점수 제한을 레블과 코메트로 비교해 보세요.',
@@ -409,7 +441,7 @@
  function externalPlus(label,url){
   return '<a href="'+url+'" target="_blank" rel="noopener noreferrer">'+label+'</a>'
  }
- const books=[window.WeaponBook,window.TrophyBook,window.CheatBook,...window.FieldGuides,window.ScreenCars,window.Customs,window.RaceGuide,window.DriftGuide,window.AimGuide,window.PhotoStudioGuide,conditional,plus,ratingGuide,radio,window.RestorationBook,window.TowingGuide,window.HuntGuide,window.JoinGuide,...window.OutingGuides]
+ const books=[window.WeaponBook,window.TrophyBook,window.CheatBook,...window.FieldGuides,window.ScreenCars,window.Customs,window.RaceGuide,window.DriftGuide,window.AimGuide,window.PhotoStudioGuide,conditional,plus,fleecaGuide,ratingGuide,radio,window.RestorationBook,window.TowingGuide,window.HuntGuide,window.JoinGuide,...window.OutingGuides]
  pages.push(...books,...window.WorldGuide.pages)
  function mount(root,id,api){
   if(id.startsWith('world'))return window.WorldGuide.mount(root,id,api)

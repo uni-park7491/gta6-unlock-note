@@ -296,6 +296,10 @@ function createFront(){
     const full=text+norm(p.keywords||'')+norm(commonQueries[p.id]||'')
     return words.every(w=>full.includes(w))
    })
+   if(/^(금고|은행|플리카|vcia)$/.test(query)){
+    const bank=morePages.findIndex(p=>p.id==='fleeca-vcia')
+    if(bank>0)morePages.unshift(...morePages.splice(bank,1))
+   }
    // A person's own article should precede pages which merely mention the name.
    const own=morePages.findIndex(p=>p.id?.startsWith('world-person-')&&norm(p.title).includes(query))
    if(own>0)morePages.unshift(...morePages.splice(own,1))

@@ -535,7 +535,12 @@ export function publish(shell){
  assert(ratings.html.includes(photos.covers[ratings.id]))
  assert.match(ratings.html,/878.*588.*쇼어라인.*점수 충족.*레드 캐니언 런.*98점 초과/s)
  for(const [,id] of ratings.html.matchAll(/href="#([^"]+)"/g))assert(paths.has(id),'차량 레이팅 연결 '+id)
- for(const id of ['vehicle-ratings','radio','photo-studio','conditional','tactical','street-looks','hunt-guide','hunt-areas','boats','ps5-video','sights','aim','racing-guide','drift','towing','restoration']){
+ const fleeca=Learn.pages.find(p=>p.id==='fleeca-vcia')
+ assert.equal(paths.get(fleeca.id),'/tips/fleeca-vcia')
+ assert.equal(new Set([...fleeca.html.matchAll(/<img src="(photos\/fleeca-[a-z]+\.jpg)"/g)].map(m=>m[1])).size,6)
+ assert(fleeca.html.includes('/map?focus=map-bank-019')&&fleeca.html.includes('https://www.youtube.com/shorts/PMQAaKkHpxQ'))
+ for(const [,id] of fleeca.html.matchAll(/href="#([^"]+)"/g))assert(paths.has(id),'공항 플리카 연결 '+id)
+ for(const id of ['fleeca-vcia','vehicle-ratings','radio','photo-studio','conditional','tactical','street-looks','hunt-guide','hunt-areas','boats','ps5-video','sights','aim','racing-guide','drift','towing','restoration']){
   assert(photos.covers[id],id+' 꿀팁 대표 사진')
  }
  for(const id of ['sights','hunt-areas']){
@@ -548,6 +553,7 @@ export function publish(shell){
   const g=items.get(id)
   let {title,description,body}=meta.get(id)||{}
   const scene={customs:{src:domain+'/photos/company-comet-88.jpg'},guide:world.stills.find(item=>item.src.includes('/Jason_and_Lucia_19.')),world:world.stills[0],
+   'fleeca-vcia':{src:domain+'/'+photos.covers['fleeca-vcia']},
    'vehicle-ratings':{src:domain+'/'+photos.covers['vehicle-ratings']},radio:{src:photos.covers.radio},
    'gta-plus':{src:photos.covers['gta-plus']},
    tactical:world.videos[1],'street-looks':world.stills[0],aim:world.stills[5],conditional:{src:photos.covers.conditional},'photo-studio':{src:photos.covers['photo-studio']},'racing-guide':{src:photos.covers['racing-guide']},drift:{src:ctx.window.GuidePhotos.covers.drift},towing:{src:ctx.window.GuidePhotos.covers.towing},restoration:{src:domain+'/'+photos.covers.restoration},

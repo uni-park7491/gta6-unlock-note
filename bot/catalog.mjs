@@ -72,6 +72,7 @@ const topicAliases={
  '/vehicles/screen-cars':'영화차 유명 차량 이니셜 D',
  '/tips/racing':'레이싱 추천 차량 경주 튜닝 레이스 서킷 머드 클럽 슈퍼바이크 오프로드 겔혼 랠리크로스 파괴전',
  '/tips/drift':'드리프트 오버스티어 언더스티어',
+ '/tips/fleeca-vcia':'플리카 공항 은행 강도 금고 털기 금고 터는 법 금고 비밀번호 번호 보안실 PC 마킹 지폐 수송차 VCIA Fleeca Bank',
  '/tips/vehicle-ratings':'차량 아래 숫자 자동차 밑에 숫자 이동수단 산 모양 도로 아이콘 레이팅 점수 등급 의미 뜻 오프로드 아스팔트 레이스 참가 조건',
  '/tips/radio':'라디오 추천 순위 선곡 방송국 노래 듣기 음악 플레이리스트 미리듣기 지수 earthquake 플래시 FM 이모션 radio Flash FM Emotion 98.3 Vice City FM VCRR',
  '/tips/photo-studio':'포토 스튜디오 포토모드 사진 편집 카메라 조리개 조명 초점 색 보정 비네트 비네팅 저장',
