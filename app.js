@@ -344,7 +344,8 @@ function gauge(g,full=false){
  return btn('specs:'+g.id,I('Gauge',full?20:18)+(full?'차량 정보':''),'gauge',name(g)+' 기본 정보와 성능 튜닝','aria-haspopup="dialog"')
 }
 const metrics=[['speed','속도'],['accel','가속도'],['road','아스팔트 핸들링'],['offroad','오프로드 핸들링'],['strength','내구성'],['offroadRating','오프로드 레이팅'],['roadRating','아스팔트 레이팅']]
-const ratingHelp='속도부터 내구성까지는 10점 만점이에요. 레이팅은 게임 화면의 산(오프로드), 도로(아스팔트) 순서예요.'
+const ratingHelp='속도부터 내구성까지는 10점 만점이에요. 산은 오프로드, 도로는 아스팔트 종합 점수예요.'
+const ratingLink=btn('read:vehicle-ratings','레이팅으로 레이스 참가 조건 확인하기 '+I('ChevronRight',14),'vr-help')
 const dollars=value=>Number.isFinite(value)?'$'+f(value):'가격 미확인'
 function compareValues(original,pick,company=false){
  const stat=(v,points)=>Number.isFinite(v)?(points?f(v):v.toFixed(1)):'—'
@@ -355,7 +356,7 @@ function compareValues(original,pick,company=false){
   const known=Number.isFinite(diff),value=known?Math.round((base+diff)*10)/10:null
   const delta=known?(diff>0?'+':'')+stat(diff,points):'—'
   const bar=v=>Math.max(0,Math.min(100,v*10))
-  return `<tr class="${points?'rating':''}"><th scope="row">${title}</th><td>${stat(base,points)}</td>${pick?`<td>${stat(value,points)}</td><td class="${known&&diff>0?'gain':known&&diff<0?'loss':''}">${delta}</td>`:''}</tr>`+
+  return `<tr class="${points?'rating':''}"><th scope="row">${points?Learn.ratingIcon(key):''}${title}</th><td>${stat(base,points)}</td>${pick?`<td>${stat(value,points)}</td><td class="${known&&diff>0?'gain':known&&diff<0?'loss':''}">${delta}</td>`:''}</tr>`+
     (points?'':`<tr class="metric-line" aria-hidden="true"><td colspan="${pick?4:2}"><div><i style="width:${bar(base)}%"></i>${known?`<b style="width:${bar(value)}%"></b>`:''}</div></td></tr>`)
  }).join('')
  const headings=company?'<th>일반형</th><th>전시차</th><th>차이</th>':'<th>기본</th>'+(pick?'<th>적용 후</th><th>변화</th>':'')
@@ -388,7 +389,7 @@ function showSpecs(g,summary='',model=specOf(g),initial='stock',ranking=null){
    ${compareValues(model.stock,car.stats,true)}
    ${companyThumbnails(car)}
    ${window.Customs.panel(car.guide,true,true)}
-   <p class="spec-help">차이는 전시차에서 일반형을 뺀 값이에요. ${ratingHelp}</p>
+   <p class="spec-help">차이는 전시차에서 일반형을 뺀 값이에요. ${ratingHelp}</p>${ratingLink}
    <p>임무에서 선택한 차량은 무료로 등록돼요. 수령 후에도 전시 수치가 유지되는지는 확인되지 않았어요.</p>
    ${current===companyMission?'':btn('guideItem:'+companyMission.id,'법인 차량 5대 비교 '+I('ChevronRight',15),'chip on')}`
  }
@@ -398,7 +399,14 @@ function showSpecs(g,summary='',model=specOf(g),initial='stock',ranking=null){
   if(overlay){overlay.specView=b.dataset.specView;overlay.specScroll=0;checkpoint()}
  })
  choose(overlay?.specView||initial)
- if(overlay?.specScroll)$('modal').scrollTop=overlay.specScroll
+ if(overlay?.specScroll){
+  const spec=overlay,box=$('modal')
+  box.scrollTop=spec.specScroll
+  // WebKit can scroll to the close button after showModal() when navigating back.
+  requestAnimationFrame(()=>{
+   if(overlay===spec&&box.open)box.scrollTop=spec.specScroll
+  })
+ }
 }
 function showStock(body,g,model,summary,ranking){
  const c=model||{},drive=({RWD:'후륜',FWD:'전륜',AWD:'사륜'})[c.drive]
@@ -424,7 +432,7 @@ function showStock(body,g,model,summary,ranking){
   const intro=ranking?(tabs?'순위에 쓴 풀튜닝 부품과 점수는 위 탭에서 비교할 수 있어요.':noRankBuild):
    tabs?'기본보다 해당 점수가 오른 조합만 표시해요.':'이 차량은 아직 부품과 적용 후 점수를 함께 확인한 세팅이 없어요.'
   $('spec-results').innerHTML=(pick?tuneInfo(c,options,k,ranking):'<p>'+intro+'</p>')+
-   (pick?.partial?'':compareValues(c.stock,pick,false)+`<p class="spec-help">${ratingHelp}${pick&&!Number.isFinite(pick.strength)?' ‘—’는 내구성 미확인이에요.':''}</p>`)
+   (pick?.partial?'':compareValues(c.stock,pick,false)+`<p class="spec-help">${ratingHelp}${pick&&!Number.isFinite(pick.strength)?' ‘—’는 내구성 미확인이에요.':''}</p>${Number.isFinite(c.stock.offroadRating)||Number.isFinite(c.stock.roadRating)?ratingLink:''}`)
  }
  buttons.forEach(b=>b.onclick=()=>{
   choose(b.dataset.tune)
@@ -633,7 +641,7 @@ function library(){
   root.innerHTML=libraryPages.get(page).html
   Learn.mount(root,page,api)
   root.querySelector('.learn').insertAdjacentHTML('afterbegin',shareButton(page,true))
-  if(!page.startsWith('world')&&!window.OutingGuides.some(p=>p.id===page)&&!['pc','mission-help','weapons','cheats','trophies','screen-cars','customs','drift','aim','photo-studio','radio','towing','conditional','gta-plus','restoration','hunt-guide','racing-guide','join'].includes(page))root.querySelector('.learn').insertAdjacentHTML('beforeend',Pulse.panel(page))
+  if(!page.startsWith('world')&&!window.OutingGuides.some(p=>p.id===page)&&!['pc','mission-help','weapons','cheats','trophies','screen-cars','customs','drift','aim','photo-studio','vehicle-ratings','radio','towing','conditional','gta-plus','restoration','hunt-guide','racing-guide','join'].includes(page))root.querySelector('.learn').insertAdjacentHTML('beforeend',Pulse.panel(page))
   Pulse.mount(root)
   for(const a of root.querySelectorAll('a[href^="#"]')){
    const id=a.getAttribute('href').slice(1)
@@ -1809,6 +1817,11 @@ function action(raw){
  if(cmd==='huntTab')return navigate('hunt-guide',{hnTab:value})
  if(cmd==='huntAnimal')return navigate('hunt-guide',{hnTerm:D.hunting.animals[+value][0],hnOpen:[+value]})
  if(cmd==='huntGun')return navigate('weapons',{weapons:{tab:4,item:value}})
+ // Keep the selected vehicle and tuning tab one Back away from the rating guide.
+ if(raw==='read:vehicle-ratings'&&overlay&&['specs','rankSpec','company'].includes(overlay.raw.split(':')[0])){
+  overlay.specScroll=$('modal').scrollTop
+  return travel(()=>{dismiss();showPage(value)},true)
+ }
  if(cmd==='read')return openRoute(value)
  if(cmd==='trouble')return navigate('mission-help',{helpId:value})
  if(cmd==='sendGuide')return shareGuide(value)

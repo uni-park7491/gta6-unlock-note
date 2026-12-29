@@ -182,7 +182,7 @@
  ${link('https://leonidaracing.com/guide/mod-shops/','정비소별 부품')}${link('https://www.vicepaddock.com/en/mod-shops/dirt-merchants','더트 머천츠')}</div></details>`
  const path='/tips/racing', title='GTA6 레이싱 추천 차량과 코스별 튜닝'
  const description='도심과 겔혼 서킷부터 머드 클럽과 파괴전까지 대전 레이스 40개와 기록 도전 13개의 추천 차종, 등급 제한, 개조 부품과 비용을 확인하세요.'
- const header=`<div class="rc-head"><span>레이싱 가이드　/　대전 40 · 기록 도전 13</span><h1>코스별 추천 차량과 튜닝</h1></div>`
+ const header=`<div class="rc-head"><span>레이싱 가이드　/　대전 40 · 기록 도전 13</span><h1>코스별 추천 차량과 튜닝</h1><a href="#vehicle-ratings">산과 도로 중 어느 점수로 참가할까?</a></div>`
  const byGroup=key=>list.filter(r=>r.group===key)
  const html=`<article class="learn rc-page">${header}
  <div class="rc-select"><label>경기 종류<select id="rc-group">${Object.entries(groups).map(([k,g])=>`<option value="${k}">${g.label} (${byGroup(k).length})</option>`).join('')}</select></label>

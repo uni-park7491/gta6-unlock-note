@@ -8,6 +8,7 @@
  const gun=en=>window.ArmoryArt.find(a=>a.en===en)?.image
  const guide=(id,n=0)=>D.guides.find(g=>g.id===id)?.pics?.[n]?.[1]
  const covers={
+  'vehicle-ratings':'photos/company-comet-88-stats.jpg',
   radio:guide('collect-vault'),
   'gta-plus':guide('ride-annis-venturas-blvd-elegy-90'),
   conditional:guide('car-wyman-endurance'), 'photo-studio':'https://static.allthings.how/wp-content/uploads/2026/12/09-d210s-photo-studio-vignette-0.webp',

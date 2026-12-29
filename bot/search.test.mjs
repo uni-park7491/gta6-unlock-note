@@ -13,6 +13,12 @@ const reply=(cmd,query)=>answer(catalog,cmd,query)
 const buttons=message=>message.components[0].components.map(b=>b.url)
 const site='https://gta6kr.com'
 
+test('vehicle rating questions point to the icon guide',()=>{
+ for(const term of ['차량 아래 숫자','산 아이콘','도로 레이팅']){
+  assert.equal(first('공략',term)?.path,'/tips/vehicle-ratings',term)
+ }
+})
+
 test('radio requests reach the listening guide',()=>{
  for(const term of ['라디오 추천','Flash FM','이모션']){
   assert.equal(first('공략',term)?.path,'/tips/radio',term)

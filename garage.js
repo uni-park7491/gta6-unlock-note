@@ -85,7 +85,7 @@ function comparison(rows){
  const values=metrics.map(([key,label])=>{
   const scores=rows.map(r=>r.stock?.[key])
   const both=scores.every(Number.isFinite)
-  return line(label,scores.map((v,i)=>{
+  return line((key.endsWith('Rating')?Learn.ratingIcon(key):'')+label,scores.map((v,i)=>{
    if(!Number.isFinite(v))return '미확인'
    const display=key.endsWith('Rating')?f(v):v.toFixed(1)
    return both&&v>scores[1-i]?'<strong>'+display+'</strong>':display
@@ -97,7 +97,7 @@ function comparison(rows){
   line('연식 · 좌석',rows.map(({v})=>[v.year&&v.year+'년',v.seats&&v.seats+'인승'].filter(Boolean).join(' · ')||'미확인'))+
   line('위치 추적기',rows.map(r=>e(r.tracker.value)))+
   line('등록비',rows.map(r=>regLabel(r.pricing)))+line('미등록 판매가',rows.map(r=>saleLabel(r.pricing)))+
-  values+'</tbody></table><p>튜닝 전 일반형 기준이에요. 청록색은 두 수치 중 높은 값이에요. 속도부터 내구성까지는 10점 만점이며 레이팅은 종합 점수예요.</p>'+
+  values+'</tbody></table><p>튜닝 전 일반형 기준이에요. 청록색은 두 수치 중 높은 값이에요. 속도부터 내구성까지는 10점 만점이며 산은 오프로드, 도로는 아스팔트 종합 점수예요.</p>'+
   (rows.some(r=>companyByModel.has(r.v))?'<p>4챕터 법인 차량의 전시 수치는 차량 정보에서 따로 확인하세요.</p>':'')
 }
 function showComparison(){
@@ -205,6 +205,7 @@ function render(){
    ${btn('read:customs',I('Gauge',17)+'특수 튜닝과 개조 범위 '+I('ChevronRight',14))}
    ${btn('read:conditional',I('KeyRound',17)+'조건별 이동수단 획득 '+I('ChevronRight',14))}
    ${btn('read:restoration',I('MapPin',17)+'폐차·방치 차량 복원 '+I('ChevronRight',14))}
+   ${btn('read:vehicle-ratings',Learn.ratingIcon('offroadRating')+'산과 도로 레이팅 '+I('ChevronRight',14))}
    ${btn('read:racing-guide',I('RaceFlag',17)+'레이싱 추천 차량과 튜닝 '+I('ChevronRight',14))}
    ${btn('read:drift',I('RaceFlag',17)+'후토 드리프트 '+I('ChevronRight',14))}
   </div>

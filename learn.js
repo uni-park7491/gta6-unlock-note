@@ -251,6 +251,61 @@
    })
   }
  }
+ // Use the same vehicle and course records as the garage and race guide.
+ const ratingIcon=key=>`<svg class="vr-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="1" y="1" width="22" height="22" rx="2"/>${key==='offroadRating'?'<path d="M2 17 8 8l4 6 4-9 6 12"/>':'<path d="M5 22 10 2m9 20L14 2M12 5v3m0 3v3m0 3v4"/>'}</svg>`
+ const ratingExamples=[
+  ['캐런 레블 ’84 · 오프로드 튜닝',{offroadRating:878,roadRating:588}],
+  ['캐런 레블 ’84 · 순정',D.vehicles.models[D.vehicles.index['ride-karin-rebel']].stock],
+  ['피스터 ’88 코메트 · 4챕터 전시차',D.story.find(g=>g.id==='story-company-cars').showroom.find(c=>c.guide==='ride-pfister-comet-88').stats]
+ ]
+ function ratingPanel(stats){
+  const score=(key,label)=>`<div class="vr-${key}"><strong>${stats[key]}${ratingIcon(key)}</strong>${label}</div>`
+  const limit=id=>{
+   const race=D.raceGuide.entries.get(id)
+   const [surface,min,max]=D.raceGuide.rules[race.rule]
+   const key=surface+'Rating',value=stats[key]
+   const result=value<min?(min-value)+'점 부족':value>max?(value-max)+'점 초과':'점수 충족'
+   return `<div class="vr-course"><div><b>${race.name}</b><small>${surface==='road'?'도로':'산'} · ${min}~${max}점</small></div><span class="vr-${key}">${value}${ratingIcon(key)}</span><em>${result}</em></div>`
+  }
+  return '<div class="vr-scores">'+score('offroadRating','산 · 오프로드')+score('roadRating','도로 · 아스팔트')+'</div>'+limit('race-045')+limit('race-004')
+ }
+ const ratingGuide={
+  id:'vehicle-ratings',path:'/tips/vehicle-ratings',title:'GTA6 차량 아래 두 숫자의 뜻 · 산과 도로 레이팅',
+  description:'차량 정보 맨 아래의 산은 오프로드, 도로는 아스팔트 종합 점수입니다. PS5에서 확인하는 법과 레이스 점수 제한을 레블과 코메트로 비교해 보세요.',
+  keywords:'이동수단 아래 숫자 차 밑에 숫자 차량 밑 숫자 자동차 점수 보는 법 의미 뜻 산 모양 도로 아이콘 A 모양 레이팅 등급 레이스 참가 제한 오프로드 비포장 아스팔트 온로드 rating 캐런 레블 878 588 코메트',
+  html:`<article class="learn vr-guide">
+   <div class="lr-lead"><span>차량 도감　/　성능표 읽기</span><h1>차량 아래 두 숫자는 무슨 뜻일까?</h1>
+   <p>왼쪽 산은 <b>오프로드</b>, 오른쪽 도로는 <b>아스팔트</b>에서의 종합 성능 점수예요. 레이스에 나갈 때는 코스에 표시된 아이콘과 같은 쪽 숫자만 보세요.</p></div>
+   <div class="vr-example">
+    <label>차량과 세팅 비교<select data-vr-example>${ratingExamples.map(([label],i)=>`<option value="${i}">${label}</option>`).join('')}</select></label>
+    <div aria-live="polite" aria-atomic="true" data-vr-panel>${ratingPanel(ratingExamples[0][1])}</div>
+   </div>
+   <p class="vr-note">점수만 비교한 결과예요. 참가 차종과 대여 조건은 접수 화면에서 확인하세요.</p>`+
+   group('튜닝했는데 왜 참가가 안 될까?',
+    '<p>두 코스 모두 500~780점을 요구해요. 순정 레블은 산 557점으로 레드 캐니언 런의 점수 범위에 들지만, 도로 391점이라 쇼어라인에서는 109점이 부족해요.</p>'+
+    '<p>위 오프로드 튜닝 예시에서는 반대예요. 도로 588점으로 쇼어라인 기준을 충족하고, 산 878점으로 레드 캐니언 런의 <b>상한을 98점 초과</b>해요. 부품을 결제하기 전에 목표 코스의 최저점과 최고점을 모두 확인하세요.</p>'+
+    more(['racing-guide','코스별 참가 조건과 추천 차량'],['ride-karin-rebel','레블 발견 위치']))+
+   group('PS5에서 내 차 점수 확인하기',
+    '<p>운전석에서 <b>방향키 왼쪽(←)</b>을 길게 누르세요. 누른 채 <b>오른쪽 스틱을 눌러(R3)</b> 화면 오른쪽 아래 카드에 성능 막대가 나오도록 넘기세요.</p>'+
+    P.figure(P.covers['vehicle-ratings'],'4챕터 법인 차량 · 피스터 ’88 코메트 전시차. 오른쪽 아래에 산 379점, 도로 625점이 표시됩니다.')+
+    '<p>위쪽 막대는 속도, 가속도, 두 노면의 핸들링, 내구성을 각각 10점 만점으로 보여 줘요. 아래 레이팅은 노면별 종합 점수예요. 예를 들어 도로 625를 시속 625km로 읽거나 두 점수를 합쳐서 비교하면 안 돼요.</p>'+
+    '<p>같은 이름의 차도 전시차와 일반형, 장착한 부품에 따라 점수가 달라질 수 있어요. 실제로 탈 차의 성능표를 확인하세요.</p>'+
+    more(['garage','차량 도감'],['story-company-cars','4챕터 전시차 비교']))+
+   group('참고 자료','<div class="lr-links">'+
+    externalPlus('Shacknews · 레이팅 아이콘','https://www.shacknews.com/article/151684/gta6-car-ratings-explained')+
+    externalPlus('GTABase · 순정 레블','https://www.gtabase.com/gta-6/vehicles/comparison/?vehicle1=rebel-84')+
+    externalPlus('myGTA · 레블 튜닝 예시','https://mygta.gg/vehicles/builds/?vehicle=84-karin-rebel')+
+    externalPlus('All Things How · PS5 조작법','https://allthings.how/gta-6-how-to-check-car-stats/')+
+    externalPlus('쇼어라인 참가 조건','https://allthings.how/gta-6-street-races/')+
+    externalPlus('그레이슨 참가 조건','https://allthings.how/gta-6-best-vehicle-animal-crackers/')+'</div>')+'</article>',
+  mount(root,{S,checkpoint}){
+   const select=root.querySelector('[data-vr-example]')
+   const draw=()=>{root.querySelector('[data-vr-panel]').innerHTML=ratingPanel(ratingExamples[select.value][1])}
+   if(ratingExamples[S.ratingExample]){select.value=S.ratingExample;draw()}
+   select.onchange=()=>{S.ratingExample=select.value;draw();checkpoint()}
+  }
+ }
+
  const radio={
   id:'radio',path:'/tips/radio',title:'GTA6 라디오 추천 · 인기 순위와 게임 밖에서 듣는 법',
   description:'지수의 earthquake가 나오는 Flash FM부터 밤에 듣기 좋은 Emotion 98.3까지. 해외 인기 투표와 국내 추천, 라디오 해금과 조작법, 공식 미리듣기를 모았어요.',
@@ -354,7 +409,7 @@
  function externalPlus(label,url){
   return '<a href="'+url+'" target="_blank" rel="noopener noreferrer">'+label+'</a>'
  }
- const books=[window.WeaponBook,window.TrophyBook,window.CheatBook,...window.FieldGuides,window.ScreenCars,window.Customs,window.RaceGuide,window.DriftGuide,window.AimGuide,window.PhotoStudioGuide,conditional,plus,radio,window.RestorationBook,window.TowingGuide,window.HuntGuide,window.JoinGuide,...window.OutingGuides]
+ const books=[window.WeaponBook,window.TrophyBook,window.CheatBook,...window.FieldGuides,window.ScreenCars,window.Customs,window.RaceGuide,window.DriftGuide,window.AimGuide,window.PhotoStudioGuide,conditional,plus,ratingGuide,radio,window.RestorationBook,window.TowingGuide,window.HuntGuide,window.JoinGuide,...window.OutingGuides]
  pages.push(...books,...window.WorldGuide.pages)
  function mount(root,id,api){
   if(id.startsWith('world'))return window.WorldGuide.mount(root,id,api)
@@ -407,5 +462,5 @@
    display.textContent='순수익 '+cash(pay-cost)+' · 시간당 약 '+cash((pay-cost)*60/time)
   }
  }
- window.Learn={pages,mount}
+ window.Learn={pages,mount,ratingIcon}
 })()
