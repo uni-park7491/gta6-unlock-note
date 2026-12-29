@@ -23,3 +23,9 @@
 
 - `cottonmouth-wreck`은 [코튼마우스 호수 폐차](https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-cottonmouth-lake-money-glitch-trailer-safe-code/)와 [작동·실패 후기](https://www.reddit.com/r/gtaglitches/comments/1yjb23m/new_gta_6_stash_bag_glitch_new_method_post_patch/)를 대조했다. 거리 수치는 참고용이다.
 - `apollo-vans`는 [아폴로 창고 밴 재생성 중단 기록](https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-money-glitch-warehouse-location-how-to-repeat/)에 따라 첫 수거와 반복 수거를 구분했다. 중단 제보로 표시한다.
+
+## 2026년 12월 29일 · 에메랄드 스프링스
+
+- `bag-hotdog`은 [@do_taeo1의 제보](https://www.instagram.com/reel/Dhg8hLvBsUc/)에서 가판대와 삼각 난간, 줍는 자세, 밴과 저장 순서, 마지막 정산 화면을 확인했다. $894,600 + $745,400 + $1,644,960 = $3,284,960. 200만 달러를 넘으면 대기한다는 설명과 밴 10칸 채우기는 이 영상의 사례로만 표기했다. 촬영 버전, 소요 시간, 즉시 입금액, 밴 반복의 일관성은 별도 검증하지 못했다.
+- [해외 영상 대조 기록](https://missedingame.com/gta6/patch-status)의 12월 27~28일 PS·Xbox 사례와 [Xbox Series S 이용 후기](https://www.reddit.com/r/gtaglitches/comments/1yv8gfc/gta_6_solo_stash_bag_glitch_hot_dog_stand/)에서 공통으로 확인되는 부분은 난간 안에서 가방을 줍는 동작과 표시액 변화다. 핫도그 수량과 전리품 조합을 필수 조건으로 규정하지 않는다. 콘솔 직접 재현은 하지 않았다.
+- 지도상 `street-food-106`의 사진에서 물가의 파라솔과 카트를 확인했다. `waink-landmark-016`은 스카이라이드 놀이기구의 위치다. 난간 좌표로 표기하지 않는다.
