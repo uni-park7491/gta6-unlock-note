@@ -109,7 +109,7 @@ th .vr-icon{vertical-align:-.16em;width:1.05em;height:1.05em;margin-right:.3em}
 .fleeca-guide .fc-scenes{margin-top:24px}
 .fleeca-guide .fc-scenes .lr-group{padding-left:0;display:grid;grid-template-columns:46% minmax(0,1fr);align-items:center;gap:clamp(22px,3vw,40px)}
 .fleeca-guide .fc-scenes .gp-shot{margin:0}
-.fleeca-guide .fc-scenes .gp-image img{aspect-ratio:497/332;object-fit:contain}
+.fleeca-guide .fc-scenes .gp-image img{aspect-ratio:4/3;object-fit:contain}
 .fleeca-guide .fc-step{display:block;font-size:14px;font-weight:800;letter-spacing:.06em;color:var(--lr-hot);margin-bottom:9px}
 .fleeca-guide .fc-scenes h2{position:static;width:auto;margin-bottom:12px;word-break:keep-all}
 .fleeca-guide .fc-scenes p{word-break:keep-all;overflow-wrap:anywhere}

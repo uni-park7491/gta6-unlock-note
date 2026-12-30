@@ -537,7 +537,10 @@ export function publish(shell){
  for(const [,id] of ratings.html.matchAll(/href="#([^"]+)"/g))assert(paths.has(id),'차량 레이팅 연결 '+id)
  const fleeca=Learn.pages.find(p=>p.id==='fleeca-vcia')
  assert.equal(paths.get(fleeca.id),'/tips/fleeca-vcia')
- assert.equal(new Set([...fleeca.html.matchAll(/<img src="(photos\/fleeca-[a-z]+\.jpg)"/g)].map(m=>m[1])).size,6)
+ const fleecaShots=[...fleeca.html.matchAll(/<img src="(photos\/fleeca-[^"]+)"/g)].map(m=>m[1])
+ assert.deepEqual(fleecaShots,['arrival','pc','small','vault','cargo','incognito'].map(key=>'photos/fleeca-'+key+'-v2.jpg'))
+ assert(fleecaShots.every(src=>fieldPhotos.includes(src))&&photos.covers['fleeca-vcia']===fleecaShots[2])
+ assert(fleeca.html.includes('@1-UPGaming'))
  assert(fleeca.html.includes('/map?focus=map-bank-019')&&fleeca.html.includes('https://www.youtube.com/shorts/PMQAaKkHpxQ'))
  for(const [,id] of fleeca.html.matchAll(/href="#([^"]+)"/g))assert(paths.has(id),'공항 플리카 연결 '+id)
  for(const id of ['fleeca-vcia','vehicle-ratings','radio','photo-studio','conditional','tactical','street-looks','hunt-guide','hunt-areas','boats','ps5-video','sights','aim','racing-guide','drift','towing','restoration']){

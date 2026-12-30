@@ -288,11 +288,11 @@
    fold('수송차 제보가 안 뜬다면','<p>4챕터 후반 「VCIA 테이크다운」에 이어 야스마니의 선택 임무 「돈이 있는 곳」을 마치세요. 야스마니에게 보안 밴 제보를 받고 지도에서 목적지가 공항 플리카인지 확인하세요. 출발 전 두 사람의 가방을 비우고 차량에 가방 두 개를 실을 자리와 갈아입을 옷을 준비하세요.</p>'+more(['story-thats-where-the-money-is','선행 임무'],['story-tail-the-security-van','보안 밴 미행'],['money','다른 돈벌이 비교']))+
    fold('영상처럼 비살상으로 진행하려면?','<p>0:12에는 점착 폭탄 아이템을 던진 뒤 기폭하지 않고 손님 NPC들이 나갈 때까지 기다려요. 0:22에도 기폭 버튼이 화면에 남아 있어요.</p><p>1:11 복도에서는 경비 NPC 두 명을 만나요. 한 명에게 <b>R2 잡기(Grab)</b> 표시가 뜰 때 제이슨이 잡자 동료 AI가 다른 한 명을 맡아요. 영상에서는 이렇게 해도 수배 별이 뜨니 무경보를 기대하진 마세요.</p>')+
    '<div class="fc-scenes" data-photo-group>'+fleecaSteps.map(([key,time,title,body,alt],i)=>
-    '<section class="lr-group">'+P.figure('photos/fleeca-'+key+'.jpg',time+' · '+alt)+
+    '<section class="lr-group">'+P.figure('photos/fleeca-'+key+'-v2.jpg',time+' · '+alt)+
     '<div><span class="fc-step">0'+(i+1)+'</span><h2>'+title+'</h2><p>'+body+'</p></div></section>').join('')+'</div>'+
    group('얼마나 벌 수 있나요?','<p>마지막 판매 화면에 표시된 금액은 <b>$181,260</b>이에요. 잔여 현금까지 회수한 한 번의 판매 예시예요. 이전에 실어 둔 물품이나 제보 비용을 구분할 수 없어 이 지점의 고정 수익이나 순이익으로 계산하긴 어려워요.</p>')+
-   group('도움이 될 만한 영상','<p>캡처 6장 출처　<b>@1-UPGaming</b>　'+externalPlus('유튜브에서 영상 보기 ↗','https://www.youtube.com/shorts/PMQAaKkHpxQ')+'</p>'+
-    '<p class="lr-note">1:08 보안실 PC · 1:52 동료 메뉴 · 2:08 가방 보관 · 2:32 위장 상태</p>')+'</article>',
+   group('도움이 될 만한 영상','<p>플레이 영상 출처　<b>@1-UPGaming</b>　'+externalPlus('유튜브에서 영상 보기 ↗','https://www.youtube.com/shorts/PMQAaKkHpxQ')+'</p>'+
+    '<p class="lr-note">위 사진 6장은 원본 영상에서 공략에 필요한 부분을 잘라낸 화면입니다.</p><p class="lr-note">1:08 보안실 PC · 1:52 동료 메뉴 · 2:08 가방 보관 · 2:32 위장 상태</p>')+'</article>',
   mount(root,{openMap,travel}){
    root.querySelector('[data-fleeca-map]').onclick=event=>{
     if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return

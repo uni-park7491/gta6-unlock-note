@@ -8,7 +8,7 @@
  const gun=en=>window.ArmoryArt.find(a=>a.en===en)?.image
  const guide=(id,n=0)=>D.guides.find(g=>g.id===id)?.pics?.[n]?.[1]
  const covers={
-  'fleeca-vcia':'photos/fleeca-small.jpg',
+  'fleeca-vcia':'photos/fleeca-small-v2.jpg',
   'vehicle-ratings':'photos/company-comet-88-stats.jpg',
   radio:guide('collect-vault'),
   'gta-plus':guide('ride-annis-venturas-blvd-elegy-90'),

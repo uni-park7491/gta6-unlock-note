@@ -117,7 +117,7 @@ export const screenPhotos=[
  'john-wick','wrangler','charger','daytona','interceptor','bandit','bounder'
 ].map(name=>'photos/screen/'+name+'.jpg')
 export const showroomPhotos=['photos/company-comet-88.jpg','photos/company-comet-88-stats.jpg']
-const fleecaPhotos=['arrival','pc','small','vault','cargo','incognito'].map(key=>'photos/fleeca-'+key+'.jpg')
+const fleecaPhotos=['arrival','pc','small','vault','cargo','incognito'].map(key=>'photos/fleeca-'+key+'-v2.jpg')
 export const fieldPhotos=[...fleecaPhotos,'photos/hunt-bear.jpg','photos/sunset-flight.jpg',...baysidePhotos,...futoPhotos,...hermesPhotos,
  ...['marthas-vamos-in-the-shed','marthas-vamos-restored','revenant-gauntlet-rusty-capri-classic','revenant-gauntlet-restored'].map(f=>'photos/'+f+'.jpg')]
 assert.deepEqual(guides.find(g=>g.id==='ride-albany-hermes-50').pics.slice(0,6).map(p=>p[1]),hermesPhotos,'헤르메스 복원 사진 순서')
