@@ -989,16 +989,23 @@ D.guides = [
       "왓슨 베이의 파퍼스 편의점 뒷방 컴퓨터를 열어 마커스 필딩의 메일도 촬영한다.",
       "탈랄로코 호수 서쪽 에버그린 오두막 위층으로 간다.",
       "키패드에 7304를 입력하고 안으로 들어간다.",
-      "의식이 열린 방을 살펴 나이프와 보석 상자를 각각 확인한다."
+      "촛불이 켜진 방에서 스크린 옆 나이프를 직접 주우세요. 작은 탁자 위 보석 상자도 별도로 열어 보세요."
     ],
-    "note": "메일을 읽는 것만으로는 문이 열리지 않을 수 있다. 두 화면을 모두 찍은 뒤 오두막으로 간다.",
+    "note": "암호 7304를 알아도 두 이메일 사진이 필요할 수 있어요. 보석 금액은 획득 사례마다 다릅니다. 밖으로 나가면 진입로에서 비스트 치노도 찾아보세요.",
     "tags": [
       "검",
       "근접",
       "단검",
       "칼",
       "암호",
-      "보석"
+      "보석",
+      "7304",
+      "에버그린 오두막",
+      "비밀의 방",
+      "비밀방",
+      "Evergreen Cabin",
+      "Lake Tallaloko",
+      "키패드"
     ],
     "chapter": 3,
     "mapId": "unique-weapon-018",
@@ -1008,10 +1015,43 @@ D.guides = [
     "pics": [
       [
         "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-unique-weapon-018.webp"
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-unique-weapon-018.webp",
+        "촛불 옆의 Tallaloko Knife 획득 표시 · Open GTA 6 Map"
       ]
     ],
-    "action": true
+    "action": true,
+    "related": [
+      "car-retro-2"
+    ],
+    "updated": "2026-12-30",
+    "references": [
+      [
+        "Open GTA 6 Map · 위치와 현장 사진 (CC BY 4.0)",
+        "https://fbritoferreira.github.io/gta6/"
+      ],
+      [
+        "GTA6VC · 두 이메일과 숫자판",
+        "https://gta6vcity.com/en/guides/gta6-tallaloko-secret-room/"
+      ],
+      [
+        "GTA Playbook · 오두막과 보석 상자",
+        "https://gtaplaybook.com/gta6/answers/evergreen-cabin/"
+      ]
+    ],
+    "stepPhotos": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      0
+    ],
+    "youtube": {
+      "id": "zKIfqPiIkjo",
+      "author": "@clutchlab_chance",
+      "full": true,
+      "chapters": []
+    }
   },
   {
     "id": "box-kenton",
@@ -4461,7 +4501,7 @@ D.guides = [
       "방향키 ↑를 길게 눌러 WAiNK를 여세요. 잡지 표지를 화면 가운데에 맞추고 스캔 완료 알림이 뜰 때까지 PS5는 R1, Xbox는 RB를 누르세요."
     ],
     "reward": "타투숍 잡지 스타일에 그래피티 포인트 도안 추가. 시술비는 별도다.",
-    "note": "한 번 스캔하면 두 사람의 타투숍 목록에 도안이 추가돼요. 적용하려면 원하는 캐릭터로 타투숍에 가세요.",
+    "note": "한 번 스캔하면 두 사람의 타투숍 목록에 도안이 추가돼요. 적용하려면 원하는 캐릭터로 타투숍에 가세요. 같은 방의 작은 냉장고 위에는 검정 스포츠 랩 선글라스가 있어요.",
     "tags": [
       "문신",
       "타투",
@@ -4502,7 +4542,11 @@ D.guides = [
         "https://static.actugaming.net/media/2026/12/emplacement-style-tatouage-magazine-gta-6-58.jpg"
       ]
     ],
-    "action": true
+    "action": true,
+    "related": [
+      "outfit-sports-wrap-black"
+    ],
+    "updated": "2026-12-30"
   },
   {
     "id": "style-t17",
@@ -7274,7 +7318,14 @@ D.guides = [
       "비밀번호",
       "암호",
       "스탠드아웃",
-      "Retro"
+      "Retro",
+      "7304",
+      "에버그린 오두막",
+      "비밀의 방",
+      "비밀방",
+      "Evergreen Cabin",
+      "Lake Tallaloko",
+      "키패드"
     ],
     "mapId": "standout-vehicle-306",
     "x": 452.9375,
@@ -7291,7 +7342,25 @@ D.guides = [
         "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-306.webp"
       ]
     ],
-    "action": true
+    "action": true,
+    "related": [
+      "g-lake"
+    ],
+    "updated": "2026-12-30",
+    "references": [
+      [
+        "Open GTA 6 Map · 위치와 현장 사진 (CC BY 4.0)",
+        "https://fbritoferreira.github.io/gta6/"
+      ],
+      [
+        "GTA6VC · 두 이메일과 숫자판",
+        "https://gta6vcity.com/en/guides/gta6-tallaloko-secret-room/"
+      ],
+      [
+        "GTA Playbook · 오두막과 보석 상자",
+        "https://gtaplaybook.com/gta6/answers/evergreen-cabin/"
+      ]
+    ]
   },
   {
     "id": "car-retro-14",
@@ -11478,15 +11547,15 @@ D.guides = [
     "title": "블루 드레이크 페넘브라 · 173",
     "en": "Maibatsu Blue Drake Penumbra",
     "region": "겔혼 국제 경주장",
-    "place": "겔혼 국제 경주장 내부, 충전소 뒤 · 코너 41 북쪽",
+    "place": "겔혼 국제 경주장 북쪽 · 충전소 뒤 팔레트 옆",
     "who": "공통",
     "steps": [
-      "겔혼 국제 경주장 북쪽의 흰색 나무 출입문 안으로 들어가 충전소 뒤를 확인하세요.",
+      "겔혼 국제 경주장 북쪽에서 흰색 나무 출입문 안으로 들어가세요. 충전소 뒤, 나무 팔레트 더미 옆에 SCOOP이라고 적힌 주황색 문이 있어요.",
       "문 앞에서 PS5는 △, Xbox는 Y를 누르세요. R2 또는 RT를 누르는 힘을 조절해 표시가 분홍색 구간 안에 머물게 하세요.",
-      "소유하려면 차고에 한 자리를 비워 두세요. 발견한 차량을 직접 몰고 정비소에 가서 등록하세요."
+      "컨테이너 안의 차 앞유리에 적힌 83과 큰 뒷날개를 확인하세요. 개인 차량으로 등록하려면 차고를 한 칸 비우고 정비소로 가세요."
     ],
     "reward": "발견 제보 · 블루 드레이크 페넘브라",
-    "note": "차량이 여러 대 보이면 83번 경주 번호가 있는 차량을 찾으세요.",
+    "note": "173은 이 지도에서 쓰는 컨테이너 번호예요. 절단기가 없으면 앰브로시아 경주장 남쪽도 확인해 보세요.",
     "tags": [
       "SCOOP 컨테이너",
       "스쿱",
@@ -11498,7 +11567,13 @@ D.guides = [
       "추가 조건",
       "절단기",
       "Cut-Off Tool",
-      "3챕터"
+      "3챕터",
+      "83번 경주차",
+      "블루드레이크",
+      "마이바츠",
+      "겔혼 레이스웨이",
+      "SCOOP 173",
+      "스쿱 173번"
     ],
     "mapId": "scoop-container-173",
     "x": 304.15625,
@@ -11512,10 +11587,55 @@ D.guides = [
       ],
       [
         "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-scoop-container-173.webp"
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-scoop-container-173.webp",
+        "나무 팔레트 오른쪽의 SCOOP 문 · Open GTA 6 Map"
+      ],
+      [
+        "차량 사진",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-vehicle-spawn-124.webp",
+        "앞유리의 노란 번호 83과 커다란 뒷날개 · Open GTA 6 Map"
       ]
     ],
-    "action": true
+    "action": true,
+    "stepPhotos": [
+      1,
+      null,
+      2
+    ],
+    "related": [
+      "car-stock-car-3",
+      "g-cut"
+    ],
+    "references": [
+      [
+        "Open GTA 6 Map · 위치와 현장 사진 (CC BY 4.0)",
+        "https://fbritoferreira.github.io/gta6/"
+      ],
+      [
+        "HotWired · 겔혼 경주장 컨테이너 위치",
+        "https://hotwired.gg/cars/blue-drake-penumbra/"
+      ],
+      [
+        "MapHeist · 개방한 컨테이너와 차량 가격",
+        "https://mapheist.com/en/case/veh-maibatsu-blue-drake-penumbra/"
+      ],
+      [
+        "GTA Boss · 두 경주장의 발견 지점",
+        "https://www.gtaboss.gg/gta-6/vehicles/maibatsu-blue-drake-penumbra"
+      ]
+    ],
+    "updated": "2026-12-30",
+    "youtube": {
+      "id": "-yc3MdLMPRU",
+      "author": "@dpjsc08",
+      "full": true,
+      "chapters": [
+        [
+          82,
+          "겔혼 경주장"
+        ]
+      ]
+    }
   },
   {
     "id": "box-005",
@@ -12701,15 +12821,15 @@ D.guides = [
     "title": "코카인 꾸러미 · 156",
     "en": "SCOOP Container (cocaine)",
     "region": "바이스 시티",
-    "place": "철교 북동쪽",
+    "place": "바이스 시티 철교 북동쪽 · 문 앞에 상자가 쌓인 칸",
     "who": "공통",
     "steps": [
-      "약도에서 바이스 시티의 철교 북동쪽을 확인하세요. 그 부근에서 SCOOP 표시를 찾으세요.",
+      "바이스 시티의 철교 북동쪽에서 문 앞에 상자가 쌓인 대형 SCOOP 컨테이너를 찾으세요.",
       "주변 트랙터를 이용해 문 앞의 상자를 옮기세요.",
       "문 앞에서 PS5는 △, Xbox는 Y를 누르세요. R2 또는 RT를 누르는 힘을 조절해 표시가 분홍색 구간 안에 머물게 하세요."
     ],
     "reward": "발견 제보 · 코카인 꾸러미",
-    "note": "약도에서 163번 지점보다 남동쪽에 있는 표식을 찾으세요. 표시한 보상은 이곳에서 발견한 사례예요. 같은 물건이 매번 나오는지는 확인되지 않았어요.",
+    "note": "예전 지도의 163번과 같은 컨테이너예요. 두 번 찾을 필요는 없어요. 코카인 꾸러미가 나온 사례가 있어요. 같은 보상이 매번 나오는지는 확인되지 않았어요.",
     "tags": [
       "SCOOP 컨테이너",
       "스쿱",
@@ -12718,7 +12838,13 @@ D.guides = [
       "추가 조건",
       "절단기",
       "Cut-Off Tool",
-      "3챕터"
+      "3챕터",
+      "SCOOP 163",
+      "스쿱 163번",
+      "컨테이너 163",
+      "163번",
+      "SCOOP 156",
+      "컨테이너 156"
     ],
     "mapId": "scoop-container-156",
     "x": 486.125,
@@ -12728,10 +12854,27 @@ D.guides = [
     "pics": [
       [
         "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-scoop-container-156.webp"
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-scoop-container-156.webp",
+        "문 앞 상자를 옮긴 뒤 보이는 컨테이너 내부 · Open GTA 6 Map"
       ]
     ],
-    "action": false
+    "action": false,
+    "updated": "2026-12-30",
+    "references": [
+      [
+        "Open GTA 6 Map · 위치와 현장 사진 (CC BY 4.0)",
+        "https://fbritoferreira.github.io/gta6/"
+      ],
+      [
+        "Open GTA 6 Map · 중복 지점 정정 기록",
+        "https://github.com/fbritoferreira/gta6/pull/220"
+      ]
+    ],
+    "stepPhotos": [
+      0,
+      null,
+      null
+    ]
   },
   {
     "id": "box-195",
@@ -17857,15 +18000,16 @@ D.guides = [
     "title": "블루 드레이크 페넘브라",
     "en": "Blue Drake Penumbra",
     "region": "앰브로시아",
-    "place": "앰브로시아 레이스웨이 남쪽 또는 겔혼 레이스웨이 노란 컨테이너의 분홍색 경주차",
+    "place": "앰브로시아 경주장 남쪽 또는 겔혼 국제 경주장 173번 컨테이너",
     "who": "공통",
     "steps": [
       "먼저 앰브로시아 레이스웨이 남쪽에서 분홍색 경주차를 찾으세요.",
-      "없다면 포트 겔혼의 겔혼 레이스웨이 안에 있는 노란 컨테이너를 확인하세요. 이쪽은 3챕터 「헤더 부부의 안부」에서 얻는 절단기가 필요해요.",
+      "겔혼 국제 경주장 북쪽에서 흰색 나무 출입문 안으로 들어가세요. 충전소 뒤, 나무 팔레트 더미 옆에 SCOOP이라고 적힌 주황색 문이 있어요.",
+      "3챕터 「헤더 부부의 안부」에서 얻은 절단기로 문을 여세요. 앞유리에 노란색 83이 적힌 경주차를 확인하세요.",
       "방향키 ↑를 길게 눌러 WAiNK를 열고, 화면 중앙에 대상을 맞춘 뒤 R1(PS) 또는 RB(Xbox)로 스캔하세요."
     ],
     "reward": "블루 드레이크 페넘브라 발견 기록",
-    "note": "도감에는 스캔만 해도 기록돼요. 계속 타고 싶다면 정비소에서 개인 차량으로 등록할 수 있는지 확인하세요.",
+    "note": "두 곳 중 겔혼 컨테이너에서 찾을 때만 절단기가 필요해요. 스캔하면 발견 기록이 남아요. 개인 차량으로 소유하려면 정비소에서 따로 등록하세요.",
     "tags": [
       "자동차",
       "스포츠카",
@@ -17873,13 +18017,29 @@ D.guides = [
       "컨테이너",
       "스탠드아웃",
       "Stock Car",
-      "Gellhorn Raceway"
+      "Gellhorn Raceway",
+      "83번 경주차",
+      "블루드레이크",
+      "마이바츠",
+      "겔혼 레이스웨이",
+      "SCOOP 173",
+      "스쿱 173번"
     ],
     "unknown": false,
     "pics": [
       [
         "차량",
         "https://data.mappulse.gg/games/gta-6/vehicles/maibatsu-blue-drake-penumbra.webp"
+      ],
+      [
+        "173번 입구",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-scoop-container-173.webp",
+        "나무 팔레트 오른쪽의 SCOOP 문 · Open GTA 6 Map"
+      ],
+      [
+        "차량 사진",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-vehicle-spawn-124.webp",
+        "앞유리의 노란 번호 83과 커다란 뒷날개 · Open GTA 6 Map"
       ]
     ],
     "action": false,
@@ -17887,11 +18047,50 @@ D.guides = [
     "x": 418.0031,
     "y": 367.7812,
     "route": [
-      "vehicle-spawn-124"
+      "scoop-container-173"
     ],
     "routeLabels": [
-      "앰브로시아 레이스웨이",
-      "겔혼 레이스웨이 건물 뒤 컨테이너"
+      "앰브로시아 경주장 남쪽",
+      "겔혼 경주장 · 173번 문"
+    ],
+    "stepPhotos": [
+      null,
+      1,
+      2,
+      null
+    ],
+    "related": [
+      "box-173",
+      "g-cut"
+    ],
+    "references": [
+      [
+        "Open GTA 6 Map · 위치와 현장 사진 (CC BY 4.0)",
+        "https://fbritoferreira.github.io/gta6/"
+      ],
+      [
+        "HotWired · 겔혼 경주장 컨테이너 위치",
+        "https://hotwired.gg/cars/blue-drake-penumbra/"
+      ],
+      [
+        "MapHeist · 개방한 컨테이너와 차량 가격",
+        "https://mapheist.com/en/case/veh-maibatsu-blue-drake-penumbra/"
+      ],
+      [
+        "GTA Boss · 두 경주장의 발견 지점",
+        "https://www.gtaboss.gg/gta-6/vehicles/maibatsu-blue-drake-penumbra"
+      ]
+    ],
+    "updated": "2026-12-30",
+    "youtube": {
+      "id": "nBsh9XINEaM",
+      "author": "@Horizon6077",
+      "full": true,
+      "chapters": []
+    },
+    "atlasLinks": [
+      "scoop-container-173",
+      "vehicle-spawn-124"
     ]
   },
   {
@@ -19749,15 +19948,17 @@ D.guides = [
       "재도색 후 문짝의 글씨가 사라졌다면 바이스 시티의 스톡야드 스피드숍에서 도색 복원(Restore Paint Job)을 선택하세요. $185에 흰색 차체와 붉은 상점 글씨를 되살릴 수 있어요."
     ],
     "reward": "그래디의 슬램밴 발견 기록",
-    "note": "등록할 때는 재도색을 건너뛰어도 돼요. 도색 복원은 페이 앤 스프레이에서 덧칠한 색을 지워요. 등록할 때 바뀐 차량 이름은 그대로예요.",
+    "note": "등록할 때는 재도색을 건너뛰어도 돼요. 도색 복원은 페이 앤 스프레이에서 덧칠한 색을 지워요. 등록할 때 바뀐 차량 이름은 그대로예요. 웨이닝 샌즈 섬 주택의 차고에서는 청록색 도색도 발견됐어요. 위 복원 순서와 등록 금액은 모로의 흰 차량 기준이에요.",
     "route": [
       "pay-n-spray-019",
-      "vehicle-mod-shop-012"
+      "vehicle-mod-shop-012",
+      "standout-vehicle-316"
     ],
     "routeLabels": [
       "모로 · 그래디 상점 옆 차양",
       "밀포트 페이 앤 스프레이 · 등록",
-      "스톡야드 스피드숍 · 상점 글씨 복원"
+      "스톡야드 스피드숍 · 상점 글씨 복원",
+      "웨이닝 샌즈 · 청록색 슬램밴"
     ],
     "aliases": [
       "그래디 슬램밴",
@@ -19790,9 +19991,28 @@ D.guides = [
       [
         "현장",
         "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-003.webp"
+      ],
+      [
+        "다른 도색",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-316.webp",
+        "웨이닝 샌즈에서 발견된 청록색 슬램밴 · Open GTA 6 Map"
       ]
     ],
-    "action": false
+    "action": false,
+    "related": [
+      "ride-vapid-slamvan"
+    ],
+    "updated": "2026-12-30",
+    "references": [
+      [
+        "Open GTA 6 Map · 위치와 현장 사진 (CC BY 4.0)",
+        "https://fbritoferreira.github.io/gta6/"
+      ],
+      [
+        "Open GTA 6 Map · 웨이닝 샌즈",
+        "https://github.com/fbritoferreira/gta6/issues/256"
+      ]
+    ]
   },
   {
     "id": "car-retro-6",
@@ -28275,29 +28495,55 @@ D.guides = [
   {
     "id": "box-163",
     "cat": "컨테이너",
-    "title": "SCOOP 상자 163",
+    "title": "옛 163번 · 156번과 같은 컨테이너",
     "en": "Loop containers",
     "region": "바이스 시티",
-    "place": "철교 북동쪽",
+    "place": "바이스 시티 철교 북동쪽 · 문 앞에 상자가 쌓인 칸",
     "who": "공통",
     "steps": [
-      "약도에서 바이스 시티의 철교 북동쪽을 확인하세요. 그 부근에서 작은 SCOOP 상자를 찾으세요.",
-      "상자 가까이에서 열기 안내를 확인하세요. 닫힌 나무 상자라면 상자를 부순 뒤 바닥에 나온 물건을 살펴보세요."
+      "이전 지도에서 같은 칸에 번호가 두 개 붙었어요. 지금은 156번 위치를 따라가세요.",
+      "바이스 시티의 철교 북동쪽에서 문 앞에 상자가 쌓인 대형 SCOOP 컨테이너를 찾으세요."
     ],
-    "reward": "보상 미확인",
-    "note": "약도에서 156번 지점보다 북서쪽에 있는 표식을 찾으세요. 내용물은 아직 확인되지 않았어요.",
+    "reward": "발견 제보 · 코카인 꾸러미",
+    "note": "기존 완료 표시와 보관 기록은 이 페이지에 남아 있어요. 아래 관련 공략에서 최신 안내를 확인하세요.",
     "tags": [
-      "SCOOP 상자",
-      "스쿱",
-      "Leonard County",
-      "Vice City"
+      "SCOOP 컨테이너",
+      "중복 위치",
+      "절단기",
+      "3챕터"
     ],
-    "mapId": "scoop-container-163",
-    "x": 485.96875,
-    "y": 441.96875,
-    "unknown": true,
-    "pics": [],
-    "action": false
+    "mapId": "scoop-container-156",
+    "x": 486.125,
+    "y": 442.0938,
+    "unknown": false,
+    "pics": [
+      [
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-scoop-container-156.webp",
+        "문 앞 상자를 옮긴 뒤 보이는 컨테이너 내부 · Open GTA 6 Map"
+      ]
+    ],
+    "action": false,
+    "supersededBy": "box-156",
+    "chapter": 3,
+    "updated": "2026-12-30",
+    "stepPhotos": [
+      null,
+      0
+    ],
+    "related": [
+      "box-156"
+    ],
+    "references": [
+      [
+        "Open GTA 6 Map · 중복 지점 정정 기록",
+        "https://github.com/fbritoferreira/gta6/pull/220"
+      ],
+      [
+        "Open GTA 6 Map · 위치와 현장 사진 (CC BY 4.0)",
+        "https://fbritoferreira.github.io/gta6/"
+      ]
+    ]
   },
   {
     "id": "box-164",
@@ -28499,15 +28745,15 @@ D.guides = [
     "title": "출입구에 가스통이 있는 칸 · 176",
     "en": "SCOOP Container",
     "region": "리오나이다",
-    "place": "출입구에 가스통이 있는 칸 · Partridge Bay 남동쪽",
+    "place": "패트리지 베이 남동쪽 · 벙커 위 숲",
     "who": "공통",
     "steps": [
-      "Partridge Bay 남동쪽에 도착하면 출입구에 가스통이 있는 칸을 먼저 살펴보세요.",
+      "패트리지 베이(Partridge Bay) 남동쪽으로 가세요. 벙커 위쪽 숲에서 파란 통 옆의 대형 SCOOP 컨테이너를 찾으세요.",
       "문 앞에 통이 놓여 있어요. 입구를 가리는 장애물부터 확인하세요.",
       "문 앞에서 PS5는 △, Xbox는 Y를 누르세요. R2 또는 RT를 누르는 힘을 조절해 표시가 분홍색 구간 안에 머물게 하세요."
     ],
     "reward": "보상 미확인",
-    "note": "약도에서 191번 지점보다 북서쪽에 있는 표식을 찾으세요. 내용물은 아직 확인되지 않았어요.",
+    "note": "예전 지도의 191번과 같은 컨테이너예요. 두 번 찾을 필요는 없어요. 이 칸의 보상은 아직 확인되지 않았어요.",
     "tags": [
       "SCOOP 컨테이너",
       "스쿱",
@@ -28515,7 +28761,13 @@ D.guides = [
       "Leonida",
       "절단기",
       "Cut-Off Tool",
-      "3챕터"
+      "3챕터",
+      "SCOOP 191",
+      "스쿱 191번",
+      "컨테이너 191",
+      "191번",
+      "SCOOP 176",
+      "컨테이너 176"
     ],
     "mapId": "scoop-container-176",
     "x": 459.34375,
@@ -28525,10 +28777,27 @@ D.guides = [
     "pics": [
       [
         "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-scoop-container-176.webp"
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-scoop-container-176.webp",
+        "파란 통 옆 숲속의 대형 컨테이너 · Open GTA 6 Map"
       ]
     ],
-    "action": false
+    "action": false,
+    "updated": "2026-12-30",
+    "references": [
+      [
+        "Open GTA 6 Map · 위치와 현장 사진 (CC BY 4.0)",
+        "https://fbritoferreira.github.io/gta6/"
+      ],
+      [
+        "Open GTA 6 Map · 중복 지점 정정 기록",
+        "https://github.com/fbritoferreira/gta6/pull/220"
+      ]
+    ],
+    "stepPhotos": [
+      0,
+      null,
+      null
+    ]
   },
   {
     "id": "box-178",
@@ -28811,34 +29080,55 @@ D.guides = [
   {
     "id": "box-191",
     "cat": "컨테이너",
-    "title": "벙커 위쪽 숲 · 191",
+    "title": "옛 191번 · 176번과 같은 컨테이너",
     "en": "SCOOP Container (above the bunker)",
     "region": "리오나이다",
-    "place": "벙커 위쪽 숲 · Partridge Bay 남동쪽",
+    "place": "패트리지 베이 남동쪽 · 벙커 위 숲",
     "who": "공통",
     "steps": [
-      "Partridge Bay 남동쪽에 도착하면 벙커 위쪽 숲을 먼저 살펴보세요.",
-      "집중 모드로 잠금 표시를 찾으세요. 작은 나무 상자만 보이면 상자를 부수고 안쪽을 확인하세요.",
-      "자물쇠가 보이면 문 앞에서 PS5는 △, Xbox는 Y를 누르세요. R2 또는 RT를 누르는 힘을 조절해 표시가 분홍색 구간 안에 머물게 하세요."
+      "이전 지도에서 같은 칸에 번호가 두 개 붙었어요. 지금은 176번 위치를 따라가세요.",
+      "패트리지 베이(Partridge Bay) 남동쪽으로 가세요. 벙커 위쪽 숲에서 파란 통 옆의 대형 SCOOP 컨테이너를 찾으세요."
     ],
     "reward": "보상 미확인",
-    "note": "약도에서 176번 지점보다 남동쪽에 있는 표식을 찾으세요. 내용물은 아직 확인되지 않았어요.",
+    "note": "기존 완료 표시와 보관 기록은 이 페이지에 남아 있어요. 아래 관련 공략에서 최신 안내를 확인하세요.",
     "tags": [
       "SCOOP 컨테이너",
-      "스쿱",
-      "Lummox County",
-      "Leonida",
+      "중복 위치",
       "절단기",
-      "Cut-Off Tool",
       "3챕터"
     ],
-    "mapId": "scoop-container-191",
-    "x": 461.46875,
-    "y": 251.25,
+    "mapId": "scoop-container-176",
+    "x": 459.3438,
+    "y": 248.125,
     "chapter": 3,
     "unknown": true,
-    "pics": [],
-    "action": false
+    "pics": [
+      [
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-scoop-container-176.webp",
+        "파란 통 옆 숲속의 대형 컨테이너 · Open GTA 6 Map"
+      ]
+    ],
+    "action": false,
+    "supersededBy": "box-176",
+    "updated": "2026-12-30",
+    "stepPhotos": [
+      null,
+      0
+    ],
+    "related": [
+      "box-176"
+    ],
+    "references": [
+      [
+        "Open GTA 6 Map · 중복 지점 정정 기록",
+        "https://github.com/fbritoferreira/gta6/pull/220"
+      ],
+      [
+        "Open GTA 6 Map · 위치와 현장 사진 (CC BY 4.0)",
+        "https://fbritoferreira.github.io/gta6/"
+      ]
+    ]
   },
   {
     "id": "box-196",
@@ -34311,7 +34601,7 @@ D.guides = [
       "모자를 쓴 채 아지트 옷장이나 의류점 탈의실로 가세요. 발견한 모자를 저장하라는 안내가 뜨면 저장하고 모자 목록에 남았는지 확인하세요."
     ],
     "reward": "아서 모건 스타일의 갈색 가죽 카우보이 모자 · 무료",
-    "note": "제이슨과 루시아가 각각 착용한 사례가 있어요. 한 명이 주우면 다른 캐릭터의 옷장에도 들어가는지는 확인되지 않았어요.",
+    "note": "제이슨과 루시아가 각각 착용한 사례가 있어요. 한 명이 주우면 다른 캐릭터의 옷장에도 들어가는지는 확인되지 않았어요. 같은 골프장의 18홀 완주 보상은 검정 티셔츠예요.",
     "tags": [
       "의상",
       "옷장",
@@ -34384,7 +34674,8 @@ D.guides = [
       0
     ],
     "related": [
-      "outfit-cowboy"
+      "outfit-cowboy",
+      "outfit-frontier-golf"
     ],
     "references": [
       [
@@ -34396,7 +34687,7 @@ D.guides = [
         "https://playday.one/2026/12/04/how-to-get-arthur-morgans-hat-in-gta-6/"
       ]
     ],
-    "updated": "2026-12-26"
+    "updated": "2026-12-30"
   },
   {
     "id": "outfit-cowboy",
@@ -37828,11 +38119,11 @@ D.guides = [
       "차량명과 추적기 유무를 스캔으로 확인한 뒤, 보관하려면 정비소에서 소유 등록하세요."
     ],
     "reward": "2007년형 버팔로",
-    "note": "일반형은 소유 등록 가능해요.",
+    "note": "2007년형 세단의 스캔 기준으로 등록비는 $8,000, 미등록 판매 가치는 $2,150이에요. 2019년형과 구분하세요.",
     "tags": [
       "2007년형 버팔로",
       "브라바도",
-      "스포츠카",
+      "세단",
       "거리",
       "주차",
       "필드",
@@ -37860,6 +38151,21 @@ D.guides = [
       [
         "차량",
         "https://img.gtaboss.gg/vehicles/gta-6/buffalo/hero-3da2ecdd-render.webp"
+      ]
+    ],
+    "updated": "2026-12-30",
+    "references": [
+      [
+        "GTA Boss · 등록비와 판매 가치",
+        "https://www.gtaboss.gg/gta-6/vehicles/bravado-buffalo"
+      ],
+      [
+        "Leonida Racing · 2007년형 스캔",
+        "https://leonidaracing.com/cars/vehicles/bravado-buffalo/"
+      ],
+      [
+        "Leonida Insights · 3챕터 기록",
+        "https://leonidainsights.com/en/world/vehicles/bravado-07-buffalo/"
       ]
     ]
   },
@@ -47340,16 +47646,15 @@ D.guides = [
     "cat": "이동수단",
     "title": "1956년형 슬램밴",
     "en": "Vapid Slamvan '56",
-    "region": "웨이닝 샌즈",
-    "place": "웨이닝 샌즈 목격 지점",
+    "region": "서부",
+    "place": "문이 열린 창고 안",
     "who": "공통",
     "steps": [
-      "지도에서 웨이닝 샌즈의 목격 지점을 열고 주변에서 슬램밴 모델을 찾아보세요.",
-      "WAiNK로 슬램밴 모델인지 확인하고 운전석 쪽에서 탑승을 시도하세요. 잠긴 차량이라면 화면에 표시된 도구가 필요할 수 있어요.",
-      "차가 보이지 않으면 아래 위치 목록에서 다른 지점을 선택하세요. 같은 모델이라도 색상과 잠금 상태가 다를 수 있어요."
+      "서부의 지도 핀으로 가서 문이 열린 창고를 찾으세요.",
+      "창고 안쪽의 검은 픽업을 WAiNK로 스캔하세요. 탑승 전 도어 잠금과 경보를 확인하세요."
     ],
     "reward": "슬램밴",
-    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "note": "웨이닝 샌즈 주택 차고의 청록색 슬램밴은 그래디 상점 도색이 있는 차량이에요. 두 지점을 구분하세요.",
     "tags": [
       "슬램밴",
       "바피드",
@@ -47364,16 +47669,9 @@ D.guides = [
     "ride": "street",
     "action": false,
     "unknown": false,
-    "mapId": "standout-vehicle-142",
-    "x": 532.125,
-    "y": 393.6875,
-    "route": [
-      "vehicle-spawn-053"
-    ],
-    "routeLabels": [
-      "웨이닝 샌즈 목격 지점",
-      "서부 목격 지점"
-    ],
+    "mapId": "vehicle-spawn-053",
+    "x": 354.3438,
+    "y": 412.2188,
     "areas": [
       "카프리"
     ],
@@ -47382,7 +47680,30 @@ D.guides = [
       [
         "차량",
         "https://img.gtaboss.gg/vehicles/gta-6/slamvan/hero-91dcfb44-render.webp"
+      ],
+      [
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-vehicle-spawn-053.webp",
+        "열린 창고에 주차된 검정 슬램밴 · Open GTA 6 Map"
       ]
+    ],
+    "related": [
+      "car-retro-5"
+    ],
+    "updated": "2026-12-30",
+    "references": [
+      [
+        "Open GTA 6 Map · 위치와 현장 사진 (CC BY 4.0)",
+        "https://fbritoferreira.github.io/gta6/"
+      ],
+      [
+        "Open GTA 6 Map · 슬램밴 중복 지점 수정",
+        "https://github.com/fbritoferreira/gta6/issues/256"
+      ]
+    ],
+    "stepPhotos": [
+      1,
+      null
     ]
   },
   {
@@ -49875,11 +50196,11 @@ D.guides = [
     "place": "주차장 안",
     "who": "공통",
     "steps": [
-      "중부의 지도 핀으로 이동하세요. ‘주차장 안’가 이 지점에서 차량을 찾을 단서예요.",
+      "지도에 표시된 주차장에서 네 문이 달린 프리모를 찾으세요.",
       "WAiNK로 프리모 모델인지 확인하고 운전석 쪽에서 탑승을 시도하세요. 잠긴 차량이라면 화면에 표시된 도구가 필요할 수 있어요."
     ],
     "reward": "프리모",
-    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "note": "일반형 스캔의 등록비는 $2,250, 판매 가치는 $600이에요. 포트 겔혼 급수탑 옆 쇼핑카트 차량은 별도 공략에서 확인하세요.",
     "tags": [
       "프리모",
       "알바니",
@@ -49907,7 +50228,30 @@ D.guides = [
       [
         "차량",
         "https://img.gtaboss.gg/vehicles/gta-6/primo/hero-9096b632-render.webp"
+      ],
+      [
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-vehicle-spawn-272.webp",
+        "주차장에서 발견한 일반형 프리모 · Open GTA 6 Map"
       ]
+    ],
+    "related": [
+      "ride-albany-primo-cart"
+    ],
+    "updated": "2026-12-30",
+    "references": [
+      [
+        "Open GTA 6 Map · 위치와 현장 사진 (CC BY 4.0)",
+        "https://fbritoferreira.github.io/gta6/"
+      ],
+      [
+        "GTA6Cars · 두 차량의 스캔 비교",
+        "https://gta6cars.online/vehicles/primo"
+      ]
+    ],
+    "stepPhotos": [
+      1,
+      null
     ]
   },
   {
@@ -51325,8 +51669,7 @@ D.guides = [
       ]
     ],
     "atlasLinks": [
-      "safe-045",
-      "luxury-watch-015"
+      "safe-045"
     ],
     "mapId": "luxury-watch-036",
     "x": 251.2812,
@@ -52938,5 +53281,429 @@ D.guides = [
       "탐색 기준 · 강둑 명상 지점",
       "문플라워 캠프 입구 표지판"
     ]
+  },
+  {
+    "id": "outfit-verdant-shades",
+    "cat": "의상",
+    "title": "에메랄드 브리지의 버던트 선글라스",
+    "en": "Verdant Shades",
+    "region": "카프리",
+    "place": "에메랄드 브리지 상부 · 번지 줄 옆",
+    "who": "제이슨",
+    "summary": "다리 위 낙하산이 보이면 거의 다 왔어요. 초록색 철골을 따라 다리 중앙으로 가세요.",
+    "reward": "버던트 선글라스 · 골드, 실버 & 블랙",
+    "steps": [
+      "에메랄드 브리지 북쪽에서 사다리를 찾으세요. 사다리를 연달아 타고 낙하산이 보이는 높이까지 올라가세요.",
+      "위쪽 초록색 철골을 따라 다리 중앙으로 천천히 걸어가세요. 둥근 구멍이 뚫린 가로보에 주황색 가방과 감아 둔 번지 줄이 보여요.",
+      "줄 바로 옆을 내려다보세요. 선글라스 줍기 안내가 나오면 집어 드세요.",
+      "제이슨의 옷장에서 안경 → 랩어라운드를 열고 Verdant Shades를 찾아보세요."
+    ],
+    "note": "지도 핀은 다리 위의 습득 지점이에요. 강변이나 차도 아래로 내려가면 안경을 찾기 어려워요.",
+    "tags": [
+      "의상",
+      "안경",
+      "선글라스",
+      "액세서리",
+      "랩어라운드",
+      "옷장",
+      "Wraparound",
+      "직접 획득",
+      "버던트 셰이드",
+      "버던트 쉐이드",
+      "번지 점프",
+      "Emerald Bridge",
+      "Bungee Jumper Glasses"
+    ],
+    "unknown": false,
+    "action": false,
+    "pics": [
+      [
+        "착용",
+        "https://pub-3108e24174234f2b936016822232203a.r2.dev/midia/r/rv-cc2736f784-2.webp",
+        "제이슨 · Verdant Shades (Gold, Silver & Black) · Rota Leonida"
+      ],
+      [
+        "위치",
+        "https://pub-3108e24174234f2b936016822232203a.r2.dev/midia/r/rv-cc2736f784-3.webp",
+        "에메랄드 브리지 위에서 확인한 위치 · Rota Leonida"
+      ],
+      [
+        "현장",
+        "https://pub-3108e24174234f2b936016822232203a.r2.dev/midia/r/rv-cc2736f784-1.webp",
+        "낙하산을 지나 위쪽 가로보에 놓인 번지 줄 · Rota Leonida"
+      ]
+    ],
+    "stepPhotos": [
+      1,
+      2,
+      null,
+      0
+    ],
+    "references": [
+      [
+        "Rota Leonida · 철골과 제이슨 옷장 화면",
+        "https://rotaleonida.com/en/location/verdant-shades"
+      ],
+      [
+        "GTA Jim · 북쪽 사다리와 번지 줄",
+        "https://gtajim.com/locations/place/clothing-pickups-045/"
+      ],
+      [
+        "GTA After Dark · 다리 중앙의 습득 지점",
+        "https://gtaafterdark.com/?spot=pin-ed3849f2e71015c6"
+      ]
+    ],
+    "updated": "2026-12-30",
+    "wear": "직접 획득",
+    "related": [
+      "outfit-sports-wrap-black"
+    ],
+    "mapId": "clothing-pickups-045",
+    "x": 320.4688,
+    "y": 499.875
+  },
+  {
+    "id": "outfit-sports-wrap-black",
+    "cat": "의상",
+    "title": "산불 감시탑의 검정 스포츠 랩 선글라스",
+    "en": "Sports Wrap Shades (Black)",
+    "region": "루먹스 카운티",
+    "place": "칼라가산 국립공원 · 감시탑 냉장고 위",
+    "who": "루시아",
+    "summary": "산길이 꺾이는 곳에 있는 감시탑 꼭대기로 올라가세요. 창가의 작은 냉장고 위에 검은 안경이 있어요.",
+    "reward": "스포츠 랩 선글라스 · 블랙",
+    "steps": [
+      "산길 굽이에 있는 철제 감시탑을 찾으세요. 계단을 끝까지 올라가 유리창으로 둘러싸인 방에 들어가세요.",
+      "싱크대 오른쪽, 전자레인지 왼쪽에 작은 흰색 냉장고가 있어요. 그 위에 놓인 토스터 바로 앞에서 검은 선글라스를 주우세요.",
+      "루시아의 옷장에서 안경 → 랩어라운드를 열고 Sports Wrap Shades의 블랙 색상을 확인하세요."
+    ],
+    "note": "같은 방의 창가 작업대에 그래피티 포인트 타투 잡지도 있어요. 잡지는 WAiNK로 표지를 스캔하세요.",
+    "tags": [
+      "의상",
+      "안경",
+      "선글라스",
+      "액세서리",
+      "랩어라운드",
+      "옷장",
+      "Wraparound",
+      "직접 획득",
+      "스포츠 랩",
+      "블랙",
+      "산불감시탑",
+      "망루",
+      "토스터",
+      "Mount Kalaga",
+      "Lummox County"
+    ],
+    "unknown": false,
+    "action": false,
+    "pics": [
+      [
+        "착용",
+        "https://pub-3108e24174234f2b936016822232203a.r2.dev/midia/r/rv-6b3bf2f183-2.webp",
+        "루시아 · Sports Wrap Shades (Black) 미리보기 · Rota Leonida"
+      ],
+      [
+        "위치",
+        "https://pub-3108e24174234f2b936016822232203a.r2.dev/midia/r/rv-6b3bf2f183-3.webp",
+        "산길 굽이의 감시탑 · Rota Leonida"
+      ],
+      [
+        "현장",
+        "https://pub-3108e24174234f2b936016822232203a.r2.dev/midia/r/rv-6b3bf2f183-1.webp",
+        "작은 냉장고 위 토스터 앞 검은 선글라스 · Rota Leonida"
+      ]
+    ],
+    "stepPhotos": [
+      1,
+      2,
+      0
+    ],
+    "references": [
+      [
+        "Rota Leonida · 토스터 옆 안경과 루시아 옷장 화면",
+        "https://rotaleonida.com/en/location/sports-wrap-shades"
+      ],
+      [
+        "GTA After Dark · 감시탑 상층부",
+        "https://gtaafterdark.com/locations/place/field-sports-wrap-shades/"
+      ]
+    ],
+    "updated": "2026-12-30",
+    "wear": "직접 획득",
+    "related": [
+      "style-t16",
+      "outfit-dog",
+      "outfit-verdant-shades"
+    ],
+    "mapId": "clothing-pickups-046",
+    "x": 379.2188,
+    "y": 307.4375
+  },
+  {
+    "id": "outfit-frontier-golf",
+    "cat": "의상",
+    "title": "프런티어 골프 검정 티셔츠",
+    "en": "Frontier Golf T-Shirt (Black)",
+    "region": "웨이닝 샌즈",
+    "place": "에버그린 몰 남쪽 · 프런티어 어드벤처 골프",
+    "who": "공통",
+    "summary": "점수가 나빠도 다시 시작할 필요 없어요. 프런티어에서 미니골프 18홀을 끝까지 플레이하세요.",
+    "reward": "검은색 Frontier Golf 티셔츠",
+    "steps": [
+      "에버그린 몰 남쪽에서 서부극 마을처럼 꾸민 미니골프장을 찾으세요. SALOON 간판 앞에 초록색 선인장 두 개가 서 있어요.",
+      "직원에게 말을 걸고 $15짜리 18홀 전체 코스(Full Course)를 고르세요.",
+      "도중에 나가지 말고 마지막 홀까지 마치세요. 점수와 관계없이 완주한 뒤 옷장 상의에서 검정 티셔츠를 확인하세요."
+    ],
+    "note": "아서 모건 모자도 같은 골프장에 있어요. 초록색 GENERAL STORE 간판 뒤에서 따로 주워야 해요.",
+    "tags": [
+      "의상",
+      "상의",
+      "티셔츠",
+      "프론티어",
+      "미니골프",
+      "미니 골프",
+      "골프장",
+      "블랙",
+      "18홀",
+      "Frontier Adventure Golf",
+      "Evergreen Mall"
+    ],
+    "unknown": false,
+    "action": false,
+    "pics": [
+      [
+        "티셔츠",
+        "https://gta6help.com/images/clothing/items/frontier-golf-t-shirt/black.webp",
+        "검정 Frontier Golf 티셔츠 · GTA6 Help"
+      ],
+      [
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-mini-golf-002.webp",
+        "두 선인장이 있는 SALOON 건물 · Open GTA 6 Map"
+      ]
+    ],
+    "stepPhotos": [
+      1,
+      null,
+      0
+    ],
+    "references": [
+      [
+        "Open GTA 6 Map · 위치와 현장 사진 (CC BY 4.0)",
+        "https://fbritoferreira.github.io/gta6/"
+      ],
+      [
+        "Insider Gaming · 코스 위치와 요금",
+        "https://insider-gaming.com/mini-golf-locations-gta-6/"
+      ],
+      [
+        "Gamer Guide Books · 18홀 완주 조건",
+        "https://gamerguidebooks.com/blog/gta-6-frontier-golf-shirt/"
+      ],
+      [
+        "Magic Game World · 티셔츠와 모자 구분",
+        "https://www.magicgameworld.com/gta-6-frontier-golf-t-shirt-unlock-and-the-course-south-of-evergreen-mall/"
+      ]
+    ],
+    "updated": "2026-12-30",
+    "wear": "활동 보상",
+    "related": [
+      "hat-frontier"
+    ],
+    "youtube": {
+      "id": "tK6btMDUiOM",
+      "author": "@Dragonsubmann",
+      "full": true,
+      "chapters": []
+    },
+    "mapId": "mini-golf-002",
+    "x": 503.5,
+    "y": 395.2
+  },
+  {
+    "id": "g-kingfishers-laird",
+    "cat": "아이템",
+    "title": "매너티 모텔의 킹피셔스 레어드 350",
+    "en": "Kingfishers Laird 350",
+    "region": "햄릿",
+    "place": "코튼마우스 호수 북동쪽 · 매너티 모텔 객실",
+    "who": "제이슨",
+    "summary": "1챕터에 들를 수 있는 킹피셔스 거점이에요. 저격소총은 객실 안에 열린 총기 케이스에 있어요.",
+    "reward": "킹피셔스 레어드 350 저격소총",
+    "steps": [
+      "1챕터 「낚으러 가기」를 마친 뒤 제이슨으로 햄릿 남쪽 매너티 모텔을 찾으세요. 도로에서 빨간 화살표가 달린 MOTEL 간판을 따라 들어가세요.",
+      "방에 들어가기 전에 안쪽을 살펴보세요. 호랑이와 남아 있는 킹피셔스 조직원이 나타날 수 있어요.",
+      "바깥 복도를 따라가며 문이 열린 객실을 확인하세요. 안쪽 오른편에 열린 총기 케이스가 있어요.",
+      "케이스에 다가가 무기를 직접 집고 Kingfishers Laird 350 이름을 확인하세요."
+    ],
+    "note": "금고를 열거나 거점을 정리해도 케이스 안의 무기가 자동으로 지급되지는 않아요. 일반 레어드 350과 이름을 구분하세요.",
+    "tags": [
+      "무기",
+      "저격소총",
+      "저격총",
+      "스나이퍼",
+      "레어드350",
+      "킹피셔",
+      "매너티 모텔",
+      "매너티모텔",
+      "호랑이",
+      "갱단",
+      "거점",
+      "전설 무기",
+      "Manatee Motel",
+      "Pelican Valley",
+      "Cottonmouth Lake"
+    ],
+    "unknown": false,
+    "action": false,
+    "pics": [
+      [
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gang-operation-003.webp",
+        "매너티 모텔 진입로의 화살표 간판 · Open GTA 6 Map"
+      ],
+      [
+        "접근 경로",
+        "https://fbritoferreira.github.io/gta6/screenshots/weapon-spawn-013.webp",
+        "B가 매너티 모텔의 소총 위치 · Open GTA 6 Map"
+      ]
+    ],
+    "stepPhotos": [
+      0,
+      1,
+      null,
+      null
+    ],
+    "references": [
+      [
+        "Open GTA 6 Map · 위치와 현장 사진 (CC BY 4.0)",
+        "https://fbritoferreira.github.io/gta6/"
+      ],
+      [
+        "GTA BOOM · 1챕터 모텔 방문",
+        "https://www.gtaboom.com/gta-6-early-money-motel-tiger-attack-614c"
+      ],
+      [
+        "How to Video Game · 객실의 무기 케이스",
+        "https://howtovideogame.com/gta-6-kingfishers-laird-350/"
+      ],
+      [
+        "KeenGamer · 킹피셔스 거점과 전리품",
+        "https://www.keengamer.com/articles/guides/gta-6-all-kingfishers-robbery-locations-safe-code-and-loot/"
+      ]
+    ],
+    "updated": "2026-12-30",
+    "chapter": 1,
+    "youtube": {
+      "id": "xgZgWvCLWHE",
+      "author": "@KingAlexHD",
+      "full": true,
+      "chapters": []
+    },
+    "related": [
+      "g-assassin"
+    ],
+    "mapId": "weapon-spawn-013",
+    "x": 417.9,
+    "y": 641.1,
+    "route": [
+      "gang-operation-003"
+    ],
+    "atlasLinks": [
+      "gang-operation-003"
+    ],
+    "routeLabels": [
+      "객실 · 레어드 350",
+      "매너티 모텔 입구"
+    ]
+  },
+  {
+    "id": "ride-albany-primo-cart",
+    "cat": "이동수단",
+    "title": "쇼핑카트를 얹은 알바니 프리모",
+    "en": "Albany Primo · Shopping Cart",
+    "region": "포트 겔혼",
+    "place": "북쪽 급수탑과 해변 사이 · 창고 옆 자갈 공터",
+    "who": "공통",
+    "summary": "포트 겔혼 북쪽에서 급수탑을 찾으세요. 지붕에 붉은 쇼핑카트가 있고 엔진이 드러난 연두색 세단이에요.",
+    "reward": "쇼핑카트가 달린 프리모 발견",
+    "steps": [
+      "급수탑에서 해변 방향으로 가며 길쭉한 창고 옆을 보세요. 철망이 올라간 낮은 콘크리트 담을 따라 자갈 공터로 들어가세요.",
+      "지붕의 카트와 보닛이 빠진 엔진룸을 확인하세요. WAiNK로 스캔하면 차종은 알바니 프리모로 나와요.",
+      "스캔 사례에서는 문이 잠겨 있고 경보가 켜져 있었어요. 먼저 시동을 확인하세요. 직접 운전한 사례가 있어 견인차를 먼저 구할 필요는 없어요.",
+      "정비소에서 수리 견적과 등록 비용을 따로 확인하세요. 카트를 남기고 싶다면 지붕 부품을 바꾸기 전에 현재 상태로 저장해 두세요."
+    ],
+    "note": "이 차량의 스캔에는 등록비 $2,250, 판매 가치 $300이 표시됐어요. 일반형의 $600과 구분하세요. 등록했다는 제보는 있지만 재접속 뒤 카트가 그대로 남는지는 확인되지 않았어요.",
+    "tags": [
+      "알바니",
+      "프리모",
+      "쇼핑 카트",
+      "카트 프리모",
+      "장바구니",
+      "마트카트",
+      "녹슨 프리모",
+      "쇼핑카트 프리모",
+      "Shopping Cart Primo",
+      "급수탑",
+      "방치 차량",
+      "폐차",
+      "차량 복원",
+      "세단",
+      "자동차",
+      "희귀 차량"
+    ],
+    "unknown": false,
+    "action": false,
+    "pics": [
+      [
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-vehicle-spawn-182.webp",
+        "지붕의 쇼핑카트와 노출된 엔진룸 · Open GTA 6 Map"
+      ]
+    ],
+    "stepPhotos": [
+      null,
+      0,
+      null,
+      null
+    ],
+    "references": [
+      [
+        "Open GTA 6 Map · 위치와 현장 사진 (CC BY 4.0)",
+        "https://fbritoferreira.github.io/gta6/"
+      ],
+      [
+        "GTA After Dark · 급수탑 인근의 WAiNK 스캔",
+        "https://gtaafterdark.com/guides/vehicle-spawn-182/"
+      ],
+      [
+        "GTA6Cars · 일반형과 현장 판매가 비교",
+        "https://gta6cars.online/vehicles/primo"
+      ],
+      [
+        "Chat Exploded · 주행과 복원 사례",
+        "https://chatexploded.com/locations/abandoned-cars-to-restore/"
+      ],
+      [
+        "GTACars · 등록 및 지붕 부품 관련 제보",
+        "https://www.reddit.com/r/GTACars/comments/1ywpk6i/post_your_unique_car_findings_no_standouts/"
+      ]
+    ],
+    "updated": "2026-12-30",
+    "ride": "hidden",
+    "related": [
+      "ride-albany-primo",
+      "g-moses"
+    ],
+    "youtube": {
+      "id": "KIj2KmIFiOk",
+      "author": "@OKDGamesOKADA",
+      "full": true,
+      "chapters": []
+    },
+    "mapId": "vehicle-spawn-182",
+    "x": 313,
+    "y": 370.875
   }
 ];

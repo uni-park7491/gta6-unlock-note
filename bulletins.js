@@ -20,6 +20,8 @@ const Bulletins=(()=>{
  const missionLink=g=>issues.some(i=>i.mission===g.id)?
   btn('issueMission:'+g.id,I('Bug',17)+'관련 버그와 패치 확인'+I('ChevronRight',15),'discuss-link issue-link'):''
  const relatedGuides={
+  outfits:['catlink:의상','의상 공략'],
+  bank:['read:fleeca-vcia','공항 플리카 은행 공략'],
   weapons:['read:weapons','무기 도감과 개조'],
   hunting:['read:hunt-guide','사냥 공략'],
   fishing:['activity:fishing','낚시터 지도']

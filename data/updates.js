@@ -1,5 +1,5 @@
 window.GTA_UPDATES = {
-  "checked": "2026-12-28",
+  "checked": "2026-12-30",
   "sections": {
     "money": "돈 복사",
     "vehicles": "차량 획득",
@@ -335,6 +335,91 @@ window.GTA_UPDATES = {
       "platform": "PS5 · Xbox",
       "title": "상점·차고·엘리베이터 안에 갇힘",
       "text": "일부 상점이나 차고, 엘리베이터에 들어간 뒤 밖으로 나올 수 없던 문제를 수정했습니다."
+    },
+    {
+      "id": "borrowed-clothes",
+      "date": "2026-11-30",
+      "status": "수정",
+      "topic": "기타",
+      "platform": "PS5 · Xbox",
+      "title": "임시 의상이 계속 남음",
+      "text": "일시적으로 입은 옷이 예정된 시간보다 오래 남던 문제입니다. 보유한 옷이 옷장에서 사라지던 오류와는 별개입니다.",
+      "relatedGuide": "outfits"
+    },
+    {
+      "id": "missing-clerk",
+      "date": "2026-11-30",
+      "status": "수정",
+      "topic": "기타",
+      "platform": "PS5 · Xbox",
+      "title": "상점 직원이 보이지 않음",
+      "text": "상점 안에 있어야 할 점원이 나타나지 않던 문제를 수정했습니다."
+    },
+    {
+      "id": "store-after-robbery",
+      "date": "2026-11-30",
+      "status": "수정",
+      "topic": "기타",
+      "platform": "PS5 · Xbox",
+      "title": "강도 사건 후 영업시간 오류",
+      "text": "강도를 당한 가게가 너무 오래 문을 닫거나 영업을 중단하지 않던 문제를 수정했습니다."
+    },
+    {
+      "id": "store-price-display",
+      "date": "2026-11-30",
+      "status": "수정",
+      "topic": "지도·화면",
+      "platform": "PS5 · Xbox",
+      "title": "매장에 잘못된 가격이 표시됨",
+      "text": "일부 상점 가격이 잘못 표시되던 문제를 수정했습니다. 품목별 가격 변경 내역은 발표되지 않았습니다."
+    },
+    {
+      "id": "alarm-cctv",
+      "date": "2026-11-30",
+      "status": "수정",
+      "topic": "기타",
+      "platform": "PS5 · Xbox",
+      "title": "경보기와 CCTV 파괴 오류",
+      "text": "경보 장치와 감시 카메라 파괴가 정상적으로 작동하지 않던 문제를 수정했습니다.",
+      "relatedGuide": "bank"
+    },
+    {
+      "id": "long-distance-hits",
+      "date": "2026-11-30",
+      "status": "수정",
+      "topic": "기타",
+      "platform": "PS5 · Xbox",
+      "title": "먼 거리에서 사격하면 피해가 들어가지 않음",
+      "text": "멀리 떨어진 표적을 맞혀도 피해가 적용되지 않던 문제를 수정했습니다.",
+      "relatedGuide": "weapons"
+    },
+    {
+      "id": "fish-surface",
+      "date": "2026-11-30",
+      "status": "수정",
+      "topic": "기타",
+      "platform": "PS5 · Xbox",
+      "title": "물고기가 공중에 뜨거나 눈앞에서 사라짐",
+      "text": "물고기가 수면 위에 떠 있거나 플레이어 앞에서 사라지던 문제를 수정했습니다.",
+      "relatedGuide": "fishing"
+    },
+    {
+      "id": "chapter-two-clock",
+      "date": "2026-11-30",
+      "status": "수정",
+      "topic": "미션",
+      "platform": "PS5 · Xbox",
+      "title": "2챕터에서 시간이 멈춤",
+      "text": "2챕터를 진행하는 중 게임 속 시간이 흐르지 않던 문제를 수정했습니다."
+    },
+    {
+      "id": "progress-display",
+      "date": "2026-11-30",
+      "status": "수정",
+      "topic": "지도·화면",
+      "platform": "PS5 · Xbox",
+      "title": "진행 상황 메뉴가 갱신되지 않음",
+      "text": "진행 상황 메뉴에 잘못된 내용이 표시되거나 항목이 갱신되지 않던 문제를 수정했습니다."
     },
     {
       "id": "weapon-purchase",

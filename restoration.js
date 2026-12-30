@@ -45,6 +45,11 @@
    text:'문에 ‘GRADY’S STORE’라고 적힌 흰색 픽업을 밀포트 페이 앤 스프레이로 몰고 가세요. 상점 글씨를 남기려면 재도색은 건너뛰세요.',
    proof:'제이슨으로 등록하면 차량명이 제이슨의 ’56 슬램밴으로 바뀌어요. 사라진 상점 글씨는 스톡야드 스피드숍에서 복원할 수 있어요.',
    photos:[[P.guide('car-retro-5',0),'그래디 상점 로고가 있는 흰색 픽업'],[P.guide('car-retro-5',1),'모로 · 그래디 상점 옆 차양']]},
+  {id:'ride-albany-primo-cart',name:'쇼핑카트 프리모',state:'reported',area:'포트 겔혼 북쪽 · 급수탑 옆 자갈 공터',
+   method:'직접 운전 사례',cost:'스캔 등록비 $2,250 · 판매 가치 $300',
+   text:'급수탑과 해변 사이 창고 옆에서 엔진이 드러난 연두색 세단을 찾으세요. 운전이 가능하면 직접 정비소로 옮기세요.',
+   proof:'등록했다는 제보가 있어요. 정비소 결제 화면과 재접속 후 지붕의 카트가 남는지는 확인되지 않았어요.',
+   photos:[[P.guide('ride-albany-primo-cart'),'급수탑 인근 · 지붕의 붉은 카트']],credit:['Open GTA 6 Map · CC BY 4.0','https://fbritoferreira.github.io/gta6/']},
   {id:'ride-imponte-77-phoenix',name:'임폰테 ’77 피닉스',state:'reported',area:'포트 겔혼 · 배스천 스트리트 해변 주택',pin:'standout-vehicle-099',
    method:'재도색 전 별도 저장',cost:'차체·보닛 복원 $275 사례',
    text:'라 카스카라 모텔 남쪽 해변 주택 아래에서 금빛 불새가 그려진 차를 찾으세요. 따로 저장하고 위슬러 모터스포츠에서 보닛 잠금장치를 바꿔 보세요.',
@@ -86,7 +91,7 @@
  function card(c){
   const shots=c.pair?c.pair.map((f,i)=>['photos/'+f+'.jpg',i?'복원 예시':'복원 전']):c.photos
   const price=window.VEHICLE_PRICES[c.id]?.registration
-  const fee=c.state==='seen'?'등록 미확인':c.state==='owned'&&Number.isFinite(price)?'등록비 $'+price.toLocaleString('en-US'):'등록비 미확인'
+  const fee=c.id==='ride-albany-primo-cart'?'등록 결제 미확인':c.state==='seen'?'등록 미확인':c.state==='owned'&&Number.isFinite(price)?'등록비 $'+price.toLocaleString('en-US'):'등록비 미확인'
   const featured=c.id===hermes
   const gallery=shots.map(([src,cap])=>'<figure>'+P.image(src,c.name+' · '+cap)+'<figcaption>'+cap+'</figcaption></figure>').join('')
   const label=c.credit?external(c.credit[1],c.credit[0]):c.pair?'DPJ · CC BY':featured?'@orignal_456':''
@@ -103,6 +108,8 @@
  }
  const related=new Set([...cars.map(c=>c.id),'box-103','car-wyman-start','car-wyman-final'])
  const sources=[
+  ['쇼핑카트 프리모 · 급수탑 옆 차량의 스캔','https://gtaafterdark.com/guides/vehicle-spawn-182/'],
+  ['쇼핑카트 프리모 · GTACars 등록 제보','https://www.reddit.com/r/GTACars/comments/1ywpk6i/post_your_unique_car_findings_no_standouts/'],
   ['헤르메스 트레일러 차량의 등록 안내 · 결제 장면 미확인','https://www.youtube.com/watch?v=R02EEHPbTaU&amp;t=38s'],
   ['헤르메스 복원 위치','https://thegametap.com/gta-6-albany-50-hermes-doc-hudson-location/'],
   ['바모스 스캔',source],
@@ -117,7 +124,7 @@
   ['유가 견인 과정','https://gta6.wxza.net/map/secret-spots/bravado-youga-abandoned-van/']
  ]
  const book={id:'restoration',path:'/vehicles/restoration',title:'GTA6 폐차·방치 차량 복원',cars,related,videoFor,
-  description:'헤르메스, 바모스, 건틀렛 등 버려진 차 10대의 발견 위치, 운반법, 수리비와 개인 차량 등록 사례를 사진과 함께 확인하세요.',
+  description:'헤르메스, 바모스, 건틀렛 등 버려진 차 11대의 발견 위치, 운반법, 수리비와 개인 차량 등록 사례를 사진과 함께 확인하세요.',
   keywords:'이동수단 폐차장 폐차복원 방치차량 버려진차 강가의 부가티 디보 500만 달러 침수차 스랙스 고장차 헛간 견인차 견인 수리 등록비 크레인 닥 허드슨 와이먼 트레일러 복구 수리해서 내 차 '+cars.map(c=>c.name).join(' ')}
  const tabs=Object.entries(states).map(([k,label])=>'<button type="button" data-rs-filter="'+k+'" aria-controls="rs-cars">'+label+' <b>'+cars.filter(c=>k==='all'||c.state===k).length+'</b></button>').join('')
  const times=Object.values(chapters).map(([seconds,title])=>external(dpj+'&amp;t='+seconds+'s',Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0')+' '+title)).join('')
@@ -127,7 +134,7 @@
  const checklist=wyman.map(([name,count],j)=>'<div><b>'+link(restored[j],name)+'</b>'+Array.from({length:count},(_,i)=>link('car-wyman-'+String(++stop).padStart(2,'0'),(i+1)+'번')).join('')+'</div>').join('')
  book.html=`<article class="learn rs-page">
   <div class="lr-lead"><span>${link('vehicles','이동수단')}</span><h1>폐차·방치 차량 복원</h1>
-   <p>내 차로 등록한 사례가 있는 <b>7대</b>부터 살펴보세요. 피닉스는 <b>등록 제보</b>가 있고, 헤르메스와 유가는 <b>복원</b>까지만 확인됐어요.</p>
+   <p>내 차로 등록한 사례가 있는 <b>7대</b>부터 살펴보세요. 피닉스와 쇼핑카트 프리모는 <b>등록 제보</b>가 있고, 헤르메스와 유가는 <b>복원</b>까지만 확인됐어요.</p>
    <div class="rs-links">${link('towing','견인·입고 방법')}${link('g-moses','첫 등록과 차고')}${link('g-advanced-tracker','고급 추적기 해제')}</div>
   </div>
   <div class="rs-tabs" hidden role="group" aria-label="차량 복원 확인 범위">${tabs}</div>

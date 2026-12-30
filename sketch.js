@@ -27,7 +27,8 @@
   function indexPoints(D) {
     const cells = new Map(), names = []
     const districts = new Set(D.districts.map(d => d.name))
-    for (const [, group, x, y, title] of D.atlas) {
+    for (const [id, group, x, y, title] of D.atlas) {
+      if (Object.hasOwn(D.field.retiredPins,id)) continue
       if (!Number.isFinite(x) || !Number.isFinite(y)) continue
       const key = Math.floor(y / 10) * 4096 + Math.floor(x / 10)
       if (!cells.has(key)) cells.set(key, [])

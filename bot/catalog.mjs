@@ -35,7 +35,7 @@ const trackerData=g=>{
  const price=p&&{...p,note:ctx.window.VehicleTrackers.priceNote(p,scan)}
  return {price,tracker:scan?.label,trackerDetail:scan?.detail,keywords:scan?.grades.map(t=>t+'추적기')}
 }
-const guides=[...D.guides,...D.story].map(g=>{
+const guides=[...D.guides,...D.story].filter(g=>!g.supersededBy).map(g=>{
  const {id,title,cat,region,place,chapter,unknown,spoiler}=g
  const path=routes.get(id)
  const meta=metadata(path)
@@ -123,6 +123,7 @@ const pinKeywords={
 const regions=new Map(D.districts.map(d=>[d.ko,d.name]))
 const pins=[]
 for(const [mid,key,x,y,en,region,,type,edition] of [...D.atlas,...D.fishing.extra,...Activities.extra]){
+ if(Object.hasOwn(D.field.retiredPins,mid))continue
  const g=Activities.decorate({mid,x,y,region,tags:[],title:D.groups[key],localName:EGG_NAMES[mid]||D.field.places[mid]})
  if(!hasLocation(g))continue
  const id='map-'+mid
@@ -143,5 +144,5 @@ const json=JSON.stringify({guides,pins})
 const out=new URL('generated/',import.meta.url)
 mkdirSync(out,{recursive:true})
 writeFileSync(new URL('catalog.json',out),json)
-console.log('Discord 검색 · 공략',D.guides.length,'스토리',D.story.length,'길잡이',guides.filter(r=>r.topic).length,
+console.log('Discord 검색 · 공략',D.guides.filter(g=>!g.supersededBy).length,'스토리',D.story.length,'길잡이',guides.filter(r=>r.topic).length,
  '차량 공략',guides.filter(r=>r.vehicle).length,'지도 지점',pins.length,'gzip',gzipSync(json).length,'bytes')

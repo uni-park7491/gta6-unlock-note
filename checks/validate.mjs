@@ -285,6 +285,13 @@ for(const [id,p] of Object.entries(prices)){
  if(p.saleMax!=null)assert(amount(p.sale)&&p.saleMax>p.sale,id)
  if(p.canRegister===false)assert.equal(p.registration,null,id)
  if(p.canSell===false)assert.equal(p.sale,null,id)
+ // The damaged shopping-cart Primo has a different scan from the regular car.
+ if(id==='ride-albany-primo-cart'||id==='map-vehicle-spawn-182'){
+  assert.equal(model,vehicles.index['ride-albany-primo'])
+  assert.deepEqual(p,prices['ride-albany-primo-cart'],id)
+  assert.deepEqual([p.registration,p.sale,prices['ride-albany-primo'].sale],[2250,300,600])
+  continue
+ }
  // The red Vamos in Grayson has its own in-game scan, distinct from the street model.
  if(id==='car-moses-vamos'||id==='map-vehicle-request-001'){
   assert.equal(model,vehicles.index['ride-declasse-vamos-74'])
@@ -483,6 +490,14 @@ const targets=ids([...allIds,...Array.from(extendedPins,id=>'map-'+id)])
 ids([fishing,robberies,...themes].flatMap(t=>Object.keys(t.points)))
 const checkLinks=({links=[]})=>{
  for(const id of ids(links))assert(targets.has(id),'연결 누락 '+id)
+}
+for(const [id,target] of Object.entries(field.retiredPins)){
+ assert(pins.has(id),id)
+ if(target)assert(pins.has(target)&&!Object.hasOwn(field.retiredPins,target),target)
+}
+for(const g of guides){
+ for(const id of [g.mapId,...(g.route||[]),...(g.atlasLinks||[])].filter(Boolean))assert(!Object.hasOwn(field.retiredPins,id),g.id+' '+id)
+ if(g.supersededBy)assert(guides.some(t=>t.id===g.supersededBy&&!t.supersededBy&&t.mapId===g.mapId),g.id)
 }
 for(const id of Object.keys(field.places))assert(extendedPins.has(id),id)
 for(const t of themes){

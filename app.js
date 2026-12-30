@@ -224,12 +224,25 @@ function searchWords(query){
 const moreNames={'loot':'상자 노랑 보관함','card':'수집품','scoop':'스쿱 상자','weapon':'아이템 장비','easteregg':'이스터에그 비밀 숨겨진','flamingo':'플라밍고','vehicle':'자동차 차량','basejump':'점프','package':'숨겨진 보물','magazine':'헤어스타일 문신','treasure':'켄턴 보물','safe':'보관함 암호'}
 const areaNames=Object.fromEntries(D.districts.map(i=>[i.ko,i.name]))
 const trans=[[/pistol|nipper|revolver|1922|k17|kalinga|es18/i,'권총 리볼버'],[/rifle|laird|vf-g1|kz-59|w-22|sm-69|m306|carbine/i,'라이플 소총'],[/knife|machete|blade/i,'나이프 단검 칼 검 근접'],[/shotgun|comshot/i,'샷건 산탄총'],[/baseball bat/i,'야구 방망이'],[/parachute/i,'낙하산'],[/scuba/i,'잠수 스쿠버 장비'],[/tattoo/i,'타투 잡지'],[/key lento/i,'키 렌토'],[/bunker/i,'벙커'],[/motel/i,'모텔'],[/station/i,'역'],[/helicopter|helipad/i,'헬기'],[/lighthouse/i,'등대'],[/boat/i,'보트'],[/dirt bike|bike|motorcycle|sanchez|bati |carbon rs|hakuchou|nightblade/i,'오토바이'],[/tiger/i,'호랑이'],[/shark/i,'상어'],[/garage/i,'차고'],[/gas station/i,'주유소'],[/watch/i,'시계'],[/barber|salon|haircut/i,'헤어 미용실'],[/cash/i,'현금'],[/gold/i,'금'],[/ghost/i,'유령'],[/alien|ufo/i,'외계인'],[/wreck/i,'잔해 난파선'],[/police/i,'경찰'],[/mushroom/i,'버섯'],[/alligator/i,'악어'],[/satan/i,'사탄'],[/pirate/i,'해적'],[/hotel/i,'호텔'],[/chopper|airfield|plane/i,'항공기 비행기'],[/water/i,'물 수중'],[/dock|pier/i,'부두'],[/snake/i,'뱀'],[/beach/i,'해변'],[/shelter/i,'은신처'],[/rooftop|roof/i,'옥상'],[/bridge/i,'다리'],[/island/i,'섬']]
-const atlas=[...D.atlas,...D.fishing.extra,...Activities.extra].map(([id,key,x,y,en,region,src,type,edition])=>{
+const pinRecords=[...D.atlas,...D.fishing.extra,...Activities.extra].map(([id,key,x,y,en,region,src,type,edition])=>{
  const title=D.groups[key],tags=[moreNames[key]||'',areaNames[region]||'',...trans.filter(a=>a[0].test(en+' '+type)).map(a=>a[1])]
  return Activities.decorate({id:'map-'+id,mid:id,atlas:true,key,type,x,y,region,en,localName:window.EGG_NAMES[id]||D.field.places[id],title,cat:mapCat(key),tags,edition,pics:[...(D.closeups?.[id]?[['상세 사진',D.closeups[id]]]:[]),...(src?[['지점 사진',webBase+src]]:[])]})
 })
-const point=Object.fromEntries(atlas.map(i=>[i.mid,i])),byMid={}
-const guide=D.guides,story=D.story,all=[...guide,...story,...atlas],index=new Map(all.map(i=>[i.id,i]))
+// Keep old links and saved keys usable without drawing or counting retired locations twice.
+const point=Object.fromEntries(pinRecords.map(i=>[i.mid,i])),byMid={}
+for(const [oldId,targetId] of Object.entries(D.field.retiredPins)){
+ const old=point[oldId],target=point[targetId]
+ if(target){
+  Object.assign(old,{x:target.x,y:target.y,region:target.region,pics:target.pics,
+   localName:'이전 위치 · '+(target.localName||target.en),note:'중복 등록된 지점이에요. 지도에는 정정된 위치를 표시했어요.',related:[target.id]})
+ }else{
+  Object.assign(old,{x:null,y:null,pics:[],localName:'위치 철회 · '+(old.localName||old.en),
+   note:'원본 지도에서 위치 제보가 철회됐어요. 기존 기록은 남겨 두고 지도 핀만 숨겼어요.'})
+ }
+}
+const atlas=pinRecords.filter(p=>!Object.hasOwn(D.field.retiredPins,p.mid))
+const guide=D.guides.filter(g=>!g.supersededBy),story=D.story,all=[...guide,...story,...atlas]
+const index=new Map([...D.guides,...story,...pinRecords].map(i=>[i.id,i]))
 for(const g of guide)for(const [id,name,hint] of g.markings||[]){
  const spot=point[id]
  spot.tags.push('노 플러셔','스랙스','변기 표식',spot.localName||'',hint)
@@ -287,7 +300,8 @@ function prepareFieldPhotos(){
   'gta6-treasure':'10-50',
   'gta6-underwater':'4',
   'message-bottle':'1-6',
-  'gta6-vehicle-spawn':'93 127 143 168 321',
+  'gta6-vehicle-spawn':'53 93 127 143 168 182 272 321',
+  'gta6-mini-golf':'2',
  }
  for(const [prefix,ranges] of Object.entries(files)){
   const ext=['safehouse','landmark','garage'].includes(prefix)?'jpg':'webp'
@@ -311,9 +325,13 @@ function prepareFieldPhotos(){
  checked.set('scoop-container-005',checked.get('wyman-car-013'))
  checked.set('standout-vehicle-210','https://assetsio.gnwcdn.com/GTA-6-DWNPLY%27s-Car---DWNPLY%27s-Schutzen.png?width=760')
  checked.set('standout-vehicle-022','https://static.beebom.com/wp-content/uploads/2026/11/Pegassi-Gold-Infernus-in-GTA-6.jpeg?quality=75&w=1024')
+ // The bridge and lookout pickups are separate from the accompanying wardrobe previews.
+ checked.set('clothing-pickups-045','https://pub-3108e24174234f2b936016822232203a.r2.dev/midia/r/rv-cc2736f784-1.webp')
+ checked.set('clothing-pickups-046','https://pub-3108e24174234f2b936016822232203a.r2.dev/midia/r/rv-6b3bf2f183-1.webp')
+ checked.set('weapon-spawn-013',webBase+'screenshots/gang-operation-003.webp')
  // The two player captures belong to the Bayside garage only.
  checked.set('vehicle-spawn-149','photos/emerus-bayside.jpg')
- for(const g of [...guide,...story]){
+ for(const g of [...D.guides,...story]){
   const photos=g.pics||[]
   for(const p of photos)if(p[0]==='현장'&&p[1]!==checked.get(g.mapId||g.id))p[1]=''
   if((g.cat==='이동수단'&&(!photos.length||photos.length===1&&photos[0][0]==='차량'))||(g.cat==='컨테이너'&&!photos.length)){
@@ -322,6 +340,10 @@ function prepareFieldPhotos(){
  }
 }
 prepareFieldPhotos()
+for(const id of ['clothing-pickups-045','clothing-pickups-046']){
+ const photos=guide.find(g=>g.mapId===id)?.pics?.filter(([label,url])=>label==='현장'&&url)
+ if(photos?.length)point[id].pics=photos
+}
 const baysideEmerus=index.get('ride-progen-emerus')
 if(baysideEmerus?.mapId==='vehicle-spawn-149'){
  const pin=point[baysideEmerus.mapId]
@@ -568,7 +590,7 @@ for(const g of guide){
  if(g.cat==='이동수단'&&specOf(g)?.type&&!g.tags.includes(specOf(g).type))g.tags.push(specOf(g).type)
  g.tags.push(areaNames[g.region]||'')
 }
-for(const t of all){
+for(const t of index.values()){
  const tuning=t.atlas?'':Tuning.keywords(Tuning.options(specOf(t)))
  t.search=norm([asString(t),timingSearch(t),specOf(t)?.model,vehicleTracker(t),tuning].join(' '))+' '+window.RealCars.words(specOf(t))
  t.mainName=norm(t.title+' '+t.en+' '+(t.localName||'')+(t.markings?' '+t.alias:''))
@@ -963,7 +985,7 @@ function renderList(resetScroll=true){
  if(rideView()&&trackerQuery(S.q))html+='<div class="lineup">'+trackerShortcut()+'</div>'
  if(outfitView()&&!S.group&&!S.q)html+='<div class="callout">‘시한 주의’는 임무를 넘기면 놓칠 수 있어요. 필터에서 인물과 옷 종류를 고르세요. '+btn('read:street-looks','루시아·제이슨 코디 5종 '+I('ChevronRight',13))+'　'+btn('read:tactical','제이슨 택티컬 코디 '+I('ChevronRight',13))+'　'+btn('atlas:clothing','잠수복 포함 의류 지도 '+I('ChevronRight',13))+'</div>'
  if(page==='guide'&&S.cat==='능력치'&&!S.q)html+='<div class="callout">능력치 보상은 완료한 인물에게만 적용될 수 있습니다. 강화하고 싶은 인물로 시작하고, 시한이 있는 의뢰는 먼저 진행하세요.</div>'
- if(page==='guide'&&S.cat==='컨테이너'&&!S.q)html+='<div class="callout">'+btn('open:g-cut','절단기 얻는 법 '+I('ArrowUpRight',13))+'　SCOOP 제보 370곳과 보물·병 편지 등을 묶었습니다. 보상 미확인 지점은 끝에 표시합니다.</div>'
+ if(page==='guide'&&S.cat==='컨테이너'&&!S.q)html+='<div class="callout">'+btn('open:g-cut','절단기 얻는 법 '+I('ArrowUpRight',13))+'　SCOOP 컨테이너와 보물·병 편지를 모았어요. 옛 163번은 156번, 191번은 176번과 같은 곳이에요. 보상 미확인 지점은 끝에 표시합니다.</div>'
  if(hairView())html+=hairSegments()
  if(hairView()&&!S.q)html+='<div class="callout">잡지를 스캔한 뒤 미용실이나 타투숍에서 적용하세요. '+btn('atlas:magazine','다른 잡지 위치')+'</div>'
  if(page==='guide'&&((S.cat==='아이템'&&!S.q)||/카타나|일본도|^검$|무기/.test(S.q)))html+='<div class="callout">'+btn('read:weapons','무기 도감과 개조 '+I('ArrowRight',13))+'　'+btn('catalog','장비 목록')+'　카타나의 획득 방법은 확인되지 않았습니다. 검·단검 검색에는 수집용 나이프도 포함됩니다.</div>'
@@ -1416,7 +1438,7 @@ function detail(){
  const sighting=g.ride==='sighting'
  const searchArea=g.areas?.length&&g.mapId?'<div class="callout ride-areas"><strong>'+I('MapPin',15)+'추가 탐색 지역 · '+e(g.areaType)+'</strong>'+g.areas.map(e).join(' · ')+'<br>같은 차종을 찾을 수 있는 구역이에요. 정확한 위치와 도색은 달라질 수 있어요.</div>':''
  const npcInfo=g.npc?'<section class="npc-save"><h3>'+I('Bookmark',17)+'착용과 옷장 저장</h3><ol class="steps">'+pickupSteps(g).map(s=>'<li>'+e(s)+'</li>').join('')+'</ol></section>':''
- const related=group.length?'<h3>관련 공략</h3><div class="lineup">'+group.map(g=>btn('quest:'+g.id,e(g.title)+I('ChevronRight',14),'chip')).join('')+'</div>':''
+ const related=group.length?'<h3>관련 공략</h3><div class="lineup">'+group.map(g=>btn('quest:'+g.id,e(name(g))+I('ChevronRight',14),'chip')).join('')+'</div>':''
  $('detail').innerHTML='<div class="dtop">'+btn('back',I('ArrowLeft')+'뒤로 가기')+'<span class="grow"></span>'+shareButton(g.id)+btn('complete:'+g.id,I('CircleCheck')+(done?'완료됨':'완료 표시'),done?'checked':'')+mark(g)+'</div><div class="dmain" style="--c:'+color(g)+'"><div class="kicker">'+I(icon(g),16)+e(a?g.title:guideCat(g))+(g.chapter?'<span>· '+g.chapter+'챕터</span>':'')+(st?'<span>· '+e(g.kind)+'</span>':!a?'<span>· '+e(g.cat==='헤어·잡지'&&g.who!=='공통'?'적용 '+g.who+(g.id==='style-l15'?'':' · 스캔 공통'):g.who)+'</span>':'')+(isLimited(g)?'<span class="alert">시한 주의</span>':'')+'</div><div class="item-title"><h2>'+e(title)+'</h2>'+gauge(g,true)+'</div><div class="en">'+e(a?(g.localName?g.en:g.type):g.en)+'</div><div id="gallery">'+gallery(g)+'</div>'+Preview.vehicle(g)+Preview.related(g)+mediaLinks(g)+drivingLinks(g)+(locstr?'<div class="detail-place">'+I('MapPin',17)+'<div>'+e(locstr)+'</div></div>':'')+
  (routePoints.length>1?'<div class="lineup" id="route">'+routePoints.map((p,i)=>btn('seek:'+i,(i+1)+'. '+e(p.rname),'chip '+(routeIndex===i?'on':''))).join('')+'</div>':'')+
  (st?btn('trouble:'+g.id,'이 미션이 안 뜰 때 '+I('ArrowRight',15),'pb-context'):(g.cat==='아이템'||g.cat==='컨테이너')&&g.tags.includes('무기')?btn('read:weapons','무기 도감과 개조 '+I('ArrowRight',15),'pb-context'):'')+

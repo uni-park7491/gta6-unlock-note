@@ -13,6 +13,7 @@
   // Guide, category, Korean display name, highlights, in-game hint, optional menu meters (0–10).
   ['g-assassin','권총','어쌔신 니퍼 .38','초반 추천 · 소음기','키 렌토 서쪽 퍼밋 키스에서 부서진 배를 찾아요. 갑판 중앙의 틈 아래를 확인하세요.',[2.8,3.5,8.7,2.7]],
   ['g-trailer','기관단총','컨스피러시스트 타입 9','외형 추천 · 만화풍 무늬','그리핀 사격장 맞은편에서 안테나가 많은 파란 트레일러를 찾으세요. 주방 바닥의 해치 아래에 있어요.',[4.2,5,5.8,3.9]],
+  fieldWeapon('g-kingfishers-laird','킹피셔스 레어드 350','1챕터 · 매너티 모텔','햄릿 남쪽 모텔의 열린 객실로 가세요. 금고와 별도로 총기 케이스에서 직접 집으세요.',0,'weapon-spawn-013'),
   fieldWeapon('washington-snipers','IAA SMS-01','옥상 · 아이치 콘도','자정 무렵 워싱턴 비치 주차장 사건을 본 뒤 야외 헬스장 위 사다리를 올라가세요. 분홍색 매트에 있어요.',2,'unique-weapon-014'),
   fieldWeapon('washington-snipers','내무부 FF-SR','옥상 · 크림슨 팜스','주차장 사건을 본 뒤 8자 모양 옥상 헬기장에서 북서쪽 칸막이를 확인하세요. 휴대폰 옆에 있어요.',3,'unique-weapon-015'),
   fieldWeapon('washington-snipers','FIB SM-69','옥상 · 워시 하우스','주차장 사건을 본 뒤 호텔 옥상으로 올라가 북서쪽 난간 바깥 턱을 확인하세요.',4,'unique-weapon-016'),

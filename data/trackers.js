@@ -221,7 +221,9 @@ window.VehicleTrackers=(()=>{
  }
  for(const name of ['Karin Allander Taxi','Karin Vivanite Taxi','Vapid Taxi','Declasse Granger Taxi','Bravado Sojourn Taxi'])
   examples[name]=['없음','택시 5종의 공통 자료 기준이에요. 차종별 스캔은 아직 확인되지 않았어요.']
+ const cartPrimo=['미확인','쇼핑카트 차량의 스캔에서 추적기 칸이 비어 있어요. 현장에서 다시 확인하세요.']
  const variants={
+  'ride-albany-primo-cart':cartPrimo,
   'car-moses-vamos':['없음','모제스 의뢰 중 그레이슨 차고의 바모스 기준이에요.'],
   'ride-pfister-comet-s2-hardtop':['없음','피트 차고 뒤 노란 29번을 스캔한 결과예요.'],
   'ride-pfister-comet-s2-cabrio-street':['고급','일반형 기준이에요. 경주장 남쪽의 29번 하드톱은 추적기가 없어요.'],
@@ -229,6 +231,7 @@ window.VehicleTrackers=(()=>{
   'ride-pegassi-infernus-96':['고급 / 없음','일반형은 고급이에요. 라 펄 트레일러 차량은 추적기가 없다는 제보가 있어요.']
  }
  const points={
+  'vehicle-spawn-182':cartPrimo,
   'vehicle-spawn-093':['고급','웨이닝 샌즈 차고의 금색 벡터에서 고급 추적기가 확인됐어요. 일반 모델에는 일반 추적기가 달린 경우도 있어요.'],
   'vehicle-request-011':['고급','랜디 의뢰 중 경찰서 주차장 7층의 인퍼너스 기준이에요.'],
   'vehicle-request-001':['없음','모제스 의뢰 중 그레이슨 차고의 바모스 기준이에요.'],

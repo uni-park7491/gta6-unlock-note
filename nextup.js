@@ -45,7 +45,7 @@ window.NextUp = (() => {
    const rules=new Map(D.rules.map(r=>[r.id,r]))
    const list=[]
    for(const g of D.guides){
-     if(completed(g.id)||g.unknown||g.ride==='sighting'||g.id.startsWith('car-mural-')||g.id.startsWith('car-wyman-')||g.tags?.includes('얼티밋 에디션'))continue
+     if(g.supersededBy||completed(g.id)||g.unknown||g.ride==='sighting'||g.id.startsWith('car-mural-')||g.id.startsWith('car-wyman-')||g.tags?.includes('얼티밋 에디션'))continue
      const r=rules.get(g.id), t=D.timing[g.id]||{}
      const until=[...new Set([...(t.before||[]),r?.before].filter(Boolean))]
      const during=t.during||[]

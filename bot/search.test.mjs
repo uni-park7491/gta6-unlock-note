@@ -35,6 +35,12 @@ test('membership searches preserve the plus sign and distinguish the car from it
 test('the bot includes each public guide and story and respects coordinate availability',()=>{
  const byID=new Map(catalog.guides.map(g=>[g.id,g]))
  for(const g of [...data('guides'),...data('story')]){
+  if(g.supersededBy){
+   assert(!byID.has(g.id))
+   assert(byID.has(g.supersededBy))
+   assert.equal(first('공략','SCOOP '+g.id.split('-')[1])?.id,g.supersededBy)
+   continue
+  }
   const row=byID.get(g.id)
   assert.equal(row.title,g.title)
   assert.equal(row.map,Number.isFinite(g.x)&&Number.isFinite(g.y))
@@ -42,7 +48,9 @@ test('the bot includes each public guide and story and respects coordinate avail
  }
  assert(catalog.pins.length>8000)
  assert(gzipSync(json).length<2*1024*1024)
+ const retired=data('field').retiredPins
  for(const p of catalog.pins){
+  assert(!Object.hasOwn(retired,p.id.slice(4)),p.id)
   assert(p.pin&&p.map)
   assert.match(p.id,/^map-[\w.-]+$/)
   assert.equal(p.path,'/map?focus='+p.id)

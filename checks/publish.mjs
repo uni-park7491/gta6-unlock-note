@@ -187,6 +187,8 @@ export function publish(shell){
  for(const [mid,key] of D.atlas)if(key==='vehicle')assert(scans.get({id:'map-'+mid,mid,key})?.value,'추적기 표시 누락 '+mid)
  for(const g of D.guides)if(g.cat==='이동수단')assert(scans.get(g)?.label,g.id+' 추적기 표시 누락')
  assert.equal(scans.get(items.get('g-advanced-tracker')),null)
+ assert.equal(scans.get(items.get('ride-albany-primo-cart')).value,'미확인')
+ assert.equal(scans.get({mid:'vehicle-spawn-182',key:'vehicle'}).value,'미확인')
  assert.equal(scans.get(items.get('box-emerus')).value,'없음')
  const goldVectre=items.get('ride-emperor-vectre')
  assert.equal(goldVectre.mapId,'vehicle-spawn-093')
@@ -214,13 +216,13 @@ export function publish(shell){
  for(const term of ['벤츠지바겐','g63','gwagon','포르쉐911','쉐보레콜벳','페라리','아우디rs5','닛산스카이라인','도요타ae86'])
   assert([...models.values()].some(v=>real.words(v).includes(term)),term)
  const restore=ctx.window.RestorationBook
- for(const [state,count] of Object.entries({owned:7,reported:1,seen:2}))
+ for(const [state,count] of Object.entries({owned:7,reported:2,seen:2}))
   assert.equal(restore.cars.filter(c=>c.state===state).length,count)
  for(const [id,clip] of Object.entries({'car-retro-5':'vd6vpQ4sk1o','ride-annis-90-elegy':'Y1lbIEgFf5o','car-driveshaft-famous-4':'wXkJxCwIcX8','ride-albany-hermes-50':'kNC2OrryWUk','ride-imponte-77-phoenix':'pOxx6UEqJeM','ride-bravado-youga-74':'tgzUIkcU6Ws'}))
   assert(restore.videoFor(id,!!items.get(id).reel).includes(clip),id+' 복원 영상')
  const hermes=items.get('ride-albany-hermes-50')
  assert(hermes.reel==='DhRTqcsg0p6'&&article.includes('href="#'+hermes.id+'"')&&article.includes('href="#restoration"'))
- assert.equal(restore.cars.length,10)
+ assert.equal(restore.cars.length,11)
  assert.equal(new Set(restore.cars.map(c=>c.id)).size,restore.cars.length)
  for(const c of restore.cars){
   const g=items.get(c.id)
@@ -311,7 +313,7 @@ export function publish(shell){
  for(const n of GUIDE_NOTES.tips)if(n.article)assert(paths.has(n.article),'꿀팁 연결 누락 '+n.article)
  const href=id=>paths.get(id)||'/#'+id
  const anchor=(id,title)=>'<a href="'+esc(href(id))+'">'+esc(title||items.get(id)?.title||id)+'</a>'
- const guides=group=>list(group.map(g=>anchor(g.id)+' '+esc(joinLabels([g.chapter&&g.chapter+'챕터',g.region,g.unknown?'보상 미확인':'']))))
+ const guides=group=>list(group.filter(g=>!g.supersededBy).map(g=>anchor(g.id)+' '+esc(joinLabels([g.chapter&&g.chapter+'챕터',g.region,g.unknown?'보상 미확인':'']))))
  const meta=new Map()
  const set=(id,title,description,body)=>meta.set(id,{title,description,body})
  const nodeCar=items.get('car-ultra-luxe-2')
@@ -619,9 +621,9 @@ export function publish(shell){
   const heading=title
   if(id!=='guide')title+=' | GTA6 KOREA'
   description=Array.from(description).slice(0,155).join('')
-  // Keep all direct links usable. Leave unverified rewards out of search until confirmed.
-  const unconfirmed=!!g?.unknown
-  if(!unconfirmed)indexed.push(url)
+  // Keep all direct links usable. Leave retired entries and unverified rewards out of search until confirmed.
+  const unlisted=g?.unknown||g?.supersededBy
+  if(!unlisted)indexed.push(url)
   let tags='<link rel="canonical" href="'+url+'"><meta name="description" content="'+esc(description)+'">'
   if(id==='guide'){
    // Keep the ownership checks in the static homepage across deployments.
@@ -642,7 +644,7 @@ export function publish(shell){
    if(id!=='guide')graph.push({'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'GTA6 KOREA',item:domain+'/'},{'@type':'ListItem',position:2,name:heading,item:url}]})
    tags+='<script type="application/ld+json">'+JSON.stringify({'@context':'https://schema.org','@graph':graph}).replaceAll('<','\\u003c')+'</script>'
   }
-  if(unconfirmed)tags+='<meta name="robots" content="noindex,follow">'
+  if(unlisted)tags+='<meta name="robots" content="noindex,follow">'
   for(const [k,v] of Object.entries({title,description,image,url,type:g?'article':'website',site_name:'GTA6 KOREA',locale:'ko_KR'}))tags+='<meta property="og:'+k+'" content="'+esc(v)+'">'
   tags+='<meta name="twitter:card" content="summary_large_image">'
   const content='<div id="published-content"><div class="published-inner">'+anchor('guide','GTA6 KOREA')+(/<h1[ >]/.test(body)?'':'<h1>'+esc(heading)+'</h1>'+(g?'':para(description)))+body+'<nav>'+common.join(' · ')+'</nav></div></div>'

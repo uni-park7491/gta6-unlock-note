@@ -455,10 +455,6 @@ D.videos = {
     "-yc3MdLMPRU",
     593
   ],
-  "box-173": [
-    "-yc3MdLMPRU",
-    82
-  ],
   "box-005": [
     "vsjxOOtjMVQ",
     384
