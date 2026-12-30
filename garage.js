@@ -18,10 +18,13 @@ function build(){
  catalog=models.map((v,i)=>{
   const group=groups[i]
   // Prefer a general entry over a scan for one plate when both exist.
-  const guides=group.filter(g=>!g.atlas&&g.cat==='이동수단')
+  const steps=group.filter(g=>/^car-(?:mural|wyman)-\d+$/.test(g.id))
+  const guides=group.filter(g=>!g.atlas&&g.cat==='이동수단'&&!steps.includes(g))
   const guide=guides.find(g=>g.title.endsWith('일반형'))||guides.find(g=>!g.tracker)||guides[0]||group.find(g=>!g.atlas)||group.find(g=>picFor(g))||group[0]
   // Keep one result per model. Each alternative owns its own scan, photo and comparison action.
   const primary=entry(v,guide,ranked.get(i))
+  // A mural or a wreck is a search hint for the reward, not a second sellable car.
+  for(const step of steps)primary.search+=' '+norm([step.title,step.en,step.tags?.join(' '),step.place,step.region].join(' '))
   primary.variants=guides.filter(g=>g!==guide).map(g=>entry(v,g,ranked.get(i),true))
   return primary
  })
