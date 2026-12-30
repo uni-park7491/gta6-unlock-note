@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-labelledby="title desc">
+  <title id="title">보트 뒤쪽에서 가방을 내려놓는 위치</title>
+  <desc id="desc">조종대를 오른쪽에 두고 왼발은 계단 턱에, 오른발은 갑판 바닥에 둡니다. 가방은 왼발 옆에 둡니다.</desc>
+  <defs>
+    <pattern id="deck" patternUnits="userSpaceOnUse" width="16" height="16">
+      <path d="M2 0V16" stroke="#819db5" stroke-opacity=".13" stroke-width="2"/>
+    </pattern>
+    <g id="shoe">
+      <path d="M-15 11C-12-2-22-12-22-30C-22-55 12-60 18-36C23-15 13-2 14 11Z"/>
+      <path d="M-15 18H14L14 29Q13 40 0 40Q-15 40-15 29Z"/>
+    </g>
+  </defs>
+  <path fill="#101822" d="M0 0H800V450H0Z"/>
+  <g font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-weight="700" font-size="30" text-anchor="middle">
+    <!-- Top-down view, stern on the left and steering console on the right. -->
+    <path d="M800 54H122Q42 54 42 130V320Q42 396 122 396H800" fill="#202f41" stroke="#8ca4b8" stroke-width="6"/>
+    <path d="M800 75H124Q64 75 64 137V313Q64 375 124 375H800" fill="url(#deck)" stroke="#556c7e" stroke-width="3"/>
+    <path d="M92 116H145V335H92Q80 335 80 315V136Q80 116 92 116Z" fill="#35485b" stroke="#6e8397" stroke-width="3"/>
+    <rect x="145" y="115" width="184" height="221" rx="6" fill="#513347" stroke="#ff89ae" stroke-width="3"/>
+    <path d="M154 124H320M154 327H320" stroke="#f7a8c2" stroke-width="3" opacity=".6"/>
+    <g fill="#18222f" stroke="#748ca0" stroke-width="3">
+      <rect x="646" y="135" width="179" height="180" rx="21"/>
+      <rect x="666" y="155" width="82" height="140" rx="11" fill="#2d4056"/>
+      <circle cx="646" cy="223" r="42" stroke="#c9d9e7" stroke-width="7"/>
+      <path d="M610 203L646 223L681 203M646 223V263" stroke="#c9d9e7" stroke-width="6"/>
+      <circle cx="646" cy="223" r="10" fill="#c9d9e7"/>
+    </g>
+    <text x="681" y="113" fill="#e6edf6">조종대</text>
+    <g transform="translate(67 24) scale(.85)" stroke="#ffcf69" stroke-width="4" stroke-linejoin="round" fill="#493b28">
+      <rect x="109" y="189" width="87" height="61" rx="13"/>
+      <path d="M138 189V176H168V189M127 189V250M178 189V250M133 215H172" fill="none"/>
+    </g>
+    <text x="197" y="282" fill="#ffcf69">가방</text>
+    <use href="#shoe" fill="#ff89ae" transform="translate(280 216) rotate(-12)"/>
+    <use href="#shoe" fill="#62e8d5" transform="translate(409 231) scale(-1 1) rotate(-9)"/>
+    <path d="M345 153V90M327 108L345 90L363 108" fill="none" stroke="white" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="345" y="37" fill="white" font-size="27">매장 방향</text>
+    <path d="M278 270V397M409 285V373H491V397" fill="none" stroke-width="2.5" stroke-dasharray="6 5" stroke="#d8e4ef"/>
+    <text x="276" y="434" fill="#ff89ae">왼발 · 턱</text>
+    <text x="491" y="434" fill="#62e8d5">오른발 · 바닥</text>
+  </g>
+</svg>

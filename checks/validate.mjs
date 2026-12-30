@@ -405,6 +405,11 @@ for(const g of news.glitches){
  if(g.youtube)assert(/^[a-zA-Z0-9_-]{11}$/.test(g.youtube.id)&&g.youtube.channel?.trim()&&g.youtube.title?.trim(),g.id)
  if(g.youtube?.start!==undefined)assert(Number.isSafeInteger(g.youtube.start)&&g.youtube.start>0,g.id)
  if(g.related)assert(news.glitches.some(t=>t.id===g.related&&t!==g),g.id+' 연결된 제보')
+ if(g.diagram){
+  const [file,alt]=g.diagram
+  assert(/^[a-z0-9-]+\.svg$/.test(file)&&alt?.trim()&&!g.locationPhoto,g.id+' 글리치 도해')
+  assert(readFileSync(new URL('../'+file,import.meta.url),'utf8').includes('<svg '),file)
+ }
  if(g.article)assert(guideNotes.tips.some(t=>t.article===g.article)&&g.articleLabel?.trim(),g.id)
  if(g.steps)assert(g.steps.length&&g.steps.every(([name,text])=>name.trim()&&text.trim()),g.id)
  if(g.guide)assert(allIds.has(g.guide)&&g.guideLabel?.trim(),g.id)

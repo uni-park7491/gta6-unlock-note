@@ -443,7 +443,7 @@ export function publish(shell){
    (g.nearby?'<h3>'+esc(g.nearbyLabel||'관련 위치')+'</h3>'+para(g.nearbyNote)+list(g.nearby.map(([id,label])=>anchor('map-'+id,label))):'')+
    (clips?'<h3>도움이 될 만한 영상</h3>'+clips:'')
  }).join('')
- set('bugs-money','GTA6 돈 복사 버그가 패치됐나요?','에메랄드 스프링스 핫도그 가판대와 삼각 난간 위치, 타워크레인과 동료를 이용한 가방 복사 방법, 패치 후 재현 여부를 확인하세요.',reports('돈 복사'))
+ set('bugs-money','GTA6 돈 복사 버그가 패치됐나요?','솔턴 보트 트레일러 위치와 가방을 놓는 자세, 야스마니 판매 금액을 확인하세요. 핫도그 가판대와 삼각 난간, 타워크레인, 동료를 이용한 방법도 제보와 패치 기록으로 구분했어요.',reports('돈 복사'))
  const meet=news.glitches.find(g=>g.topic==='차량 획득'&&g.id==='car-meet')
  assert(meet?.clip?.account==='dynastygamingtv'&&meet.clip.reel==='Dgky2SwTKUG'&&new Set(meet.nearby.map(([id])=>id)).size===6,'카 미트 제보 원문과 위치 확인')
  set('bugs-vehicles','GTA6 차량 글리치 · 맘바 GT, 인퍼너스와 펜트하우스 조루쏘','바이스 바이닐 전시차와 라 펄 주유소 트레일러 위치, 지게차 사용법, 등록 사례와 밴 트렁크 이식 조건을 확인하세요. 패치에 따라 결과가 달라질 수 있어요.',anchor('customs','특수 튜닝과 글리치 차량 비교')+reports('차량 획득'))

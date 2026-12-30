@@ -92,7 +92,8 @@
    }
   }
  }
- function report({locationPhoto}){
+ function report({locationPhoto,diagram}){
+  if(diagram)return figure(...diagram)
   if(!locationPhoto)return ''
   const [pin,caption]=locationPhoto
   return figure(atlas(pin),caption+' · Open GTA 6 Map')
