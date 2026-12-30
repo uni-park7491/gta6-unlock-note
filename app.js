@@ -233,8 +233,11 @@ const point=Object.fromEntries(pinRecords.map(i=>[i.mid,i])),byMid={}
 for(const [oldId,targetId] of Object.entries(D.field.retiredPins)){
  const old=point[oldId],target=point[targetId]
  if(target){
-  Object.assign(old,{x:target.x,y:target.y,region:target.region,pics:target.pics,
+  // The URL and saved state belong to the old pin. The caption, model and scan belong to its replacement.
+  Object.assign(old,target,{id:old.id,mid:oldId,
    localName:'이전 위치 · '+(target.localName||target.en),note:'중복 등록된 지점이에요. 지도에는 정정된 위치를 표시했어요.',related:[target.id]})
+  if(Object.hasOwn(D.vehicles.index,target.id))D.vehicles.index[old.id]=D.vehicles.index[target.id]
+  if(Object.hasOwn(window.VEHICLE_PRICES,target.id))window.VEHICLE_PRICES[old.id]=window.VEHICLE_PRICES[target.id]
  }else{
   Object.assign(old,{x:null,y:null,pics:[],localName:'위치 철회 · '+(old.localName||old.en),
    note:'원본 지도에서 위치 제보가 철회됐어요. 기존 기록은 남겨 두고 지도 핀만 숨겼어요.'})
@@ -1413,7 +1416,7 @@ function detail(){
  let g=current,st=isStory(g),a=g.atlas,done=state.done.has(g.id),saved=state.book.has(g.id)
  let title=name(g)
  let locstr=st?g.place:a?g.region:g.areaOnly?'탐색 구역 · '+g.place:(g.place.startsWith(g.region)?'':g.region+' · ')+g.place
- let group=g.atlas?byMid[g.mid]||[]:g.mapId?(byMid[g.mapId]||[]).filter(a=>a!==g):[]
+ let group=g.atlas?[...(byMid[D.field.retiredPins[g.mid]||g.mid]||[])]:g.mapId?(byMid[g.mapId]||[]).filter(a=>a!==g):[]
  if(st)group=[]
  if(st){
   let ref={'get-shirleys-rum':'g-rum','steal-the-scooter':'g-rum','meet-the-heders':'g-cut','safe-word':'g-gil','moses':'g-moses','welcome-to-vice-city':'car-girlypop-16','search-the-dive-sites':'box-kenton','island-dreams':'box-kenton','gellhorns-missing-tourists':'collect-missing','president-russos-bunkers':'g-bunker','ufo-abduction':'g-alien','the-final-flush':'g-flush','mushroom-trip':'g-maze','the-missing-link':'g-monty','collect-chemicals-for-kyle':'g-kyle','ring-the-bell':'g-ring','steal-the-zorrusso-for-randy':'g-clone','defeat-satan':'g-satan','project-rumba-brainwashing':'g-rumba','don-gone':'g-donn','yasmanis-jewelry-jobs':'g-snap'}[g.id.slice(6)]

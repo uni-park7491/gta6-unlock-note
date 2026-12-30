@@ -210,6 +210,34 @@ window.GTA_UPDATES = {
       "text": "여러 지원 언어에서 발견된 게임 내 문구 오류를 수정했습니다. 언어별 변경 문구는 공개되지 않았습니다."
     },
     {
+      "id": "lucia-clothes-bag",
+      "date": "2026-11-30",
+      "status": "수정",
+      "topic": "미션",
+      "platform": "PS5 · Xbox",
+      "title": "루시아의 옷이 든 가방이 사라짐",
+      "text": "제이슨이 루시아의 옷을 담은 가방을 간헐적으로 잃어버리던 문제를 수정했습니다.",
+      "relatedGuide": "outfits"
+    },
+    {
+      "id": "swap-death",
+      "date": "2026-11-30",
+      "status": "수정",
+      "topic": "기타",
+      "platform": "PS5 · Xbox",
+      "title": "캐릭터를 전환하면 사망함",
+      "text": "제이슨과 루시아 사이에서 캐릭터를 전환할 때 플레이어가 사망하던 문제를 수정했습니다."
+    },
+    {
+      "id": "swap-prompts",
+      "date": "2026-11-30",
+      "status": "수정",
+      "topic": "지도·화면",
+      "platform": "PS5 · Xbox",
+      "title": "캐릭터 전환 후 상호작용 안내가 사라짐",
+      "text": "다른 주인공으로 바꾼 뒤 조작 안내가 뜨지 않던 문제를 수정했습니다."
+    },
+    {
       "id": "date-marker",
       "date": "2026-11-30",
       "status": "수정",
@@ -236,6 +264,33 @@ window.GTA_UPDATES = {
       "platform": "PS5 · Xbox",
       "title": "미니맵에 GPS 경로가 표시되지 않음",
       "text": "경로선이 사라지거나 목적지가 잘못 표시되고, 회전 안내 음성이 너무 일찍 나오던 문제를 수정했습니다."
+    },
+    {
+      "id": "black-screen",
+      "date": "2026-11-30",
+      "status": "수정",
+      "topic": "지도·화면",
+      "platform": "PS5 · Xbox",
+      "title": "검은 화면에서 멈춤",
+      "text": "화면이 검게 바뀐 뒤 게임을 계속할 수 없던 여러 원인을 수정했습니다."
+    },
+    {
+      "id": "audio-sync",
+      "date": "2026-11-30",
+      "status": "수정",
+      "topic": "기타",
+      "platform": "PS5 · Xbox",
+      "title": "게임 소리가 끊기거나 화면과 어긋남",
+      "text": "소리가 나오지 않거나 화면과 소리가 맞지 않던 문제를 수정했습니다."
+    },
+    {
+      "id": "hdr-sound-direction",
+      "date": "2026-11-30",
+      "status": "수정",
+      "topic": "지도·화면",
+      "platform": "PS5 · Xbox",
+      "title": "HDR에서 소리 방향 표시가 멈춤",
+      "text": "HDR 사용 중 소리가 들리는 방향을 알려 주는 표시가 한곳에 고정되던 문제를 수정했습니다."
     },
     {
       "id": "shadow-flicker",
@@ -274,6 +329,15 @@ window.GTA_UPDATES = {
       "text": "게임 내 휴대폰을 사용한 뒤 1인칭 시점에서 다른 시점으로 전환할 수 없던 문제를 수정했습니다."
     },
     {
+      "id": "phone-apps-unavailable",
+      "date": "2026-11-30",
+      "status": "수정",
+      "topic": "지도·화면",
+      "platform": "PS5 · Xbox",
+      "title": "휴대폰 앱이 전부 이용 불가로 표시됨",
+      "text": "게임 속 휴대폰의 모든 앱에 한꺼번에 이용 불가 문구가 뜨던 문제를 수정했습니다."
+    },
+    {
       "id": "phone-gallery-full",
       "date": "2026-11-30",
       "status": "수정",
@@ -310,6 +374,33 @@ window.GTA_UPDATES = {
       "text": "플레이어가 보고 있던 차량이 갑자기 사라지는 여러 문제를 수정했습니다."
     },
     {
+      "id": "reduced-damage",
+      "date": "2026-11-30",
+      "status": "수정",
+      "topic": "차량",
+      "platform": "PS5 · Xbox",
+      "title": "차량 피해 감소 설정에서 손상이 비정상적임",
+      "text": "차량 피해를 줄이는 옵션을 켰을 때 차량이 부자연스럽게 파손되던 문제를 수정했습니다."
+    },
+    {
+      "id": "traffic-trailer",
+      "date": "2026-11-30",
+      "status": "수정",
+      "topic": "차량",
+      "platform": "PS5 · Xbox",
+      "title": "도로를 달리는 트레일러가 비정상적으로 움직임",
+      "text": "주변 차량이 끌고 가는 트레일러의 움직임을 수정했습니다. 이 항목에는 보트 위 가방 복제에 관한 언급이 없습니다."
+    },
+    {
+      "id": "traffic-bumper",
+      "date": "2026-11-30",
+      "status": "수정",
+      "topic": "차량",
+      "platform": "PS5 · Xbox",
+      "title": "주변 차량의 범퍼가 쉽게 떨어짐",
+      "text": "도로를 오가는 일반 차량의 범퍼가 지나치게 쉽게 떨어지던 문제를 수정했습니다."
+    },
+    {
       "id": "vehicle-weight",
       "date": "2026-11-30",
       "status": "수정",
@@ -326,6 +417,15 @@ window.GTA_UPDATES = {
       "platform": "PS5 · Xbox",
       "title": "스턴트 점프를 모두 마쳐도 보상이 잠겨 있음",
       "text": "스턴트 점프 성공 기록이 잘못 집계돼 모든 점프를 끝내도 보상이 해금되지 않던 문제를 수정했습니다."
+    },
+    {
+      "id": "empty-nightclub",
+      "date": "2026-11-30",
+      "status": "수정",
+      "topic": "기타",
+      "platform": "PS5 · Xbox",
+      "title": "바와 클럽에 들어갈 수 없거나 내부가 비어 있음",
+      "text": "바나 클럽에 입장하지 못하거나 안에 사람이 보이지 않던 문제를 수정했습니다."
     },
     {
       "id": "interior-stuck",
@@ -374,6 +474,15 @@ window.GTA_UPDATES = {
       "text": "일부 상점 가격이 잘못 표시되던 문제를 수정했습니다. 품목별 가격 변경 내역은 발표되지 않았습니다."
     },
     {
+      "id": "wanted-no-witnesses",
+      "date": "2026-11-30",
+      "status": "수정",
+      "topic": "기타",
+      "platform": "PS5 · Xbox",
+      "title": "목격자가 없어도 수배됨",
+      "text": "목격자 없이도 수배되거나 수배 단계가 잘못 오르내리는 문제, 단계가 그대로 멈추는 문제를 수정했습니다."
+    },
+    {
       "id": "alarm-cctv",
       "date": "2026-11-30",
       "status": "수정",
@@ -382,6 +491,46 @@ window.GTA_UPDATES = {
       "title": "경보기와 CCTV 파괴 오류",
       "text": "경보 장치와 감시 카메라 파괴가 정상적으로 작동하지 않던 문제를 수정했습니다.",
       "relatedGuide": "bank"
+    },
+    {
+      "id": "weapon-preview",
+      "date": "2026-11-30",
+      "status": "수정",
+      "topic": "지도·화면",
+      "platform": "PS5 · Xbox",
+      "title": "무기 미리보기 화면이 깨짐",
+      "text": "무기를 미리 볼 때 그래픽이 깨지던 문제를 수정했습니다.",
+      "relatedGuide": "weapons"
+    },
+    {
+      "id": "binoculars-sights",
+      "date": "2026-11-30",
+      "status": "수정",
+      "topic": "지도·화면",
+      "platform": "PS5 · Xbox",
+      "title": "쌍안경과 조준기 화면 오류",
+      "text": "쌍안경으로 보거나 총의 조준기를 들여다볼 때 생기던 그래픽 오류를 수정했습니다.",
+      "relatedGuide": "weapons"
+    },
+    {
+      "id": "weapon-equip",
+      "date": "2026-11-30",
+      "status": "수정",
+      "topic": "기타",
+      "platform": "PS5 · Xbox",
+      "title": "일부 무기를 장착하거나 쓸 수 없음",
+      "text": "특정 상황에서 무기를 장착하거나 사용하지 못하던 문제를 수정했습니다.",
+      "relatedGuide": "weapons"
+    },
+    {
+      "id": "partner-weapon",
+      "date": "2026-11-30",
+      "status": "수정",
+      "topic": "기타",
+      "platform": "PS5 · Xbox",
+      "title": "동료와 무기 주고받기 오류",
+      "text": "제이슨과 루시아가 서로 무기를 건넬 때 발생하던 문제를 수정했습니다.",
+      "relatedGuide": "weapons"
     },
     {
       "id": "long-distance-hits",

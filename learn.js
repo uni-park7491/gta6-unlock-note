@@ -340,8 +340,8 @@
 
  const radio={
   id:'radio',path:'/tips/radio',title:'GTA6 라디오 추천 · 인기 순위와 게임 밖에서 듣는 법',
-  description:'지수의 earthquake가 나오는 Flash FM부터 밤에 듣기 좋은 Emotion 98.3까지. 해외 인기 투표와 국내 추천, 라디오 해금과 조작법, 공식 미리듣기를 모았어요.',
-  keywords:'라디오 추천 순위 플레이리스트 노래 음악 듣기 채널 바꾸기 무음 방송국 헤드폰 이어폰 이어버드 팝 드라이브 채널 변경 라디오 안 나옴 radio Flash FM 플래시 플레시 플래쉬 Vice City FM 바이스 시티 Emotion 98.3 이모션 VCRR 컨트리 라틴 힙합 메탈 볼트 The Vault 캘 낚으러 가기 Gone Fishing JISOO 지수 earthquake 필 콜린스',
+  description:'지수의 earthquake가 나오는 Flash FM부터 밤에 듣기 좋은 Emotion 98.3까지. 해외 인기 투표와 국내 추천, 라디오 해금법과 공식 미리듣기, 저스티스의 OST와 사운드트랙을 모았어요.',
+  keywords:'라디오 추천 순위 플레이리스트 노래 음악 듣기 채널 바꾸기 무음 방송국 헤드폰 이어폰 이어버드 팝 드라이브 채널 변경 라디오 안 나옴 radio Flash FM 플래시 플레시 플래쉬 Vice City FM 바이스 시티 Emotion 98.3 이모션 VCRR 컨트리 라틴 힙합 메탈 볼트 The Vault 캘 낚으러 가기 Gone Fishing JISOO 지수 earthquake 필 콜린스 OST 사운드트랙 배경음악 BGM 테마곡 오프닝 저스티스 Justice Starting from Zero 마이클 맥도널드 Michael McDonald Original Score The Album',
   html:'<article class="learn gp-feature"><div class="lr-lead">'+
    P.lead(P.covers.radio,'드라이브','오늘은 무슨 라디오를 들을까?')+
    '<p>바이스 시티를 처음 달린다면 <b>Flash FM</b>부터 틀어 보세요. 지수의 <b>earthquake</b>가 이 채널에서 나와요. 해 질 무렵 해안도로에선 <b>Emotion 98.3</b>으로 바꿔 보세요.</p>'+
@@ -358,6 +358,14 @@
      ['팝','Flash FM'],['라틴','Cocoteo'],['컨트리','Back Country'],['하우스·테크노','CircoLoco Records'],
      ['아마피아노','Afro Bank FM'],['메탈','The Chamber'],['남부 힙합','Dirty South Classics']
     ])+'<div class="lr-links">'+externalPlus('방송국 미리듣기 ↗','https://www.rockstargames.com/VI/music')+'</div>'))+
+   group('방송국을 몰라도 OST를 찾을 수 있나요?',
+    '<p>임무를 진행할 때 상황에 맞춰 흐르는 음악은 <b>Original Score</b>에서 찾아보세요. 여러 가수의 수록곡을 한꺼번에 듣고 싶다면 <b>The Album</b>을 고르세요.</p>'+
+    pairs([
+     ['한 곡 먼저 듣기','저스티스와 마이클 맥도널드가 함께한 곡이에요. 두 앨범 모두 이 곡으로 시작해요.<br>'+externalPlus('Starting from Zero ↗','https://justice.lnk.to/startingfromzero')],
+     ['임무 배경음악','저스티스가 만든 기본 30곡과 디지털 보너스 21곡을 모았어요.<br>'+externalPlus('Original Score ↗','https://justice.lnk.to/gtaoriginalscoredigital')],
+     ['참여 가수별 음악','기본 34곡에 보너스 29곡을 더한 디럭스판이에요.<br>'+externalPlus('The Album · Deluxe Edition ↗','https://gtavi-thealbum.lnk.to/deluxeedition')]
+    ])+
+    '<p class="lr-note">링크를 열고 쓰고 있는 음악 앱을 선택하세요. 곡 수는 '+externalPlus('Rockstar 공식 목록 ↗','https://www.rockstargames.com/VI/music')+' 기준이며, 전체 재생 여부는 이용 중인 서비스에 따라 달라요.</p>')+
    group('해외에서 인기 있는 채널은?',
     '<p>독일 게임 매체 <b>GameStar</b>의 독자 설문에서는 팝 채널 Flash FM이 1위였어요. 세 채널의 득표율은 아래와 같아요.</p>'+
     pairs([

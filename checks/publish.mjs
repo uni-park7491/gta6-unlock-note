@@ -530,6 +530,8 @@ export function publish(shell){
  const radio=Learn.pages.find(p=>p.id==='radio')
  assert.equal(paths.get(radio.id),'/tips/radio')
  assert(radio.html.includes('href="https://www.rockstargames.com/VI/music"'))
+ for(const path of ['justice.lnk.to/startingfromzero','justice.lnk.to/gtaoriginalscoredigital','gtavi-thealbum.lnk.to/deluxeedition'])
+  assert(radio.html.includes('href="https://'+path+'"'),path)
  for(const [,id] of radio.html.matchAll(/href="#([^"]+)"/g))assert(paths.has(id),'라디오 연결 '+id)
  const ratings=Learn.pages.find(p=>p.id==='vehicle-ratings')
  assert.equal(paths.get(ratings.id),'/tips/vehicle-ratings')

@@ -3,7 +3,7 @@ const GarageBook=(()=>{
 const batch=24
 const sorts=[['','기본순'],['speed','최고 속도순'],['strength','내구성순'],['registration','등록비 낮은 순'],['sale','판매가 높은 순'],['name','이름순']]
 const scopes=[['','전체'],['linked','공략·위치'],['profile','목격 정보']]
-let catalog,types
+let catalog,types,byAction
 
 // Multiple guide IDs and map points can identify the same model. Only follow explicit links.
 function build(){
@@ -11,7 +11,7 @@ function build(){
  const groups=models.map(()=>[])
  for(const [id,num] of Object.entries(ids)){
   const guide=index.get(id)
-  if(guide)groups[num].push(guide)
+  if(guide&&!guide.supersededBy&&!Object.hasOwn(D.field.retiredPins,guide.mid))groups[num].push(guide)
  }
  const ranks=window.RANK_DATA?.vehicles||[]
  const ranked=new Map(ranks.filter(v=>v.guide).map(v=>[ids[v.guide],v]))
@@ -19,29 +19,36 @@ function build(){
   const group=groups[i]
   // Prefer a general entry over a scan for one plate when both exist.
   const guides=group.filter(g=>!g.atlas&&g.cat==='이동수단')
-  const guide=guides.find(g=>!g.tracker)||guides[0]||group.find(g=>!g.atlas)||group.find(g=>picFor(g))||group[0]
-  return entry(v,guide,ranked.get(i))
+  const guide=guides.find(g=>g.title.endsWith('일반형'))||guides.find(g=>!g.tracker)||guides[0]||group.find(g=>!g.atlas)||group.find(g=>picFor(g))||group[0]
+  // Keep one result per model. Each alternative owns its own scan, photo and comparison action.
+  const primary=entry(v,guide,ranked.get(i))
+  primary.variants=guides.filter(g=>g!==guide).map(g=>entry(v,g,ranked.get(i),true))
+  return primary
  })
  for(const v of ranks)if(!v.guide)catalog.push(entry(v,null,v))
+ byAction=new Map(catalog.flatMap(row=>[row,...(row.variants||[])]).map(row=>[row.action,row]))
  types=[['','모든 차종'],...Array.from(new Set(catalog.map(row=>row.v.type)),type=>[type,type])]
 }
 
-function entry(v,guide,rank){
+function entry(v,guide,rank,variant=false){
  // A guide for one scanned car can be the only entry for a model with multiple tracker grades.
- const tunes=Tuning.options(v),tracker=window.VehicleTrackers.get(guide?.tracker?null:guide,v)
+ const tunes=Tuning.options(v),tracker=window.VehicleTrackers.get(!variant&&guide?.tracker?null:guide,v)
  const pricing=guide?window.VEHICLE_PRICES?.[guide.id]:rank?.profile
- const photo=guide&&(rewardPhotos(guide).find(p=>!p.external)?.url||picFor(guide))
+ const photo=guide&&(variant?picFor(guide):rewardPhotos(guide).find(p=>!p.external)?.url||picFor(guide))
  return {
+  variant,
   v,guide,tracker,pricing:pricing||{},stock:guide?v.stock:rank,scope:guide&&guide.ride!=='sighting'?'linked':'profile',
   action:guide?'specs:'+guide.id:'rankSpec:'+rank.slug,
-  image:rank?.image||(photo&&smallPhoto(photo,true)),
-  tunes,search:norm([v.make,v.model,v.en,v.type,v.year&&v.year+'년',guide?.title,guide?.tags?.join(' '),vehicleAliases(guide),tracker.words,companySearch(v),rank?.category==='car'?'자동차':'',Tuning.keywords(tunes)].join(' '))+' '+window.RealCars.words(v)
+  image:variant&&photo?smallPhoto(photo,true):rank?.image||(photo&&smallPhoto(photo,true)),
+  tunes,search:norm([v.make,v.model,v.en,v.type,v.year&&v.year+'년',guide?.title,guide?.en,guide?.tags?.join(' '),guide?.routeLabels?.join(' '),guide?.place,guide?.region,vehicleAliases(guide),tracker.words,companySearch(v),rank?.category==='car'?'자동차':'',Tuning.keywords(tunes)].join(' '))+' '+window.RealCars.words(v)
  }
 }
 
 function results(){
  const words=searchWords(S.q)
- const matches=catalog.filter(row=>(!S.gbTracker||row.tracker.grades.includes(S.gbTracker))&&(!S.gbType||row.v.type===S.gbType)&&words.every(word=>row.search.includes(word)))
+ const qualifies=row=>(!S.gbTracker||row.tracker.grades.includes(S.gbTracker))&&words.every(word=>row.search.includes(word))
+ const matches=catalog.filter(row=>!S.gbType||row.v.type===S.gbType)
+  .map(row=>qualifies(row)?row:row.variants?.find(qualifies)).filter(Boolean)
  const rows=S.gbTune?matches.filter(row=>row.tunes[S.gbTune]):matches
  const filtered=S.gbScope?rows.filter(row=>row.scope===S.gbScope):rows
  for(const button of $('vehiclesBook').querySelectorAll('[data-gb-tune]')){
@@ -75,7 +82,7 @@ function metric(label,value){
  return `<div><span>${label}</span><b>${known?value.toFixed(1):'미확인'}</b>
   <i aria-hidden="true" style="--score:${known?Math.min(100,Math.max(0,value*10)):0}%"></i></div>`
 }
-const modelLabel=row=>companyByModel.get(row.v)?.model||row.v.model
+const modelLabel=row=>row.variant?row.guide.title:companyByModel.get(row.v)?.model||row.v.model
 const regLabel=p=>p.canRegister===false?'등록 불가':Number.isFinite(p.registration)?dollars(p.registration):'미확인'
 const saleLabel=p=>p.canSell===false?'판매 불가':!Number.isFinite(p.sale)?'미확인':dollars(p.sale)+(Number.isFinite(p.saleMax)?'~'+dollars(p.saleMax):'')
 
@@ -92,16 +99,16 @@ function comparison(rows){
   }))
  }).join('')
  const columns=rows.map(r=>'<th scope="col"><span>'+e(r.v.make||r.v.type)+'</span>'+e(modelLabel(r))+'</th>').join('')
- return '<table aria-label="차량 두 대의 기본 성능과 가격, 위치 추적기 비교"><thead><tr><th scope="col">일반형</th>'+columns+'</tr></thead><tbody>'+
+ return '<table aria-label="차량 두 대의 기본 성능과 가격, 위치 추적기 비교"><thead><tr><th scope="col">비교 항목</th>'+columns+'</tr></thead><tbody>'+
   line('분류',rows.map(r=>e(r.v.type||'미확인')))+
   line('연식 · 좌석',rows.map(({v})=>[v.year&&v.year+'년',v.seats&&v.seats+'인승'].filter(Boolean).join(' · ')||'미확인'))+
   line('위치 추적기',rows.map(r=>e(r.tracker.value)))+
   line('등록비',rows.map(r=>regLabel(r.pricing)))+line('미등록 판매가',rows.map(r=>saleLabel(r.pricing)))+
-  values+'</tbody></table><p>튜닝 전 일반형 기준이에요. 청록색은 두 수치 중 높은 값이에요. 속도부터 내구성까지는 10점 만점이며 산은 오프로드, 도로는 아스팔트 종합 점수예요.</p>'+
+  values+'</tbody></table><p>성능은 튜닝 전 일반형 기준이에요. '+(rows.some(r=>r.variant)?'특수 차량의 가격과 추적기는 선택한 공략 기준이에요. ':'')+'청록색은 두 수치 중 높은 값이에요. 속도부터 내구성까지는 10점 만점이며 산은 오프로드, 도로는 아스팔트 종합 점수예요.</p>'+
   (rows.some(r=>companyByModel.has(r.v))?'<p>4챕터 법인 차량의 전시 수치는 차량 정보에서 따로 확인하세요.</p>':'')
 }
 function showComparison(){
- const rows=(S.gbCompare||[]).map(key=>catalog.find(r=>r.action===key)).filter(Boolean)
+ const rows=(S.gbCompare||[]).map(key=>byAction.get(key)).filter(Boolean)
  const full=rows.length===2
  const wrap=$('garageCompare')
  const toggle=$('garageCompareToggle')
@@ -140,21 +147,23 @@ function pickCar(key){
  }else if(!selected)toast(pickHint)
  checkpoint()
 }
-function card({v,guide,tracker,pricing:p,stock,image,action,tunes}){
+function card(row){
+ const {v,guide,tracker,pricing:p,stock,image,action,tunes}=row
+ const title=modelLabel(row)
  const fee=regLabel(p),sale=saleLabel(p)
  const real=window.RealCars.match(v,searchWords(S.q))||window.RealCars.labels(v).split(' · ')[0]
  const meta=[v.make,v.year&&v.year+'년'].filter(Boolean).join(' · ')
  const photo=image?`<img alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="${e(image)}" onerror="this.hidden=true">`:''
  const pick=tunes[S.gbTune]
- const details=btn(action,I('Gauge',16)+(pick?'세팅 보기':'차량 정보'),'gb-info',v.model+' 차량 정보','aria-haspopup="dialog"')
+ const details=btn(action,I('Gauge',16)+(pick?'세팅 보기':'차량 정보'),'gb-info',title+' 차량 정보','aria-haspopup="dialog"')
  const guideLink=guide?btn('guideItem:'+guide.id,I('MapPin',15)+(guide.atlas?'발견 위치':guide.ride==='sighting'?'차량 식별':'획득 공략'),'gb-guide'):'<span class="gb-missing">위치 미확인</span>'
  return `<article class="gb-card">
    <div class="gb-model">
     <div class="gb-photo" aria-hidden="true">${I('CarFront',28)}${photo}</div>
     <div class="gb-caption">
      <div><strong>${e(v.type)}</strong> ${e(meta)}</div>
-     <h3>${e(companyByModel.get(v)?.model||v.model)}</h3>
-     <span lang="en">${e(v.en)}</span>
+     <h3>${e(title)}</h3>
+     <span lang="en">${e(row.variant&&guide.en||v.en)}</span>
      ${real?'<span class="real-model">닮은 실차 · '+e(real)+'</span>':''}
     </div>
    </div>
@@ -163,7 +172,7 @@ function card({v,guide,tracker,pricing:p,stock,image,action,tunes}){
     <div class="gb-tracker">위치 추적기 <b data-tracker="${tracker.grade}">${e(tracker.value)}</b></div>
    </div>
    ${pick?'<div class="gb-gain">'+e(Tuning.change(v,S.gbTune,pick))+(pick.parts.some(Tuning.bar)?'<span>얼티밋</span>':'')+'</div>':''}
-   <div class="gb-actions">${details}${guideLink}<button type="button" class="gb-pick" data-gb-pick="${e(action)}" aria-label="${e(companyByModel.get(v)?.model||v.model)} 비교"></button></div>
+   <div class="gb-actions">${details}${guideLink}<button type="button" class="gb-pick" data-gb-pick="${e(action)}" aria-label="${e(title)} 비교"></button></div>
   </article>`
 }
 
