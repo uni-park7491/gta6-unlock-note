@@ -15,7 +15,7 @@ const cats={vehicles:'이동수단',stats:'능력치',items:'아이템',containe
 const gateNames={need:'먼저 완료',part:'1부까지 완료',during:'진행 중',before:'시작 전 마감',suggest:'시작 전 권장',after:'치트 사용 조건'}
 export function publish(shell){
  const ctx=createContext({window:{},D:{}})
- for(const file of ['routes',...['guides','story','timing','rewards','field','updates','rankings','notes','prices'].map(k=>'data/'+k),'data/armory-art','data/armory-guns','data/armory-shops','armory','weapons','trophies','cheats','playbook','data/atlas','data/world','guide-photos','photo-studio','data/customs','screen-cars','drift','aim','towing','restoration','data/story-photos','chapter-art','data/cast','cast','world','invites','data/hunting','hunting','data/vehicles','data/trackers','data/real-cars','tuning','vehicle-ranks','data/outings','data/tactical','outings','data/racing','racing','customs','learn']){
+ for(const file of ['routes',...['guides','story','timing','rewards','field','updates','rankings','notes','prices'].map(k=>'data/'+k),'data/armory-art','data/armory-guns','data/armory-shops','armory','weapons','trophies','cheats','playbook','data/atlas','data/world','guide-photos','photo-studio','data/customs','screen-cars','drift','aim','towing','restoration','data/story-photos','chapter-art','data/cast','cast','world','invites','data/hunting','hunting','data/vehicles','data/trackers','data/real-cars','tuning','vehicle-ranks','data/outings','data/tactical','outings','data/racing','race-finder','racing','customs','learn']){
   runInContext(readFileSync(file+'.js','utf8'),ctx,{filename:file+'.js'})
  }
  const {D,window:{Learn,GTA_UPDATES:news,VehicleRanks:ranks,GUIDE_NOTES,VEHICLE_PRICES}}=ctx
@@ -58,6 +58,52 @@ export function publish(shell){
    if(c.surface==='road'&&r.rule!=='superbike'||r.rule==='rally')assert.notEqual(c.model.type,'오토바이')
   }
  }
+ // Exercise the interactive shortlist in the same VM as the public pages.
+ assert.equal(paths.get('car-race-bikes-5'),'/vehicles/car-race-bikes-5')
+ const finder=racing.finder, byCourse=(suffix,filters)=>finder.matches(racing.entries.get('race-'+suffix),filters)
+ const seenVehicles=new Map(),seenBuilds=new Set()
+ for(const r of courses){
+  const rows=finder.matches(r)
+  if(r.target||r.rule==='derby'){
+   assert.equal(rows.length,0,r.name+' 전용 규칙')
+   continue
+  }
+  const [surface,lo,hi,kind]=D.raceGuide.rules[r.rule]
+  assert(rows.length>=2,r.name)
+  assert.equal(new Set(rows.map(c=>c.v.id)).size,rows.length)
+  for(const {v,stats,rating,build} of rows){
+   assert(paths.has(v.id)&&v.image&&Number.isFinite(v.price.registration)&&v.price.canRegister!==false,v.id)
+   assert.equal(rating,stats[surface+'Rating'])
+   assert(rating>=lo&&rating<=hi,v.id+' 점수')
+   if(kind==='바이크')assert.equal(v.type,'bike')
+   if(kind==='자동차')assert.equal(v.type,'car')
+   if(r.group==='elimination')assert.notEqual(v.type,'bike')
+   if(!seenVehicles.has(v.id))seenVehicles.set(v.id,v.type)
+   if(build)assert.equal(build,v.plans[surface])
+  }
+  for(const c of finder.matches(r,{mode:'tuned'})){
+   assert(c.build?.parts.length&&c.build.estimated!==true&&c.build.url,c.v.id)
+   seenBuilds.add(c.v.id+':'+surface)
+  }
+  for(const c of rows){
+   const markup=finder.row(c,id=>paths.get(id))
+   assert(!/undefined|NaN/.test(markup),c.v.id)
+   for(const [,key] of markup.matchAll(/data-race-map="map-([^"]+)"/g))assert(atlasById.has(key),key)
+  }
+ }
+ assert.equal(byCourse('034',{query:'스모크스크린',mode:'tuned'})[0].rating,829)
+ assert.equal(byCourse('034',{query:'SFB',limit:860,mode:'tuned'})[0].rating,859)
+ assert.equal(byCourse('020',{query:'SFB',mode:'tuned'})[0].rating,846)
+ assert.equal(byCourse('045',{query:'픽셀 엘레지'})[0].rating,776)
+ assert.equal(byCourse('045',{query:'픽셀 엘레지',mode:'tuned'}).length,0)
+ assert.equal(byCourse('039',{query:'픽셀 엘레지',mode:'tuned'})[0].rating,796)
+ assert.equal(byCourse('045',{limit:781}).length,0)
+ assert.equal(byCourse('004',{query:'트로피컬 만체스',type:'bike'})[0].rating,771)
+ assert.equal(byCourse('020',{query:'퍼시픽 만체스',mode:'tuned'})[0].rating,829)
+ assert.equal(byCourse('034',{query:'SFB 1000',mode:'tuned'})[0].rating,872)
+ assert(byCourse('045',{mode:'tuned',standard:true}).every(c=>!c.exclusive))
+ assert(byCourse('003',{type:'quad'}).every(c=>c.v.type==='quad'))
+ console.log('레이스 점수별 후보',Object.fromEntries(['car','bike','quad'].map(k=>[k,[...seenVehicles.values()].filter(t=>t===k).length])),'노면별 튜닝',seenBuilds.size)
  assert.equal(paths.size,new Set(paths.values()).size,'URL 중복')
  for(const [key,route] of Object.entries({pc:'/pc',weapons:'/weapons',trophies:'/trophies',cheats:'/cheats','mission-help':'/story/help','screen-cars':'/vehicles/screen-cars',customs:'/vehicles/customs','racing-guide':'/tips/racing',drift:'/tips/drift',aim:'/tips/aim','photo-studio':'/tips/photo-studio',conditional:'/vehicles/conditional',towing:'/tips/towing',restoration:'/vehicles/restoration',tactical:'/outfits/tactical','street-looks':'/outfits/looks','bugs-outfits':'/bugs/outfits'})){
   assert.equal(paths.get(key),route,'공략 주소 확인 '+key)

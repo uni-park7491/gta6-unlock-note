@@ -95,7 +95,7 @@ const Activities=(()=>{
   const extra=S.activity==='robberies'&&!group?btn('atlas:safe','금고 위치 '+I('ChevronRight',13),'chip')+btn('atlas:doubloon','금화 위치 '+I('ChevronRight',13),'chip'):''
   const related=(S.activity==='robberies'&&(!group||S.target==='vault')?fleecaLink():'')+guideLinks((group||t).links)+extra
   const top=group?btn('target:',I('ChevronLeft',14)+'전체 분류','activity-all'):''
-  const racing=S.activity==='racing'?btn('racePick:'+window.RaceGuide.firstFor(S.target||'street'),I('RaceFlag',17)+'코스별 추천 차량과 튜닝 '+I('ArrowRight',16),'rd-racing'):''
+  const racing=S.activity==='racing'?btn('racePick:'+window.RaceGuide.firstFor(S.target||'street'),I('RaceFlag',17)+'자동차·바이크 점수별 추천과 튜닝 '+I('ArrowRight',16),'rd-racing'):''
   const driving=S.activity==='racing'&&(!S.target||['street','track','cross','mud','supercar'].includes(S.target))
    ?btn('read:drift',I('RaceFlag',17)+'후토로 드리프트 하는 법 '+I('ArrowRight',16),'rd-racing'):''
   const hunting=S.activity==='hunting'?'<div class="hn-shortcuts">'+btn('read:hunt-guide',I('Target',17)+'동물별 판매가와 사냥 공략 '+I('ArrowRight',16))+btn('huntTab:sell','브렛 수거 요청')+'</div>':''

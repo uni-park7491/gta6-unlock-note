@@ -293,7 +293,15 @@ function createFront(){
     if(i!==-1)morePages.splice(i,1)
     morePages.unshift({act:'bugView:outfits',title:'주인공을 NPC 외형으로 바꿀 수 있나요?',section:'비공식 변경 사례'})
    }
+   const racingQuery=/레이스|레이싱|경주/.test(query)
+   const bikeQuery=/오토바이|바이크|카본rs|sfb1000/.test(query)
+   const dirtQuery=/오프로드|비포장|머드|더트/.test(query)
+   const jump=dirtQuery?(query.includes('780')?'004':bikeQuery?'020':query.includes('999')?'003':'004'):
+    bikeQuery?'034':query.includes('850')?'039':query.includes('999')?'042':'045'
    const raceMatch=[...window.RaceGuide.entries.values()].find(r=>norm(r.name)===query)
+   if(!raceMatch&&((bikeQuery&&/레이스|레이싱|점수|튜닝|경주/.test(query))||(racingQuery&&/점수|등급|튜닝|추천|바이크|오토바이|자동차|780|850|999/.test(query))||/^(슈퍼바이크|더트바이크|오프로드바이크|바이크튜닝|오토바이튜닝)$/.test(query))){
+    morePages.unshift({act:'racePick:race-'+jump,title:(dirtQuery?'오프로드 ':'도로 ')+(bikeQuery?'오토바이':dirtQuery?'자동차·바이크':'자동차')+' 레이스 · 점수별 추천과 튜닝',section:'레이싱'})
+   }
    if(raceMatch)morePages.unshift({act:'racePick:'+raceMatch.id,title:raceMatch.name+' · '+(raceMatch.target?'목표와 도전 방법':'추천 차량과 튜닝'),section:'레이싱'})
    morePages.push(...Bulletins.searchReports(words))
    let matches=all.filter(g=>words.every(w=>g.search.includes(w)))
