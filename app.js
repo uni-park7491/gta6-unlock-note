@@ -910,14 +910,16 @@ function filtered(who=selectedPerson(),tags=S.tags,group=S.group,ride=S.ride){
  else if(qn)r.sort((a,b)=>+b.mainName.includes(qn)-a.mainName.includes(qn))
  return r
 }
-function filters(keepSelects=false){
+function filters(keepSelects=false,suggestions=guideSuggestions()){
  if(Collections.active())return Collections.filters()
  const isguide=page==='guide', isstory=page==='story', isatlas=page==='atlas'
  const cnt=S.tags.filter(t=>t!=='조건 공략').length+!!selectedPerson()+!!S.district+!!S.status+(isguide&&S.chapter?1:0)
  const filterButton=btn('filters',I('SlidersHorizontal',15)+'필터'+(cnt?' '+cnt:''),cnt||S.filter?'active':'','필터 열기 또는 닫기')
+ const relatedOnly=!rows.length&&suggestions
+ const heading=(relatedOnly?'관련 공략':S.q?'검색 결과':isguide?S.cat==='전체'?'전체 공략':outfitView()&&S.group?(S.group==='npc-wear'?'NPC':outfitRoutes[S.group]):S.cat:isatlas?(Activities.active()?Activities.where().name:'지도 지점'):isstory?'미션':'내 기록')+(relatedOnly?'':' <b>'+f(rows.length)+'</b>')
  // Native selects already have the new value. Only the count and active tags change.
  if(keepSelects){
-  $('bar').querySelector('strong b').textContent=f(rows.length)
+  $('bar').querySelector('strong').innerHTML=heading
   $('bar').querySelector('[data-act="filters"]').outerHTML=filterButton
   for(const tag of $('filters').querySelectorAll('[data-act^="tag:"]'))tag.classList.toggle('on',S.tags.includes(tag.dataset.act.slice(4)))
   return
@@ -926,7 +928,7 @@ function filters(keepSelects=false){
  let sort=sel('sort',[['default',isstory?'진행순':isguide?'추천순':'기본순'],['name','이름순'],['near','지도 중심순'],...(isguide?[['chapter','챕터순']]:[])],S.sort,'정렬')
  if(isstory)sort=sel('kind',[['','모든 미션'],...['메인','선택','놓칠 수 있음','낯선 사람'].map(a=>[a,a])],S.kind,'미션 분류')
  if(isatlas)sort=Activities.active()?Activities.select():sel('kind',[['','모든 분류'],...groups],S.kind,'지도 분류')
- $('bar').innerHTML='<strong>'+(S.q?'검색 결과':isguide?S.cat==='전체'?'전체 공략':outfitView()&&S.group?(S.group==='npc-wear'?'NPC':outfitRoutes[S.group]):S.cat:isatlas?(Activities.active()?Activities.where().name:'지도 지점'):isstory?'미션':'내 기록')+' <b>'+f(rows.length)+'</b></strong><span class="grow"></span>'+(isguide?btn('tag:조건 공략',I(S.tags.includes('조건 공략')?'Check':'KeyRound',14)+'해금 위주',S.tags.includes('조건 공략')?'active fast':'fast','조건이 있는 공략 중심으로 보기','aria-pressed="'+S.tags.includes('조건 공략')+'"'):'')+sort+filterButton
+ $('bar').innerHTML='<strong>'+heading+'</strong><span class="grow"></span>'+(isguide?btn('tag:조건 공략',I(S.tags.includes('조건 공략')?'Check':'KeyRound',14)+'해금 위주',S.tags.includes('조건 공략')?'active fast':'fast','조건이 있는 공략 중심으로 보기','aria-pressed="'+S.tags.includes('조건 공략')+'"'):'')+sort+filterButton
  let opts=[]
  if(isguide)opts.push(sel('chapter',[['','모든 챕터'],...[1,2,3,4,5].map(i=>[i,i+'챕터'])],S.chapter,'시작 챕터가 기재된 항목'))
  if(!isatlas)opts.push(sel('who',hairView()?hairPeople:[['','모든 인물'],['제이슨','제이슨'],['루시아','루시아']],selectedPerson(),hairView()?'스타일 적용 인물':'인물'))
@@ -967,7 +969,13 @@ function record(g){
  let thumb=isStory(g)&&!img?'<div class="chno">'+(has?I('CircleCheck',22):g.num?String(g.num).padStart(2,'0'):I('BookOpen'))+'</div>':'<div class="thumb'+(productImage(img)?' item-cutout':'')+'">'+(mini||I(icon(g),29))+(img?'<img alt="" loading="lazy" decoding="async" src="'+e(smallPhoto(img,true))+'" onerror="fallback.call(this)" referrerpolicy="no-referrer">':'')+(isStory(g)&&g.num?'<span class="flag">'+String(g.num).padStart(2,'0')+'</span>':'')+(has?'<span class="tick">'+I('Check',15)+'</span>':'')+(img&&img===g.pics?.[0]?.[1]&&g.pics[0][0].includes('지도')&&!g.atlas?'<span class="flag">지도</span>':'')+'</div>'
  return '<div class="record '+(isStory(g)?'story':'')+'" data-id="'+g.id+'" style="--c:'+color(g)+'">'+thumb+'<div class="rowtext"><div class="kicker">'+e(label)+(extra?'<span>· &nbsp;'+e(extra)+'</span>':'')+(isLimited(g)&&!isStory(g)?'<span class="alert">'+I('Clock3',12)+' 시한 주의</span>':'')+'</div><div class="item-title"><h3>'+btn('open:'+g.id,e(name(g)),'entry-open')+'</h3>'+gauge(g)+'</div><button class="loc" tabindex="-1" data-act="open:'+g.id+'">'+(isStory(g)?'':I('MapPin',14))+'<span>'+e(line)+'</span></button>'+Preview.costLine(g)+'</div>'+mark(g)+'</div>'
 }
-function renderList(resetScroll=true){
+function guideSuggestions(){
+ if(page!=='guide'||!S.q)return ''
+ const tacticalSearch=Front.pantsQuery(S.q)||/택티컬|전술|펠터|헤드셋|스와트|swat/i.test(S.q)
+ const looksSearch=/코디|퍼\s*버킷|크롭톱|폴로\s*셔츠|후디|핀스트라이프|트라이하드/i.test(S.q)
+ return Unlocks.suggestions(S.q)+(looksSearch?'<div class="callout">'+btn('read:street-looks','루시아·제이슨 코디 5종과 매장 위치 '+I('ChevronRight',13))+'</div>':'')+(tacticalSearch?'<div class="callout">'+btn('read:tactical','루시아·제이슨 전술바지와 택티컬 코디 '+I('ChevronRight',13))+'</div>':'')
+}
+function renderList(resetScroll=true,recommendations=guideSuggestions()){
  let list=$('list'),html='',off=resetScroll?0:list.scrollTop
  if(isHome()){list.replaceChildren();return}
  if(Collections.active()){
@@ -983,10 +991,10 @@ function renderList(resetScroll=true){
   html='<div class="chapter"><h3>'+(c?c+'챕터 · '+chapters[c]:'제이슨과 루시아의 이야기')+'</h3><p>'+(c?overview[c-1]:'키 렌토에서 시작한 두 사람이 주 전역의 범죄 사건에 휘말린다. 메인 109개와 선택·시한 의뢰 26개, 낯선 사람 63개를 찾을 수 있다. 번호는 미션 식별용이며 실제 진행 순서는 달라질 수 있다.')+'</p>'+'<div class="unlock-story">'+btn('unlocks:chapter-'+(c||1),'챕터별 해금 '+I('ChevronRight',15))+btn('storyGuide','줄거리와 주요 시점 '+I('ChevronRight',15))+btn('read:world-characters','등장인물 '+I('ChevronRight',15))+btn('read:world-relations','인물 관계도 '+I('ChevronRight',15))+'</div>'+'</div>'
  }
  if(hairView())html+=Preview.entry(S.cat)
- if(outfitView())html+=outfitNav()
+ if(outfitView()&&(!S.q||rows.length||S.group))html+=outfitNav()
  if(rideView())html+=rideNav()
  if(rideView()&&trackerQuery(S.q))html+='<div class="lineup">'+trackerShortcut()+'</div>'
- if(outfitView()&&!S.group&&!S.q)html+='<div class="callout">‘시한 주의’는 임무를 넘기면 놓칠 수 있어요. 필터에서 인물과 옷 종류를 고르세요. '+btn('read:street-looks','루시아·제이슨 코디 5종 '+I('ChevronRight',13))+'　'+btn('read:tactical','제이슨 택티컬 코디 '+I('ChevronRight',13))+'　'+btn('atlas:clothing','잠수복 포함 의류 지도 '+I('ChevronRight',13))+'</div>'
+ if(outfitView()&&!S.group&&!S.q)html+='<div class="callout">‘시한 주의’는 임무를 넘기면 놓칠 수 있어요. 필터에서 인물과 옷 종류를 고르세요. '+btn('read:street-looks','루시아·제이슨 코디 5종 '+I('ChevronRight',13))+'　'+btn('read:tactical','전술바지·택티컬 코디 '+I('ChevronRight',13))+'　'+btn('atlas:clothing','잠수복 포함 의류 지도 '+I('ChevronRight',13))+'</div>'
  if(page==='guide'&&S.cat==='능력치'&&!S.q)html+='<div class="callout">능력치 보상은 완료한 인물에게만 적용될 수 있습니다. 강화하고 싶은 인물로 시작하고, 시한이 있는 의뢰는 먼저 진행하세요.</div>'
  if(page==='guide'&&S.cat==='컨테이너'&&!S.q)html+='<div class="callout">'+btn('open:g-cut','절단기 얻는 법 '+I('ArrowUpRight',13))+'　SCOOP 컨테이너와 보물·병 편지를 모았어요. 옛 163번은 156번, 191번은 176번과 같은 곳이에요. 보상 미확인 지점은 끝에 표시합니다.</div>'
  if(hairView())html+=hairSegments()
@@ -995,13 +1003,11 @@ function renderList(resetScroll=true){
  if(page==='story')html+='<div class="callout">'+btn('read:mission-help','미션이 안 뜰 때 '+I('ArrowRight',15))+'　선행 임무와 연락 조건을 확인하세요.</div>'
  if(Activities.active())html+=Activities.intro()
  else if(page==='atlas'&&!S.q)html+='<div class="callout">같은 수집품에도 여러 발견 지점이 있을 수 있습니다. 분류에서 금고, 보물, 잡지 등을 고르세요.</div>'
- const tacticalSearch=/택티컬|전술|펠터|헤드셋|스와트|swat/i.test(S.q)
- const looksSearch=/코디|퍼\s*버킷|크롭톱|폴로\s*셔츠|후디|핀스트라이프|트라이하드/i.test(S.q)
- const recommendations=page==='guide'&&S.q?Unlocks.suggestions(S.q)+(looksSearch?'<div class="callout">'+btn('read:street-looks','루시아·제이슨 코디 5종과 매장 위치 '+I('ChevronRight',13))+'</div>':'')+(tacticalSearch?'<div class="callout">'+btn('read:tactical','제이슨 전술 코디와 헤드셋 위치 '+I('ChevronRight',13))+'</div>':''):''
  if(page==='guide'&&S.q){
   const matchesQuery=queryMatch(S.q)
   let n=atlas.filter(matchesQuery).length,m=story.filter(matchesQuery).length
   html+=recommendations
+  if(!rows.length)html+=btn('frontSearch:list',I('Search',16)+'이 검색어로 통합 검색','fk-expand-search')
   if(n||m)html+='<div class="lineup" style="margin:4px 0 7px">'+(n?btn('cross:atlas','지도에서도 '+f(n)+'곳 '+I('ArrowRight',13),'chip'):'')+(m?btn('cross:story','미션 '+m+'건 '+I('ArrowRight',13),'chip'):'')+'</div>'
  }
  if(!rows.length&&!recommendations)html+='<div class="empty">'+I(page==='saved'?'Bookmark':'Search',28)+'<h3>'+(page==='saved'&&!S.q?(shelf.memberId?'보관할 공략을 찾아보세요':'아직 기록이 없습니다'):'일치하는 항목이 없습니다')+'</h3><p>'+(page==='saved'?'공략 옆 책갈피로 저장하거나 상세에서 완료를 누르세요.':'검색어를 줄이거나 필터를 초기화해 보세요.')+'</p>'+btn(page==='saved'?'nav:guide':'reset',page==='saved'?'해금 공략 둘러보기':'검색·필터 초기화','chip on')+'</div>'
@@ -1018,8 +1024,10 @@ function refresh(resetScroll=true,keepSelects=false){
  if(current||hubRoot())return
  rows=filtered()
  $('search').querySelector('kbd').hidden=!!S.q;$('search').querySelector('.icon').hidden=!S.q
- updateLayout();displayCats();filters(keepSelects);renderList(resetScroll);tools()
+ const suggestions=guideSuggestions()
+ updateLayout();displayCats();filters(keepSelects,suggestions);renderList(resetScroll,suggestions);tools()
  draw()
+ return rows.length>0||!!suggestions
 }
 const map=L.map('map',{crs:L.CRS.Simple,minZoom:-.5,maxZoom:6.25,zoomSnap:.25,zoomDelta:.75,zoomControl:false,attributionControl:false,maxBounds:[[-884,70],[-102,742]],maxBoundsViscosity:.8,preferCanvas:true,fadeAnimation:false,zoomAnimation:false})
 // 처음 열 때와 사용자가 전역을 요청할 때만 같은 범위로 맞춘다.
@@ -1523,7 +1531,7 @@ function runAction(raw){
  case 'firstSteps':return Front.firstSteps()
  // A restored menu already occupies one entry. A newly opened menu is pushed after rendering.
  case 'frontIndex':return Front.listing(depth>(restoring?1:0))
- case 'frontSearch':return Front.search()
+ case 'frontSearch':return Front.search(value==='list'?S.q:'')
  case 'credits':dialog('<h2>지도 출처</h2><p>비공식 커뮤니티 지도입니다. 게임 화면과 일부 차이가 있을 수 있어요.</p><h3>'+link('Open GTA 6 Map','https://github.com/fbritoferreira/gta6')+'</h3><p>지도 데이터 © 2026 fbritoferreira 및 기여자</p><p>지명과 분류를 한국어로 편집하고 좌표를 단순화해 약도를 재구성했습니다. 일부 구역 경계는 근사치입니다.</p><p>'+link('이용 조건 · CC BY 4.0','https://creativecommons.org/licenses/by/4.0/deed.ko')+'</p>');break
  case 'specs':showSpecs(index.get(value));break
  case 'company':showSpecs(index.get(value),'',undefined,'company');break
@@ -1672,8 +1680,9 @@ function searchInput(ev){
  if(S.q&&page==='story'&&S.chapter)S.chapter=''
  clearTimeout(searchTimer)
  const run=()=>{
-  S.limit=40;refresh()
-  if(ev.target.value===query)window.SiteMetrics?.search(ev.target,rows.length>0)
+  S.limit=40
+  const found=refresh()
+  if(ev.target.value===query)window.SiteMetrics?.search(ev.target,found)
  }
  if(start){run();commit(true)}
  else searchTimer=setTimeout(()=>{run();checkpoint()},110)
@@ -1853,7 +1862,6 @@ function action(raw){
  if(cmd==='open'&&hubRoot())return openLinkedGuide(value)
  // Skip both the menu and its underlying page, staying within this app's history.
  if(cmd==='frontBack'&&overlay?.raw==='frontIndex')return depth>=2?history.go(-2):back()
- if(cmd==='frontPage')return Front.change(value)
  if(cmd==='allGuides')return navigate('guide')
  if(cmd==='dirCat')return navigate('guide',{cat:value})
  if(cmd==='nav'&&value==='atlas'&&isMobile()){

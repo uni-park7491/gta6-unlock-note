@@ -57,7 +57,7 @@ function loadFile(file,property){
  if(!downloads.has(file)){
   const script=document.createElement('script')
   const promise=new Promise((resolve,reject)=>{
-   script.src=`data/${file}.js?v=${file==='wardrobe'?27:10}`
+   script.src=`data/${file}.js?v=${file==='wardrobe'?28:file==='fits'?11:10}`
    script.onload=()=>window[property]?resolve(window[property]):reject(new Error(file))
    script.onerror=()=>reject(new Error(file))
    document.head.append(script)
@@ -71,10 +71,13 @@ const maps=store=>store.mapIds||[store.mapId].filter(Boolean)
 const panels=new Map()
 function catalog(kind,set){
  if(panels.has(kind))return panels.get(kind)
- const shops=set.shops.filter(shop=>shop.type===kind)
+ const shopNames={'wear-phil-s-ammu-nation':'필 아뮤네이션','wear-suburban':'서버번'}
+ const shops=set.shops.filter(shop=>shop.type===kind).map(s=>shopNames[s.id]?{...s,name:shopNames[s.id],en:s.name}:s)
  const byId=new Map(shops.map(s=>[s.id,s]))
  const items=set.items.filter(i=>i.type===kind).map(i=>({...i,
-  search:norm([i.name,i.en,i.part,i.color,i.who,i.note,...(i.variants||[]).map(v=>v.name),
+  search:norm([i.name,i.en,i.part,i.color,i.who,
+   // A story reward mentioned in the note isn't a shop color.
+   i.en==='Cuffed Utility Cargos'?'롤업 유틸리티 카고':i.note,...(i.variants||[]).map(v=>v.name),
    ...i.shops.map(id=>{const s=byId.get(id);return s?[s.name,s.en,s.region,s.location].join(' '):''})].join(' '))
  }))
  const result={shops,byId,items}
@@ -136,8 +139,9 @@ function open(spec){
  })
 }
 function results(v){
- const {items}=panels.get(v.kind),q=norm(v.q)
- return items.filter(i=>(!v.tryOn||canTry(i,v))&&(!v.who||i.who===v.who||i.who==='공통')&&(!v.part||i.part===v.part||i.alsoPart===v.part)&&(!v.store||i.shops.includes(v.store))&&(!q||i.search.includes(q)))
+ const {items}=panels.get(v.kind)
+ const terms=searchWords(v.q).map(w=>w.replace('콘트라스트','배색').replace('서브어반','서버번'))
+ return items.filter(i=>(!v.tryOn||canTry(i,v))&&(!v.who||i.who===v.who||i.who==='공통')&&(!v.part||i.part===v.part||i.alsoPart===v.part)&&(!v.store||i.shops.includes(v.store))&&terms.every(w=>i.search.includes(w)))
 }
 function shopInfo(s){
  if(!s)return ''
@@ -193,12 +197,13 @@ function drawGrid(v){
  const guide=v.kind==='outfit'?'브랜드별 상품이에요. 지점마다 재고가 다를 수 있어요.':v.kind==='tattoo'?'도안을 누르면 적용 부위와 가격을 확인할 수 있어요.':'디자인을 고르면 각도별 사진과 취급 매장을 볼 수 있어요.'
  const reset=v.store||v.who||v.part||v.q||v.tryOn?buttons('clear','',I('RotateCcw',14)+'초기화','look-reset'):''
  const displayFit=v.kind!=='tattoo'&&window.FITTING_LINKS?buttons('filter-fit','',I(v.tryOn?'CircleCheck':'UserRound',15)+'착용 가능','fit-only','착용 가능한 상품만 보기',v.tryOn):''
- const hint=magazineHint(v)
+ const cargos=v.kind==='outfit'&&Front.pantsQuery(v.q)
+ const hint=cargos?btn('read:tactical',I('BookOpen',16)+'루시아·제이슨 전술바지 획득법'+I('ChevronRight',15),'look-related'):magazineHint(v)
  const summary=hint&&!items.length?'해금 공략':`${v.kind==='outfit'?'상품':'디자인'} <em>${f(items.length)}</em>`
  const top=`<div class="look-summary"><b>${summary}</b>${reset}${displayFit}</div>`
  const empty=hint?'':'<div class="look-status">일치하는 디자인이 없어요. 다른 매장이나 인물을 선택해 보세요.</div>'
  const content=items.length?`<div class="look-grid">${items.slice(0,v.limit).map(i=>itemCard(i,v)).join('')}</div>`:empty
- const tip=hint?'햄릿의 단층집 거실에서 잡지를 스캔하면 루시아의 헤어스타일로 열려요.':guide
+ const tip=cargos?'루시아의 검은 커프드 카고는 스토리 보상이에요. 필 아뮤네이션의 니패드 블랙 카모는 제이슨용이에요.':hint?'햄릿의 단층집 거실에서 잡지를 스캔하면 루시아의 헤어스타일로 열려요.':guide
  list.innerHTML=banner+top+hint+`<p class="look-tip">${tip}</p>`+content+(items.length>v.limit?buttons('more','',`더 보기　${v.limit} / ${f(items.length)}`+I('ChevronDown',16),'more'):'')
  list.scrollTop=v.scroll
 }

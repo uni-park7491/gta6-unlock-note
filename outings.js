@@ -247,14 +247,37 @@
    const [m,s]=time.split(':').map(Number)
    return `<a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=${id}&amp;t=${60*m+s}s">${time} ${esc(label)}</a>`
   }).join('')}</div></div></div>`
- const description='제이슨의 SWAT 세트부터 사막 전투복까지 5가지 코디를 매장별로 맞춰 보세요. 전술 헤드셋은 3챕터 임무와 필드에서 얻는 방법이 달라요.'
- pages.push({id:'tactical',path:'/outfits/tactical',title:'GTA6 제이슨 택티컬 의상과 전술 헤드셋',description,mount,
-  keywords:[headset.terms,'총기 밀리터리 특공대 스와트 군복 전술복 앙상블 이어머프 귀마개 분 스피드웨이 에어보트 그리핀 겔혼',...D.tactical.flatMap(t=>[t.title,...t.items.flatMap(r=>[r.label,r.text])])].join(' '),
+ const cargoPhoto=(key,alt)=>P.image(item(key),alt,'gp-product')
+ const description='제이슨은 필 아뮤네이션에서 니패드 블랙 카모를 $52에 사세요. 루시아는 옷장에서 스토리 보상인 검은 카고 바지를 찾아보세요. 전술 코디 5종과 헤드셋 획득법도 확인할 수 있어요.'
+ pages.push({id:'tactical',path:'/outfits/tactical',title:'GTA6 제이슨·루시아 전술 바지와 택티컬 코디, 헤드셋',description,mount,
+  keywords:[headset.terms,'총기 밀리터리 특공대 스와트 군복 전술복 앙상블 이어머프 귀마개 분 스피드웨이 에어보트 그리핀 겔혼',
+   '루시아 전술바지 제이슨 전술바지 전술 바지 택티컬 바지 블랙 카고바지 검은 카고 팬츠 니패드 무릎보호대 블랙 카모 필 아뮤네이션 Phil’s Ammu-Nation Kneepad Utility Cargos Black Camo',
+   '루시아 커프드 유틸리티 카고 롤업 블랙 Cuffed Utility Cargos Black 키스 이스케이프 복장 Keys Escape Outfit 행복한 우리집 가방에 뭐 들었어',
+   '서버번 서브어반 다운타운 Suburban 루즈 핏 유틸리티 카고 블랙 배색 스티치 블랙 콘트라스트 스티치 Loose Fit Utility Cargos Black Contrast Stitch',
+   ...D.tactical.flatMap(t=>[t.title,...t.items.flatMap(r=>[r.label,r.text])])].join(' '),
   html:`<article class="learn outings out-tactical">
-   <div class="lr-lead out-lead"><div><span>제이슨 꾸미기 &nbsp; / &nbsp; 코디 5종</span><h1>택티컬 의상과 전술 헤드셋</h1><p>옷과 신발부터 맞추고 기본 복장을 저장하세요. 총기와 헤드셋은 따로 구해요.</p><button type="button" data-headset-jump hidden>헤드셋 얻는 법 ↓</button></div>
+   <div class="lr-lead out-lead"><div><span>제이슨과 루시아 &nbsp; / &nbsp; 의상 가이드</span><h1>택티컬 의상과 전술 헤드셋</h1><p>필 아뮤네이션에서 파는 니패드 블랙 카모는 제이슨용이에요. 루시아는 옷장에서 검은 카고 바지를 찾거나 다운타운 서버번에서 루즈 핏을 $80에 살 수 있어요.</p><button type="button" data-headset-jump hidden>헤드셋 얻는 법 ↓</button></div>
     ${P.figure(P.covers.tactical,'공식 스틸 · 제이슨과 루시아')}</div>
+   <section class="out-cargos" aria-labelledby="cargo-title">
+    <h2 id="cargo-title">검은 전술 바지, 어디서 얻나요?</h2>
+    <div class="out-cargo-list" data-photo-group>
+     <div>${cargoPhoto('cuffed-utility-cargos/black','루시아 · 블랙 커프드 유틸리티 카고')}
+      <div><b>루시아 · 스토리 보상</b><h3>커프드 유틸리티 카고</h3>
+       <p>옷장에서 키스 이스케이프 복장(Keys Escape Outfit)을 찾으세요. 발목을 조인 검은 바지가 포함돼요.</p></div></div>
+     <div>${cargoPhoto('loose-fit-utility-cargos/black-contrast-stitch','루시아 · 블랙 배색 스티치 루즈 핏 유틸리티 카고')}
+      <div><b>루시아 · $80</b><h3>루즈 핏 유틸리티 카고</h3>
+       <p>밝은 박음질이 보이는 블랙 배색 스티치예요. 무릎 보호대는 없어요.</p>
+       ${map('map-clothing-010','다운타운 서버번')}</div></div>
+     <div>${cargoPhoto('kneepad-utility-cargos/black-camo','제이슨 · 블랙 카모 니패드 유틸리티 카고')}
+      <div><b>제이슨 · $52</b><h3>니패드 유틸리티 카고</h3>
+       <p>카고 바지에서 블랙 카모를 고르세요. 양쪽 무릎에 보호대가 붙어 있어요.</p>
+       ${map('map-ammu-nation-001','필 아뮤네이션')}</div></div>
+    </div>
+    <p><strong>옷장에 블랙이 없다면</strong> 1챕터 후반 ${link('story-home-sweet-home','「행복한 우리집」')}과 2챕터 초반 ${link('story-whats-in-the-bag','「가방에 뭐 들었어?」')} 진행 상황을 확인하세요.</p>
+    <p>필 아뮤네이션에서 루시아용 커프드 카고는 브라운 디지털, 그린·그레이 타이거, 그린 덕 카모 세 가지로 각각 $52예요.</p>
+   </section>
    <div class="gp-looks" hidden role="group" aria-label="코디 바로가기">${guidebook}</div>
-   <section class="lr-group gp-collection"><h2>코디별 구입처</h2><p>사진은 눌러서 확대하고, 매장 이름으로 위치를 확인하세요.</p>${styles}
+   <section class="lr-group gp-collection"><h2>제이슨 코디 5종</h2><p>사진은 눌러서 확대하고, 매장 이름으로 위치를 확인하세요. 옷과 신발부터 맞추고 기본 복장을 저장하세요. 총기와 헤드셋은 따로 구해요.</p>${styles}
     <div class="lr-links">${link('street-looks','루시아·제이슨 코디 5종')}${link('outfits','의상 해금 공략')}${link('weapons','총기와 개조')}${link('hunt-guide','브렛의 사냥 의뢰')}</div></section>
    <aside class="out-notice"><strong>필드 펠터는 게임 종료 시 사라진다는 제보가 있어요</strong>
     <p>PS 대기 모드로 같은 게임을 이어갈 때는 남았지만 재시작 뒤에는 사라진 사례가 있어요. 임무에서 얻은 조종사 헤드셋도 현재 패치에서 계속 유지되는지는 확인되지 않았어요.</p></aside>
@@ -274,9 +297,15 @@
      <li>NPC에게 말을 걸거나 차에 타지 않고 걸어서 탈의실로 가세요. 저장 버튼이 비활성화됐다면 신발이나 액세서리 하나를 바꿔 보세요. 펠터를 쓴 모습이 보일 때 빈 슬롯에 저장하세요.</li>
      <li>착용용 복장을 한 칸 더 만들어 두세요. 차에 타거나 대화하기 전에는 다른 옷으로 갈아입고, 나중에 필요할 때 다시 꺼내 쓰세요. 두 칸에 저장해도 게임 종료 후에는 사라질 수 있어요.</li>
     </ol></div></details></section>
-   <details class="gp-credits"><summary>사진 출처</summary>
+   <details class="gp-credits"><summary>사진과 의상 정보 출처</summary>
     <div class="lr-links">${[
      ['Rockstar Games','https://www.rockstargames.com/VI/media/screenshots'],
+     ['Vice & Seek · 루시아 옷장과 착용 예시','https://viceandseek.com/item/cuffed-utility-cargos-black'],
+     ['Vice & Seek · 서버번 착용 예시','https://viceandseek.com/item/loose-fit-utility-cargos-black-contrast-stitch'],
+     ['Vice & Seek · 제이슨 착용 예시','https://viceandseek.com/item/kneepad-utility-cargos-black-camo'],
+     ['GTA 6 Fits · 보상 복장','https://gtafits.com/ko/items/cuffed-utility-cargos-black'],
+     ['GTA 6 Fits · 루시아 구매처','https://gtafits.com/ko/items/loose-fit-utility-cargos-black-contrast-stitch'],
+     ['GTA6 Help · 필 아뮤네이션 색상','https://gta6help.com/clothing/cuffed-utility-cargos/'],
      ['GTA6 Help · 의상','https://gta6help.com/clothing/kneepad-utility-cargos/'],
      ['That’s GTA · 사냥복','https://www.thatsgta.com/database/outfits/camo-hunting-outfit-jason/'],
      ['All Things How · 빅 샷','https://allthings.how/gta-6-big-shots-gun-store/'],

@@ -1326,7 +1326,7 @@ window.FITTING_LINKS = {
   "제이슨": "jason:fa9eb44ef5be.c294dd56c31d.cb0abe52c2eb.c51062cea12b.80afb261f560.25ddd345ea8c"
  },
  "wear-cuffed-utility-cargos-l-8e5b36686": {
-  "루시아": "lucia:b8c3ccfaf279.c39612ebee07.40db30324045.97ebaa35875b.4110c5093b5b"
+  "루시아": "lucia:b8c3ccfaf279.c39612ebee07.40db30324045.e6cbc2b896ce.4110c5093b5b"
  },
  "wear-curved-brim-visor-l-ecc07e86d": {
   "루시아": "lucia:b8c3ccfaf279.faf421d1a145.c39612ebee07.40db30324045.e6dccaf0c62d"
