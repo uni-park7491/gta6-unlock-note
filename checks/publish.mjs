@@ -197,7 +197,25 @@ export function publish(shell){
  assert.equal(scans.get(goldVectre).value,'고급')
  assert.equal(scans.get({mid:goldVectre.mapId,key:'vehicle'}).value,'고급')
  assert.equal(VEHICLE_PRICES[goldVectre.id].registration,14750)
- assert.equal(VEHICLE_PRICES[goldVectre.id].sale,4000)
+ assert.equal(VEHICLE_PRICES[goldVectre.id].sale,1975)
+ for(const g of [goldVectre,items.get('ride-vapid-dominator-gt')]){
+  assert.equal(VEHICLE_PRICES[g.id].scanOnly,true)
+  assert.equal(scans.get(g).label,g.tracker)
+ }
+ for(const [id,registration,sale,grade] of [
+  ['ride-itali-rsx-shark',40650,16600,'없음'],
+  ['ride-vapid-dominator-gt',10750,1640,'일반'],
+  ['car-throwback-2',21650,5850,'일반'],
+  ['box-366',21650,5850,'일반']
+ ]){
+  const g=items.get(id)
+  assert.deepEqual([VEHICLE_PRICES[id].registration,VEHICLE_PRICES[id].sale],[registration,sale],id)
+  assert.equal(scans.get(g).value,grade,id)
+ }
+ assert.equal(scans.get(items.get('ride-itali-rsx')).value,'고급')
+ assert.equal(items.get('ride-itali-rsx-shark').mapId,'race-046')
+ assert.equal(D.field.retiredPins['random-event-043'],'random-event-916')
+ assert(items.get('collect-missing').route.includes('random-event-916'))
  assert.equal(items.get('car-wyman-10').region,'켈리 카운티')
  const endurance=items.get('car-wyman-endurance')
  assert.equal(endurance.route[3],'wyman-car-010')

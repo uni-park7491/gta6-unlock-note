@@ -1067,10 +1067,10 @@ D.guides = [
       "금속 탐지기를 꺼내 바닥을 천천히 훑으세요. 노란 상자 표시가 뜨면 그 위로 이동해 화면에 나온 발굴 버튼을 연타하세요.",
       "첫 두 곳을 수색하고 켄턴이 부르면 키 렌토의 가게로 가세요. 면담을 마치면 싱코 토레스, 루후리오사, 산타 시에라가 열려요.",
       "총 세 구역 이상에서 보물을 모두 찾은 뒤 켄턴의 다음 연락을 기다리세요. 연락이 늦으면 본편을 더 진행해 보세요.",
-      "「해양 분쟁」을 끝내면 밥캣과 벨포인트 해협이 추가돼요. 모은 보물은 켄턴의 가게에서 판매하세요."
+      "「해양 분쟁」을 마쳤다면 모은 보물을 켄턴의 가게에서 판매하고 연락을 확인하세요. 밥캣과 벨포인트 해협은 지도가 갱신된 뒤 찾으세요."
     ],
     "reward": "보물 판매 대금. 「Maritime Disputes」를 마치면 「This Was No Boat Accident」 트로피",
-    "note": "첫 지도 표식은 가게, 나머지 일곱 개는 각 난파선의 대표 보물이에요. 트로피는 「해양 분쟁」 완료 보상이라 마지막 두 구역까지 비울 필요는 없어요.",
+    "note": "지도 첫 지점은 켄턴의 가게예요. 나머지는 각 난파선에서 찾을 수 있는 보물 한 점씩을 표시했어요. 「해양 분쟁」 트로피와 100% 진행률의 다섯 세트 조건은 따로 집계돼요.",
     "tags": [
       "수중",
       "잠수",
@@ -1080,7 +1080,13 @@ D.guides = [
       "기믹",
       "난파선",
       "켄턴",
-      "켄톤"
+      "켄톤",
+      "켄튼",
+      "보물 41점",
+      "다이빙",
+      "싱코 토레스",
+      "루후리오사",
+      "산타 시에라"
     ],
     "mapId": "fence-014",
     "x": 449.5,
@@ -1116,7 +1122,28 @@ D.guides = [
       "hat-gabriella",
       "bracelet-bancroft"
     ],
-    "action": true
+    "action": true,
+    "summary": "난파선 7곳에 보물이 총 41점 있어요. 게임 진행률 100%를 노린다면 다섯 곳에서 각 세트의 보물을 빠짐없이 모으세요.",
+    "references": [
+      [
+        "PowerPyx · 난파선별 보물 수와 100% 조건",
+        "https://www.powerpyx.com/gta-6-all-kenton-sets-locations-search-the-dive-sites/"
+      ],
+      [
+        "GTAside · 잠수 구역 순서",
+        "https://gtaside.com/tips/gta6/kenton-treasures/"
+      ],
+      [
+        "Open GTA 6 Map · 위치와 현장 사진 (CC BY 4.0)",
+        "https://fbritoferreira.github.io/gta6/"
+      ]
+    ],
+    "updated": "2027-01-01",
+    "atlasLinks": [
+      "shipwreck-004",
+      "shipwreck-005",
+      "shipwreck-006"
+    ]
   },
   {
     "id": "car-fine-art-8",
@@ -3091,11 +3118,11 @@ D.guides = [
     "title": "하이 번과 마이마이 헤어핀",
     "en": "High Bun & MyMy Clip",
     "region": "마리아나 카운티",
-    "place": "카프리 · 코코넛 코브 코트 저택",
+    "place": "카프리 서쪽 · 물가 흰 저택 3층",
     "who": "루시아",
     "steps": [
-      "카프리 서쪽 송신탑 근처에서 물가를 낀 코코넛 코브 코트 저택으로 들어가세요.",
-      "실내 계단을 올라 통유리창이 있는 휴게실로 가세요. 흰색 원형 발받침 위를 보세요.",
+      "카프리 서쪽 송신탑 근처에서 물가의 흰 저택을 찾으세요.",
+      "입구 층을 1층으로 세고 실내 계단으로 3층까지 올라가세요. 빨간 문 너머 통유리창 앞의 흰색 원형 발받침 위에 Dazzle 잡지가 있어요.",
       "방향키 ↑를 길게 눌러 WAiNK를 여세요. 잡지 표지를 화면 가운데에 맞추고 스캔 완료 알림이 뜰 때까지 PS5는 R1, Xbox는 RB를 누르세요.",
       "미용실에서 루시아로 하이 번과 마이마이 헤어핀을 선택하세요. 핀은 이 스타일을 고를 때 함께 보여요."
     ],
@@ -3115,11 +3142,18 @@ D.guides = [
       "헤어 액세서리",
       "똥머리",
       "헤어핀",
-      "악세사리"
+      "악세사리",
+      "데즐",
+      "대즐",
+      "Dazzle",
+      "3층",
+      "발받침",
+      "빨간 문",
+      "마이마이 헤어핀"
     ],
     "mapId": "magazine-053",
-    "x": 282.09375,
-    "y": 502.96875,
+    "x": 282.0938,
+    "y": 502.9688,
     "unknown": false,
     "pics": [
       [
@@ -3128,7 +3162,8 @@ D.guides = [
       ],
       [
         "잡지 위치",
-        "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-lucia-gta-6-1.jpg"
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-magazine-053.webp",
+        "발받침 위의 Dazzle 잡지 · Open GTA 6 Map"
       ],
       [
         "확대 지도",
@@ -3139,7 +3174,43 @@ D.guides = [
         "https://static.actugaming.net/media/2026/12/emplacement-style-magazine-lucia-gta-6-4.jpg"
       ]
     ],
-    "action": true
+    "action": true,
+    "stepPhotos": [
+      null,
+      1,
+      null,
+      null
+    ],
+    "youtube": {
+      "id": "F8e0ad3uuaU",
+      "author": "@Horizon6077",
+      "full": true,
+      "chapters": [
+        [
+          30,
+          "실내 계단과 빨간 문"
+        ],
+        [
+          41,
+          "잡지 스캔"
+        ]
+      ]
+    },
+    "references": [
+      [
+        "GTA6 Pocket · 꼭대기 층과 발받침",
+        "https://gta6-pocket.com/en/spot/lucia-hairstyle-high-bun-mymy-clip-1099426"
+      ],
+      [
+        "Informant · 잡지 위치",
+        "https://map.informant.gg/places/styling-magazine-high-bun-mymy-clip-lucia"
+      ],
+      [
+        "Open GTA 6 Map · 위치와 현장 사진 (CC BY 4.0)",
+        "https://fbritoferreira.github.io/gta6/"
+      ]
+    ],
+    "updated": "2027-01-01"
   },
   {
     "id": "style-l04",
@@ -4696,19 +4767,19 @@ D.guides = [
     "title": "사라진 관광객과 사진 세 장",
     "en": "Gellhorn’s Missing Tourists",
     "region": "켈리 카운티",
-    "place": "스타렛 모텔 → 포트 겔혼의 사진 창고",
+    "place": "스타렛 모텔 또는 247 편의점 → 포트 겔혼 폐창고",
     "mapId": "random-event-027",
     "who": "공통",
     "steps": [
-      "스타렛 모텔 관리실에서 린다 왼쪽에 있는 실종 전단을 확대한다. 휴대폰에 추가된 Kelly County Tip Line에 전화한다.",
-      "모제스 정비소 맞은편 번아웃 스쿠터 매장 오른쪽에서 덩굴 덮인 창고를 찾는다. 건물 오른쪽 끝 빨간 통 사이로 기어 들어간다.",
-      "붉은 방을 지나 의자 맞은편의 사물함 세 개를 연다. 각 칸의 액자 사진을 모두 조사한다.",
-      "마을 북쪽 급수탑 아래 파란 트레일러에서 부서진 마루를 조사하고 제보 전화로 알린다.",
-      "페이 앤 스프레이 동쪽의 폐차장으로 간다. 분홍색 차량 트렁크를 조사하고 다시 제보한다.",
-      "남서쪽 작은 연못에 가라앉은 차를 조사한 뒤 세 번째 제보를 한다. 회신이 오면 후속 임무를 확인한다."
+      "2챕터에 스타렛 모텔 관리실에서 린다 왼쪽의 전단을 확대해 읽으세요. 놓쳤다면 딜라이츠 남쪽 247 편의점 입구와 ATM 사이 벽의 실종 전단을 보세요. 휴대폰에 추가된 Kelly County Tip Line으로 전화하세요.",
+      "모제스 정비소 맞은편 번아웃 스쿠터 매장 오른쪽에 덩굴로 덮인 창고가 있어요. 건물 오른쪽 끝 빨간 통 사이로 기어 들어가세요.",
+      "붉은 방을 지나 의자 맞은편 사물함 세 개를 여세요. 액자 사진을 각각 조사해 오싹한 사진 앨범에 세 장이 들어왔는지 확인하세요.",
+      "비행장과 마을 사이의 C자 모양 연못에서 물에 잠긴 차를 찾으세요. 차를 조사한 다음 다시 상호작용해서 신고하세요.",
+      "페이 앤 스프레이 동쪽 폐차장에서 다른 폐차 아래에 깔린 분홍색 차를 찾으세요. 번호판이 PRTYGRL이면 트렁크를 열고 조사한 뒤 신고하세요.",
+      "마을 북쪽 급수탑 옆의 트레일러 안에서 부서진 바닥을 조사하고 신고하세요. 세 곳 모두 신고했다면 처음에 사진을 찾은 창고로 돌아가세요."
     ],
     "reward": "앨번 웨스트의 후속 임무 Missing Person으로 이어진다.",
-    "note": "지도는 세 사진이 있는 창고다. 제보 완료 시점에 현금 보상은 없다.",
+    "note": "전단은 두 곳 중 한 곳에서 읽으면 돼요. 지도 ①은 마지막에 다시 찾아갈 창고예요. 수색 중에는 조사만 하고 떠나지 않도록 각 지점에서 신고까지 확인하세요.",
     "tags": [
       "사진",
       "추리",
@@ -4721,26 +4792,133 @@ D.guides = [
       "Alvan",
       "Starlet Motel",
       "Port Gellhorn",
-      "기믹"
+      "기믹",
+      "PRTYGRL",
+      "실종 관광객",
+      "사라진 관광객",
+      "오싹한 사진",
+      "침수 차량",
+      "폐차장",
+      "급수탑",
+      "트레일러",
+      "247 편의점",
+      "켈리 카운티 제보 전화",
+      "Kelly County Tip Line"
     ],
     "spoiler": true,
     "x": 311.5,
     "y": 408.2,
     "route": [
       "side-mission-042",
+      "convenience-store-066",
+      "random-event-916",
+      "random-event-044",
       "random-event-862"
     ],
     "unknown": false,
     "chapter": 2,
     "pics": [
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/random-event-027.webp"
+        "편의점",
+        "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-gellhorns-missing-tourists-3.jpg",
+        "편의점 입구와 ATM 사이의 실종 전단 · PowerPyx"
+      ],
+      [
+        "창고",
+        "https://gameta.gg/_ipx/w_1720&q_80/media/guides/gellhorns-missing-tourists/02.webp",
+        "창고의 사진 사물함 · GameTA"
+      ],
+      [
+        "연못",
+        "https://gameta.gg/_ipx/w_1720&q_80/media/guides/gellhorns-missing-tourists/05.webp",
+        "물에 잠긴 차량 · GameTA"
+      ],
+      [
+        "폐차장",
+        "https://www.powerpyx.com/wp-content/uploads/gta6-walkthrough-gellhorns-missing-tourists-14.jpg",
+        "분홍색 차 뒤의 트렁크 · PowerPyx"
+      ],
+      [
+        "트레일러",
+        "https://gameta.gg/_ipx/w_1720&q_80/media/guides/gellhorns-missing-tourists/04.webp",
+        "트레일러 안의 부서진 바닥 · GameTA"
       ]
     ],
     "action": true,
     "related": [
       "npc-alvan"
+    ],
+    "summary": "창고에서 본 사진이 기억나지 않으면 휴대폰의 오싹한 사진 앨범을 여세요. 사진마다 한 곳씩 찾아가 조사하고 신고하면 돼요.",
+    "stepPhotos": [
+      0,
+      null,
+      1,
+      2,
+      3,
+      4
+    ],
+    "youtube": {
+      "id": "amCW1LNOU68",
+      "author": "@PowerPyx",
+      "full": true,
+      "chapters": [
+        [
+          0,
+          "실종 전단"
+        ],
+        [
+          27,
+          "사물함 사진"
+        ],
+        [
+          166,
+          "연못"
+        ],
+        [
+          242,
+          "폐차장"
+        ],
+        [
+          341,
+          "트레일러"
+        ],
+        [
+          415,
+          "창고 복귀"
+        ]
+      ]
+    },
+    "references": [
+      [
+        "인벤 · 전단과 조사 지점",
+        "https://www.inven.co.kr/board/gta6/6587/103"
+      ],
+      [
+        "PowerPyx · 신고 후 복귀",
+        "https://www.powerpyx.com/gta-6-gellhorns-missing-tourists-walkthrough/"
+      ],
+      [
+        "GameTA · 단서 사진",
+        "https://gameta.gg/gta6/guides/gellhorns-missing-tourists/"
+      ],
+      [
+        "Open GTA 6 Map · 위치와 현장 사진 (CC BY 4.0)",
+        "https://fbritoferreira.github.io/gta6/"
+      ]
+    ],
+    "updated": "2027-01-01",
+    "routeLabels": [
+      "사진 창고 · 마지막에 복귀",
+      "시작 A · 모텔 전단",
+      "시작 B · 편의점 전단",
+      "연못 · 침수 차량",
+      "폐차장 · 분홍 차",
+      "급수탑 · 트레일러"
+    ],
+    "atlasLinks": [
+      "random-event-916",
+      "random-event-044",
+      "random-event-862"
     ]
   },
   {
@@ -7019,41 +7197,123 @@ D.guides = [
   {
     "id": "car-throwback-2",
     "cat": "이동수단",
-    "title": "쿠반 헤르메스",
+    "title": "쿠바 헤르메스",
     "en": "Cuban Hermes",
     "region": "드레이퍼 섬",
-    "place": "남서쪽 항구의 빨간 컨테이너 뒤",
+    "place": "남서쪽 부두 25·26번 · 파란 컨테이너 아래 노란 SCOOP",
     "who": "공통",
     "steps": [
-      "3챕터 「헤더 부부의 안부」에서 절단기를 받은 뒤 진행하세요.",
-      "드레이퍼섬 남서쪽 항구에서 빨간 컨테이너 뒤에 숨은 노란 컨테이너를 찾으세요.",
-      "근처의 노란 중장비로 앞쪽 빨간 컨테이너를 밀어내세요.",
-      "노란 SCOOP 컨테이너 앞에서 화면에 뜨는 절단기 동작을 마친 뒤 안쪽의 이동수단을 스캔하세요."
+      "3챕터 「헤더 부부의 안부」에서 절단기를 받으세요. 드레이퍼 섬 남서쪽 부두에서 바닥에 흰색으로 적힌 25·26번을 찾으세요.",
+      "선로 옆의 주황색 HVY TH42를 타세요. 파란 컨테이너 아래쪽을 가린 빨간 컨테이너를 옆으로 밀어 차가 나올 길을 만드세요.",
+      "맨 아래 노란 SCOOP 문 앞에서 PS5는 △, Xbox는 Y를 누르세요. R2 또는 RT를 누르는 힘을 조절해 표시가 분홍색 구간 안에 머물게 하세요.",
+      "안쪽 차를 WAiNK로 스캔하세요. 잠금과 경보가 꺼져 있고 일반 추적기가 달린 차량이 확인됐어요.",
+      "내 차로 쓰려면 차고 한 칸을 비우고 포트 겔혼 페이 앤 스프레이로 운전해 가세요. 등록하기 메뉴에 표시된 비용은 $21,650이에요."
     ],
-    "reward": "쿠반 헤르메스 발견 기록",
-    "note": "도감에는 스캔만 해도 기록돼요. 계속 타고 싶다면 정비소에서 개인 차량으로 등록할 수 있는지 확인하세요.",
+    "reward": "알바니 쿠바 헤르메스",
+    "note": "스캔 화면의 $5,850은 미등록 판매 가치예요. 정비소에서 등록할 때 내는 금액과 구분하세요. 폐차장에서 복원하는 일반 헤르메스와도 달라요.",
     "tags": [
       "컨테이너",
-      "불도저",
       "자동차",
       "스탠드아웃",
-      "Throwback"
+      "Throwback",
+      "쿠반 헤르메스",
+      "쿠바 헤르메스",
+      "알바니",
+      "지게차",
+      "HVY TH42",
+      "텔레핸들러",
+      "절단기",
+      "드레이퍼 섬",
+      "25번",
+      "26번"
     ],
     "mapId": "standout-vehicle-298",
     "x": 266.8125,
-    "y": 365.03125,
+    "y": 365.0312,
     "unknown": false,
     "pics": [
       [
         "차량",
-        "https://data.mappulse.gg/games/gta-6/vehicles/albany-cuban-hermes.webp"
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-scoop-container-366.webp",
+        "컨테이너 안 쿠바 헤르메스 · Open GTA 6 Map"
       ],
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-298.webp"
+        "부두",
+        "https://leonidamotorclub.com/vehicles/cuban-hermes-bays-25-and-26.webp",
+        "바닥에 적힌 흰색 25·26번 · Leonida Motor Club"
+      ],
+      [
+        "중장비",
+        "https://leonidamotorclub.com/vehicles/cuban-hermes-hvy-telehandler-by-tracks.webp",
+        "선로 옆 주황색 HVY TH42 · Leonida Motor Club"
+      ],
+      [
+        "컨테이너",
+        "https://leonidamotorclub.com/vehicles/cuban-hermes-open-yellow-container.webp",
+        "파란 컨테이너 아래 노란 문 · Leonida Motor Club"
+      ],
+      [
+        "스캔",
+        "https://leonidamotorclub.com/vehicles/cuban-hermes-standard-tracker-scan.webp",
+        "일반 추적기와 미등록 판매 가치 · Leonida Motor Club"
+      ],
+      [
+        "정비소",
+        "https://qwmudsldpq4jvcad.public.blob.vercel-storage.com/images/11-registration-p8RHomtlXFuOxRtQG1f5xeuGnLT9x2.jpg.display-v1.webp",
+        "포트 겔혼 정비소 등록 메뉴 · 제로텐게임 · GTALAB"
       ]
     ],
-    "action": true
+    "action": true,
+    "chapter": 3,
+    "summary": "빨간 컨테이너 뒤에 노란 문이 숨어 있어요. 선로 옆의 주황색 운반 장비로 길을 내면 차를 꺼낼 수 있어요.",
+    "stepPhotos": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "youtube": {
+      "id": "b7YO5KKM628",
+      "author": "@Chappi3TheCapy",
+      "full": true,
+      "chapters": [
+        [
+          39,
+          "차량 스캔과 일반 추적기"
+        ]
+      ]
+    },
+    "references": [
+      [
+        "Leonida Motor Club · 부두와 차량 스캔",
+        "https://leonidamotorclub.com/gta-6/cars/cuban-hermes/"
+      ],
+      [
+        "GTALAB · 포트 겔혼 등록 화면",
+        "https://www.gtalab.gg/en/news/gta6-cuban-hermes-location"
+      ],
+      [
+        "GTABase · 차량 분류",
+        "https://www.gtabase.com/gta-6/vehicles/cuban-hermes"
+      ],
+      [
+        "Open GTA 6 Map · 위치와 현장 사진 (CC BY 4.0)",
+        "https://fbritoferreira.github.io/gta6/"
+      ]
+    ],
+    "updated": "2027-01-01",
+    "route": [
+      "pay-n-spray-016"
+    ],
+    "routeLabels": [
+      "드레이퍼 섬 부두",
+      "포트 겔혼 페이 앤 스프레이"
+    ],
+    "related": [
+      "box-366",
+      "g-cut"
+    ]
   },
   {
     "id": "car-hot-rods-5",
@@ -11497,19 +11757,20 @@ D.guides = [
   {
     "id": "box-366",
     "cat": "컨테이너",
-    "title": "쿠반 헤르메스 · 366",
+    "title": "쿠바 헤르메스 · 366",
     "en": "Albany Cuban Hermes",
     "region": "드레이퍼 섬",
-    "place": "드레이퍼 섬 남서쪽 부두, 컨테이너 더미 맨 아래 · 컨테이너 크레인 (2) 북쪽",
+    "place": "남서쪽 부두 25·26번 · 파란 컨테이너 아래 노란 SCOOP",
     "who": "공통",
     "steps": [
-      "드레이퍼섬 남서쪽 부두에서 컨테이너 더미 맨 아래 줄을 따라가세요. 빨간 컨테이너에 가려진 문을 찾으세요.",
-      "부두의 주황색 운반 장비로 빨간 컨테이너를 밀어내세요.",
-      "문 앞에서 PS5는 △, Xbox는 Y를 누르세요. R2 또는 RT를 누르는 힘을 조절해 표시가 분홍색 구간 안에 머물게 하세요.",
-      "소유하려면 차고에 한 자리를 비워 두세요. 발견한 차량을 직접 몰고 정비소에 가서 등록하세요."
+      "3챕터 「헤더 부부의 안부」에서 절단기를 받으세요. 드레이퍼 섬 남서쪽 부두에서 바닥에 흰색으로 적힌 25·26번을 찾으세요.",
+      "선로 옆의 주황색 HVY TH42를 타세요. 파란 컨테이너 아래쪽을 가린 빨간 컨테이너를 옆으로 밀어 차가 나올 길을 만드세요.",
+      "맨 아래 노란 SCOOP 문 앞에서 PS5는 △, Xbox는 Y를 누르세요. R2 또는 RT를 누르는 힘을 조절해 표시가 분홍색 구간 안에 머물게 하세요.",
+      "안쪽 차를 WAiNK로 스캔하세요. 잠금과 경보가 꺼져 있고 일반 추적기가 달린 차량이 확인됐어요.",
+      "내 차로 쓰려면 차고 한 칸을 비우고 포트 겔혼 페이 앤 스프레이로 운전해 가세요. 등록하기 메뉴에 표시된 비용은 $21,650이에요."
     ],
-    "reward": "발견 제보 · 쿠반 헤르메스",
-    "note": "드레이퍼섬의 파란 더미 꼭대기에 있는 오토바이와 위치가 달라요. 여기서는 맨 아래 칸 주변까지 확인하세요.",
+    "reward": "알바니 쿠바 헤르메스",
+    "note": "스캔 화면의 $5,850은 미등록 판매 가치예요. 정비소에서 등록할 때 내는 금액과 구분하세요. 폐차장에서 복원하는 일반 헤르메스와도 달라요.",
     "tags": [
       "SCOOP 컨테이너",
       "스쿱",
@@ -11522,24 +11783,99 @@ D.guides = [
       "추가 조건",
       "절단기",
       "Cut-Off Tool",
-      "3챕터"
+      "3챕터",
+      "쿠반 헤르메스",
+      "쿠바 헤르메스",
+      "알바니",
+      "지게차",
+      "HVY TH42",
+      "텔레핸들러",
+      "드레이퍼 섬",
+      "25번",
+      "26번"
     ],
     "mapId": "scoop-container-366",
     "x": 266,
-    "y": 364.71875,
+    "y": 364.7188,
     "chapter": 3,
     "unknown": false,
     "pics": [
       [
-        "보상 차량",
-        "https://data.mappulse.gg/games/gta-6/vehicles/albany-cuban-hermes.webp"
+        "차량",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-scoop-container-366.webp",
+        "컨테이너 안 쿠바 헤르메스 · Open GTA 6 Map"
       ],
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-scoop-container-366.webp"
+        "부두",
+        "https://leonidamotorclub.com/vehicles/cuban-hermes-bays-25-and-26.webp",
+        "바닥에 적힌 흰색 25·26번 · Leonida Motor Club"
+      ],
+      [
+        "중장비",
+        "https://leonidamotorclub.com/vehicles/cuban-hermes-hvy-telehandler-by-tracks.webp",
+        "선로 옆 주황색 HVY TH42 · Leonida Motor Club"
+      ],
+      [
+        "컨테이너",
+        "https://leonidamotorclub.com/vehicles/cuban-hermes-open-yellow-container.webp",
+        "파란 컨테이너 아래 노란 문 · Leonida Motor Club"
+      ],
+      [
+        "스캔",
+        "https://leonidamotorclub.com/vehicles/cuban-hermes-standard-tracker-scan.webp",
+        "일반 추적기와 미등록 판매 가치 · Leonida Motor Club"
+      ],
+      [
+        "정비소",
+        "https://qwmudsldpq4jvcad.public.blob.vercel-storage.com/images/11-registration-p8RHomtlXFuOxRtQG1f5xeuGnLT9x2.jpg.display-v1.webp",
+        "포트 겔혼 정비소 등록 메뉴 · 제로텐게임 · GTALAB"
       ]
     ],
-    "action": true
+    "action": true,
+    "summary": "빨간 컨테이너 뒤에 노란 문이 숨어 있어요. 선로 옆의 주황색 운반 장비로 길을 내면 차를 꺼낼 수 있어요.",
+    "stepPhotos": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "youtube": {
+      "id": "qCfuKvDAKb8",
+      "author": "@제로텐게임",
+      "full": true,
+      "chapters": []
+    },
+    "references": [
+      [
+        "Leonida Motor Club · 부두와 차량 스캔",
+        "https://leonidamotorclub.com/gta-6/cars/cuban-hermes/"
+      ],
+      [
+        "GTALAB · 포트 겔혼 등록 화면",
+        "https://www.gtalab.gg/en/news/gta6-cuban-hermes-location"
+      ],
+      [
+        "GTABase · 차량 분류",
+        "https://www.gtabase.com/gta-6/vehicles/cuban-hermes"
+      ],
+      [
+        "Open GTA 6 Map · 위치와 현장 사진 (CC BY 4.0)",
+        "https://fbritoferreira.github.io/gta6/"
+      ]
+    ],
+    "updated": "2027-01-01",
+    "route": [
+      "pay-n-spray-016"
+    ],
+    "routeLabels": [
+      "드레이퍼 섬 부두",
+      "포트 겔혼 페이 앤 스프레이"
+    ],
+    "related": [
+      "car-throwback-2",
+      "g-cut"
+    ]
   },
   {
     "id": "box-173",
@@ -18153,7 +18489,12 @@ D.guides = [
       "슈퍼카",
       "현장발견",
       "스탠드아웃",
-      "Stock Car"
+      "Stock Car",
+      "그로티",
+      "Grotti RSX",
+      "Grotti Status RSX",
+      "스테이터스 RSX",
+      "견인 트럭"
     ],
     "mapId": "standout-vehicle-290",
     "x": 339.09375,
@@ -18165,11 +18506,23 @@ D.guides = [
         "https://data.mappulse.gg/games/gta-6/vehicles/grotti-status-rsx.webp"
       ],
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-290.webp"
+        "도색 참고",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-290.webp",
+        "차량 도색 참고 이미지 · Open GTA 6 Map"
       ]
     ],
-    "action": false
+    "action": false,
+    "references": [
+      [
+        "Open GTA 6 Map · 위치와 현장 사진 (CC BY 4.0)",
+        "https://fbritoferreira.github.io/gta6/"
+      ],
+      [
+        "Open GTA 6 Map · 견인 트럭 중복 정정",
+        "https://github.com/fbritoferreira/gta6/pull/323"
+      ]
+    ],
+    "updated": "2027-01-01"
   },
   {
     "id": "car-all-terrain-1",
@@ -21905,38 +22258,97 @@ D.guides = [
     "title": "스플래터드 비텔로",
     "en": "Splattered Vitello",
     "region": "카프리",
-    "place": "알록달록한 주택 정면, 탑승 시 키 클로너 필요",
+    "place": "카프리 북서쪽 벨라 로타 드라이브 · 벽돌 진입로",
     "who": "공통",
     "steps": [
-      "카프리에서 여러 색으로 칠한 집을 찾으세요.",
-      "집 정면에 있는 비텔로를 확인하세요.",
-      "방향키 ↑를 길게 눌러 WAiNK를 열고, 화면 중앙에 대상을 맞춘 뒤 R1(PS) 또는 RB(Xbox)로 스캔하세요."
+      "벨라 로타 드라이브에서 벽에 물감이 튄 집을 찾으세요. 벽돌 진입로에 분홍색과 노란색 물감이 튄 비텔로가 있어요.",
+      "방향키 ↑를 길게 눌러 WAiNK를 열고, 화면 중앙에 대상을 맞춘 뒤 R1(PS) 또는 RB(Xbox)로 스캔하세요.",
+      "수영장 쪽으로 돌아가 지붕 아래 작업대에서 루시아의 검은 마스크도 챙기세요.",
+      "스캔을 마치면 바이스 바이닐에서 해당 도색을 구매할 수 있어요. 매장에 가서 도색 목록을 확인하세요."
     ],
     "reward": "스플래터드 비텔로 발견 기록",
-    "note": "자리가 비었다면 게임에서 다른 시간에 돌아오세요. 별도 슬롯에 수동 저장하고 다시 불러오는 방법도 있어요.",
+    "note": "차를 직접 몰려면 3챕터에 얻는 키 클로너가 필요해요. 고급 추적기가 뜬 차량은 4챕터 랜디의 「데일 맘바」를 마치고 후속 전화를 받아야 등록할 수 있어요.",
     "tags": [
       "자동차",
       "슈퍼카",
       "현장발견",
       "스탠드아웃",
       "Fine Art",
-      "Capri"
+      "Capri",
+      "벨라 로타 드라이브",
+      "Vela Rota Drive",
+      "바이스 바이닐",
+      "Vice Vinyl",
+      "스플래터드",
+      "물감",
+      "페인트",
+      "도색",
+      "마스크"
     ],
     "mapId": "standout-vehicle-115",
-    "x": 287.28125,
+    "x": 287.2812,
     "y": 493.375,
     "unknown": false,
     "pics": [
       [
-        "차량",
-        "https://data.mappulse.gg/games/gta-6/vehicles/pegassi-splattered-vitello.webp"
+        "진입로",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-115.webp",
+        "집 앞 벽돌 진입로에 세워 둔 비텔로 · Open GTA 6 Map"
       ],
       [
-        "현장",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-115.webp"
+        "작업대",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-clothing-pickups-006.webp",
+        "집 뒤 수영장 옆 마스크 · Open GTA 6 Map"
+      ],
+      [
+        "매장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-vehicle-mod-shop-011.webp",
+        "바이스 바이닐 매장 · Open GTA 6 Map"
       ]
     ],
-    "action": false
+    "action": false,
+    "summary": "도색만 원한다면 차 문을 열 필요가 없어요. 집 앞에서 차를 스캔하고 뒤뜰에서 루시아 마스크도 챙기세요.",
+    "stepPhotos": [
+      0,
+      null,
+      1,
+      2
+    ],
+    "youtube": {
+      "id": "z3Vh4RGfjtA",
+      "author": "@Dillil",
+      "full": true,
+      "chapters": []
+    },
+    "references": [
+      [
+        "Leonida Nexus · 진입로와 도색 해금, 마스크 위치",
+        "https://leonidanexus.com/guides/pegassi-vitello-locations/"
+      ],
+      [
+        "GTA After Dark · 스캔과 탑승 차이",
+        "https://gtaafterdark.com/guides/standout-vehicle-115/"
+      ],
+      [
+        "Open GTA 6 Map · 위치와 현장 사진 (CC BY 4.0)",
+        "https://fbritoferreira.github.io/gta6/"
+      ]
+    ],
+    "updated": "2027-01-01",
+    "route": [
+      "clothing-pickups-006",
+      "vehicle-mod-shop-011"
+    ],
+    "routeLabels": [
+      "비텔로 · 집 앞",
+      "마스크 · 집 뒤",
+      "바이스 바이닐"
+    ],
+    "related": [
+      "outfit-respirator",
+      "g-clone",
+      "g-advanced-tracker"
+    ]
   },
   {
     "id": "car-fine-art-13",
@@ -34003,7 +34415,7 @@ D.guides = [
       "앞쪽에 CLIVE라고 수놓은 파란 모자에 다가가 모자(Hat) 표시가 뜨면 직접 주우세요."
     ],
     "reward": "클라이브의 파란 동물 무늬 버킷햇",
-    "note": "지도는 노아에게 연락처를 남기는 곳이에요. 모자는 의뢰 마지막 강가에서 줍고, 이후 아이템 휠의 모자 항목에서 다시 쓸 수 있어요.",
+    "note": "지도 ①은 노아를 처음 만나는 곳이고 ②가 모자를 줍는 강가예요. 모자는 빈 우리와 지게차 사이에 떨어져 있어요.",
     "tags": [
       "버킷햇",
       "벙거지",
@@ -34019,16 +34431,73 @@ D.guides = [
       "특수 의상",
       "복장",
       "코스튬",
-      "직접 획득"
+      "직접 획득",
+      "강변",
+      "파란 모자",
+      "Clive",
+      "지게차",
+      "빈 우리"
     ],
     "mapId": "random-event-187",
     "cat": "의상",
     "unknown": false,
     "action": true,
-    "pics": [],
+    "pics": [
+      [
+        "획득",
+        "https://leonida360.com/media/played/locations/gta-6-bring-out-the-chimp-clives-bucket-hat.webp",
+        "루시아가 강변에서 모자를 주운 직후 · Leonida360"
+      ],
+      [
+        "착용",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-clothing-pickups-091.webp",
+        "제이슨이 쓴 파란 CLIVE 버킷햇 · Open GTA 6 Map"
+      ]
+    ],
     "wear": "직접 획득",
     "x": 441.6562,
-    "y": 564.3438
+    "y": 564.3438,
+    "stepPhotos": [
+      null,
+      null,
+      null,
+      null,
+      0
+    ],
+    "youtube": {
+      "id": "4lW52V1qZ_Q",
+      "author": "@Leonida360HQ",
+      "full": true,
+      "chapters": []
+    },
+    "references": [
+      [
+        "Leonida360 · 의뢰 종료 직후의 강변",
+        "https://leonida360.com/guides/gta-6-bring-out-the-chimp-walkthrough/"
+      ],
+      [
+        "GTA Wardrobe · 착용 대상과 색상",
+        "https://gtawardrobe.com/secret-clothing"
+      ],
+      [
+        "Open GTA 6 Map · 위치와 현장 사진 (CC BY 4.0)",
+        "https://fbritoferreira.github.io/gta6/"
+      ]
+    ],
+    "updated": "2027-01-01",
+    "route": [
+      "clothing-pickups-091"
+    ],
+    "routeLabels": [
+      "공항 남쪽 · 노아",
+      "강가 · 빈 우리 옆 모자"
+    ],
+    "atlasLinks": [
+      "clothing-pickups-091"
+    ],
+    "related": [
+      "hat-dodos-rising"
+    ]
   },
   {
     "id": "outfit-ocean-jason",
@@ -34369,24 +34838,70 @@ D.guides = [
       "코스튬",
       "직접 획득",
       "복면",
-      "숨겨진 마스크"
+      "숨겨진 마스크",
+      "스플래터드 비텔로",
+      "물감"
     ],
     "cat": "의상",
     "unknown": false,
     "action": false,
     "pics": [
       [
-        "수영장 옆 작업대",
-        "https://fbritoferreira.github.io/gta6/screenshots/gta6-clothing-pickups-006.webp"
+        "작업대",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-clothing-pickups-006.webp",
+        "집 뒤 수영장 옆 마스크 · Open GTA 6 Map"
+      ],
+      [
+        "진입로",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-115.webp",
+        "집 앞 벽돌 진입로에 세워 둔 비텔로 · Open GTA 6 Map"
       ],
       [
         "착용 모습",
-        "https://www.middleeastgamer.com/wp-content/uploads/2026/12/gta-6-paint-stained-respirator-lucia.jpg"
+        "https://www.middleeastgamer.com/wp-content/uploads/2026/12/gta-6-paint-stained-respirator-lucia.jpg",
+        "루시아가 쓴 마스크 · Middle East Gamer"
       ]
     ],
     "wear": "직접 획득",
     "x": 287.0938,
-    "y": 492.625
+    "y": 492.625,
+    "stepPhotos": [
+      1,
+      0,
+      2
+    ],
+    "youtube": {
+      "id": "AlYGKjObIkM",
+      "author": "@TheGrandTheftGuides",
+      "full": true,
+      "chapters": [
+        [
+          75,
+          "수영장 옆 마스크"
+        ]
+      ]
+    },
+    "references": [
+      [
+        "Open GTA 6 Map · 위치와 현장 사진 (CC BY 4.0)",
+        "https://fbritoferreira.github.io/gta6/"
+      ],
+      [
+        "Leonida Nexus · 진입로와 도색 해금, 마스크 위치",
+        "https://leonidanexus.com/guides/pegassi-vitello-locations/"
+      ]
+    ],
+    "updated": "2027-01-01",
+    "route": [
+      "standout-vehicle-115"
+    ],
+    "routeLabels": [
+      "마스크 · 집 뒤",
+      "비텔로 · 집 앞"
+    ],
+    "related": [
+      "car-fine-art-12"
+    ]
   },
   {
     "id": "outfit-surgical",
@@ -48425,17 +48940,47 @@ D.guides = [
       "키 클로너가 필요하면 3챕터 랜디의 「열쇠도 복사, 돈도 복사」에서 먼저 설치하세요. 차고 안에서 큰 셔터를 열고 차를 꺼내세요.",
       "고급 추적기가 달린 차를 내 차로 등록하려면 4챕터 랜디의 「데일 맘바」를 마치고 후속 전화를 받으세요. 이후 페이 앤 스프레이에서 등록할 수 있어요."
     ],
-    "stepPhotos": [null, null, 0, null, null],
+    "stepPhotos": [
+      null,
+      1,
+      2,
+      null,
+      null
+    ],
     "reward": "금색 크롬 엠페러 벡터",
-    "note": "영상의 $94,000은 게임 내 판매가로 확인되지 않았어요. 미국에서 판매된 2025년형 렉서스 RC F 파이널 에디션의 시작 가격과 같은 금액이에요. 게임에서 벡터의 등록비는 $14,750이고 미등록 판매가 $4,000은 일반 모델 기준이에요.",
+    "note": "이 차고에서 확인한 판매 가치는 $1,975, 등록비는 $14,750이에요. $94,000에 팔 수 있다는 거래 화면은 확인되지 않았어요.",
     "tracker": "고급 추적기",
-    "related": ["g-snap", "g-clone", "g-advanced-tracker"],
-    "updated": "2026-12-26",
+    "related": [
+      "g-snap",
+      "g-clone",
+      "g-advanced-tracker"
+    ],
+    "updated": "2027-01-01",
     "references": [
-      ["GTA Jim · 차고 위치와 차량 정보", "https://gtajim.com/locations/place/vehicle-spawn-093/"],
-      ["GTA After Dark · 차고 진입과 스캔", "https://gtaafterdark.com/guides/vehicle-spawn-093/"],
-      ["Kelley Blue Book · 미국 실차 가격", "https://www.kbb.com/lexus/rc/"],
-      ["PowerPyx · 고급 추적기 차량 등록", "https://www.powerpyx.com/gta-6-how-to-register-advanced-tracker-cars/"]
+      [
+        "Vice Hustle · 차고 안의 차량 스캔",
+        "https://vicehustle.com/vehicles/emperor-vectre/"
+      ],
+      [
+        "Chat Exploded · 차고 옆문",
+        "https://chatexploded.com/locations/waning-sands-gold-coupe-garage/"
+      ],
+      [
+        "GTA Jim · 차고 위치와 차량 정보",
+        "https://gtajim.com/locations/place/vehicle-spawn-093/"
+      ],
+      [
+        "GTA After Dark · 차고 진입과 스캔",
+        "https://gtaafterdark.com/guides/vehicle-spawn-093/"
+      ],
+      [
+        "PowerPyx · 고급 추적기 차량 등록",
+        "https://www.powerpyx.com/gta-6-how-to-register-advanced-tracker-cars/"
+      ],
+      [
+        "Open GTA 6 Map · 위치와 현장 사진 (CC BY 4.0)",
+        "https://fbritoferreira.github.io/gta6/"
+      ]
     ],
     "reel": "DhYFYIvPniK",
     "reelTitle": "@technosharp7 · 차고 위치와 금색 벡터",
@@ -48481,8 +49026,14 @@ D.guides = [
         "웨이닝 샌즈 차고 · 금색 벡터의 차량 스캔 화면 · Open GTA 6 Map"
       ],
       [
-        "차종 참고",
-        "https://img.gtaboss.gg/vehicles/gta-6/vectre/hero-6744acce-render.webp"
+        "차고 입구",
+        "https://images.vicehustle.com/vehicles/emperor-vectre/gta-6-emperor-vectre-dec6-gameplay-07.webp",
+        "차고 앞에 쌓인 두루마리 휴지 · Vice Hustle"
+      ],
+      [
+        "스캔",
+        "https://images.vicehustle.com/vehicles/emperor-vectre/gta-6-emperor-vectre-dec6-waink-01.webp",
+        "미등록 판매 가치 $1,975와 고급 추적기 · Vice Hustle"
       ]
     ]
   },
@@ -48556,7 +49107,7 @@ D.guides = [
       "차가 보이지 않으면 아래 위치 목록에서 다른 지점을 선택하세요. 같은 모델이라도 색상과 잠금 상태가 다를 수 있어요."
     ],
     "reward": "이탈리 RSX",
-    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "note": "일반형은 고급 추적기가 달린 사례가 있어요. 글로리아나 키 모임에서 발견된 상어 이빨 도색 차량은 추적기가 없었어요. 아래 샤크투스 공략에서 두 차량을 비교해 보세요.",
     "tags": [
       "이탈리 RSX",
       "그로티",
@@ -48598,7 +49149,29 @@ D.guides = [
         "차량",
         "https://img.gtaboss.gg/vehicles/gta-6/italirsx/hero-8d4d5ab2-render.webp"
       ]
-    ]
+    ],
+    "related": [
+      "ride-itali-rsx-shark"
+    ],
+    "references": [
+      [
+        "GTA Village · 모임 위치와 소유 화면",
+        "https://gtavillage.com/gta-6/vehicles/10121-gta-6-shark-tooth-grotti-itali-rsx-gloriana-key"
+      ],
+      [
+        "Vice Hustle · 차량 스캔",
+        "https://images.vicehustle.com/vehicles/sharktooth-grotti-itali-rsx/gta-6-sharktooth-grotti-itali-rsx-pricing.webp"
+      ],
+      [
+        "GTA6 Smash · 등록 전후 잔액",
+        "https://gta6smash.com/news/gta-6-shark-tooth-itali-rsx-gloriana-key-registration/"
+      ],
+      [
+        "Open GTA 6 Map · 위치와 현장 사진 (CC BY 4.0)",
+        "https://fbritoferreira.github.io/gta6/"
+      ]
+    ],
+    "updated": "2027-01-01"
   },
   {
     "id": "ride-vapid-riata",
@@ -49020,17 +49593,18 @@ D.guides = [
   {
     "id": "ride-vapid-dominator-gt",
     "cat": "이동수단",
-    "title": "2022년형 도미네이터 GT",
+    "title": "2022년형 도미네이터 GT · SHINYBOI",
     "en": "Vapid Dominator GT",
-    "region": "동부",
-    "place": "차고 안 커스텀 차량",
+    "region": "카탈란 키",
+    "place": "남쪽 해안 주택가 북동쪽 끝 차고",
     "who": "공통",
     "steps": [
-      "동부의 지도 핀으로 이동하세요. ‘차고 안 커스텀 차량’가 이 지점에서 차량을 찾을 단서예요.",
-      "WAiNK로 도미네이터 GT 모델인지 확인하고 운전석 쪽에서 탑승을 시도하세요. 잠긴 차량이라면 화면에 표시된 도구가 필요할 수 있어요."
+      "카탈란 키 남쪽에서 피콕 에스테이츠 건너편으로 뻗은 반도를 찾으세요. 해안 주택가 북동쪽 끝 진입로로 가세요.",
+      "차고 안에서 빨간 지붕과 휠을 확인하고 뒤로 돌아가 번호판을 보세요. SHINYBOI라고 적혀 있어요.",
+      "차를 WAiNK로 스캔하세요. 이 차에는 경보와 일반 추적기가 달려 있어요. 키 클로너가 필요하면 3챕터 랜디의 「열쇠도 복사, 돈도 복사」부터 진행하세요."
     ],
     "reward": "도미네이터 GT",
-    "note": "차량을 발견한 기록과 소유 등록은 별개예요. 소유하려면 정비소에서 등록 가능 여부를 확인하세요.",
+    "note": "스캔 당시 판매 가치는 $1,640, 등록 비용은 $10,750이었어요. 차가 매번 같은 상태로 나타나는지는 확인되지 않았어요.",
     "tags": [
       "도미네이터 GT",
       "바피드",
@@ -49038,7 +49612,16 @@ D.guides = [
       "숨은 차량",
       "숨겨진",
       "희귀",
-      "자동차"
+      "자동차",
+      "SHINYBOI",
+      "샤이니보이",
+      "카탈란 키",
+      "피콕 에스테이츠",
+      "빨간 지붕",
+      "크롬",
+      "빨간 휠",
+      "키 클로너",
+      "일반 추적기"
     ],
     "ride": "hidden",
     "action": false,
@@ -49054,9 +49637,57 @@ D.guides = [
     "areaType": "도로·주차",
     "pics": [
       [
-        "차량",
-        "https://img.gtaboss.gg/vehicles/gta-6/dominator9/hero-32616cc8-render.webp"
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-vehicle-spawn-101.webp",
+        "빨간 지붕과 휠이 보이는 차고 · Open GTA 6 Map"
+      ],
+      [
+        "위치",
+        "https://images.vicehustle.com/vehicles/vapid-dominator-gt/gta-6-vapid-dominator-gt-dec6-map-mid.webp",
+        "반도 끝 주택가의 차고 위치 · Vice Hustle"
+      ],
+      [
+        "번호판",
+        "https://images.vicehustle.com/vehicles/vapid-dominator-gt/gta-6-vapid-dominator-gt-dec6-gameplay-07.webp",
+        "뒷번호판 SHINYBOI · Vice Hustle"
+      ],
+      [
+        "스캔",
+        "https://images.vicehustle.com/vehicles/vapid-dominator-gt/gta-6-vapid-dominator-gt-dec6-waink-01.webp",
+        "일반 추적기와 판매 가치 · Vice Hustle"
       ]
+    ],
+    "summary": "크롬 차체에 빨간 지붕과 휠이 달린 도미네이터 GT예요. 차고 진열대 옆에서 뒷번호판 SHINYBOI를 찾으세요.",
+    "stepPhotos": [
+      1,
+      2,
+      3
+    ],
+    "tracker": "일반 추적기",
+    "youtube": {
+      "id": "44QNjoiF028",
+      "author": "@ViceHustleGTA",
+      "full": true,
+      "chapters": []
+    },
+    "references": [
+      [
+        "Vice Hustle · 위치와 SHINYBOI 스캔",
+        "https://vicehustle.com/vehicles/vapid-dominator-gt/"
+      ],
+      [
+        "GTA Playbook · 차량 구별",
+        "https://gtaplaybook.com/gta6/answers/vapid-dominator/"
+      ],
+      [
+        "Open GTA 6 Map · 위치와 현장 사진 (CC BY 4.0)",
+        "https://fbritoferreira.github.io/gta6/"
+      ]
+    ],
+    "updated": "2027-01-01",
+    "related": [
+      "g-clone",
+      "ride-emperor-vectre"
     ]
   },
   {
@@ -52353,7 +52984,7 @@ D.guides = [
     "cat": "의상",
     "title": "파라솔 기둥에 걸린 콘 캐슬 모자",
     "en": "Cone Castle Cap",
-    "who": "공통",
+    "who": "루시아",
     "region": "왓슨 베이 일대",
     "place": "그라스리버스 콘 캐슬 · 도로 쪽 야외 좌석",
     "steps": [
@@ -52361,7 +52992,7 @@ D.guides = [
       "파라솔 중앙 기둥을 따라 시선을 올리세요. 빨강과 흰색이 섞인 모자가 걸려 있는 쪽에 다가가 집으세요."
     ],
     "reward": "빨강·흰색 콘 캐슬 모자",
-    "note": "매장 밖에서 직접 챙길 수 있어요. 음식을 주문할 필요는 없어요.",
+    "note": "루시아가 쓰는 모자예요. 음식을 주문하지 않아도 주울 수 있어요. 티셔츠도 원하면 매장 옆 노란 픽업 뒤로 가세요.",
     "tags": [
       "의상",
       "옷장",
@@ -52370,18 +53001,52 @@ D.guides = [
       "캡",
       "야구 모자",
       "숨겨진",
-      "줍기"
+      "줍기",
+      "콘캐슬",
+      "Cone Castle"
     ],
     "wear": "직접 획득",
     "action": true,
     "unknown": false,
-    "pics": [],
+    "pics": [
+      [
+        "디자인",
+        "https://gtawardrobe.com/items/cone-castle-cap-red-and-white.webp",
+        "빨강과 흰색 콘 캐슬 캡 · GTA Wardrobe"
+      ]
+    ],
     "mapId": "clothing-pickups-041",
     "x": 383.7812,
     "y": 589.3125,
     "atlasLinks": [
       "cafe-takeout-103"
-    ]
+    ],
+    "related": [
+      "outfit-cone-castle-tee"
+    ],
+    "stepPhotos": [
+      null,
+      0
+    ],
+    "references": [
+      [
+        "GTA Town · 루시아 착용",
+        "https://gtatown.com/style/clothes/cone-castle-cap"
+      ],
+      [
+        "GTA Jim · 파라솔과 픽업 위치",
+        "https://gtajim.com/locations/place/clothing-pickups-054/"
+      ],
+      [
+        "GTA Wardrobe · 착용 대상과 색상",
+        "https://gtawardrobe.com/secret-clothing"
+      ],
+      [
+        "Open GTA 6 Map · 위치와 현장 사진 (CC BY 4.0)",
+        "https://fbritoferreira.github.io/gta6/"
+      ]
+    ],
+    "updated": "2027-01-01"
   },
   {
     "id": "shades-aviators",
@@ -53705,5 +54370,450 @@ D.guides = [
     "mapId": "vehicle-spawn-182",
     "x": 313,
     "y": 370.875
+  },
+  {
+    "id": "outfit-cone-castle-tee",
+    "cat": "의상",
+    "title": "노란 픽업 뒤의 콘 캐슬 티셔츠",
+    "en": "Cone Castle T-Shirt",
+    "region": "왓슨 베이",
+    "place": "그래스리버스 콘 캐슬 · 매장 옆 노란 바이슨",
+    "who": "공통",
+    "summary": "파라솔 아래에서 모자만 챙기셨나요? 매장 옆 픽업트럭 뒤로 가면 흰 티셔츠도 무료로 얻을 수 있어요.",
+    "steps": [
+      "왓슨 베이 북쪽에서 콘 캐슬 간판을 찾으세요. 체리 포퍼 아이스크림 트럭이 보인다면 북서쪽으로 조금 더 걸어가세요.",
+      "노란색 브라바도 바이슨의 뒤쪽에 바짝 서세요. 흰색 적재함 안을 내려다보고 티셔츠 표시가 뜨면 주우세요.",
+      "옷장의 상의에서 왼쪽 가슴에 콘 캐슬 로고가 있는 흰색 티셔츠를 찾아보세요."
+    ],
+    "reward": "콘 캐슬 흰색 티셔츠",
+    "note": "루시아와 제이슨이 입을 수 있는 옷입니다. 한 번 주웠을 때 두 옷장에 동시에 들어가는지는 확인되지 않았어요.",
+    "tags": [
+      "의상",
+      "직접 획득",
+      "옷장",
+      "상의",
+      "반팔",
+      "티셔츠",
+      "콘캐슬",
+      "바이슨",
+      "픽업트럭",
+      "트럭 짐칸",
+      "Bravado Bison",
+      "그라스리버스",
+      "Grassrivers",
+      "무료"
+    ],
+    "wear": "직접 획득",
+    "unknown": false,
+    "action": true,
+    "pics": [
+      [
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-clothing-pickups-054.webp",
+        "노란 픽업 뒤에 뜬 티셔츠 획득 표시 · Open GTA 6 Map"
+      ],
+      [
+        "디자인",
+        "https://gtawardrobe.com/items/cone-castle-t-shirt-white.webp",
+        "흰 티셔츠 왼쪽 가슴의 로고 · GTA Wardrobe"
+      ]
+    ],
+    "stepPhotos": [
+      null,
+      0,
+      1
+    ],
+    "youtube": {
+      "id": "14Bc5l37d3Y",
+      "author": "@Dragonsubmann",
+      "full": true,
+      "chapters": []
+    },
+    "mapId": "clothing-pickups-054",
+    "x": 383.484375,
+    "y": 589.1875,
+    "references": [
+      [
+        "GTA Jim · 픽업과 파라솔",
+        "https://gtajim.com/locations/place/clothing-pickups-054/"
+      ],
+      [
+        "Magic Game World · 두 매장 구별",
+        "https://www.magicgameworld.com/gta-6-where-to-get-the-cone-castle-shirt-and-find-three-unusual-bravado-bisons/"
+      ],
+      [
+        "Vice HQ · 무료 습득",
+        "https://vicehq.gg/clothing/items/cone-castle-t-shirt/"
+      ],
+      [
+        "GTA Wardrobe · 착용 대상과 색상",
+        "https://gtawardrobe.com/secret-clothing"
+      ],
+      [
+        "Open GTA 6 Map · 위치와 현장 사진 (CC BY 4.0)",
+        "https://fbritoferreira.github.io/gta6/"
+      ]
+    ],
+    "updated": "2027-01-01",
+    "route": [
+      "clothing-pickups-041",
+      "clothing-pickups-070"
+    ],
+    "routeLabels": [
+      "콘 캐슬 티셔츠",
+      "파라솔의 모자",
+      "체리 포퍼 티셔츠"
+    ],
+    "related": [
+      "hat-cone",
+      "outfit-cherry-popper"
+    ]
+  },
+  {
+    "id": "hat-dodos-rising",
+    "cat": "의상",
+    "title": "북극곰이 떠난 뒤 남는 도도스 라이징 모자",
+    "en": "Dodos Rising Cap (Black)",
+    "region": "바이스 시티",
+    "place": "사우스사이드 또는 I-97 고가도로 · 동물 보호 트럭 시위",
+    "who": "공통",
+    "summary": "트럭에서 뛰쳐나온 북극곰을 따라가면 모자를 놓치기 쉬워요. 곰이 떠나면 트럭 옆 도로로 돌아오세요.",
+    "steps": [
+      "흰 동물 보호 트럭 앞을 사람들이 막고 있는지 보세요. 북극곰을 풀어 달라는 팻말이 단서예요.",
+      "운전사에게 말을 걸고 문을 열라는 선택지(Open the doors)를 고르세요. 적재함 뒤를 피해 옆으로 물러나세요.",
+      "곰이 달아난 뒤 트럭 옆 시위대가 있던 도로에서 검은 모자를 직접 주우세요.",
+      "옷장에서 모자 → 야구 모자 → Merch로 들어가 빨간 도도새 로고를 확인하세요."
+    ],
+    "reward": "도도스 라이징 검정 야구 모자",
+    "note": "두 핀은 각각 사건을 목격한 지점이에요. 매번 발생하는 사건은 아니며, 노아의 침팬지 임무와 따로 진행돼요.",
+    "tags": [
+      "의상",
+      "직접 획득",
+      "옷장",
+      "모자",
+      "도도스",
+      "도도새",
+      "야구모자",
+      "볼캡",
+      "곰 트럭",
+      "북극곰",
+      "시위대",
+      "Free the Bear",
+      "랜덤 이벤트",
+      "우연한 사건",
+      "I-97"
+    ],
+    "wear": "직접 획득",
+    "unknown": false,
+    "action": true,
+    "pics": [
+      [
+        "착용",
+        "https://chatexploded.com/img/dodos-cap/cap.jpg",
+        "제이슨의 야구 모자 목록에서 확인한 빨간 로고 · Chat Exploded"
+      ],
+      [
+        "사건",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-random-event-348.webp",
+        "I-97에서 목격된 트럭과 시위대 · Open GTA 6 Map"
+      ],
+      [
+        "트럭",
+        "https://chatexploded.com/img/dodos-cap/doors.jpg",
+        "적재함 문이 열리는 장면 · Chat Exploded"
+      ],
+      [
+        "획득",
+        "https://chatexploded.com/img/dodos-cap/pickup.jpg",
+        "노면에서 주운 뒤 뜨는 Dodos Rising Cap 알림 · Chat Exploded"
+      ]
+    ],
+    "stepPhotos": [
+      1,
+      2,
+      3,
+      0
+    ],
+    "mapId": "clothing-pickups-097",
+    "x": 462.21875,
+    "y": 588.125,
+    "references": [
+      [
+        "Chat Exploded · 트럭과 획득 알림",
+        "https://chatexploded.com/locations/dodos-rising-cap/"
+      ],
+      [
+        "Magic Game World · 운전사 선택지",
+        "https://www.magicgameworld.com/gta-6-how-to-get-the-pollo-diablo-and-dodos-rising-caps-during-two-roadside-encounters/"
+      ],
+      [
+        "GTA Wardrobe · 착용 대상과 색상",
+        "https://gtawardrobe.com/secret-clothing"
+      ],
+      [
+        "Open GTA 6 Map · 위치와 현장 사진 (CC BY 4.0)",
+        "https://fbritoferreira.github.io/gta6/"
+      ]
+    ],
+    "updated": "2027-01-01",
+    "route": [
+      "random-event-348"
+    ],
+    "routeLabels": [
+      "사우스사이드 목격 지점",
+      "I-97 목격 지점"
+    ],
+    "atlasLinks": [
+      "random-event-227",
+      "random-event-348"
+    ],
+    "related": [
+      "outfit-clive-hat"
+    ]
+  },
+  {
+    "id": "hat-gellhorn-raceway",
+    "cat": "의상",
+    "title": "웨이드 옆에 놓인 겔혼 레이스웨이 모자",
+    "en": "Gellhorn Raceway Cap",
+    "region": "포트 겔혼",
+    "place": "겔혼 레이스웨이 · 운영자 옆 검은 탁자",
+    "who": "공통",
+    "summary": "경주를 고르는 화면만 뜨면 옆으로 한 걸음 비켜 보세요. 모자는 웨이드 옆 탁자에 있어요.",
+    "steps": [
+      "포트 겔혼의 겔혼 레이스웨이에서 파란 민소매를 입은 경주 진행자 웨이드를 찾으세요.",
+      "흰색 의자 앞 검은 접이식 탁자를 보세요. 빨강과 흰색이 섞인 모자 쪽으로 다가가 직접 주우세요."
+    ],
+    "reward": "겔혼 레이스웨이 야구 모자",
+    "note": "운영자에게 말을 걸 때와 모자를 주울 때 뜨는 안내가 달라요. 경주 메뉴가 열리면 닫고 탁자 옆으로 이동하세요.",
+    "tags": [
+      "의상",
+      "직접 획득",
+      "옷장",
+      "모자",
+      "볼캡",
+      "야구 모자",
+      "겔혼 레이스웨이",
+      "겔혼 경주장",
+      "웨이드",
+      "Wade",
+      "레이싱"
+    ],
+    "wear": "직접 획득",
+    "unknown": false,
+    "action": true,
+    "pics": [
+      [
+        "현장",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-clothing-pickups-071.webp",
+        "흰 의자 왼편, 검은 탁자 위에 놓인 빨강·흰색 모자 · Open GTA 6 Map"
+      ]
+    ],
+    "stepPhotos": [
+      null,
+      0
+    ],
+    "mapId": "clothing-pickups-071",
+    "x": 301.96875,
+    "y": 438.875,
+    "references": [
+      [
+        "Magic Game World · 웨이드와 탁자",
+        "https://www.magicgameworld.com/gta-6-where-to-shop-for-dirt-merchants-shirts-and-pick-up-the-raceway-cap-in-port-gellhorn/"
+      ],
+      [
+        "Leonida Index · 웨이드 옆 모자 위치",
+        "https://theleonidaindex.com/guides/cosmetics/unlockable-clothing/"
+      ],
+      [
+        "Open GTA 6 Map · 위치와 현장 사진 (CC BY 4.0)",
+        "https://fbritoferreira.github.io/gta6/"
+      ]
+    ],
+    "updated": "2027-01-01",
+    "related": [
+      "hat-cone"
+    ]
+  },
+  {
+    "id": "hat-lezard-green",
+    "cat": "의상",
+    "title": "팔러 아파트의 초록 레자르 버킷햇",
+    "en": "Lézard Bucket Hat (Green, Red & Blue)",
+    "region": "바이스 시티",
+    "place": "록리지 · 팔러 아파트 내부",
+    "who": "루시아",
+    "summary": "초록 바탕에 빨강과 파랑이 섞인 벙거지는 팔러 아파트 안에서 찾을 수 있어요.",
+    "steps": [
+      "록리지에서 사이퍼 몰 남쪽으로 내려가세요. Parlor Apartments 간판이 큰 분홍색 건물이 목표예요.",
+      "아파트 안에서 모자 줍기 표시를 찾으세요. 지도는 건물 위치를 가리키며 정확한 층과 호수는 아직 확인되지 않았어요.",
+      "루시아의 옷장에서 모자 → 버킷햇을 열고 Lézard 아래 색상명 Green, Red & Blue를 확인하세요."
+    ],
+    "reward": "초록 바탕 레자르 무늬 버킷햇",
+    "note": "거리에서 NPC가 쓰고 다니는 빨간 레자르와 색상이 달라요. 제이슨 착용 여부는 미확인이에요.",
+    "tags": [
+      "의상",
+      "직접 획득",
+      "옷장",
+      "모자",
+      "벙거지",
+      "레자드",
+      "레자르",
+      "초록 버킷햇",
+      "Lezard",
+      "Parlor Apartments",
+      "록리지",
+      "Rockridge"
+    ],
+    "wear": "직접 획득",
+    "unknown": false,
+    "action": true,
+    "pics": [
+      [
+        "착용",
+        "https://fbritoferreira.github.io/gta6/screenshots/gta6-clothing-pickups-055.webp",
+        "루시아 옷장에 표시된 초록·빨강·파랑 색상명 · Open GTA 6 Map"
+      ]
+    ],
+    "stepPhotos": [
+      null,
+      null,
+      0
+    ],
+    "mapId": "clothing-pickups-055",
+    "x": 470.53125,
+    "y": 489.78125,
+    "references": [
+      [
+        "Magic Game World · 건물 외관과 색상",
+        "https://www.magicgameworld.com/gta-6-where-to-pick-up-clives-bucket-hat-and-the-green-lezard-bucket-hat/"
+      ],
+      [
+        "GTA Jim · 건물 위치",
+        "https://gtajim.com/locations/place/clothing-pickups-055/"
+      ],
+      [
+        "Open GTA 6 Map · 위치와 현장 사진 (CC BY 4.0)",
+        "https://fbritoferreira.github.io/gta6/"
+      ]
+    ],
+    "updated": "2027-01-01",
+    "related": [
+      "npc-bucket",
+      "outfit-clive-hat"
+    ]
+  },
+  {
+    "id": "ride-itali-rsx-shark",
+    "cat": "이동수단",
+    "title": "샤크투스 이탈리 RSX",
+    "en": "Grotti Itali RSX · Shark Tooth",
+    "region": "글로리아나 키",
+    "place": "옛 아쿠아 스타디움 · 히트 앤 런 VC 모임 주차장",
+    "who": "공통",
+    "tags": [
+      "자동차",
+      "스포츠카",
+      "그로티",
+      "이탈리 RSX",
+      "샤크 투스",
+      "샤크투스",
+      "Sharktooth",
+      "Shark Tooth",
+      "상어 이빨",
+      "Hit N Run VC",
+      "아쿠아 스타디움",
+      "키 클로너",
+      "추적기 없음"
+    ],
+    "ride": "event",
+    "action": true,
+    "unknown": false,
+    "mapId": "race-046",
+    "x": 533.3,
+    "y": 569.4,
+    "route": [
+      "pay-n-spray-008"
+    ],
+    "routeLabels": [
+      "히트 앤 런 VC 모임",
+      "다운타운 페이 앤 스프레이"
+    ],
+    "summary": "이탈리 RSX 옆면에 하얀 상어 이빨이 보이나요? 이 차는 주차장에서 가져와 다운타운 정비소에서 $40,650에 등록한 기록이 있어요.",
+    "steps": [
+      "글로리아나 키 남쪽의 옛 아쿠아 스타디움으로 가세요. 노란 건물 옆 주차장에서 히트 앤 런 VC 모임을 찾으세요. 지도 ①은 모임 자리예요.",
+      "차량 옆면을 보고 WAiNK로 스캔하세요. 이 차는 키 클로너가 필요했고 경보와 추적기는 없었어요. 같은 모델도 상태가 다를 수 있어요.",
+      "3챕터 랜디의 「열쇠도 복사, 돈도 복사」에서 키 클로너를 받았다면 잠금을 풀고 다운타운 페이 앤 스프레이로 가세요. 내 차로 쓸 때는 차고 한 칸을 비워 두세요.",
+      "정비소에서 등록하기를 선택하기 전에 금액을 보세요. 등록에 체크가 생기고 잔액이 $834,683에서 $794,033으로 줄어든 사례예요."
+    ],
+    "pics": [
+      [
+        "차량",
+        "https://images.vicehustle.com/vehicles/sharktooth-grotti-itali-rsx/gta-6-sharktooth-grotti-itali-rsx-pricing.webp",
+        "옆면의 상어 이빨과 추적기 없음 표시 · Vice Hustle"
+      ],
+      [
+        "위치",
+        "https://files.gtavillage.com/store/5bc0c3fc23c56e246ce881bdb1dae2cf.webp",
+        "글로리아나 키 남쪽의 모임 지점 · GTA Village"
+      ],
+      [
+        "등록 전",
+        "https://gta6smash.com/media/desk/f156186c6b031216f6f4.webp",
+        "다운타운 정비소에서 등록하기 직전 · WITS Gaming · GTA6 Smash"
+      ],
+      [
+        "등록 후",
+        "https://gta6smash.com/media/desk/6e1cad81cb2a0a9f0816.webp",
+        "등록 표시와 결제 후 잔액 · WITS Gaming · GTA6 Smash"
+      ]
+    ],
+    "stepPhotos": [
+      1,
+      0,
+      2,
+      3
+    ],
+    "reward": "상어 이빨 도색의 이탈리 RSX · 유료 등록 사례",
+    "note": "정해진 출현 시각이나 무료 등록, 저장 후 다시 불러왔을 때 도색이 유지되는지는 확인되지 않았어요. 미등록 판매 가치는 스캔한 차량의 예시예요.",
+    "youtube": {
+      "id": "WwkatVBSeLI",
+      "author": "@wits.gaming",
+      "full": true,
+      "chapters": [
+        [
+          498,
+          "정비소에서 등록 전 가격 확인"
+        ],
+        [
+          501,
+          "등록 체크와 잔액 확인"
+        ]
+      ]
+    },
+    "references": [
+      [
+        "GTA Village · 모임 위치와 소유 화면",
+        "https://gtavillage.com/gta-6/vehicles/10121-gta-6-shark-tooth-grotti-itali-rsx-gloriana-key"
+      ],
+      [
+        "Vice Hustle · 차량 스캔",
+        "https://images.vicehustle.com/vehicles/sharktooth-grotti-itali-rsx/gta-6-sharktooth-grotti-itali-rsx-pricing.webp"
+      ],
+      [
+        "GTA6 Smash · 등록 전후 잔액",
+        "https://gta6smash.com/news/gta-6-shark-tooth-itali-rsx-gloriana-key-registration/"
+      ],
+      [
+        "Open GTA 6 Map · 위치와 현장 사진 (CC BY 4.0)",
+        "https://fbritoferreira.github.io/gta6/"
+      ]
+    ],
+    "updated": "2027-01-01",
+    "related": [
+      "ride-itali-rsx",
+      "g-clone",
+      "g-advanced-tracker"
+    ]
   }
 ];

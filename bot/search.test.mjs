@@ -165,6 +165,20 @@ test('real-world makes and model spellings find the corresponding vehicle guides
  assert(!search(catalog,'차량','우라칸').some(g=>g.id==='car-donks-3'))
 })
 
+test('specific garage and meet searches keep the scan distinct from the base car',()=>{
+ for(const [q,id,tracker] of [
+  ['샤크투스','ride-itali-rsx-shark','추적기 없음'],
+  ['이탈리 RSX','ride-itali-rsx','고급 추적기'],
+  ['SHINYBOI','ride-vapid-dominator-gt','일반 추적기'],
+  ['쿠반 헤르메스','car-throwback-2','일반 추적기']
+ ]){
+  const row=first('차량',q)
+  assert.equal(row?.id,id,q)
+  assert.equal(row.tracker,tracker,q)
+ }
+ assert(search(catalog,'차량','페라리 SF90',30).some(g=>g.id==='ride-itali-rsx-shark'))
+})
+
 test('trackers retain the scanned location, edition and uncertainty in vehicle and map searches',()=>{
  const rows=new Map([...catalog.guides,...catalog.pins].map(r=>[r.id,r]))
  for(const g of data('guides').filter(g=>g.cat==='이동수단'))assert(rows.get(g.id).tracker,g.id)

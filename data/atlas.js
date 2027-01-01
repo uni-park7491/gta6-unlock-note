@@ -3248,7 +3248,7 @@ D.atlas = [
 ["ahol-street-art-008","streetart",498.1875,466.4062,"Ahol Street Art: Mattress 168","바이스 시티","screenshots/gta6-ahol-street-art-008.webp","Ahol Street Art",""],
 ["ahol-street-art-009","streetart",473.625,533.9688,"Ahol Street Art: Mattress 433","바이스 시티","screenshots/gta6-ahol-street-art-009.webp","Ahol Street Art",""],
 ["random-event-099","event",346.625,292.625,"Burning Car Collision","북부","screenshots/gta6-random-event-099.webp","Random event",""],
-["card-legends-of-ratface-009","card",478.7188,463.5625,"Legends of Ratface card: Captain Kreuks (Blue)","바이스 시티","screenshots/gta6-card-legends-of-ratface-009.webp","Legends Of Ratface card",""],
+["card-legends-of-ratface-009","card",478,465.8438,"Legends of Ratface card: Captain Kreuks (Blue)","바이스 시티","screenshots/gta6-card-legends-of-ratface-009.webp","Legends Of Ratface card",""],
 ["random-event-100","event",336.5,300.0312,"Kitty Litter Drug Ring","북부","screenshots/gta6-random-event-100.webp","Random event",""],
 ["card-right-wing-012","card",413.125,294.4688,"Right Wing: America's Hero card: Right Wing (White)","북부","screenshots/gta6-card-right-wing-012.webp","Right Wing card",""],
 ["ahol-street-art-010","streetart",471.875,501.7812,"Ahol Street Art: Mattress 292","바이스 시티","screenshots/gta6-ahol-street-art-010.webp","Ahol Street Art",""],
@@ -8908,5 +8908,11 @@ D.atlas = [
 ["vehicle-spawn-528","vehicle",315.625,380.5,"Schyster Deviant '72","포트 겔혼",null,"Standout vehicle",""],
 ["tourist-camera-cafe","equipment",429.75,660.24,"Grassrivers Visitor Center · Cafe waterfront","키 렌토",null,"DSLR Camera · 사진기 탐색 지점",""],
 ["tourist-camera-bench","equipment",428.39,661.86,"Grassrivers Visitor Center · Visitor center benches","키 렌토",null,"DSLR Camera · 사진기 탐색 지점",""],
-["tourist-camera-brush","equipment",431.26,659.95,"Grassrivers Visitor Center · Eastern bank","키 렌토",null,"DSLR Camera · 사진기 탐색 지점",""]
+["tourist-camera-brush","equipment",431.26,659.95,"Grassrivers Visitor Center · Eastern bank","키 렌토",null,"DSLR Camera · 사진기 탐색 지점",""],
+["clothing-pickups-054","clothing",383.484375,589.1875,"Cone Castle T-Shirt","왓슨 베이","screenshots/gta6-clothing-pickups-054.webp","Clothing Pickups",""],
+["clothing-pickups-055","clothing",470.53125,489.78125,"Lézard Bucket Hat","바이스 시티","screenshots/gta6-clothing-pickups-055.webp","Clothing Pickups",""],
+["clothing-pickups-071","clothing",301.96875,438.875,"Gellhorn Raceway Cap","포트 겔혼","screenshots/gta6-clothing-pickups-071.webp","Clothing Pickups",""],
+["clothing-pickups-091","clothing",433.8125,561.34375,"Clive's Bucket Hat","바이스 시티","screenshots/gta6-clothing-pickups-091.webp","Clothing Pickups",""],
+["clothing-pickups-097","clothing",462.21875,588.125,"Dodos Rising Cap","바이스 시티","screenshots/gta6-clothing-pickups-097.webp","Clothing Pickups",""],
+["random-event-916","event",295.0625,401.6875,"Missing Person: Submerged Car","포트 겔혼","screenshots/gta6-random-event-916.webp","Random event",""]
 ];

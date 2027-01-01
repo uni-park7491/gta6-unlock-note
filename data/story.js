@@ -1339,7 +1339,18 @@ D.story = [
     "x": 492.469,
     "y": 482.156,
     "cat": "스토리",
-    "mission": "루시아로 리얼 다임즈의 뮤직비디오 촬영을 마치고 스튜디오에 차를 가져가면 베이럭스의 전용 아이템을 얻는다."
+    "mission": "루시아로 뮤직비디오 촬영을 마치고 스튜디오로 향한다. 도중에 차가 멈춰도 그대로 진행하면 임무 완료와 함께 베이 럭스의 얼룩말 무늬 야구방망이를 자동으로 받는다.",
+    "references": [
+      [
+        "All Things How · 촬영 후 진행 순서",
+        "https://allthings.how/gta-6-cooties-walkthrough/"
+      ],
+      [
+        "All Things How · 방망이 지급 알림 사진",
+        "https://static.allthings.how/wp-content/uploads/2026/11/16-trip-complete-bae-luxes-bat.webp"
+      ]
+    ],
+    "updated": "2027-01-01"
   },
   {
     "id": "story-south-leonida-real-estate",
@@ -1630,7 +1641,24 @@ D.story = [
     "x": 485.438,
     "y": 560.062,
     "cat": "스토리",
-    "mission": "옥상 화보 촬영 뒤 드레콴을 구하면 리얼 다임즈 두 멤버의 전용 아이템과 6,000달러를 받는다."
+    "mission": "옥상 화보 촬영 뒤 드레콴을 구하고 임무를 마치면 6,000달러와 W-10 두 자루를 받는다. 분홍색 표범 무늬는 록시의 W-10, 얼룩말 무늬는 베이 럭스의 W-10이다.",
+    "references": [
+      [
+        "GTAside · 화보 촬영 임무와 보상",
+        "https://gtaside.com/games/gta6/missions/photo-shoot/"
+      ],
+      [
+        "GTAnswers · W-10 두 자루와 지급액",
+        "https://gtanswers.com/walkthrough/mission-66/"
+      ]
+    ],
+    "updated": "2027-01-01",
+    "youtube": {
+      "id": "TlhkOUyc6ek",
+      "author": "@ZaFrostPet",
+      "full": true,
+      "chapters": []
+    }
   },
   {
     "id": "story-its-a-date",
@@ -1896,7 +1924,18 @@ D.story = [
     "x": 501.031,
     "y": 459.562,
     "cat": "스토리",
-    "mission": "공항에서 제이슨이 안드레아를 돕는 구간에 밴에 오르기 전 바닥의 프란시스코 전용 아이템을 확인한다."
+    "mission": "공항에서 제이슨으로 케이터링 트럭을 추격한다. 트럭이 뒤집히고 교전이 끝나면 바닥에 펼쳐진 뒷문 위에서 프란시스코의 LMG 6을 줍는다. 안드레아와 탈출할 밴에 타기 전에 챙긴다.",
+    "references": [
+      [
+        "Leonida360 · 트럭 추격과 탑승 시점",
+        "https://leonida360.com/guides/gta-6-vcia-takedown-walkthrough/"
+      ],
+      [
+        "Leonida360 · LMG 6 획득 위치 사진",
+        "https://leonida360.com/media/played/locations/gta-6-vcia-takedown-francisco-lmg-6-800.webp"
+      ]
+    ],
+    "updated": "2027-01-01"
   },
   {
     "id": "story-tie-up-loose-ends",
@@ -2183,11 +2222,29 @@ D.story = [
     "num": 0,
     "kind": "낯선 사람",
     "chapter": 2,
-    "place": "",
+    "place": "포트 겔혼 · 스타렛 모텔 또는 247 편의점",
     "giver": "Alvan West",
     "who": "제이슨과 루시아",
     "cat": "스토리",
-    "mission": "휴대폰에 추가된 켈리 카운티 제보 전화로 연락한다. 모제스 정비소 맞은편 덩굴로 덮인 창고에 들어가 사물함 세 곳의 액자 사진을 각각 조사한다."
+    "mission": "스타렛 모텔 관리실이나 딜라이츠 남쪽 247 편의점 외벽에서 실종 전단을 읽고 켈리 카운티 제보 전화로 연락한다. 모제스 정비소 맞은편 폐창고에서 사물함 속 사진 세 장을 조사한다. 연못의 침수 차량, 폐차장의 분홍 차 트렁크, 급수탑 옆 트레일러 바닥을 각각 조사하고 신고한 뒤 창고로 돌아간다.",
+    "references": [
+      [
+        "인벤 · 실종 관광객 수색",
+        "https://www.inven.co.kr/board/gta6/6587/103"
+      ],
+      [
+        "PowerPyx · 전단과 수색 지점 세 곳",
+        "https://www.powerpyx.com/gta-6-gellhorns-missing-tourists-walkthrough/"
+      ],
+      [
+        "GameTA · 현장별 단서 사진",
+        "https://gameta.gg/gta6/guides/gellhorns-missing-tourists/"
+      ]
+    ],
+    "updated": "2027-01-01",
+    "related": [
+      "collect-missing"
+    ]
   },
   {
     "id": "story-missing-person",

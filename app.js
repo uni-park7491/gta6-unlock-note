@@ -235,7 +235,7 @@ for(const [oldId,targetId] of Object.entries(D.field.retiredPins)){
  if(target){
   // The URL and saved state belong to the old pin. The caption, model and scan belong to its replacement.
   Object.assign(old,target,{id:old.id,mid:oldId,
-   localName:'이전 위치 · '+(target.localName||target.en),note:'중복 등록된 지점이에요. 지도에는 정정된 위치를 표시했어요.',related:[target.id]})
+   localName:'이전 위치 · '+(target.localName||target.en),note:'위치가 정정됐어요. 지도에는 현재 확인된 지점을 표시했어요.',related:[target.id]})
   if(Object.hasOwn(D.vehicles.index,target.id))D.vehicles.index[old.id]=D.vehicles.index[target.id]
   if(Object.hasOwn(window.VEHICLE_PRICES,target.id))window.VEHICLE_PRICES[old.id]=window.VEHICLE_PRICES[target.id]
  }else{
@@ -283,7 +283,7 @@ function prepareFieldPhotos(){
   'gta6-fence':'7 14',
   'weapon-spawn':'2',
   'gta6-hidden-package':'17 90',
-  'gta6-clothing-pickups':'17 33 70',
+  'gta6-clothing-pickups':'6 17 33 54 70-71',
   'gta6-weapon-spawn':'20 28 77',
   'parachuting':'2',
   'safehouse':'3',
@@ -303,7 +303,7 @@ function prepareFieldPhotos(){
   'gta6-treasure':'10-50',
   'gta6-underwater':'4',
   'message-bottle':'1-6',
-  'gta6-vehicle-spawn':'53 93 127 143 168 182 272 321',
+  'gta6-vehicle-spawn':'53 93 101 127 143 168 182 272 321',
   'gta6-mini-golf':'2',
  }
  for(const [prefix,ranges] of Object.entries(files)){

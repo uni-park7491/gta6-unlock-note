@@ -325,8 +325,8 @@ D.rewards = {
   ],
   "car-throwback-2": [
     {
-      "label": "쿠반 헤르메스",
-      "url": "https://data.mappulse.gg/games/gta-6/vehicles/albany-cuban-hermes.webp"
+      "label": "쿠바 헤르메스",
+      "url": "https://fbritoferreira.github.io/gta6/screenshots/gta6-scoop-container-366.webp"
     }
   ],
   "car-hot-rods-5": [
@@ -1833,8 +1833,8 @@ D.rewards = {
   ],
   "box-366": [
     {
-      "label": "쿠반 헤르메스",
-      "url": "https://data.mappulse.gg/games/gta-6/vehicles/albany-cuban-hermes.webp"
+      "label": "쿠바 헤르메스",
+      "url": "https://fbritoferreira.github.io/gta6/screenshots/gta6-scoop-container-366.webp"
     }
   ],
   "box-173": [
@@ -3959,8 +3959,8 @@ D.rewards = {
   ],
   "ride-emperor-vectre": [
     {
-      "label": "벡터 · 차종 참고",
-      "url": "https://img.gtaboss.gg/vehicles/gta-6/vectre/hero-6744acce-render.webp"
+      "label": "2020년형 벡터 · 금색 크롬",
+      "url": "https://fbritoferreira.github.io/gta6/screenshots/gta6-vehicle-spawn-093.webp"
     }
   ],
   "ride-kamacho": [
@@ -4025,8 +4025,8 @@ D.rewards = {
   ],
   "ride-vapid-dominator-gt": [
     {
-      "label": "도미네이터 GT · 차종 참고",
-      "url": "https://img.gtaboss.gg/vehicles/gta-6/dominator9/hero-32616cc8-render.webp"
+      "label": "2022년형 도미네이터 GT · SHINYBOI",
+      "url": "https://fbritoferreira.github.io/gta6/screenshots/gta6-vehicle-spawn-101.webp"
     }
   ],
   "ride-grotti-carbonizzare": [

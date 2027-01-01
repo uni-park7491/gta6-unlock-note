@@ -223,6 +223,7 @@ window.VehicleTrackers=(()=>{
   examples[name]=['없음','택시 5종의 공통 자료 기준이에요. 차종별 스캔은 아직 확인되지 않았어요.']
  const cartPrimo=['미확인','쇼핑카트 차량의 스캔에서 추적기 칸이 비어 있어요. 현장에서 다시 확인하세요.']
  const variants={
+  'ride-itali-rsx-shark':['없음','글로리아나 키 모임에서 스캔한 상어 이빨 도색 차량 기준이에요.'],
   'ride-albany-primo-cart':cartPrimo,
   'car-moses-vamos':['없음','모제스 의뢰 중 그레이슨 차고의 바모스 기준이에요.'],
   'ride-pfister-comet-s2-hardtop':['없음','피트 차고 뒤 노란 29번을 스캔한 결과예요.'],
@@ -266,7 +267,7 @@ window.VehicleTrackers=(()=>{
   if(!v&&g?.key==='vehicle')v=linked.get(g.mid)
   if(!v&&g?.key!=='vehicle'&&g?.cat!=='이동수단')return null
   const name=v?.en,report=byName.get(name)
-  const pin=points[g?.mid]||(g?.tracker&&!g.route?.length&&points[g.mapId])
+  const pin=points[D.field?.retiredPins?.[g?.mid]||g?.mid]||(g?.tracker&&!g.route?.length&&points[g.mapId])
   const example=variants[g?.id]||pin||examples[name]
   let [value,detail]=example||[report||'미확인']
   if(!example&&value.includes(' / ')){

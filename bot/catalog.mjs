@@ -42,13 +42,16 @@ const guides=[...D.guides,...D.story].filter(g=>!g.supersededBy).map(g=>{
  const {price,tracker,trackerDetail,keywords}=trackerData(g)
  const model=D.vehicles.models[D.vehicles.index[id]]
  const image=!unknown&&meta.image.startsWith('https://')&&meta.image!==domain+'/icon180.png'?meta.image:undefined
+ // A new sighting with a video should not outrank the main guide for the whole make.
+ const featureAliases=g.youtube&&!g.ride
+ const realNames=ctx.window.RealCars.words(model).split(' ')
  const vehicle=cat==='이동수단'||!!g.ride||!!price
  const summary=g.summary||g.mission||g.steps?.[0]||g.reward
  const steps=!spoiler&&!unknown&&Array.isArray(g.steps)?g.steps.filter(s=>typeof s==='string'):undefined
  return {id,title,cat,path,region,place,chapter,tracker,trackerDetail,price,image,summary,steps,hint:D.timing[id]?.hint,
   map:hasLocation(g),vehicle,unknown:unknown||undefined,spoiler:spoiler||undefined,
-  key:normalize(title),names:terms(g.en,g.alias,g.aliases,g.reward,model?.model,model?.en,model?.en?.split(' ').slice(1).join(' '),g.youtube&&ctx.window.RealCars.words(model).split(' ')),
-  terms:terms(cat,g.tags,g.areas,g.routeLabels,region,place,keywords,g.giver,g.kind,g.who,model?.type,model?.make,!g.youtube&&ctx.window.RealCars.words(model).split(' '),ScreenCars.entries.get(id)?.words,ctx.window.CustomRecords.get(id)?.words,
+  key:normalize(title),names:terms(g.en,g.alias,g.aliases,g.reward,model?.model,model?.en,model?.en?.split(' ').slice(1).join(' '),featureAliases&&realNames),
+  terms:terms(cat,g.tags,g.areas,g.routeLabels,region,place,keywords,g.giver,g.kind,g.who,model?.type,model?.make,!featureAliases&&realNames,ScreenCars.entries.get(id)?.words,ctx.window.CustomRecords.get(id)?.words,
    chapter&&[chapter+'챕터','챕터'+chapter,chapter+'장'],summary)}
 })
 
