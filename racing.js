@@ -223,7 +223,7 @@
     ${b.note?`<small>${b.note}</small>`:''}
     <a href="#${g.id}">차량 도감에서 획득 방법 보기 ›</a>
    </div>
-  </section>${photos.boostGuide(g,true)}`
+  </section>${photos.boostGuide?.(g,true)??''}`
  }
  function strategy(r){
   const guide=tactics[r.group==='elimination'?r.group:r.rule==='supercar'?'open':r.rule]

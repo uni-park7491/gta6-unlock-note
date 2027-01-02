@@ -118,7 +118,7 @@
  // The blue boost preview is documented on the standard bike only. Keep it out of ranked stats.
  function boostGuide(g,inRace=false){
   if(g.id!=='car-race-bikes-5')return ''
-  const shop=g.route[0],b=g.fieldBuild
+  const shop=g.route?.[0]||'vehicle-mod-shop-008',b=g.fieldBuild
   const parts=D.vehicles.models[D.vehicles.index[g.id]].road
   const price=n=>'$'+n.toLocaleString('en-US')
   const nitro=5000
