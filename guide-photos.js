@@ -104,6 +104,17 @@
    }
   }
  }
+ function fieldMetrics(b){
+  return [['속도',b.speed],['가속도',b.accel],['아스팔트 핸들링',b.road],['오프로드 핸들링',b.offroad],['내구성',b.strength]]
+    .map(([name,value])=>'<span>'+name+' <b>'+value.toFixed(1)+'</b></span>').join('')
+ }
+ function fieldRecord(g){
+  const b=g.fieldBuild
+  if(!b)return ''
+  return '<section class="gp-build" aria-label="실플레이 튜닝 기록"><h3>'+esc(b.label)+' · 등록 후</h3>'+
+   '<div class="gp-scores"><strong>도로 '+b.roadRating+'점</strong><span>오프로드 '+b.offroadRating+'점</span></div>'+
+   '<div class="gp-metrics">'+fieldMetrics(b)+'</div><p>'+esc(b.note)+'</p></section>'
+ }
  function report({locationPhoto,diagram}){
   if(diagram)return figure(...diagram)
   if(!locationPhoto)return ''
@@ -118,5 +129,5 @@
   const links=g.references.map(([label,url])=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>')
   return '<h3>참고 자료 · <time datetime="'+esc(g.updated)+'">'+esc(g.updated)+'</time></h3><div class="media-tools">'+links.join('')+'</div>'
  }
- window.GuidePhotos={references,lead,markings,trackerCheck,report,atlas,still,gun,guide,covers,image,figure,pair,step,mount}
+ window.GuidePhotos={fieldMetrics,fieldRecord,references,lead,markings,trackerCheck,report,atlas,still,gun,guide,covers,image,figure,pair,step,mount}
 })()

@@ -42,6 +42,9 @@ export function publish(shell){
   assert.equal(atlasById.get(r.id)?.[1],'race',r.id)
   const view=racing.render(r)
   assert(!/undefined|NaN/.test(view)&&view.includes('data-guide-photo'),r.name)
+  const fieldId={superbike:'car-race-bikes-5',supercar:'ride-pfister-comet-s2-120'}[r.group]
+  if(fieldId)assert(view.includes('data-field-build="'+fieldId+'"')&&view.includes('href="#'+fieldId+'"'),r.id+' 실플레이 공략')
+  else assert(!view.includes('data-field-build='),r.id)
   if(!r.target&&r.rule!=='derby'){
    const [surface,min,max]=D.raceGuide.rules[r.rule]
    assert(r.note.includes(min+'~'+max)&&r.note.includes(surface==='road'?'도로':'오프로드'),r.id+' 지도 등급과 대조')
@@ -455,7 +458,8 @@ export function publish(shell){
  assert.equal(toros.routeLabels.length,1+toros.route.length)
  const focus=id=>'<a href="/map?focus='+esc(id)+'">'
  set('garage','GTA6 차량 도감 · 차량별 튜닝 세팅','포르쉐 911, 벤츠 지바겐, 람보르기니 우루스 등 실차 이름으로 닮은 차량을 찾아보세요. 속도형, 오프로드형, 내구성형 세팅과 기본 성능을 비교할 수 있어요.',
-  anchor('vehicle-ratings','산과 도로 레이팅')+' · '+anchor('customs','특수 튜닝과 개조 범위')+' · '+anchor(toros.id,'차드 토로스 획득과 정비소 위치')+' · '+anchor('vehicles','이동수단 공략')+' · '+anchor('rankings','차량 순위')+sections)
+  anchor('vehicle-ratings','산과 도로 레이팅')+' · '+anchor('customs','특수 튜닝과 개조 범위')+' · '+anchor(toros.id,'차드 토로스 획득과 정비소 위치')+' · '+anchor('vehicles','이동수단 공략')+' · '+anchor('rankings','차량 순위')+
+  '<h2>등록 후 실플레이 기록</h2>'+list(D.guides.filter(g=>g.fieldBuild).map(g=>anchor(g.id,g.fieldBuild.label+' · 도로 '+g.fieldBuild.roadRating+'점')))+sections)
  function settingsFor(id){
   const row=garage[D.vehicles.index[id]]
   if(!row||!Object.keys(row.picks).length)return ''
@@ -654,7 +658,7 @@ export function publish(shell){
    if(g.steps?.length)body+='<h2>진행 순서</h2><ol>'+g.steps.map((t,i)=>'<li>'+esc(t)+ctx.window.GuidePhotos.step(g,i)+'</li>').join('')+'</ol>'
    const real=ctx.window.RealCars.labels(D.vehicles.models[D.vehicles.index[id]])
    if(real)body+=para('닮은 실차 · '+real)
-   body+=para(g.note)+Customs.panel(id,false)
+   body+=photos.fieldRecord(g)+para(g.note)+Customs.panel(id,false)
    if(Customs.lookup.has(id)||id==='story-company-cars')body+=anchor('customs','’88 코메트 RWB와 특수 튜닝 비교')
    body+=settingsFor(id)+ctx.window.ScreenCars.planHTML(id,false)
    if(['story-veteran-hunted','story-brets-hunting-decks','outfit-bret-camo','car-all-terrain-2'].includes(id))body+=' '+anchor('hunt-guide','사냥감 판매가와 브렛 수거')
@@ -686,6 +690,7 @@ export function publish(shell){
   }
   if(['story-company-cars','ride-pfister-comet-88','vehicles'].includes(id)||ranks.views.has(id))image=domain+'/photos/company-comet-88.jpg'
   if(['ride-progen-emerus','ride-karin-futo','ride-albany-hermes-50'].includes(id))image=domain+'/'+g.pics[0][1]
+  if(g?.fieldBuild)image=domain+'/'+g.pics[g.fieldBuild.photos[0]][1]
   assert(title&&description&&body,'게시 데이터 누락 '+id)
   const url=domain+path
   const heading=title

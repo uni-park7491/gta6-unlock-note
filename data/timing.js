@@ -3981,6 +3981,9 @@ D.timing = {
       "story-steal-the-zorrusso-for-randy"
     ]
   },
+  "ride-pfister-comet-s2-120": {
+    "hint": "겔혼 슈퍼카 경주가 열린 뒤 루시아로 찾은 사례예요."
+  },
   "ride-pfister-comet-s2-hardtop": {
     "hint": "슈퍼카 경주 초대 문자를 확인하세요. 29번 차량에는 3챕터 랜디 의뢰에서 얻는 키 클로너가 필요해요.",
     "need": [

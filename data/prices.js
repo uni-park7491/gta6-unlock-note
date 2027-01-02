@@ -1076,6 +1076,7 @@ window.VEHICLE_PRICES = {
   "ride-vapid-stanier-55": {"registration":14500,"sale":3950,"note":"일반 차량 가격이에요. 빈티지 바이스 시티 팩으로 받는 차량은 호텔에서 탑승하면 지급돼요."},
   "ride-pfister-comet-s2-cabrio": {"registration":31250,"sale":15000,"note":"일반형과 겔혼 29번에서 확인된 가격이에요. 다른 도색이나 임무 차량은 조건이 달라질 수 있어요."},
   "ride-pfister-comet-s2-cabrio-street": {"registration":31250,"sale":15000,"note":"일반형과 겔혼 29번에서 확인된 가격이에요. 다른 도색이나 임무 차량은 조건이 달라질 수 있어요."},
+  "ride-pfister-comet-s2-120": {"registration":null,"sale":null,"note":"120번은 소유 등록에 성공했어요. 등록비와 판매가는 확인되지 않았어요."},
   "ride-pfister-comet-s2-hardtop": {"registration":31250,"sale":15000,"note":"일반형과 겔혼 29번에서 확인된 가격이에요. 다른 도색이나 임무 차량은 조건이 달라질 수 있어요."},
   "ride-albany-v-str": {"registration":14750,"sale":4000,"note":"일반형 기준 가격이에요. 임무나 특정 도색 차량은 등록과 판매 조건이 다를 수 있어요."},
   "ride-pegassi-toros": {"registration":29900,"sale":13250,"note":"일반형 기준 가격이에요. 임무나 특정 도색 차량은 등록과 판매 조건이 다를 수 있어요."},

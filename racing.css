@@ -19,6 +19,17 @@
 .rc-page summary{font-size:15px;padding:13px 0;justify-content:flex-start}
 .rc-page details[open]{padding-bottom:14px}
 .rc-brief details p{margin:0 0 8px;color:#c3c4d0;font-size:15px}
+.rc-field{display:grid;grid-template-columns:minmax(0,36%) minmax(0,1fr);align-items:center;gap:20px;margin-top:18px;font-size:15px}
+.rc-shots{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.rc-field .rc-rating{gap:12px;margin:8px 0}
+.rc-field .rf-metrics{font-size:13px;color:var(--lr-dim)}
+.rc-field .rf-metrics b{color:#f6f6fa;font-size:15px}
+.rc-field p+small{display:block;margin-top:6px}
+.rc-field a:not(.gp-image){display:inline-block;padding:10px 0;font-size:14px}
+@media(max-width:720px){
+ .rc-field{grid-template-columns:minmax(0,1fr);gap:12px}
+ .rc-shots{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+}
 .rc-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
 .rc-card{min-width:0;background:var(--panel);border:1px solid var(--lr-line);border-radius:14px;overflow:hidden}
 .rc-card:only-child{grid-column:1/-1;display:grid;grid-template-columns:42% minmax(0,1fr);align-items:start}

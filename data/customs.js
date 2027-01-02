@@ -22,7 +22,7 @@
  add('ride-pfister-comet-s2-hardtop','find','코메트 S2 하드톱 · 29번과 GT3 RS 스타일',
   '겔혼 피트에서 29번을 구한 뒤 지붕을 닫아 보세요. 유로폼 오토모티브에서 외형을 맞출 땐 흰 차체, 검은 보닛 통풍구 두 개, 옆면 Comet S2 줄무늬와 PFISTER 윙을 비교해 보세요.',
   'GT3 RS는 외형을 설명하는 별칭이에요. 정확한 부품명과 일반형 천 지붕을 하드톱으로 교체하는 방법은 미확인이에요.',
-  'https://rarethief.com/gta-vi-hardtop-pfister-comet-s2-location/',{shop:'euro',words:'29번 120번 겔혼 하드탑 포르쉐 911 GT3RS',photo:'https://rarethief.com/wp-content/uploads/2026/12/grand-theft-auto-vi-hardtop-pfister-comet-s2-1024x576.png',caption:'겔혼 29번 · 개조 전 · Rare Thief'})
+  'https://rarethief.com/gta-vi-hardtop-pfister-comet-s2-location/',{shop:'euro',words:'29번 겔혼 하드탑 포르쉐 911 GT3RS',photo:'https://rarethief.com/wp-content/uploads/2026/12/grand-theft-auto-vi-hardtop-pfister-comet-s2-1024x576.png',caption:'겔혼 29번 · 개조 전 · Rare Thief'})
  add('ride-declasse-mamba-gt','glitch','맘바 GT ’64 · 흰 해골 무늬',
   '스톡야드 바이스 바이닐 안에 있는 검은 전시차를 찾으세요. 오토바이로 셔터를 받치고 지게차로 꺼낸 뒤 동료로 전환하는 방법이에요.',
   '일반형에 같은 무늬를 구매해 붙일 수 있는지, 전시차가 재접속 후에도 남는지는 미확인이에요.',

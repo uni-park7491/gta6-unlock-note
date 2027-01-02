@@ -27,6 +27,7 @@ function build(){
   // A mural or a wreck is a search hint for the reward, not a second sellable car.
   for(const step of steps)primary.search+=' '+norm([step.title,step.en,step.tags?.join(' '),step.place,step.region].join(' '))
   primary.variants=guides.filter(g=>g!==guide).map(g=>entry(v,g,ranked.get(i),true))
+  primary.fieldGuide=guides.find(g=>g.fieldBuild)
   return primary
  })
  for(const v of ranks)if(!v.guide)catalog.push(entry(v,null,v))
@@ -86,7 +87,8 @@ function metric(label,value){
  return `<div><span>${label}</span><b>${known?value.toFixed(1):'미확인'}</b>
   <i aria-hidden="true" style="--score:${known?Math.min(100,Math.max(0,value*10)):0}%"></i></div>`
 }
-const modelLabel=row=>row.variant?row.guide.title:companyByModel.get(row.v)?.model||row.v.model
+const modelLabel=row=>row.variant||(row.fieldGuide&&row.guide&&row.guide!==row.fieldGuide)
+ ?row.guide.title:companyByModel.get(row.v)?.model||row.v.model
 const regLabel=p=>p.canRegister===false?'등록 불가':Number.isFinite(p.registration)?dollars(p.registration):'미확인'
 const saleLabel=p=>p.canSell===false?'판매 불가':!Number.isFinite(p.sale)?'미확인':dollars(p.sale)+(Number.isFinite(p.saleMax)?'~'+dollars(p.saleMax):'')
 
@@ -159,6 +161,11 @@ function card(row){
  const meta=[v.make,v.year&&v.year+'년'].filter(Boolean).join(' · ')
  const photo=image?`<img alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="${e(image)}" onerror="this.hidden=true">`:''
  const pick=tunes[S.gbTune]
+ const fieldGuide=guide?.fieldBuild?guide:row.fieldGuide
+ const field=fieldGuide?.fieldBuild
+ const record=field?btn('guideItem:'+fieldGuide.id,
+  '<img src="'+e(fieldGuide.pics[field.photos[0]][1])+'" width="64" height="36" loading="lazy" alt=""><span>'+e(field.label)+
+  '<small>실플레이 · 도로 '+field.roadRating+'점</small></span>'+I('ChevronRight',16),'gb-field'):''
  const details=btn(action,I('Gauge',16)+(pick?'세팅 보기':'차량 정보'),'gb-info',title+' 차량 정보','aria-haspopup="dialog"')
  const guideLink=guide?btn('guideItem:'+guide.id,I('MapPin',15)+(guide.atlas?'발견 위치':guide.ride==='sighting'?'차량 식별':'획득 공략'),'gb-guide'):'<span class="gb-missing">위치 미확인</span>'
  return `<article class="gb-card">
@@ -176,6 +183,7 @@ function card(row){
     <div class="gb-tracker">위치 추적기 <b data-tracker="${tracker.grade}">${e(tracker.value)}</b></div>
    </div>
    ${pick?'<div class="gb-gain">'+e(Tuning.change(v,S.gbTune,pick))+(pick.parts.some(Tuning.bar)?'<span>얼티밋</span>':'')+'</div>':''}
+   ${record}
    <div class="gb-actions">${details}${guideLink}<button type="button" class="gb-pick" data-gb-pick="${e(action)}" aria-label="${e(title)} 비교"></button></div>
   </article>`
 }

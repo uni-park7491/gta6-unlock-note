@@ -211,3 +211,11 @@
  display:block;color:var(--aqua);font-size:12px;line-height:1.45;font-weight:550;margin:4px 0 0;overflow-wrap:anywhere
 }
 .garage .real-model{font-size:14px;margin:6px 0 12px}
+
+/* The vehicle information button covers the card behind the player link. */
+.gb-field{position:relative;z-index:1;display:flex;align-items:center;gap:10px;padding:8px 0;text-align:left;line-height:1.45;font-size:13px;border-top:1px solid var(--line);word-break:keep-all}
+.gb-field span{flex:1}
+.gb-field small{display:block;font-size:12px;color:var(--aqua)}
+.gb-field img{border-radius:5px}
+.gb-field:is(:focus-visible,:hover){color:var(--aqua)}
+.spec-tabs:has([data-tune="field"]) button{word-break:keep-all}

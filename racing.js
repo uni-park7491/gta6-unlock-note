@@ -119,7 +119,14 @@
  }
 
  const list=[...entries.values()]
- const related=new Map([['ride-fathom-fr36','race-026']])
+ const related=new Map([['ride-fathom-fr36','race-026'],['ride-pfister-comet-s2-hardtop',keyFor('supercar')]])
+ const fieldGuides=new Map()
+ for(const [group,id] of Object.entries({superbike:'car-race-bikes-5',supercar:'ride-pfister-comet-s2-120'})){
+  const g=D.guides.find(item=>item.id===id)
+  if(!g?.fieldBuild)continue
+  fieldGuides.set(group,g)
+  related.set(id,keyFor(group))
+ }
  for(const r of list)for(const code of r.picks){
   const id=cars[code.replace(/\+$/,'')][0]
   if(!related.has(id))related.set(id,r.id)
@@ -199,6 +206,25 @@
     '타원 트랙 2바퀴째에 9위 이내를 요구한 기록이 있어요. 매 바퀴 화면에 표시되는 통과 순위를 보고, 탈락선보다 한두 자리 앞을 목표로 하세요.',
     '기준 순위 안에 들었다면 무리하게 추월하지 마세요. 8자 트랙에서는 교차로에 들어가기 전에 옆에서 달려오는 차량부터 살피세요.',cite('boone')]
  }
+ // Keep the player's own garage record separate from the recommended parts and price estimates.
+ function fieldRun(group){
+  const g=fieldGuides.get(group)
+  if(!g)return ''
+  const b=g.fieldBuild
+  const shots=b.photos.map(n=>{const [label,url,caption]=g.pics[n];return photos.image(url,caption||label)}).join('')
+  return `<section class="rc-field" data-field-build="${g.id}">
+   <div class="rc-shots" data-photo-group>${shots}</div>
+   <div>
+    <div class="rc-eyebrow">실플레이 · 등록 후 튜닝</div>
+    <h3>${b.label}</h3>
+    <div class="rc-rating"><strong>도로 ${b.roadRating}점</strong><small>오프로드 ${b.offroadRating}점</small></div>
+    <div class="rf-metrics">${photos.fieldMetrics(b)}</div>
+    <p>${b.description}</p>
+    ${b.note?`<small>${b.note}</small>`:''}
+    <a href="#${g.id}">차량 도감에서 획득 방법 보기 ›</a>
+   </div>
+  </section>`
+ }
  function strategy(r){
   const guide=tactics[r.group==='elimination'?r.group:r.rule==='supercar'?'open':r.rule]
   if(!guide)return ''
@@ -221,6 +247,7 @@
    ${r.target?'<small>기록 도전은 대전 레이스 40승과 별개예요. 목표 기록은 현장 안내를 우선하세요.</small>':
     `<details><summary>참가 방법과 보상</summary><p>${group.note}</p><p>${r.note}</p></details>`}
    ${strategy(r)}
+   ${fieldRun(r.group)}
   </section>`
  }
  function render(r){
@@ -332,7 +359,7 @@
     })
     return `<li><a href="${path}?race=${r.id}">${r.name}</a> · ${labels(r)} · ${pin(r.id,'지도')}<p>${selected.join(' / ')} ${r.tip}</p></li>`
    })
-   return `<section><h2>${g.label}</h2><p>${g.note||''}</p><ol>${rows.join('')}</ol></section>`
+   return `<section><h2>${g.label}</h2><p>${g.note||''}</p>${fieldRun(k)}<ol>${rows.join('')}</ol></section>`
   })
   return `<article class="learn rc-page">${header}${paths}<p>${description}</p><section><h2>점수에 맞춘 자동차와 오토바이 세팅</h2>${Object.keys(tactics).map(rule=>strategy({rule,group:rule})).join("")}</section>${sections.join('')}<h2>차량과 개조 부품</h2><div class="rc-cards">${[...examples.values()].join('')}</div>${derby(entries.get('race-016'))}${readmore}</article>`
  }

@@ -226,6 +226,7 @@ window.VehicleTrackers=(()=>{
   'ride-itali-rsx-shark':['없음','글로리아나 키 모임에서 스캔한 상어 이빨 도색 차량 기준이에요.'],
   'ride-albany-primo-cart':cartPrimo,
   'car-moses-vamos':['없음','모제스 의뢰 중 그레이슨 차고의 바모스 기준이에요.'],
+  'ride-pfister-comet-s2-120':['미확인','파란 120번의 추적기와 키 클로너 필요 여부는 확인되지 않았어요.'],
   'ride-pfister-comet-s2-hardtop':['없음','피트 차고 뒤 노란 29번을 스캔한 결과예요.'],
   'ride-pfister-comet-s2-cabrio-street':['고급','일반형 기준이에요. 경주장 남쪽의 29번 하드톱은 추적기가 없어요.'],
   'ride-declasse-mamba-gt':['고급','일반형 기준이에요. 바이스 바이닐 전시차의 등급은 미확인이에요.'],

@@ -18,6 +18,10 @@ ids([...items,...missions,...[...pins].map(id=>'map-'+id)])
 const hermesPhotos=['complete','map','gate','crane','grab','loaded'].map(key=>'photos/hermes-'+key+'.jpg')
 const futoPhotos=['photos/futo-two-tone.jpg','photos/futo-hamlet.jpg','photos/futo-before.jpg','photos/futo-customs.jpg','photos/futo-hood.jpg','photos/futo-wheel.jpg']
 const baysidePhotos=['photos/emerus-bayside.jpg','photos/emerus-bayside-map.jpg']
+const fieldBuildPhotos={
+ 'car-race-bikes-5':['photos/kd-sfb1000-road.jpg'],
+ 'ride-pfister-comet-s2-120':['photos/comet-s2-120-front.jpg','photos/comet-s2-120-road.jpg']
+}
 const photo=u=>{
  const url=new URL(u)
  assert(url.protocol==='https:'&&!url.username&&!url.password&&!url.hash,'사진 주소 확인 '+url.hostname)
@@ -68,6 +72,7 @@ for(const g of guides){
   if(g.id==='ride-albany-hermes-50'&&hermesPhotos.includes(u))continue
   if(g.id==='ride-karin-futo'&&futoPhotos.includes(u))continue
   if(g.id==='ride-progen-emerus'&&baysidePhotos.includes(u))continue
+  if(fieldBuildPhotos[g.id]?.includes(u))continue
   photo(u)
  }
  assert(!g.unknown||!rewards[g.id],g.id)
@@ -118,7 +123,7 @@ export const screenPhotos=[
 ].map(name=>'photos/screen/'+name+'.jpg')
 export const showroomPhotos=['photos/company-comet-88.jpg','photos/company-comet-88-stats.jpg']
 const fleecaPhotos=['arrival','pc','small','vault','cargo','incognito'].map(key=>'photos/fleeca-'+key+'-v2.jpg')
-export const fieldPhotos=[...fleecaPhotos,'photos/hunt-bear.jpg','photos/sunset-flight.jpg',...baysidePhotos,...futoPhotos,...hermesPhotos,
+export const fieldPhotos=[...Object.values(fieldBuildPhotos).flat(),...fleecaPhotos,'photos/hunt-bear.jpg','photos/sunset-flight.jpg',...baysidePhotos,...futoPhotos,...hermesPhotos,
  ...['marthas-vamos-in-the-shed','marthas-vamos-restored','revenant-gauntlet-rusty-capri-classic','revenant-gauntlet-restored'].map(f=>'photos/'+f+'.jpg')]
 assert.deepEqual(guides.find(g=>g.id==='ride-albany-hermes-50').pics.slice(0,6).map(p=>p[1]),hermesPhotos,'헤르메스 복원 사진 순서')
 assert.deepEqual(guides.find(g=>g.id==='ride-karin-futo').pics.slice(0,futoPhotos.length).map(p=>p[1]),futoPhotos,'후토 공략 사진 순서')
@@ -163,6 +168,23 @@ assert.equal(new Set(cameraStops).size,3,'DSLR 탐색 지점')
 assert.deepEqual(camera.atlasLinks,camera.route,'DSLR 연관 지도')
 assert.deepEqual(atlasById.get(camera.mapId).slice(2,4),[camera.x,camera.y],'DSLR 대표 위치')
 for(const pin of cameraStops)assert.equal(atlasById.get(pin)[1],'equipment',pin)
+// A photo documents a single owned build, not a replacement for the shared tuning preset.
+const fieldStats=['speed','accel','road','offroad','strength','roadRating','offroadRating']
+for(const [id,paths] of Object.entries(fieldBuildPhotos)){
+ const g=guides.find(item=>item.id===id),record=g.fieldBuild
+ assert(record.label&&record.description&&record.note,id)
+ assert.deepEqual(record.photos.map(n=>g.pics[n][1]),paths,id+' 실플레이 사진')
+ assert(record.photos.every(n=>g.stepPhotos.includes(n)),id+' 사진 단계')
+ const expected=id==='car-race-bikes-5'?[8.2,8.9,8.7,1.9,4,872,91]:[8.9,8.8,8.2,1.8,3.8,863,87]
+ assert.deepEqual(fieldStats.map(k=>record[k]),expected,id+' 등록 후 수치')
+ const road=vehicles.models[vehicles.index[id]].road
+ if(id==='car-race-bikes-5')assert.deepEqual(fieldStats.map(k=>road[k]),expected)
+ else {
+  assert.equal(road.roadRating,865)
+  assert.equal(g.mapId,'race-038')
+  assert(!timing[id].need,'29번의 키 클로너 조건은 120번에 적용하지 않음')
+ }
+}
 const coveredModels=new Set()
 for(const g of guides.filter(x=>x.cat==='이동수단'||x.ride)){
  const model=vehicles.index[g.id]
@@ -287,6 +309,12 @@ for(const [id,p] of Object.entries(prices)){
  if(p.saleMax!=null)assert(amount(p.sale)&&p.saleMax>p.sale,id)
  if(p.canRegister===false)assert.equal(p.registration,null,id)
  if(p.canSell===false)assert.equal(p.sale,null,id)
+ // No WAiNK quote was captured for the blue #120. Do not inherit #29's fees.
+ if(id==='ride-pfister-comet-s2-120'){
+  assert.equal(model,vehicles.index['ride-pfister-comet-s2-hardtop'])
+  assert.deepEqual([p.registration,p.sale],[null,null])
+  continue
+ }
  // The damaged shopping-cart Primo has a different scan from the regular car.
  if(id==='ride-albany-primo-cart'||id==='map-vehicle-spawn-182'){
   assert.equal(model,vehicles.index['ride-albany-primo'])

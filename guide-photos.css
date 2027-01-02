@@ -149,3 +149,12 @@ details.gp-tags p,.gp-tags small{font-size:13px;line-height:1.55;color:#bfc0d0;d
  .learn.gp-feature>.pb-full{right:28px;top:25px;font-size:0;gap:0;width:42px;justify-content:center}
  .learn .gp-banner h1{font-size:clamp(21px,6.2vw,29px)}
 }
+
+.gp-build{padding:15px 16px;background:#12202b;border:1px solid #6adfee36;border-radius:12px;margin:14px 0;word-break:keep-all;font-variant-numeric:tabular-nums}
+.gp-build h3,.dmain .gp-build h3{margin:0 0 9px;color:#f3f6ff;font-size:15px}
+.gp-scores,.gp-metrics{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;font-size:13px;color:#b9c9db}
+.gp-scores strong{color:#78e4e9;font-size:22px}
+.gp-metrics{padding-top:10px;margin-top:10px;border-top:1px solid #ffffff20;line-height:1.55}
+.gp-metrics b{color:white;font-size:14px}
+.gp-build p,.dmain .gp-build p{margin:10px 0 0;color:#cad6e4;font-size:13px;line-height:1.55}
+.rc-shots .gp-image span,.gp-shot .gp-image[href$="-road.jpg"] span{top:7px;bottom:auto}

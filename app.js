@@ -447,11 +447,19 @@ function showStock(body,g,model,summary,ranking){
  }
  const options=ranking?ranking.builds:Tuning.options(c)
  const modes=[['stock',ranking?'순정':'기본'],...Object.keys(options).map(k=>[k,ranking?window.VehicleRanks.slots[k]:Tuning.goals[k][0]])]
+ const field=!ranking&&g.fieldBuild
+ if(field)modes.push(['field','실플레이'])
  const tabs=modes.length>1?`<div class="spec-tabs" role="group" aria-label="기본 성능과 차량별 튜닝">${modes.map(([k,label])=>`<button data-tune="${k}" aria-pressed="false">${label}</button>`).join('')}</div>`:''
  body.innerHTML=head+tabs+'<div id="spec-results" aria-live="polite"></div>'
  const buttons=body.querySelectorAll('[data-tune]')
  function choose(k){
   buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tune===k)))
+  if(k==='field'&&field){
+   $('spec-results').innerHTML='<p><strong>'+e(field.label)+'</strong> · '+e(field.description)+'</p>'+
+    compareValues(c.stock,field)+'<p class="spec-help">기본은 도감 순정, 적용 후는 사진 속 차량의 수치예요. '+e(field.note)+'</p>'+
+    (current===g?'':btn('guideItem:'+g.id,'등록 후 사진과 획득 방법 '+I('ChevronRight',15),'chip on'))
+   return
+  }
   const pick=options[k]
   const noRankBuild=c.en==='Fathom FR36'?'도로 풀튜닝 기록은 아직 없어요. 획득 공략에서 드래그 전용 키트와 속도 9.9 세팅을 확인하세요.':'이 차량은 풀튜닝 기록을 아직 확인하지 못했어요.'
   const intro=ranking?(tabs?'순위에 쓴 풀튜닝 부품과 점수는 위 탭에서 비교할 수 있어요.':noRankBuild):
@@ -464,7 +472,7 @@ function showStock(body,g,model,summary,ranking){
   if(overlay){overlay.tune=b.dataset.tune;checkpoint()}
  })
  const start=overlay?.tune||ranking?.slot||(page==='garage'&&S.gbTune)
- choose(Object.hasOwn(options,start)?start:'stock')
+ choose(modes.some(([key])=>key===start)?start:'stock')
 }
 function tuneInfo(c,options,k,ranking){
  const pick=options[k]
@@ -486,7 +494,8 @@ function tuneInfo(c,options,k,ranking){
 function tuneLinks(g){
  const c=specOf(g),options=Tuning.options(c)
  if(!Object.keys(options).length)return ''
- return '<section class="tune-links"><h3>차량별 튜닝 세팅</h3>'+Object.entries(options).map(([key,pick])=>
+ const record=g.fieldBuild?btn('tune:'+g.id+':field','<b>실플레이</b><span>순정과 도로 '+g.fieldBuild.roadRating+'점 비교</span>'+I('ChevronRight',15),'','','aria-haspopup="dialog"'):''
+ return '<section class="tune-links"><h3>차량별 튜닝 세팅</h3>'+record+Object.entries(options).map(([key,pick])=>
   btn('tune:'+g.id+':'+key,'<b>'+Tuning.goals[key][0]+'</b><span>'+e(Tuning.change(c,key,pick))+'</span>'+I('ChevronRight',15),'','','aria-haspopup="dialog"')
  ).join('')+'</section>'
 }
@@ -1292,13 +1301,15 @@ function openLight(reward=false){
  if(!l.open)l.showModal()
  paintLight()
 }
+// The final player screenshot shows the vehicle ratings in the bottom right.
+const fieldStatPhotos=new Set(D.guides.filter(g=>g.fieldBuild).map(g=>g.pics[g.fieldBuild.photos.at(-1)][1]))
 function setZoom(on,point){
  const stage=$('photo-stage'),img=stage?.querySelector('img')
  if(!img?.naturalWidth)return
  const box=img.getBoundingClientRect()
  // 원본 크기 버튼은 우측 하단 성능표로, 사진을 직접 누르면 누른 지점으로 확대한다.
  const url=shots[shotNo].url
- const stats=exhibitByPhoto.get(url)?.pics[1][1]===url
+ const stats=fieldStatPhotos.has(url)||exhibitByPhoto.get(url)?.pics[1][1]===url
  const x=point&&box.width?(point.clientX-box.x)/box.width:(stats?0.875:0.5)
  const y=point&&box.height?(point.clientY-box.y)/box.height:(stats?0.78:0.5)
  zoomed=on
@@ -1454,7 +1465,7 @@ function detail(){
  (routePoints.length>1?'<div class="lineup" id="route">'+routePoints.map((p,i)=>btn('seek:'+i,(i+1)+'. '+e(p.rname),'chip '+(routeIndex===i?'on':''))).join('')+'</div>':'')+
  (st?btn('trouble:'+g.id,'이 미션이 안 뜰 때 '+I('ArrowRight',15),'pb-context'):(g.cat==='아이템'||g.cat==='컨테이너')&&g.tags.includes('무기')?btn('read:weapons','무기 도감과 개조 '+I('ArrowRight',15),'pb-context'):'')+
  (g.id==='story-quit-your-job-sell-your-house'?btn('read:tactical','조종사 헤드셋을 챙기려면 '+I('ArrowRight',15),'pb-context'):'')+
- Bulletins.missionLink(g)+Board.guideButton(g)+window.GuidePhotos.trackerCheck(g)+timingBlock(g)+(st?storyText(g):a?'<div class="callout">'+Unlocks.edition(g)+(g.note?e(g.note):g.activity?Activities.note(g):g.key==='easteregg'?Collections.pinNote(g):Unlocks.locationNote(g))+'</div>':('<div class="reward '+(g.unknown?'caution':'')+'"><strong>'+I(g.unknown?'TriangleAlert':sighting?'Info':'Trophy',17)+(g.unknown?'위치 제보':sighting?'차량 식별':g.ride==='street'?'찾을 차량':'얻는 것'+(g.wear?' · '+e(g.wear):''))+'</strong>'+rewardBlock(g)+'</div>'+window.GuidePhotos.markings(g,state.done,!!$('detail').querySelector('.gp-tags[open]'))+'<h3>'+(g.unknown?'위치 확인 방법':sighting?'구별하는 법':g.npc?'어디서 누구를 찾을까':'진행 순서')+'</h3><ol class="steps">'+g.steps.map((s,i)=>'<li>'+e(s)+window.GuidePhotos.step(g,i)+'</li>').join('')+'</ol>'+searchArea+npcInfo+(g.note?'<div class="callout">'+e(g.note)+'</div>':'')))+
+ Bulletins.missionLink(g)+Board.guideButton(g)+window.GuidePhotos.trackerCheck(g)+timingBlock(g)+(st?storyText(g):a?'<div class="callout">'+Unlocks.edition(g)+(g.note?e(g.note):g.activity?Activities.note(g):g.key==='easteregg'?Collections.pinNote(g):Unlocks.locationNote(g))+'</div>':('<div class="reward '+(g.unknown?'caution':'')+'"><strong>'+I(g.unknown?'TriangleAlert':sighting?'Info':'Trophy',17)+(g.unknown?'위치 제보':sighting?'차량 식별':g.ride==='street'?'찾을 차량':'얻는 것'+(g.wear?' · '+e(g.wear):''))+'</strong>'+rewardBlock(g)+'</div>'+window.GuidePhotos.markings(g,state.done,!!$('detail').querySelector('.gp-tags[open]'))+'<h3>'+(g.unknown?'위치 확인 방법':sighting?'구별하는 법':g.npc?'어디서 누구를 찾을까':'진행 순서')+'</h3><ol class="steps">'+g.steps.map((s,i)=>'<li>'+e(s)+window.GuidePhotos.step(g,i)+'</li>').join('')+'</ol>'+window.GuidePhotos.fieldRecord(g)+searchArea+npcInfo+(g.note?'<div class="callout">'+e(g.note)+'</div>':'')))+
  window.Customs.panel(g.id)+tuneLinks(g)+(window.ScreenCars.planHTML?.(g.id)||'')+
  (g.id==='car-fine-art-1'?'<div class="lineup">'+btn('atlas:streetart','아홀 거리 예술 112곳 지도 열기 '+I('ArrowRight',15),'chip on')+'</div>':'')+
  (['outfit-eris-narcos','outfit-eris-cap'].includes(g.id)?'<div class="lineup">'+btn('atlas:hoop','농구 골대 지도 열기 '+I('ArrowRight',15),'chip on')+'</div>':'')+
