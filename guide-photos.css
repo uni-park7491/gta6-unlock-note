@@ -158,3 +158,21 @@ details.gp-tags p,.gp-tags small{font-size:13px;line-height:1.55;color:#bfc0d0;d
 .gp-metrics b{color:white;font-size:14px}
 .gp-build p,.dmain .gp-build p{margin:10px 0 0;color:#cad6e4;font-size:13px;line-height:1.55}
 .rc-shots .gp-image span,.gp-shot .gp-image[href$="-road.jpg"] span{top:7px;bottom:auto}
+
+/* KD's SFB 1000 · garage readings and shop directions */
+.gp-boost{font-size:14px;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere}
+.gp-boost .gp-readings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;color:#c8d6e4;font-size:13px}
+.gp-readings>div{display:flex;flex-direction:column;justify-content:space-between;background:#152432;border-radius:10px;padding:10px 12px}
+.gp-boost .gp-readings strong{display:block;color:#fff;font-size:21px;line-height:1.4;font-variant-numeric:tabular-nums}
+.gp-boost .gp-readings>div+div strong{color:#83cbff}
+.gp-boost kbd{display:inline-block;white-space:nowrap;width:auto;height:auto;background:#25293a;color:white;border:1px solid #52596d;border-radius:5px;padding:1px 4px;font:600 .91em/1.3 system-ui}
+.dmain .gp-boost p,.rc-brief .gp-boost p{color:#ccd0dc;font-size:14px;line-height:1.65;margin:10px 0}
+.gp-boost b{color:#fafaff}
+.gp-workshop{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:16px 0}
+.gp-workshop>div{flex:1 1 165px}
+.gp-workshop .gp-shot,.learn .gp-workshop .gp-shot{flex:1 1 135px;max-width:260px;margin:0}
+.gp-workshop .gp-shot figcaption,.learn .gp-workshop .gp-shot figcaption{font-size:11px;margin-top:4px}
+.gp-workshop div>span{display:block;color:#bec6d7;font-size:13px}
+.gp-workshop div>a,.learn .gp-workshop div>a{display:inline-block;padding:7px 0;color:#73e3e5;font-weight:700}
+.gp-boost .gp-parts{border-top:1px solid #ffffff23;margin-top:10px}
+.gp-boost .gp-parts summary{cursor:pointer;font-weight:700;padding:12px 0;color:#84e5ee;font-size:14px}

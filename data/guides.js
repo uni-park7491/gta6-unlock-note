@@ -6202,7 +6202,13 @@ D.guides = [
       "슈퍼바이크",
       "트랙 레이싱",
       "풀튜닝",
-      "872점"
+      "872점",
+      "겔혼 999점",
+      "SFB 1000 니트로 부스트",
+      "Nitrous Boost",
+      "속도 8.4 가속도 9.1",
+      "투 휠 퓨리 모터스포츠",
+      "Two Wheel Fury Motorsports"
     ],
     "unknown": false,
     "chapter": 4,
@@ -6222,16 +6228,50 @@ D.guides = [
     "x": 477.09375,
     "y": 474.21875,
     "routeLabels": [
-      "라 펄 선물 수령 지점"
+      "라 펄 선물 수령 지점",
+      "사우스사이드 · 투 휠 퓨리 정비소"
     ],
-    "summary": "4챕터에 드레콴이 선물하는 바이크예요. 루시아가 등록한 뒤 성능을 최대로 올리고 트랙 레이싱 휠을 장착한 기록은 도로 872점이에요.",
+    "summary": "4챕터 드레콴의 선물이에요. 겔혼 슈퍼바이크는 도로 700~999점이라 872점이면 점수 조건을 충족해요. 투 휠 퓨리의 성능 → 부스트에서 니트로를 확인하세요. 니트로를 써도 도로 점수는 그대로예요.",
     "stepPhotos": [
       null,
       null,
       null,
       0
     ],
-    "route": [],
+    "route": [
+      "vehicle-mod-shop-008"
+    ],
+    "updated": "2027-01-02",
+    "references": [
+      [
+        "선물형 부품과 판매처",
+        "https://gtamechanics.com/vehicles/kds-sfb-1000/"
+      ],
+      [
+        "투 휠 퓨리 위치",
+        "https://gtaafterdark.com/guides/vehicle-mod-shop-008/"
+      ],
+      [
+        "KD 도로 세팅과 비용",
+        "https://www.gtaboss.gg/gta-6/vehicles/nagasaki-kds-sfb-1000"
+      ],
+      [
+        "일반형 부스트 메뉴 비교",
+        "https://gta6playertools.com/guides/car-tier-list"
+      ],
+      [
+        "니트로와 레이팅",
+        "https://mygta.gg/mechanics/nitrous/"
+      ],
+      [
+        "니트로 장착과 조작",
+        "https://www.vice.com/en/article/gta-6-how-to-use-nitrous/"
+      ],
+      [
+        "겔혼 코스별 참가 조건",
+        "https://leonidaracing.com/guide/gellhorn-motorsports-park/"
+      ]
+    ],
     "fieldBuild": {
       "label": "루시아의 SFB 1000",
       "description": "드레콴에게 선물 받은 바이크를 등록한 뒤 성능을 최대로 올리고 휠에 트랙 레이싱을 적용했어요.",
@@ -6245,7 +6285,7 @@ D.guides = [
       "photos": [
         0
       ],
-      "note": "순정 796점보다 도로 레이팅이 76점 올랐어요. 일곱 수치 모두 도감의 도로용 세팅과 같아요."
+      "note": "겔혼 슈퍼바이크 세 코스 모두 도로 700~999점이 참가 조건이에요. 순정 796점도, 사진 속 872점도 범위에 들어요. 999점은 참가 상한이고, 이 바이크를 일반 튜닝으로 999점까지 올린 사례는 확인되지 않았어요."
     }
   },
   {

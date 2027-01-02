@@ -45,6 +45,11 @@ export function publish(shell){
   const fieldId={superbike:'car-race-bikes-5',supercar:'ride-pfister-comet-s2-120'}[r.group]
   if(fieldId)assert(view.includes('data-field-build="'+fieldId+'"')&&view.includes('href="#'+fieldId+'"'),r.id+' 실플레이 공략')
   else assert(!view.includes('data-field-build='),r.id)
+  assert.equal(view.includes('class="gp-boost"'),r.group==='superbike',r.id+' 선물형 부스트 안내 범위')
+  if(r.group==='superbike'){
+   assert(view.includes('map-vehicle-mod-shop-008')&&view.includes('Nitrous Boost'),r.id+' 정비소와 부스트 메뉴')
+   assert(view.includes('700~999점')&&view.includes('999점은 참가 상한'),r.id+' 슈퍼바이크 점수 조건')
+  }
   if(!r.target&&r.rule!=='derby'){
    const [surface,min,max]=D.raceGuide.rules[r.rule]
    assert(r.note.includes(min+'~'+max)&&r.note.includes(surface==='road'?'도로':'오프로드'),r.id+' 지도 등급과 대조')

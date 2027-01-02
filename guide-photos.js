@@ -113,7 +113,37 @@
   if(!b)return ''
   return '<section class="gp-build" aria-label="실플레이 튜닝 기록"><h3>'+esc(b.label)+' · 등록 후</h3>'+
    '<div class="gp-scores"><strong>도로 '+b.roadRating+'점</strong><span>오프로드 '+b.offroadRating+'점</span></div>'+
-   '<div class="gp-metrics">'+fieldMetrics(b)+'</div><p>'+esc(b.note)+'</p></section>'
+   '<div class="gp-metrics">'+fieldMetrics(b)+'</div><p>'+esc(b.note)+'</p></section>'+boostGuide(g)
+ }
+ // The blue boost preview is documented on the standard bike only. Keep it out of ranked stats.
+ function boostGuide(g,inRace=false){
+  if(g.id!=='car-race-bikes-5')return ''
+  const shop=g.route[0],b=g.fieldBuild
+  const parts=D.vehicles.models[D.vehicles.index[g.id]].road
+  const price=n=>'$'+n.toLocaleString('en-US')
+  const nitro=5000
+  const shopLink='<a href="/map?focus=map-'+shop+'" data-race-map="map-'+shop+'">정비소 지도 열기 ↗</a>'
+  const heading='SFB 1000 · 속도 8.4와 가속도 9.1은 어디서 볼까?'
+  const body=`<div class="gp-boost">
+   <div class="gp-readings">
+    <div>선물형 · 림 색상 화면<strong>${b.speed} / ${b.accel}</strong></div>
+    <div>일반형 · 부스트 화면<strong>8.4 / 9.1</strong></div>
+   </div>
+   <p>일반형 872점 세팅은 부스트 메뉴에서만 속도와 가속도에 파란색으로 0.2씩 더해져요. <b>드레콴 선물형에서 같은 표시가 뜨는지는 미확인</b>이에요. 림 색상 화면만으로는 니트로 장착 여부를 알 수 없어요.</p>
+   <div class="gp-workshop" data-photo-group>
+    ${figure(atlas(shop),'투 휠 퓨리 · Open GTA 6 Map')}
+    <div><b lang="en">Two Wheel Fury Motorsports</b><span>바이스 시티 사우스사이드 서쪽<br>SW 3rd Avenue 운하 근처</span>${shopLink}</div>
+   </div>
+   <p><b>이미 872점이라면</b> 성능(Performance) → 부스트(Boost) → 니트로 부스트(Nitrous Boost)에서 장착 표시와 파란 수치를 확인하세요. 미장착이면 ${price(nitro)}예요. 니트로는 사용하는 동안만 효과가 있고 도로 점수는 그대로예요.</p>
+   <p><b>PS5 기본 조작</b> 직선에서 <kbd>R2</kbd>로 가속하면서 왼쪽 스틱(<kbd>L3</kbd>)을 길게 눌러 주세요. 경적만 울리면 가속 여부와 니트로 장착 상태부터 확인하세요.</p>
+   <details class="gp-parts"><summary>순정부터 872점까지 · 부품 5개 ${price(parts.cost)}</summary>
+    <p>같은 수치가 나오는 선물형 도로 세팅 예시예요. 등록비는 별도이고 니트로까지 더하면 ${price(parts.cost+nitro)}예요.</p>
+    <p><b>휠</b> Pro Builds → Wheel Kits → Track Racing Setup(트랙 레이싱, $4,400)을 적용한 뒤 스포츠 타이어를 확인하세요. 휠 키트를 바꾸면 타이어가 초기화될 수 있어요.</p>
+    <p><b>성능</b> 엔진 4단계($5,000), 터보($5,400), 변속기 3단계($3,700)를 선택하세요. 배기구는 테이퍼형 소음기(Tapered Silencer, $470)로 맞추세요.</p>
+    <p>이미 개별 부품을 맞췄다면 엘리트 풀 키트는 건너뛰세요. 풀 키트를 적용하면 기존 부품이 바뀔 수 있어요.</p>
+   </details>
+  </div>`
+  return inRace?'<details class="rf-lesson"><summary>'+heading+'</summary>'+body+'</details>':'<h3>'+heading+'</h3>'+body
  }
  function report({locationPhoto,diagram}){
   if(diagram)return figure(...diagram)
@@ -129,5 +159,5 @@
   const links=g.references.map(([label,url])=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>')
   return '<h3>참고 자료 · <time datetime="'+esc(g.updated)+'">'+esc(g.updated)+'</time></h3><div class="media-tools">'+links.join('')+'</div>'
  }
- window.GuidePhotos={fieldMetrics,fieldRecord,references,lead,markings,trackerCheck,report,atlas,still,gun,guide,covers,image,figure,pair,step,mount}
+ window.GuidePhotos={fieldMetrics,fieldRecord,boostGuide,references,lead,markings,trackerCheck,report,atlas,still,gun,guide,covers,image,figure,pair,step,mount}
 })()

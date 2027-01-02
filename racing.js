@@ -169,7 +169,7 @@
   <p>조향은 아스팔트 핸들링이에요. <strong>이미 RS가 800점대라면</strong> 우선 그 바이크로 달려 보세요. SFB 1000은 기본 796점이라 개조비까지 준비했을 때 바꾸는 편을 추천해요. 추가 개조 없이 달리려면 버니시드 알비노가 좋아요.</p>
   <p><strong>기록을 노린다면 SFB 1000.</strong> 두 이용자가 각각 올린 스포츠 타이어 세팅에서 스모크스크린보다 도로 점수가 43점 높고, 가속과 조향도 좋아요. 같은 운전자가 한 코스에서 잰 랩타임 비교는 아니에요.</p>
   <ol>
-   <li>${shopLink('008')}에서 엔진·흡기/과급·변속기를 최고 단계로 올리고 부스트를 선택하세요.</li>
+   <li>${shopLink('008')}에서 엔진·흡기/과급·변속기를 최고 단계로 올리고 니트로는 순간 가속이 필요할 때만 추가하세요. 레이팅에는 영향을 주지 않아요.</li>
    <li>휠은 트랙 레이싱 세팅, 타이어는 스포츠로 맞추고 기본 배기구를 다른 제품으로 바꾸세요.</li>
    <li>도로 점수를 다시 보세요. 스모크스크린은 같은 이용자가 빈티지 타이어로 822점, 스포츠로 829점을 기록했어요. 일반 카본 RS와 구분하세요.</li>
   </ol>
@@ -189,7 +189,7 @@
     '추월할 때는 앞차 바로 뒤에서 차선을 급히 바꾸기보다 출구가 보이는 쪽에 미리 자리를 잡으세요. 니트로는 차가 똑바로 선 뒤에 쓰세요.',link(ref.test,'스랙스와 에메루스 주행 기록')],
   superbike:['첫 슈퍼바이크와 SFB 1000 세팅',
     '숏 루프 반시계 접수 화면에선 보유한 카본 RS로 $800, 렉트로를 빌리면 참가비 포함 $1,700이었어요. 첫 코너에서 여러 대가 엉키면 연석에 붙지 말고 바깥쪽에 빠져나갈 공간을 두세요.',
-    '일반 SFB 1000은 도로 796점이에요. 투 휠 퓨리나 바이스 오토 커스텀에서 Racing Build – Elite 키트($16,065)를 적용한 기록은 859점이에요. 도로용 개별 조합($18,970)은 약 872점입니다. 둘 중 하나를 고르세요. 바이크를 기울이기 전에 제동하고, 차체를 세우면서 가속하세요.',cite('bike')+cite('sfb')+shopLink('008')+shopLink('009')],
+    '일반 SFB 1000은 도로 796점이에요. 투 휠 퓨리에서 엘리트 풀 키트를 장착한 일반형은 859점, 부품을 개별로 맞춘 사례는 872점이에요. 드레콴 선물형은 아래 실플레이 기록과 부스트 메뉴 설명을 참고하세요. 바이크를 기울이기 전에 제동하고, 차체를 세우면서 가속하세요.',cite('bike')+cite('sfb')+shopLink('008')],
   dirt:['780점 아래에서 고르는 흙길 바이크',
     '선셋 산체스는 오프로드 728점에 핸들링 8.1, 오대시티 산체스는 774점에 핸들링 7.7이에요. 굽은 흙길에서 자꾸 밀린다면 점수가 낮은 선셋을 먼저 타 보세요.',
     '선셋을 개조하다 780점을 넘겼다면 엔진을 기본으로 돌린 뒤 산 모양 점수를 확인하세요. 775점이 나온 사례는 나머지 부품이 전부 공개되지 않아 추천 점수 계산에 넣지 않았어요.',cite('dirt')+cite('sunset')],
@@ -223,7 +223,7 @@
     ${b.note?`<small>${b.note}</small>`:''}
     <a href="#${g.id}">차량 도감에서 획득 방법 보기 ›</a>
    </div>
-  </section>`
+  </section>${photos.boostGuide(g,true)}`
  }
  function strategy(r){
   const guide=tactics[r.group==='elimination'?r.group:r.rule==='supercar'?'open':r.rule]
@@ -363,6 +363,6 @@
   })
   return `<article class="learn rc-page">${header}${paths}<p>${description}</p><section><h2>점수에 맞춘 자동차와 오토바이 세팅</h2>${Object.keys(tactics).map(rule=>strategy({rule,group:rule})).join("")}</section>${sections.join('')}<h2>차량과 개조 부품</h2><div class="rc-cards">${[...examples.values()].join('')}</div>${derby(entries.get('race-016'))}${readmore}</article>`
  }
- const keywords=['카본 RS 스모크스크린 SFB1000 슈퍼바이크 레이싱 점수 레이스 추천 자동차 오토바이 바이크 더트바이크 비포장 머드 조향 가속 핸들링 튜닝 세팅 경주 추천차 튜닝 개조 오프로드 슈퍼카 머드클럽 솔턴 그레이슨 500 700 780 850 999 도로등급 오프로드등급 드래그 FR36 핫로드 엘리트 슈퍼바이크 파괴전 탈락전 기록도전 등급',...list.map(r=>r.name),...Array.from(related.keys(),id=>D.vehicles.models[D.vehicles.index[id]].model)].join(' ')
+ const keywords=['카본 RS 스모크스크린 SFB1000 드레콴 니트로 부스트 슈퍼바이크 레이싱 점수 레이스 추천 자동차 오토바이 바이크 더트바이크 비포장 머드 조향 가속 핸들링 튜닝 세팅 경주 추천차 튜닝 개조 오프로드 슈퍼카 머드클럽 솔턴 그레이슨 500 700 780 850 999 도로등급 오프로드등급 드래그 FR36 핫로드 엘리트 슈퍼바이크 파괴전 탈락전 기록도전 등급',...list.map(r=>r.name),...Array.from(related.keys(),id=>D.vehicles.models[D.vehicles.index[id]].model)].join(' ')
  window.RaceGuide={id:'racing-guide',path,title,description,keywords,html,staticHTML,mount,entries,related,firstFor:keyFor,pick,render,finder}
 })()

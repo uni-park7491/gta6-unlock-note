@@ -178,7 +178,13 @@ for(const [id,paths] of Object.entries(fieldBuildPhotos)){
  const expected=id==='car-race-bikes-5'?[8.2,8.9,8.7,1.9,4,872,91]:[8.9,8.8,8.2,1.8,3.8,863,87]
  assert.deepEqual(fieldStats.map(k=>record[k]),expected,id+' 등록 후 수치')
  const road=vehicles.models[vehicles.index[id]].road
- if(id==='car-race-bikes-5')assert.deepEqual(fieldStats.map(k=>road[k]),expected)
+ if(id==='car-race-bikes-5'){
+  assert.deepEqual(fieldStats.map(k=>road[k]),expected)
+  assert.equal(g.route[0],'vehicle-mod-shop-008')
+  assert.equal(atlasById.get(g.route[0])[4],'Two Wheel Fury Motorsports')
+  assert.deepEqual(road.parts,['Engine Upgrade Stage 4','Turbo Upgrade','Transmission Upgrade Level 3','Track Racing Setup','Tapered Silencer'])
+  assert.equal(road.cost,18970)
+ }
  else {
   assert.equal(road.roadRating,865)
   assert.equal(g.mapId,'race-038')
