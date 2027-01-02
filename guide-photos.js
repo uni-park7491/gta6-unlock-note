@@ -55,6 +55,18 @@
   3:['fence-009','차량 인도 장소 · 랜디의 정비소'],
   4:['pay-n-spray-011','등록 가능한 정비소 예시 · 스톡야드']
  }
+ function trackerCheck(g){
+  if(g.id!=='g-advanced-tracker')return ''
+  const base='https://static.allthings.how/wp-content/uploads/2026/12/'
+  const card=(file,stage,result)=>'<figure><figcaption><strong>'+stage+'</strong>'+result+'</figcaption>'+
+   image(base+file+'.webp',stage+' · '+result,'gp-map-card')+'</figure>'
+  return '<section class="gp-tracker"><h3>지도에서 해금 확인하기</h3>'+
+   '<p>게임 지도에서 <b>페이 앤 스프레이</b> 지점을 선택하세요. 설명 끝의 <b>핀 모양</b>이 등록·판매 가능한 추적기 등급을 알려 줘요. 빨간 자동차는 해금 전에도 보여요.</p>'+
+   '<div class="gp-tracker-pair" data-photo-group>'+
+   card('02-d267a-card-before-standard-trackers','해금 전','노란 핀 1개 · 일반만 가능')+
+   card('03-d267a-card-after-tracked-vehicles','해금 후','노란 핀 + 빨간 핀 · 고급까지 가능')+
+   '</div><small>사진을 누르면 전체 화면을 볼 수 있어요. <a href="https://allthings.how/gta-6-advanced-tracker-cars/" target="_blank" rel="noopener noreferrer">출처 · All Things How ↗</a></small></section>'
+ }
  function markings(g,done,expanded=false){
   if(!g.markings)return ''
   const count=g.markings.filter(([pin])=>done?.has('map-'+pin)).length
@@ -106,5 +118,5 @@
   const links=g.references.map(([label,url])=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>')
   return '<h3>참고 자료 · <time datetime="'+esc(g.updated)+'">'+esc(g.updated)+'</time></h3><div class="media-tools">'+links.join('')+'</div>'
  }
- window.GuidePhotos={references,lead,markings,report,atlas,still,gun,guide,covers,image,figure,pair,step,mount}
+ window.GuidePhotos={references,lead,markings,trackerCheck,report,atlas,still,gun,guide,covers,image,figure,pair,step,mount}
 })()

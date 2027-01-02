@@ -1,5 +1,13 @@
 # 고급 추적기와 베이사이드 에메루스 검수
 
+## 2027-01-02 지도 아이콘과 랜디 위시리스트
+
+- [All Things How의 게임 지도](https://allthings.how/gta-6-advanced-tracker-cars/)에서 [해금 전 발세로](https://static.allthings.how/wp-content/uploads/2026/12/02-d267a-card-before-standard-trackers.webp)와 [해금 후 살턴](https://static.allthings.how/wp-content/uploads/2026/12/03-d267a-card-after-tracked-vehicles.webp) 설명 끝의 추적기 핀을 비교했다. 빨간 자동차는 양쪽에 모두 보인다. 지도 목록의 1/19는 선택한 지점 순서다. 원본을 외부 링크로 연결하고 본문에는 설명 부분을 확대해 보여 준다.
+- [위시리스트 구성](https://rarethief.com/gta-vi-randys-wish-list-guide/)과 [VULKK](https://vulkk.com/2026/12/31/how-to-complete-randys-wish-list-in-gta-6/)에서 첫 조루쏘와 지도 15대, 이후 추가되는 코켓 D10·맘바 GT·스랙스까지 19대를 확인했다. 「데일 맘바」는 위시리스트 진행 중에 열리므로 완료 선행 조건에서 제외한다.
+- [Rare Thief 플레이 기록](https://rarethief.com/gta-vi-how-to-remove-advanced-trackers-steal-the-declasse-mamba-gt/)은 4챕터 「사진/촬영」을 마치고 조루쏘 포함 6대를 넘긴 상태에서 맘바 GT 의뢰를 받았다. 처음부터 줄이 그어진 3대는 제외한 수치다. 최소 납품 대수와 전화가 오는 시간은 확정하지 않는다. [Sirus Gaming](https://sirusgaming.com/gta-6-dale-mamba-walkthrough/)과 [GTA Bites](https://www.gtabites.com/guides/gta-6-advanced-tracker)는 스랙스 납품 전에도 맘바 GT 인도 후 후속 통화로 해금된다고 설명한다. 공개 플레이 자료를 대조했고 콘솔에서 직접 재현하지 않았다.
+
+## 2026-12-23 최초 검수
+
 2026-12-23에 플레이어가 제보한 한국어 스캔 화면과 지도, 공개 공략을 대조했다. 콘솔에서 새로 재현하지 않았다.
 
 - [키 클로너 설치](https://leonidalist.com/ko/guides/get-the-key-cloner)와 [랜디 의뢰 순서](https://leonidanote.com/guides/side-randy)를 확인했다. 조루쏘 의뢰 중 설치하는 도구와 고급 추적기 차량을 등록하는 기능을 구분한다.

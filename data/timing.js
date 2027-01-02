@@ -813,10 +813,12 @@ D.timing = {
   },
   "story-dale-mamba": {
     "need": [
-      "story-randys-wish-list",
       "story-photo-shoot"
     ],
-    "hint": "4챕터 「사진/촬영」 이후 랜디가 보낸 차량 요청을 확인하세요. 맘바 GT 의뢰가 오지 않았다면 코켓 D10 등 남은 요청부터 진행하세요."
+    "during": [
+      "story-randys-wish-list"
+    ],
+    "hint": "위시리스트를 진행하는 도중에 맘바 GT 의뢰가 와요. 아직 연락이 없으면 랜디의 문자에서 코켓 D10 등 남은 요청을 확인하세요."
   },
   "story-mansion-thrax": {
     "need": [
@@ -5038,7 +5040,7 @@ D.timing = {
     "during": [
       "story-dale-mamba"
     ],
-    "hint": "4챕터에 진입한 뒤 랜디의 의뢰와 후속 전화까지 확인하세요."
+    "hint": "위시리스트 19대를 다 납품할 필요는 없어요. 맘바 GT를 넘긴 뒤 랜디의 후속 전화를 받으면 해금됩니다."
   },
   "car-clout-chaser-4": {
     "suggest": ["story-headliners"],

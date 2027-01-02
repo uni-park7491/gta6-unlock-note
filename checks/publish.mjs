@@ -560,6 +560,9 @@ export function publish(shell){
  for(const p of Learn.pages)set(p.id,p.title,p.description,(p.staticHTML?.()||p.html).replace(/href="#([a-z0-9_.-]+)"/gi,(_,id)=>'href="'+href(id)+'"'))
  // Keep visual instructions intact in both generated and in-app guides.
  const photos=ctx.window.GuidePhotos
+ const trackerCards=photos.trackerCheck(items.get('g-advanced-tracker'))
+ assert.equal((trackerCards.match(/data-guide-photo/g)||[]).length,2,'고급 추적기 해금 전후 지도')
+ assert(trackerCards.includes('before-standard-trackers.webp')&&trackerCards.includes('after-tracked-vehicles.webp'))
  const plus=Learn.pages.find(p=>p.id==='gta-plus')
  assert.equal(paths.get(plus.id),'/guide/gta-plus')
  const rewardCar=items.get('ride-annis-venturas-blvd-elegy-90')
@@ -642,6 +645,7 @@ export function publish(shell){
    title='GTA6 '+g.title+' · '+(g.unknown?'위치와 보상 확인 현황':g.cat+' 공략')
    description=g.summary||joinLabels([where,g.reward||g.mission,g.unknown?'보상 미확인':g.note||gate.hint||g.steps?.[0]])
    body=para(g.summary)+para(where)+para(g.en)+para(g.mission)+para(g.reward)+para(cost)+para(scan&&'위치 추적기 · '+scan.value+' — '+scan.detail)+para(scans.priceNote(prices,scan))+para(gate.hint)
+   body+=photos.trackerCheck(g)
    for(const [key,label] of Object.entries(gateNames)){
     if(gate[key]?.length)body+='<h2>'+label+'</h2>'+list(gate[key].map(k=>anchor(k)))
    }

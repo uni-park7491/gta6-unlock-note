@@ -525,7 +525,7 @@ function timingBlock(g){
  const completed=id=>state.done.has(id)||recent===id
  const passed=t.before?.some(completed)
  const sections=Object.keys(gateTypes).filter(k=>t[k]?.length).map(k=>{
-  const title=k==='need'&&t[k].length>1?'전부 마친 뒤':gateTypes[k]
+  const title=k==='need'&&t[k].length>1?'전부 마친 뒤':k==='during'&&isStory(g)?'진행 중':gateTypes[k]
   return `<div class="gate-row gate-${k}"><strong>${title}</strong><div>${t[k].map(id=>questButton(index.get(id),completed(id))).join('')}</div></div>`
  }).join('')
  return `<section class="timing"><h3>${I('Clock3',16)}${isStory(g)?'시작 조건':g.ride==='sighting'?'확인 범위':'진행 시점'}</h3>${sections}
@@ -1454,7 +1454,7 @@ function detail(){
  (routePoints.length>1?'<div class="lineup" id="route">'+routePoints.map((p,i)=>btn('seek:'+i,(i+1)+'. '+e(p.rname),'chip '+(routeIndex===i?'on':''))).join('')+'</div>':'')+
  (st?btn('trouble:'+g.id,'이 미션이 안 뜰 때 '+I('ArrowRight',15),'pb-context'):(g.cat==='아이템'||g.cat==='컨테이너')&&g.tags.includes('무기')?btn('read:weapons','무기 도감과 개조 '+I('ArrowRight',15),'pb-context'):'')+
  (g.id==='story-quit-your-job-sell-your-house'?btn('read:tactical','조종사 헤드셋을 챙기려면 '+I('ArrowRight',15),'pb-context'):'')+
- Bulletins.missionLink(g)+Board.guideButton(g)+timingBlock(g)+(st?storyText(g):a?'<div class="callout">'+Unlocks.edition(g)+(g.note?e(g.note):g.activity?Activities.note(g):g.key==='easteregg'?Collections.pinNote(g):Unlocks.locationNote(g))+'</div>':('<div class="reward '+(g.unknown?'caution':'')+'"><strong>'+I(g.unknown?'TriangleAlert':sighting?'Info':'Trophy',17)+(g.unknown?'위치 제보':sighting?'차량 식별':g.ride==='street'?'찾을 차량':'얻는 것'+(g.wear?' · '+e(g.wear):''))+'</strong>'+rewardBlock(g)+'</div>'+window.GuidePhotos.markings(g,state.done,!!$('detail').querySelector('.gp-tags[open]'))+'<h3>'+(g.unknown?'위치 확인 방법':sighting?'구별하는 법':g.npc?'어디서 누구를 찾을까':'진행 순서')+'</h3><ol class="steps">'+g.steps.map((s,i)=>'<li>'+e(s)+window.GuidePhotos.step(g,i)+'</li>').join('')+'</ol>'+searchArea+npcInfo+(g.note?'<div class="callout">'+e(g.note)+'</div>':'')))+
+ Bulletins.missionLink(g)+Board.guideButton(g)+window.GuidePhotos.trackerCheck(g)+timingBlock(g)+(st?storyText(g):a?'<div class="callout">'+Unlocks.edition(g)+(g.note?e(g.note):g.activity?Activities.note(g):g.key==='easteregg'?Collections.pinNote(g):Unlocks.locationNote(g))+'</div>':('<div class="reward '+(g.unknown?'caution':'')+'"><strong>'+I(g.unknown?'TriangleAlert':sighting?'Info':'Trophy',17)+(g.unknown?'위치 제보':sighting?'차량 식별':g.ride==='street'?'찾을 차량':'얻는 것'+(g.wear?' · '+e(g.wear):''))+'</strong>'+rewardBlock(g)+'</div>'+window.GuidePhotos.markings(g,state.done,!!$('detail').querySelector('.gp-tags[open]'))+'<h3>'+(g.unknown?'위치 확인 방법':sighting?'구별하는 법':g.npc?'어디서 누구를 찾을까':'진행 순서')+'</h3><ol class="steps">'+g.steps.map((s,i)=>'<li>'+e(s)+window.GuidePhotos.step(g,i)+'</li>').join('')+'</ol>'+searchArea+npcInfo+(g.note?'<div class="callout">'+e(g.note)+'</div>':'')))+
  window.Customs.panel(g.id)+tuneLinks(g)+(window.ScreenCars.planHTML?.(g.id)||'')+
  (g.id==='car-fine-art-1'?'<div class="lineup">'+btn('atlas:streetart','아홀 거리 예술 112곳 지도 열기 '+I('ArrowRight',15),'chip on')+'</div>':'')+
  (['outfit-eris-narcos','outfit-eris-cap'].includes(g.id)?'<div class="lineup">'+btn('atlas:hoop','농구 골대 지도 열기 '+I('ArrowRight',15),'chip on')+'</div>':'')+

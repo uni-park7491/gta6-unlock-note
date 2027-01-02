@@ -60,6 +60,21 @@
 #detail .steps li:has(.gp-shot){display:grid;grid-template-columns:23px minmax(0,1fr);row-gap:0}
 #detail .steps .gp-shot{grid-column:2;margin:10px 0 6px}
 #detail .steps .gp-shot img{object-fit:contain;max-height:240px}
+.gp-tracker{margin:20px 0;line-height:1.55;word-break:keep-all}
+.gp-tracker p{margin:0 0 12px;color:#d2d3de;font-size:14px}
+.gp-tracker b{color:#f8f8fc}
+.gp-tracker-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:14px}
+.gp-tracker-pair figure{min-width:0;margin:0}
+.gp-tracker-pair figcaption{display:flex;align-items:center;gap:9px;margin-bottom:6px;font-size:14px;font-weight:600;letter-spacing:-.025em;color:#f7f7fa}
+.gp-tracker-pair strong{flex:none;font-size:12px;color:#ffd375;background:#362d1e;border-radius:5px;padding:2px 6px}
+.gp-tracker-pair figure+figure strong{color:#ff96a9;background:#40232d}
+/* Focus the 1600px map captures on the 512 × 148 description at x=896, y=296/320.
+   The full map stays available from the image link, even without JavaScript. */
+.gp-tracker a.gp-map-card{display:block;position:relative;overflow:hidden;aspect-ratio:512/148;border-radius:9px;cursor:zoom-in;background:#20212c}
+.gp-tracker .gp-map-card img{position:absolute;left:-175%;top:-200%;width:312.5%;max-width:none;height:auto;aspect-ratio:auto}
+.gp-tracker figure+figure .gp-map-card img{top:-216.22%}
+.gp-tracker small{display:block;margin-top:8px;font-size:12px;color:#b4b6c3}
+.gp-tracker small a{color:inherit;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 @media(max-width:740px){
  .learn.out-tactical .out-lead{grid-template-columns:minmax(0,1fr);gap:12px;padding:12px 0 16px}
  .out-tactical .out-lead h1{max-width:none;margin:5px 0 8px;font-size:clamp(23px,6.5vw,30px)}
